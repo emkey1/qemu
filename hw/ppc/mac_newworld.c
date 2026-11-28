@@ -61,6 +61,7 @@
 #include "hw/pci/pci.h"
 #include "net/net.h"
 #include "system/system.h"
+#include "hw/core/irq.h"
 #include "hw/nvram/fw_cfg.h"
 #include "hw/char/escc.h"
 #include "hw/misc/macio/macio.h"
@@ -127,7 +128,84 @@ static void ppc_core99_reset(void *opaque)
     cpu_reset(CPU(cpu));
     /* 970 CPUs want to get their initial IP as part of their boot protocol */
     cpu->env.nip = PROM_BASE + 0x100;
+    /* the timebase runs until KeyLargo's GPIO 0x73 stops it */
+    if (PPC_INPUT(&cpu->env) == PPC_FLAGS_INPUT_6xx) {
+        qemu_irq_raise(qdev_get_gpio_in(DEVICE(cpu), PPC6xx_INPUT_TBEN));
+    }
+    /*
+     * On a dual G4 the second CPU does nothing until the system strobes its
+     * SRESET line (ppc_core99_cpu_sreset); the firmware runs on the first.
+     */
+    if (CPU(cpu)->cpu_index > 0) {
+        /*
+         * Halted, with no request to halt pending: such a request would be
+         * taken the first time the CPU runs, which is right after its
+         * release, and halt it again.
+         */
+        CPU(cpu)->halted = 1;
+    }
 }
+
+/*
+ * KeyLargo's SRESET line for a CPU other than the first, asserted: the CPU
+ * takes a system reset exception at 0x100, with its exception prefix at 0 as
+ * the boot ROM leaves a parked CPU's, which is where Mac OS X has put its
+ * reset handler (MacRISC2CPU::startCPU, start_paddr 0x100). The first CPU's
+ * line is not wired: a soft reset of the running CPU is not something the
+ * firmware or Mac OS X asks for.
+ */
+static void ppc_core99_sreset_on_cpu(CPUState *cs, run_on_cpu_data data)
+{
+    CPUPPCState *env = cpu_env(cs);
+
+    env->msr &= ~((target_ulong)1 << MSR_EP);
+    env->excp_prefix = 0;
+    cpu_reset_interrupt(cs, CPU_INTERRUPT_HALT);
+    ppc_cpu_do_system_reset(cs);
+}
+
+static void ppc_core99_cpu_sreset(void *opaque, int n, int level)
+{
+    CPUState *cs = qemu_get_cpu(n);
+
+    if (level && n > 0 && cs) {
+        async_run_on_cpu(cs, ppc_core99_sreset_on_cpu, RUN_ON_CPU_NULL);
+    }
+}
+
+/* KeyLargo's timebase enable: every CPU's TBEN input (frozen while low) */
+static void ppc_core99_tb_enable(void *opaque, int n, int level)
+{
+    CPUState *cs;
+
+    CPU_FOREACH(cs) {
+        if (PPC_INPUT(cpu_env(cs)) == PPC_FLAGS_INPUT_6xx) {
+            qemu_set_irq(qdev_get_gpio_in(DEVICE(cs), PPC6xx_INPUT_TBEN),
+                         level);
+        }
+    }
+}
+
+/*
+ * OpenBIOS describes one CPU. With more, an nvramrc script that it evaluates
+ * after building its tree adds the second CPU's node under /cpus: a copy of
+ * the first's properties with reg 1 and a state that is not "running", which
+ * is how Mac OS X tells the boot CPU from the others (MacRISC2CPU::start).
+ * Not "available" and "translations": the first CPU's node is OpenBIOS's MMU
+ * package, and those are its, kept up to date there.
+ */
+static const char ppc_core99_cpu1_nvramrc[] =
+    "nvramrc=: aok-cpu1 \" /cpus\" find-package 0= if exit then "
+    "child ?dup 0= if exit then >r \" /cpus\" find-device new-device "
+    "0 0 begin r@ next-property while "
+    "2dup \" reg\" $= >r 2dup \" state\" $= r> or "
+    ">r 2dup \" available\" $= r> or >r 2dup \" translations\" $= r> or "
+    "0= if "
+    "2dup r@ get-package-property 0= if 2over property then then "
+    "repeat r> drop "
+    "1 encode-int \" reg\" property "
+    "\" stopped\" encode-string \" state\" property "
+    "finish-device device-end ; aok-cpu1";
 
 /* PowerPC Mac99 hardware initialisation */
 static void ppc_core99_init(MachineState *machine)
@@ -156,6 +234,21 @@ static void ppc_core99_init(MachineState *machine)
     DeviceState *uninorth_internal_dev = NULL, *uninorth_agp_dev = NULL;
     hwaddr nvram_addr = 0xFFF04000;
     uint64_t tbfreq = kvm_enabled() ? kvmppc_get_tbfreq() : TBFREQ;
+
+    if (machine->smp.cpus > 1) {
+        bool has_rc = false;
+
+        for (i = 0; i < nb_prom_envs; i++) {
+            has_rc |= g_str_has_prefix(prom_envs[i], "nvramrc=");
+        }
+        if (has_rc || nb_prom_envs + 2 > MAX_PROM_ENVS) {
+            warn_report("mac99: an nvramrc of the user's own: the second "
+                        "CPU will not be described to the guest");
+        } else {
+            prom_envs[nb_prom_envs++] = "use-nvramrc?=true";
+            prom_envs[nb_prom_envs++] = ppc_core99_cpu1_nvramrc;
+        }
+    }
 
     /* init CPUs */
     for (i = 0; i < machine->smp.cpus; i++) {
@@ -245,8 +338,10 @@ static void ppc_core99_init(MachineState *machine)
     }
 
     openpic_irqs = g_new0(IrqLines, machine->smp.cpus);
-    dev = DEVICE(cpu);
     for (i = 0; i < machine->smp.cpus; i++) {
+        /* each CPU's own inputs (upstream wired every set to the last CPU) */
+        dev = DEVICE(qemu_get_cpu(i));
+        env = &POWERPC_CPU(dev)->env;
         /* Mac99 IRQ connection between OpenPIC outputs pins
          * and PowerPC input pins
          */
@@ -349,10 +444,27 @@ static void ppc_core99_init(MachineState *machine)
 
     /* MacIO */
     macio = OBJECT(pci_new(-1, TYPE_NEWWORLD_MACIO));
+    qdev_prop_set_uint32(DEVICE(object_resolve_path_component(macio, "pic")),
+                         "nb_cpus", machine->smp.cpus);
     dev = DEVICE(macio);
     qdev_prop_set_uint64(dev, "frequency", tbfreq);
     qdev_prop_set_bit(dev, "has-pmu", has_pmu);
     qdev_prop_set_bit(dev, "has-adb", has_adb);
+    if (has_pmu) {
+        DeviceState *gpio = DEVICE(object_resolve_path_component(macio,
+                                                                 "gpio"));
+
+        for (i = 0; i < 2; i++) {
+            qdev_connect_gpio_out_named(gpio, "cpu-sreset", i,
+                qemu_allocate_irq(ppc_core99_cpu_sreset, NULL, i));
+        }
+        qdev_connect_gpio_out_named(gpio, "timebase-enable", 0,
+            qemu_allocate_irq(ppc_core99_tb_enable, NULL, 0));
+    } else if (machine->smp.cpus > 1) {
+        error_report("mac99: a second CPU needs the PMU machine "
+                     "(via=pmu or via=pmu-adb): its GPIOs start it");
+        exit(1);
+    }
 
     dev = DEVICE(object_resolve_path_component(macio, "escc"));
     qdev_prop_set_chr(dev, "chrA", serial_hd(0));
@@ -573,8 +685,8 @@ static void core99_machine_class_init(ObjectClass *oc, const void *data)
     mc->desc = "Mac99 based PowerMac";
     mc->init = ppc_core99_init;
     mc->block_default_type = IF_IDE;
-    /* SMP is not supported currently */
-    mc->max_cpus = 1;
+    /* a dual G4 (PowerMac3,3 and later): two */
+    mc->max_cpus = 2;
     mc->default_boot_order = "cd";
     mc->default_display = "std";
     mc->default_nic = "sungem";

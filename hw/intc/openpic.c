@@ -1622,8 +1622,9 @@ static void openpic_realize(DeviceState *dev, Error **errp)
         opp->brr1 = -1;
         opp->mpic_mode_mask = GCR_MODE_MIXED;
 
-        if (opp->nb_cpus != 1) {
-            error_setg(errp, "Only UP supported today");
+        /* a dual G4's KeyLargo MPIC serves two CPUs */
+        if (opp->nb_cpus > 2) {
+            error_setg(errp, "KeyLargo's MPIC serves at most two CPUs");
             return;
         }
 

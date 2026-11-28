@@ -7496,7 +7496,12 @@ static const struct SysemuCPUOps ppc_sysemu_ops = {
 #endif
 
 static const TCGCPUOps ppc_tcg_ops = {
-  .mttcg_supported = TARGET_LONG_BITS == 64,
+  /*
+   * 32-bit too: TCG's stwcx. is a cmpxchg for either, tlbie's global
+   * flush is the same synced work, and the 32-bit hash MMU sets R and C a
+   * byte at a time, so that two CPUs do not undo one another's.
+   */
+  .mttcg_supported = true,
   .guest_default_memory_order = 0,
   .initialize = ppc_translate_init,
   .translate_code = ppc_translate_code,

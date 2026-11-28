@@ -121,6 +121,24 @@ static void macio_gpio_write(void *opaque, hwaddr addr, uint64_t value,
         }
 
         s->gpio_regs[addr] = value | ibit;
+
+        /*
+         * The lines a dual-processor machine uses (Apple's MacRISC2CPU):
+         * SRESET for CPU 0 and 1 (offsets 0x5B, 0x5C) and the timebase
+         * enable (0x73) are open collectors, driven low by making the GPIO
+         * an output with a data bit of 0, and high (released) otherwise.
+         */
+        switch (addr) {
+        case 0x5b - 0x58:
+        case 0x5c - 0x58:
+            qemu_set_irq(s->cpu_sreset[addr - (0x5b - 0x58)],
+                         (value & (OUT_ENABLE | OUT_DATA)) == OUT_ENABLE);
+            break;
+        case 0x73 - 0x58:
+            qemu_set_irq(s->tb_enable,
+                         (value & (OUT_ENABLE | OUT_DATA)) != OUT_ENABLE);
+            break;
+        }
     }
 }
 
@@ -163,6 +181,9 @@ static void macio_gpio_init(Object *obj)
     for (i = 0; i < 10; i++) {
         sysbus_init_irq(sbd, &s->gpio_extirqs[i]);
     }
+
+    qdev_init_gpio_out_named(DEVICE(obj), s->cpu_sreset, "cpu-sreset", 2);
+    qdev_init_gpio_out_named(DEVICE(obj), &s->tb_enable, "timebase-enable", 1);
 
     memory_region_init_io(&s->gpiomem, OBJECT(s), &macio_gpio_ops, obj,
                           "gpio", 0x30);

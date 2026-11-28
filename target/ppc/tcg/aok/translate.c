@@ -585,12 +585,18 @@ static void aok_ppc_stwcx(CPUPPCState *env, uint64_t pc, uint64_t insn)
 
     aok_ppc_sync_as(env, pc, ACCESS_RES);
     if (ea == env->reserve_addr && env->reserve_length == 4) {
+        /*
+         * A compare-and-swap with the value lwarx saw, as TCG's code does
+         * for a parallel TB: another CPU may store between the two insns.
+         * It needs write access whether or not it stores, as the load and
+         * store it replaces did.
+         */
         MemOpIdx oi = OI(env, MO_BEUL | MO_ALIGN);
-        uint32_t old = cpu_ldl_mmu(env, ea, oi, 0);
-        bool ok = old == env->reserve_val;
+        uint32_t old = cpu_atomic_cmpxchgl_be_mmu(env, ea, env->reserve_val,
+                                                  env->gpr[(insn >> 21) & 31],
+                                                  oi, 0);
 
-        cpu_stl_mmu(env, ea, ok ? env->gpr[(insn >> 21) & 31] : old, oi, 0);
-        cr0 |= ok ? CRF_EQ : 0;
+        cr0 |= old == env->reserve_val ? CRF_EQ : 0;
     }
     env->crf[0] = cr0;
     env->reserve_addr = -1;

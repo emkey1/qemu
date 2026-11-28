@@ -350,6 +350,46 @@ because MSR[FP] or MSR[VR] is clear. Xbench's lines did not move with it,
 side by side: its tests are loops of a user's code. In Mac OS 9 the trap
 ``twi 31`` is still TCG's.
 
+Two CPUs: a dual G4
+===================
+
+Not a gadget either. ``mac99`` takes two CPUs (``-smp 2``, with the PMU:
+``via=pmu``), and Mac OS X 10.4 starts and uses both, each on a host thread
+of its own. What it needed, the protocol being Apple's ``MacRISC2CPU``
+(AppleMacRISC2PE, open source):
+
+* A second node under ``/cpus``. OpenBIOS builds one; the machine gives it an
+  ``nvramrc`` script, which OpenBIOS evaluates after its tree is built, that
+  copies the first CPU's properties but for ``reg`` (1), ``state`` (not
+  ``"running"``, which marks the boot CPU) and the MMU package's
+  ``available`` and ``translations``. (A user's own ``nvramrc`` wins, with a
+  warning: the guest then sees one CPU.)
+* CPU 1 held from reset until KeyLargo's GPIO ``0x5C``, its SRESET line,
+  is strobed; it then takes a system reset at ``0x100`` with its exception
+  prefix at 0, where Mac OS X has put its start handler. Held means halted
+  with no halt request pending: one would be taken as the CPU first ran,
+  right after its release, and halt it again.
+* KeyLargo's GPIO ``0x73`` as every CPU's TBEN input, so that Mac OS X's
+  timebase sync can freeze and restart the timebases (QEMU had the input).
+* The KeyLargo OpenPIC with an output set per CPU, each wired to its own CPU
+  (it refused more than one, and the machine wired every set to the last
+  CPU created).
+* Multi-threaded TCG for 32-bit PowerPC, as 64-bit has had since 2017.
+  Without it both CPUs take turns on one thread, and Mac OS X, which holds
+  a spin lock (``0x5180``) across every ``tlbie ... tlbsync; sync``, crawls:
+  each ``sync`` hands the thread to the other CPU, which spins on the lock
+  for a whole 100 ms slice. TCG's ``stwcx.`` is a compare-and-swap for both
+  sizes, ``tlbie``'s global flush is synced work, and the 32-bit hash MMU
+  sets R and C a byte at a time, so nothing else in the target stood in the
+  way. The front end's ``stwcx.`` is now a compare-and-swap too.
+
+Tiger then reports ``hw.ncpu`` and ``hw.activecpu`` 2. A shell loop takes 10
+s alone, 12 s two at once and 26 s four at once. ``smpstress`` (aok-vm's
+``aok/bench-pm/smp``), threads incrementing shared counters through
+``OSAtomicIncrement32``, a mutex and an ``OSSpinLock``, counts exactly with
+two and four threads, while its unprotected counter loses about 1,500 of
+4,000,000 updates: the CPUs really do run at once.
+
 For iSH-AOK
 ===========
 

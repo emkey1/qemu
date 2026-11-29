@@ -142,6 +142,18 @@ bool tlb_context_switch(CPUState *cpu, const void *old_key,
                         const void *new_key, size_t len);
 
 /**
+ * tlb_flush_page_all_contexts:
+ * @cpu: CPU whose TLB to flush; the caller is its thread
+ * @addr: virtual address of the page to flush
+ *
+ * Flush @addr, in every MMU mode, from the TLB in use and from every context
+ * set aside by tlb_context_switch(), which keep their other contents (a
+ * context gets the flush when it is next switched to). tlb_flush_page()
+ * would discard the contexts. This CPU only.
+ */
+void tlb_flush_page_all_contexts(CPUState *cpu, vaddr addr);
+
+/**
  * tlb_contexts_drop:
  * @cpu: CPU whose contexts set aside to discard
  *

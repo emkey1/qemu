@@ -225,9 +225,9 @@ sound:
 
 * A context is as valid as the hardware's entries of those VSIDs would be:
   a guest that changes a PTE must ``tlbie``. Every flush that is not a
-  switch (a ``tlbie``, a BAT or SDR1 write, a reset, a change to the memory
-  map, a watchpoint) discards all that is set aside. So does ``tb_flush()``,
-  for the jump caches.
+  switch (a BAT or SDR1 write, a reset, a change to the memory map, a
+  watchpoint) discards all that is set aside. So does ``tb_flush()``, for
+  the jump caches. A ``tlbie`` on one CPU does not: see below.
 * Between an ``mtsr`` and the event, QEMU goes on using what is in the TLB
   and translates what is not with the new value. Such an entry is not of
   the set the TLB is kept under (``sr_tlb[]``), so ``ppc_cpu_tlb_fill()``
@@ -266,6 +266,28 @@ loop read 362 to 411 with the contexts over four runs and 413 to 443 without
 over three, and no cause was found. The kit's Linux uses the contexts too
 (its kernel changes segment registers around every access to user memory):
 213 thousand switches found over the PowerPC gates.
+
+``tlbie`` (2026-11-29). QEMU's ``tlbie`` on a 32-bit hash MMU asks for the
+whole TLB to be flushed at the next ``sync`` or ``isync``, and that flush
+discarded every context set aside. Mac OS X issues a ``tlbie`` for each
+mapping it changes: over Xbench's Quartz and UI tests 51 thousand flushes
+discarded contexts and 154 thousand switches found nothing, and a sample of
+the vCPU had 5% in ``tcg_flush_jmp_cache()`` alone, from those switches.
+With one CPU the gadget's ``tlbie`` now flushes the page at once, as the
+architecture asks: its entries under every VSID, so the page's offset in
+each of the 16 segments, in the TLB in use and in every context set aside
+(``tlb_flush_page_all_contexts()``; a context records up to 128 pages and is
+flushed by them when it is next switched to, or flushed whole when it next
+comes into use if it has more). Sooner than the ``sync`` does no harm. Over
+the same tests 7 thousand flushes discarded contexts and 64 thousand
+switches found nothing. Xbench's scores did not move beyond what identical
+runs differ by (Quartz 22.7 and 23.2 against 22.5 and 22.0, one machine
+at a time, in turn); 300 runs of ``/usr/bin/true`` over ssh took 4.6 and
+4.8 s against 5.8 and 6.0 s. Two CPUs keep the global flush (the other CPU's
+contexts would need the pages too). ``QEMU_AOK_TLBIE_GLOBAL`` in the
+environment gives it back on one. ``ctxtest``'s T2 (a ``tlbie`` while a
+context is set aside) fails if a context set aside is not given the page, or
+is given it and not flushed by it on return.
 
 ``ctxtest`` (aok-vm's ``aok/bench-pm/ctx``) is a firmware for ``-M mac99
 -bios`` that builds a page table in which one address means different pages

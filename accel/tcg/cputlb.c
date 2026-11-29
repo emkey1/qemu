@@ -366,6 +366,10 @@ void tlb_init(CPUState *cpu)
  * when it is next put to use, and not read before.
  */
 #define TLB_CONTEXTS 8
+/* Pages flushed while a context was set aside, flushed from it when it comes back */
+#define TLB_CONTEXT_PENDING 128
+
+static void tlb_flush_page_locked(CPUState *cpu, int midx, vaddr page);
 
 typedef struct CPUTLBContext {
     bool allocated;             /* the tables and the jump cache exist */
@@ -376,6 +380,8 @@ typedef struct CPUTLBContext {
     CPUTLBDesc d[NB_MMU_MODES];
     CPUTLBDescFast f[NB_MMU_MODES];
     CPUJumpCache *jc;
+    unsigned npend;
+    vaddr pend[TLB_CONTEXT_PENDING];
 } CPUTLBContext;
 
 typedef struct CPUTLBContexts {
@@ -421,6 +427,36 @@ static void tlb_contexts_drop_locked(CPUState *cpu)
     tlb_context_stats[2] += any;
 }
 
+void tlb_flush_page_all_contexts(CPUState *cpu, vaddr addr)
+{
+    CPUTLBContexts *cs = cpu->tlb_contexts;
+
+    assert_cpu_is_self(cpu);
+    addr &= TARGET_PAGE_MASK;
+
+    qemu_spin_lock(&cpu->neg.tlb.c.lock);
+    for (int i = 0; i < NB_MMU_MODES; i++) {
+        tlb_flush_page_locked(cpu, i, addr);
+    }
+    for (int k = 0; cs && k < TLB_CONTEXTS; k++) {
+        CPUTLBContext *c = &cs->c[k];
+
+        if (k == cs->cur || !c->valid) {
+            continue;
+        }
+        if (c->npend == TLB_CONTEXT_PENDING) {
+            /* Too many: flushed whole when next put to use. */
+            c->valid = false;
+            continue;
+        }
+        c->pend[c->npend++] = addr;
+    }
+    qemu_spin_unlock(&cpu->neg.tlb.c.lock);
+
+    tb_jmp_cache_clear_page(cpu, addr - TARGET_PAGE_SIZE);
+    tb_jmp_cache_clear_page(cpu, addr);
+}
+
 void tlb_contexts_drop(CPUState *cpu)
 {
     if (cpu->tlb_contexts) {
@@ -462,6 +498,7 @@ bool tlb_context_switch(CPUState *cpu, const void *old_key,
     memcpy(from->key, old_key, len);
     from->used = ++cs->clock;
     from->valid = true;
+    from->npend = 0;
 
     /*
      * ... for the one with the new key; or else one to start empty: one
@@ -502,6 +539,18 @@ bool tlb_context_switch(CPUState *cpu, const void *old_key,
     cpu->neg.tlb.c.dirty = to->dirty;
     qatomic_set(&cpu->tb_jmp_cache, to->jc);
     cs->cur = to - cs->c;
+
+    /* What tlb_flush_page_all_contexts() flushed while it was set aside. */
+    if (found) {
+        for (unsigned j = 0; j < to->npend; j++) {
+            for (int i = 0; i < NB_MMU_MODES; i++) {
+                tlb_flush_page_locked(cpu, i, to->pend[j]);
+            }
+            tb_jmp_cache_clear_page(cpu, to->pend[j] - TARGET_PAGE_SIZE);
+            tb_jmp_cache_clear_page(cpu, to->pend[j]);
+        }
+    }
+    to->npend = 0;
 
     if (!found && !fresh) {
         /* It holds what it was discarded with, or lost its turn with. */

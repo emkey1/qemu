@@ -18,6 +18,7 @@
 #include "helper_regs.h"
 #include "spr_common.h"
 #include "exec/helper-proto.h"
+#include "exec/cputlb.h"
 #include "exec/target_page.h"
 #include "exec/translation-block.h"
 #include "accel/tcg/aok.h"
@@ -160,11 +161,14 @@ static AokPairSet ppc_pairs = { ppc_pair_list, ARRAY_SIZE(ppc_pair_list) };
 static bool ppc_pairs_on;
 /* QEMU_AOK_NO_ALTIVEC: AltiVec's own opcode and lvsl, lvsr and the element loads and stores are TCG's again */
 static bool ppc_altivec_on;
+/* QEMU_AOK_TLBIE_GLOBAL: tlbie flushes the whole TLB at the next sync, as before (aok_ppc_tlbie()) */
+static bool ppc_tlbie_global;
 
 static void __attribute__((constructor)) ppc_pairs_init(void)
 {
     ppc_pairs_on = !getenv("QEMU_AOK_NO_PAIRS");
     ppc_altivec_on = !getenv("QEMU_AOK_NO_ALTIVEC");
+    ppc_tlbie_global = getenv("QEMU_AOK_TLBIE_GLOBAL");
     ppc_pairs.forward = !getenv("QEMU_AOK_NO_FWD");
     aok_pair_set_init(&ppc_pairs);
 }
@@ -854,9 +858,30 @@ static void aok_ppc_mtdec(CPUPPCState *env, uint64_t pc, uint64_t insn)
     helper_store_decr(env, env->gpr[(insn >> 21) & 31]);
 }
 
-/* tlbie: QEMU's helper, and the flush it asks of the next sync or isync, as do_tlbie() generates */
+/*
+ * tlbie: QEMU's helper, and the flush it asks of the next sync or isync, as
+ * do_tlbie() generates. That flush is of the whole TLB, and discards every
+ * address space's TLB set aside (tlb_context_switch()): Mac OS X issues a
+ * tlbie for each mapping it changes, and its window server's address spaces
+ * then started cold after nearly every one. With one CPU, on a 32-bit hash
+ * MMU, the page is flushed at once instead, as the architecture asks: its
+ * entries for every VSID, so at the page's offset in each of the 16
+ * segments, in each address space set aside too. Sooner than the sync is
+ * no harm: an entry gone is fetched again. Two CPUs keep the global flush.
+ */
 static void aok_ppc_tlbie(CPUPPCState *env, uint64_t pc, uint64_t insn)
 {
+    CPUState *cs = env_cpu(env);
+
+    if (env->mmu_model == POWERPC_MMU_32B && cs == first_cpu &&
+        !CPU_NEXT(cs) && !ppc_tlbie_global) {
+        target_ulong off = env->gpr[(insn >> 11) & 31] & 0x0ffff000;
+
+        for (target_ulong seg = 0; seg < 16; seg++) {
+            tlb_flush_page_all_contexts(cs, (seg << 28) | off);
+        }
+        return;
+    }
     helper_tlbie(env, env->gpr[(insn >> 11) & 31]);
     env->tlb_need_flush |= TLB_NEED_GLOBAL_FLUSH;
 }

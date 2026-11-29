@@ -154,6 +154,19 @@ bool tlb_context_switch(CPUState *cpu, const void *old_key,
 void tlb_flush_page_all_contexts(CPUState *cpu, vaddr addr);
 
 /**
+ * tlb_flush_pages_all_contexts_others_synced:
+ * @src: the CPU asking; the caller is its thread
+ * @pages: virtual addresses of the pages
+ * @n: how many
+ *
+ * tlb_flush_page_all_contexts() of each page on every CPU but @src, which
+ * has flushed them itself, and @src goes on once they have, in the way of
+ * tlb_flush_all_cpus_synced().
+ */
+void tlb_flush_pages_all_contexts_others_synced(CPUState *src,
+                                                const vaddr *pages, unsigned n);
+
+/**
  * tlb_contexts_drop:
  * @cpu: CPU whose contexts set aside to discard
  *

@@ -423,6 +423,27 @@ void check_tlb_flush(CPUPPCState *env, bool global)
 {
     CPUState *cs = env_cpu(env);
 
+    /*
+     * Pages a gadget tlbie flushed on this CPU: the others flush them too
+     * (in every TLB context), and this CPU goes on once they have, as for
+     * the global flush below, which does both if it is also asked for.
+     */
+    if (global && (env->tlb_need_flush & TLB_NEED_AOK_PAGES)) {
+        env->tlb_need_flush &= ~TLB_NEED_AOK_PAGES;
+        if (!(env->tlb_need_flush & TLB_NEED_GLOBAL_FLUSH)) {
+            vaddr pages[ARRAY_SIZE(env->aok_tlbie_pend) * 16];
+            unsigned n = 0;
+
+            for (unsigned i = 0; i < env->aok_tlbie_npend; i++) {
+                for (vaddr seg = 0; seg < 16; seg++) {
+                    pages[n++] = (seg << 28) | env->aok_tlbie_pend[i];
+                }
+            }
+            tlb_flush_pages_all_contexts_others_synced(cs, pages, n);
+        }
+        env->aok_tlbie_npend = 0;
+    }
+
     /* Handle global flushes first */
     if (global && (env->tlb_need_flush & TLB_NEED_GLOBAL_FLUSH)) {
         env->tlb_need_flush &= ~TLB_NEED_GLOBAL_FLUSH;

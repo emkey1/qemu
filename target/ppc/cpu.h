@@ -1351,6 +1351,8 @@ struct CPUArchState {
 #define TLB_NEED_GLOBAL_FLUSH  0x2
 /* A segment register changed, and nothing else: see check_tlb_flush() */
 #define TLB_NEED_SR_SWITCH     0x4
+/* tlbie on one of several CPUs: the others to flush aok_tlbie_pend[] at the sync */
+#define TLB_NEED_AOK_PAGES     0x8
 #endif
 
     /* Other registers */
@@ -1377,6 +1379,12 @@ struct CPUArchState {
      * (check_tlb_flush()). Here, past what the AOK gadgets know the place of.
      */
     uint32_t sr_tlb[16];
+    /*
+     * Pages (offsets in a segment) a gadget tlbie flushed here and the other
+     * CPUs are to flush at the next sync (TLB_NEED_AOK_PAGES).
+     */
+    uint32_t aok_tlbie_pend[32];
+    uint32_t aok_tlbie_npend;
 
     /* Internal devices resources */
     ppc_tb_t *tb_env;      /* Time base and decrementer */

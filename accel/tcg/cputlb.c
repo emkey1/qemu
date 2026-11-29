@@ -457,6 +457,45 @@ void tlb_flush_page_all_contexts(CPUState *cpu, vaddr addr)
     tb_jmp_cache_clear_page(cpu, addr);
 }
 
+typedef struct {
+    unsigned n;
+    vaddr page[];
+} TLBFlushPagesData;
+
+static void tlb_flush_pages_all_contexts_async(CPUState *cpu,
+                                               run_on_cpu_data data)
+{
+    TLBFlushPagesData *d = data.host_ptr;
+
+    for (unsigned i = 0; i < d->n; i++) {
+        tlb_flush_page_all_contexts(cpu, d->page[i]);
+    }
+    g_free(d);
+}
+
+static void tlb_flush_pages_synced_done(CPUState *cpu, run_on_cpu_data data)
+{
+}
+
+void tlb_flush_pages_all_contexts_others_synced(CPUState *src,
+                                                const vaddr *pages, unsigned n)
+{
+    CPUState *dst;
+
+    CPU_FOREACH(dst) {
+        if (dst != src) {
+            TLBFlushPagesData *d = g_malloc(sizeof(*d) + n * sizeof(vaddr));
+
+            d->n = n;
+            memcpy(d->page, pages, n * sizeof(vaddr));
+            async_run_on_cpu(dst, tlb_flush_pages_all_contexts_async,
+                             RUN_ON_CPU_HOST_PTR(d));
+        }
+    }
+    /* As tlb_flush_*_all_cpus_synced(): @src waits for that in safe work. */
+    async_safe_run_on_cpu(src, tlb_flush_pages_synced_done, RUN_ON_CPU_NULL);
+}
+
 void tlb_contexts_drop(CPUState *cpu)
 {
     if (cpu->tlb_contexts) {

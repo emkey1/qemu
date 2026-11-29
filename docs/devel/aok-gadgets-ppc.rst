@@ -283,9 +283,19 @@ the same tests 7 thousand flushes discarded contexts and 64 thousand
 switches found nothing. Xbench's scores did not move beyond what identical
 runs differ by (Quartz 22.7 and 23.2 against 22.5 and 22.0, one machine
 at a time, in turn); 300 runs of ``/usr/bin/true`` over ssh took 4.6 and
-4.8 s against 5.8 and 6.0 s. Two CPUs keep the global flush (the other CPU's
-contexts would need the pages too). ``QEMU_AOK_TLBIE_GLOBAL`` in the
-environment gives it back on one. ``ctxtest``'s T2 (a ``tlbie`` while a
+4.8 s against 5.8 and 6.0 s. With two CPUs the CPU that issues the
+``tlbie`` flushes the page at once and keeps it (``aok_tlbie_pend[]``, up to
+32 pages; more ask for the global flush); at its next ``sync``
+``check_tlb_flush()`` has the other CPUs flush the kept pages in all their
+contexts and waits for them as it did for the global flush
+(``tlb_flush_pages_all_contexts_others_synced()``). Tiger on two CPUs: 300
+runs of ``/usr/bin/true`` 4.1 and 4.1 s against 4.7 and 4.7 s; ``fpmig``
+(six threads, 300 s) 0 wrong; six minutes of fork and exec on both CPUs
+while two checkers read six system files' MD5s again, 90 rounds, 0 wrong,
+no panic. With the kept pages never sent (the control), Tiger on two CPUs
+stopped at the Apple logo, one CPU at the same address at every look for
+two minutes. ``QEMU_AOK_TLBIE_GLOBAL`` in the environment gives the global
+flush back. ``ctxtest``'s T2 (a ``tlbie`` while a
 context is set aside) fails if a context set aside is not given the page, or
 is given it and not flushed by it on return.
 

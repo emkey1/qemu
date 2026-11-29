@@ -658,7 +658,9 @@ static void aok_ppc_sr(CPUPPCState *env, uint64_t pc, uint64_t insn)
  */
 static uint64_t aok_ppc_flush(CPUPPCState *env, bool global)
 {
-    if (likely(!env->tlb_need_flush)) {
+    /* the pages for the other CPUs wait for a sync */
+    if (likely(!(env->tlb_need_flush &
+                 (global ? ~0u : ~(uint32_t)TLB_NEED_AOK_PAGES)))) {
         return 0;
     }
     check_tlb_flush(env, global);
@@ -863,23 +865,42 @@ static void aok_ppc_mtdec(CPUPPCState *env, uint64_t pc, uint64_t insn)
  * do_tlbie() generates. That flush is of the whole TLB, and discards every
  * address space's TLB set aside (tlb_context_switch()): Mac OS X issues a
  * tlbie for each mapping it changes, and its window server's address spaces
- * then started cold after nearly every one. With one CPU, on a 32-bit hash
- * MMU, the page is flushed at once instead, as the architecture asks: its
- * entries for every VSID, so at the page's offset in each of the 16
- * segments, in each address space set aside too. Sooner than the sync is
- * no harm: an entry gone is fetched again. Two CPUs keep the global flush.
+ * then started cold after nearly every one. On a 32-bit hash MMU the page
+ * is flushed at once instead, as the architecture asks: its entries for
+ * every VSID, so at the page's offset in each of the 16 segments, in each
+ * address space set aside too. Sooner than the sync is no harm: an entry
+ * gone is fetched again. With more than one CPU the page is also kept for
+ * the others, which flush it at the next sync, this CPU waiting for them
+ * there as for the global flush (check_tlb_flush()); more pages than are
+ * kept ask for the global flush.
  */
 static void aok_ppc_tlbie(CPUPPCState *env, uint64_t pc, uint64_t insn)
 {
     CPUState *cs = env_cpu(env);
 
-    if (env->mmu_model == POWERPC_MMU_32B && cs == first_cpu &&
-        !CPU_NEXT(cs) && !ppc_tlbie_global) {
-        target_ulong off = env->gpr[(insn >> 11) & 31] & 0x0ffff000;
+    if (env->mmu_model == POWERPC_MMU_32B && !ppc_tlbie_global) {
+        uint32_t off = env->gpr[(insn >> 11) & 31] & 0x0ffff000;
+        unsigned i;
 
         for (target_ulong seg = 0; seg < 16; seg++) {
             tlb_flush_page_all_contexts(cs, (seg << 28) | off);
         }
+        if (first_cpu == cs && !CPU_NEXT(cs)) {
+            return;
+        }
+        for (i = 0; i < env->aok_tlbie_npend; i++) {
+            if (env->aok_tlbie_pend[i] == off) {
+                break;
+            }
+        }
+        if (i < env->aok_tlbie_npend) {
+            /* already there */
+        } else if (i < ARRAY_SIZE(env->aok_tlbie_pend)) {
+            env->aok_tlbie_pend[env->aok_tlbie_npend++] = off;
+        } else {
+            env->tlb_need_flush |= TLB_NEED_GLOBAL_FLUSH;   /* too many */
+        }
+        env->tlb_need_flush |= TLB_NEED_AOK_PAGES;
         return;
     }
     helper_tlbie(env, env->gpr[(insn >> 11) & 31]);

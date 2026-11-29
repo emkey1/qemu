@@ -435,8 +435,9 @@ void tlb_flush_page_all_contexts(CPUState *cpu, vaddr addr)
     addr &= TARGET_PAGE_MASK;
 
     qemu_spin_lock(&cpu->neg.tlb.c.lock);
-    for (int i = 0; i < NB_MMU_MODES; i++) {
-        tlb_flush_page_locked(cpu, i, addr);
+    /* a mode not dirty holds nothing (see tlb_desc_copy()) */
+    for (MMUIdxMap w = cpu->neg.tlb.c.dirty; w; w &= w - 1) {
+        tlb_flush_page_locked(cpu, ctz32(w), addr);
     }
     for (int k = 0; cs && k < TLB_CONTEXTS; k++) {
         CPUTLBContext *c = &cs->c[k];
@@ -505,6 +506,24 @@ void tlb_contexts_drop(CPUState *cpu)
     }
 }
 
+/*
+ * A descriptor is mostly its victim TLB (vtable[] and vfulltlb[]), and there
+ * are NB_MMU_MODES of them: about 13 KB to copy each way at every switch,
+ * where a guest uses two or three modes. A mode not dirty has an empty
+ * victim TLB (only tlb_set_page_full() fills it, and that marks it dirty;
+ * a flush empties it and clears the mark): so the victim TLBs of the dirty
+ * modes are copied, and the rest of every descriptor.
+ */
+static void tlb_desc_copy(CPUTLBDesc *dst, const CPUTLBDesc *src, bool vtlb)
+{
+    memcpy(dst, src, offsetof(CPUTLBDesc, vtable));
+    dst->fulltlb = src->fulltlb;
+    if (vtlb) {
+        memcpy(dst->vtable, src->vtable, sizeof(dst->vtable));
+        memcpy(dst->vfulltlb, src->vfulltlb, sizeof(dst->vfulltlb));
+    }
+}
+
 bool tlb_context_switch(CPUState *cpu, const void *old_key,
                         const void *new_key, size_t len)
 {
@@ -529,9 +548,11 @@ bool tlb_context_switch(CPUState *cpu, const void *old_key,
 
     /* What is in use is set aside... */
     from = &cs->c[cs->cur];
-    memcpy(from->d, cpu->neg.tlb.d, sizeof(from->d));
-    memcpy(from->f, cpu->neg.tlb.f, sizeof(from->f));
     from->dirty = cpu->neg.tlb.c.dirty;
+    for (int i = 0; i < NB_MMU_MODES; i++) {
+        tlb_desc_copy(&from->d[i], &cpu->neg.tlb.d[i], (from->dirty >> i) & 1);
+    }
+    memcpy(from->f, cpu->neg.tlb.f, sizeof(from->f));
     from->jc = cpu->tb_jmp_cache;
     memset(from->key, 0, sizeof(from->key));
     memcpy(from->key, old_key, len);
@@ -573,7 +594,15 @@ bool tlb_context_switch(CPUState *cpu, const void *old_key,
     }
     to->valid = false;
 
-    memcpy(cpu->neg.tlb.d, to->d, sizeof(to->d));
+    for (int i = 0; i < NB_MMU_MODES; i++) {
+        CPUTLBDesc *d = &cpu->neg.tlb.d[i];
+
+        tlb_desc_copy(d, &to->d[i], (to->dirty >> i) & 1);
+        if (!((to->dirty >> i) & 1) && ((from->dirty >> i) & 1)) {
+            /* what the context set aside left there */
+            memset(d->vtable, -1, sizeof(d->vtable));
+        }
+    }
     memcpy(cpu->neg.tlb.f, to->f, sizeof(to->f));
     cpu->neg.tlb.c.dirty = to->dirty;
     qatomic_set(&cpu->tb_jmp_cache, to->jc);
@@ -582,8 +611,8 @@ bool tlb_context_switch(CPUState *cpu, const void *old_key,
     /* What tlb_flush_page_all_contexts() flushed while it was set aside. */
     if (found) {
         for (unsigned j = 0; j < to->npend; j++) {
-            for (int i = 0; i < NB_MMU_MODES; i++) {
-                tlb_flush_page_locked(cpu, i, to->pend[j]);
+            for (MMUIdxMap w = cpu->neg.tlb.c.dirty; w; w &= w - 1) {
+                tlb_flush_page_locked(cpu, ctz32(w), to->pend[j]);
             }
             tb_jmp_cache_clear_page(cpu, to->pend[j] - TARGET_PAGE_SIZE);
             tb_jmp_cache_clear_page(cpu, to->pend[j]);

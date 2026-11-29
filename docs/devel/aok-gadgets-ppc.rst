@@ -299,6 +299,19 @@ flush back. ``ctxtest``'s T2 (a ``tlbie`` while a
 context is set aside) fails if a context set aside is not given the page, or
 is given it and not flushed by it on return.
 
+Two costs of the contexts themselves (2026-11-29, a sample of Xbench's
+tests on Tiger): a switch copied every MMU mode's descriptor out and in,
+each with its eight-entry victim TLB (about 13 KB each way; 3.6% of the CPU
+tests' vCPU time in ``memmove``), and the page-wise ``tlbie`` flushed 16
+pages in all 16 modes (2.4% in ``tlb_flush_page_locked``). A mode that is
+not dirty holds nothing (only ``tlb_set_page_full()`` fills one, and marks
+it): now a switch copies the victim TLBs of the dirty modes alone, and
+empties the CPU's where the context taken up has none, and the page
+flushes reach the dirty modes alone. Over the UI tests: 0.5% and 0.3%.
+``ctxtest``'s T9 (a victim entry under one VSID, then a VSID never used:
+the word must be the new VSID's) fails if the CPU's victim TLB is not
+emptied there.
+
 ``ctxtest`` (aok-vm's ``aok/bench-pm/ctx``) is a firmware for ``-M mac99
 -bios`` that builds a page table in which one address means different pages
 under different VSIDs and walks a segment register through them: data and

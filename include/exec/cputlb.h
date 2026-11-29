@@ -141,30 +141,42 @@ void tlb_flush_page_all_cpus_synced(CPUState *src, vaddr addr);
 bool tlb_context_switch(CPUState *cpu, const void *old_key,
                         const void *new_key, size_t len);
 
+/* @n pages, at @addr, @addr + @stride, ... */
+typedef struct TLBPageRun {
+    vaddr addr;
+    vaddr stride;
+    unsigned n;
+} TLBPageRun;
+
 /**
- * tlb_flush_page_all_contexts:
+ * tlb_flush_pages_all_contexts:
  * @cpu: CPU whose TLB to flush; the caller is its thread
- * @addr: virtual address of the page to flush
+ * @addr, @stride, @n: the pages to flush, a TLBPageRun
  *
- * Flush @addr, in every MMU mode, from the TLB in use and from every context
- * set aside by tlb_context_switch(), which keep their other contents (a
- * context gets the flush when it is next switched to). tlb_flush_page()
- * would discard the contexts. This CPU only.
+ * Flush the pages, in every MMU mode, from the TLB in use and from every
+ * context set aside by tlb_context_switch(), which keep their other contents
+ * (a context gets the flush when it is next switched to; a run is one entry
+ * of what it keeps for that). tlb_flush_page() would discard the contexts.
+ * This CPU only.
  */
+void tlb_flush_pages_all_contexts(CPUState *cpu, vaddr addr, vaddr stride,
+                                  unsigned n);
+/* One page */
 void tlb_flush_page_all_contexts(CPUState *cpu, vaddr addr);
 
 /**
  * tlb_flush_pages_all_contexts_others_synced:
  * @src: the CPU asking; the caller is its thread
- * @pages: virtual addresses of the pages
- * @n: how many
+ * @runs: the pages
+ * @n: how many runs
  *
- * tlb_flush_page_all_contexts() of each page on every CPU but @src, which
+ * tlb_flush_pages_all_contexts() of each run on every CPU but @src, which
  * has flushed them itself, and @src goes on once they have, in the way of
  * tlb_flush_all_cpus_synced().
  */
 void tlb_flush_pages_all_contexts_others_synced(CPUState *src,
-                                                const vaddr *pages, unsigned n);
+                                                const TLBPageRun *runs,
+                                                unsigned n);
 
 /**
  * tlb_contexts_drop:

@@ -894,9 +894,7 @@ static void aok_ppc_tlbie(CPUPPCState *env, uint64_t pc, uint64_t insn)
         uint32_t off = env->gpr[(insn >> 11) & 31] & 0x0ffff000;
         unsigned i;
 
-        for (target_ulong seg = 0; seg < 16; seg++) {
-            tlb_flush_page_all_contexts(cs, (seg << 28) | off);
-        }
+        tlb_flush_pages_all_contexts(cs, off, 1u << 28, 16);   /* 16 segments */
         if (first_cpu == cs && !CPU_NEXT(cs)) {
             return;
         }

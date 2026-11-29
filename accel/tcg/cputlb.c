@@ -366,7 +366,10 @@ void tlb_init(CPUState *cpu)
  * when it is next put to use, and not read before.
  */
 #define TLB_CONTEXTS 8
-/* Pages flushed while a context was set aside, flushed from it when it comes back */
+/*
+ * Runs of pages flushed while a context was set aside (a 32-bit PowerPC's
+ * tlbie: one page in 16 segments), flushed from it when it comes back
+ */
 #define TLB_CONTEXT_PENDING 128
 
 static void tlb_flush_page_locked(CPUState *cpu, int midx, vaddr page);
@@ -381,7 +384,7 @@ typedef struct CPUTLBContext {
     CPUTLBDescFast f[NB_MMU_MODES];
     CPUJumpCache *jc;
     unsigned npend;
-    vaddr pend[TLB_CONTEXT_PENDING];
+    TLBPageRun pend[TLB_CONTEXT_PENDING];
 } CPUTLBContext;
 
 typedef struct CPUTLBContexts {
@@ -427,18 +430,30 @@ static void tlb_contexts_drop_locked(CPUState *cpu)
     tlb_context_stats[2] += any;
 }
 
-void tlb_flush_page_all_contexts(CPUState *cpu, vaddr addr)
+/* A run's pages from the TLB in use (its dirty modes) and the jump cache */
+static void tlb_flush_run_locked(CPUState *cpu, const TLBPageRun *r)
+{
+    for (unsigned k = 0; k < r->n; k++) {
+        vaddr addr = (r->addr + k * r->stride) & TARGET_PAGE_MASK;
+
+        /* a mode not dirty holds nothing (see tlb_desc_copy()) */
+        for (MMUIdxMap w = cpu->neg.tlb.c.dirty; w; w &= w - 1) {
+            tlb_flush_page_locked(cpu, ctz32(w), addr);
+        }
+        tb_jmp_cache_clear_page(cpu, addr - TARGET_PAGE_SIZE);
+        tb_jmp_cache_clear_page(cpu, addr);
+    }
+}
+
+void tlb_flush_pages_all_contexts(CPUState *cpu, vaddr addr, vaddr stride,
+                                  unsigned n)
 {
     CPUTLBContexts *cs = cpu->tlb_contexts;
+    TLBPageRun r = { addr, stride, n };
 
     assert_cpu_is_self(cpu);
-    addr &= TARGET_PAGE_MASK;
-
     qemu_spin_lock(&cpu->neg.tlb.c.lock);
-    /* a mode not dirty holds nothing (see tlb_desc_copy()) */
-    for (MMUIdxMap w = cpu->neg.tlb.c.dirty; w; w &= w - 1) {
-        tlb_flush_page_locked(cpu, ctz32(w), addr);
-    }
+    tlb_flush_run_locked(cpu, &r);
     for (int k = 0; cs && k < TLB_CONTEXTS; k++) {
         CPUTLBContext *c = &cs->c[k];
 
@@ -450,17 +465,19 @@ void tlb_flush_page_all_contexts(CPUState *cpu, vaddr addr)
             c->valid = false;
             continue;
         }
-        c->pend[c->npend++] = addr;
+        c->pend[c->npend++] = r;
     }
     qemu_spin_unlock(&cpu->neg.tlb.c.lock);
+}
 
-    tb_jmp_cache_clear_page(cpu, addr - TARGET_PAGE_SIZE);
-    tb_jmp_cache_clear_page(cpu, addr);
+void tlb_flush_page_all_contexts(CPUState *cpu, vaddr addr)
+{
+    tlb_flush_pages_all_contexts(cpu, addr, 0, 1);
 }
 
 typedef struct {
     unsigned n;
-    vaddr page[];
+    TLBPageRun run[];
 } TLBFlushPagesData;
 
 static void tlb_flush_pages_all_contexts_async(CPUState *cpu,
@@ -469,7 +486,8 @@ static void tlb_flush_pages_all_contexts_async(CPUState *cpu,
     TLBFlushPagesData *d = data.host_ptr;
 
     for (unsigned i = 0; i < d->n; i++) {
-        tlb_flush_page_all_contexts(cpu, d->page[i]);
+        tlb_flush_pages_all_contexts(cpu, d->run[i].addr, d->run[i].stride,
+                                     d->run[i].n);
     }
     g_free(d);
 }
@@ -479,16 +497,17 @@ static void tlb_flush_pages_synced_done(CPUState *cpu, run_on_cpu_data data)
 }
 
 void tlb_flush_pages_all_contexts_others_synced(CPUState *src,
-                                                const vaddr *pages, unsigned n)
+                                                const TLBPageRun *runs,
+                                                unsigned n)
 {
     CPUState *dst;
 
     CPU_FOREACH(dst) {
         if (dst != src) {
-            TLBFlushPagesData *d = g_malloc(sizeof(*d) + n * sizeof(vaddr));
+            TLBFlushPagesData *d = g_malloc(sizeof(*d) + n * sizeof(*runs));
 
             d->n = n;
-            memcpy(d->page, pages, n * sizeof(vaddr));
+            memcpy(d->run, runs, n * sizeof(*runs));
             async_run_on_cpu(dst, tlb_flush_pages_all_contexts_async,
                              RUN_ON_CPU_HOST_PTR(d));
         }
@@ -608,14 +627,10 @@ bool tlb_context_switch(CPUState *cpu, const void *old_key,
     qatomic_set(&cpu->tb_jmp_cache, to->jc);
     cs->cur = to - cs->c;
 
-    /* What tlb_flush_page_all_contexts() flushed while it was set aside. */
+    /* What tlb_flush_pages_all_contexts() flushed while it was set aside. */
     if (found) {
         for (unsigned j = 0; j < to->npend; j++) {
-            for (MMUIdxMap w = cpu->neg.tlb.c.dirty; w; w &= w - 1) {
-                tlb_flush_page_locked(cpu, ctz32(w), to->pend[j]);
-            }
-            tb_jmp_cache_clear_page(cpu, to->pend[j] - TARGET_PAGE_SIZE);
-            tb_jmp_cache_clear_page(cpu, to->pend[j]);
+            tlb_flush_run_locked(cpu, &to->pend[j]);
         }
     }
     to->npend = 0;

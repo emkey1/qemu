@@ -312,6 +312,14 @@ flushes reach the dirty modes alone. Over the UI tests: 0.5% and 0.3%.
 the word must be the new VSID's) fails if the CPU's victim TLB is not
 emptied there.
 
+A context set aside keeps the pages flushed meanwhile, for when it is taken
+up again, up to 128 of them, and is flushed whole if there are more. A
+``tlbie`` added 16 (its page in each segment), so a context lasted eight of
+them. Now it keeps runs (``TLBPageRun``: the page, a stride of 256 MB, 16),
+one per ``tlbie``. Over Xbench's UI tests under Tiger the switches that
+found nothing fell from 55,828 to 42,574 and the tables flushed to grow
+from 6,072 to 4,941 (the Air was also running another job, so no times).
+
 ``ctxtest`` (aok-vm's ``aok/bench-pm/ctx``) is a firmware for ``-M mac99
 -bios`` that builds a page table in which one address means different pages
 under different VSIDs and walks a segment register through them: data and

@@ -395,6 +395,26 @@ because MSR[FP] or MSR[VR] is clear. Xbench's lines did not move with it,
 side by side: its tests are loops of a user's code. In Mac OS 9 the trap
 ``twi 31`` is still TCG's.
 
+lmw, stmw and dcbz (2026-11-29)
+===============================
+
+Mac OS X saves and restores the non-volatile registers with ``stmw`` and
+``lmw``, and clears memory with ``dcbz``. All three were calls to QEMU's
+helpers, which probe the page first (``probe_access``): together about 8%
+of the vCPU time over Xbench's CPU tests under Tiger. ``lmw`` and ``stmw``
+are now a ``lwz`` or ``stw`` gadget for each register, all naming the
+insn: a fault part way restarts it, which the architecture allows of both.
+An ``lmw`` that loads its own rA keeps the helper, and one that does not
+fit in what is left of the TB starts the next. ``dcbz`` on a 32-byte line
+(the G3 and G4) is a gadget: the fast path's two pairs of zero stores, and
+QEMU's helper for a miss or for a line holding the CPU's reservation, which
+the helper gives up. ``ctxtest``'s T10 checks the line and its neighbours,
+and that the reservation is gone (QEMU's TCG code does not see the helper
+give it up, so under TCG its ``stwcx.`` succeeds; the test takes either
+there). A gadget that zeroed 16 bytes, or kept the reservation, fails it.
+Xbench under Tiger on an Apple M5, one machine at a time in turn: CPU,
+thread and memory tests 62.5 and 60.1 against 57.3 and 54.1.
+
 Two CPUs: a dual G4
 ===================
 

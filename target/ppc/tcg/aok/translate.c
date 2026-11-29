@@ -51,7 +51,7 @@ DECL(b) DECL(bl) DECL(set_lr) DECL(bc_t) DECL(bc_f) DECL(bdnz) DECL(bdz)
 DECL(blr) DECL(blrl) DECL(bctr) DECL(bctrl)
 DECL(blr_exit) DECL(blrl_exit) DECL(bctr_exit) DECL(bctrl_exit)
 DECL(lookup) DECL(call) DECL(call_sync) DECL(call_leave) DECL(call_exit)
-DECL(mfocrf) DECL(lvx) DECL(stvx)
+DECL(mfocrf) DECL(lvx) DECL(stvx) DECL(dcbz)
 #define LDST(n) DECL(n##_d) DECL(n##_x)
 LDST(lbz) LDST(lhz) LDST(lha) LDST(lwz) LDST(lbzu) LDST(lhzu) LDST(lhau)
 LDST(lwzu) LDST(stb) LDST(sth) LDST(stw) LDST(stbu) LDST(sthu) LDST(stwu)
@@ -181,6 +181,8 @@ QEMU_BUILD_BUG_ON(offsetof(CPUPPCState, aok_zero) != AOK_PPC_ENV_AOK_ZERO);
 QEMU_BUILD_BUG_ON(offsetof(CPUPPCState, lr) != AOK_PPC_ENV_LR);
 QEMU_BUILD_BUG_ON(offsetof(CPUPPCState, ctr) != AOK_PPC_ENV_CTR);
 QEMU_BUILD_BUG_ON(offsetof(CPUPPCState, crf) != AOK_PPC_ENV_CRF);
+QEMU_BUILD_BUG_ON(offsetof(CPUPPCState, reserve_addr) != AOK_PPC_ENV_RESERVE);
+QEMU_BUILD_BUG_ON(sizeof(target_ulong) != 4);
 QEMU_BUILD_BUG_ON(offsetof(CPUPPCState, xer) != AOK_PPC_ENV_XER);
 QEMU_BUILD_BUG_ON(offsetof(CPUPPCState, so) != AOK_PPC_ENV_SO);
 QEMU_BUILD_BUG_ON(offsetof(CPUPPCState, ov) != AOK_PPC_ENV_OV);
@@ -562,6 +564,16 @@ static void aok_ppc_dcbz(CPUPPCState *env, uint64_t pc, uint64_t insn)
     helper_dcbz(env, ea, ppc_env_mmu_index(env, false));
 }
 
+/* dcbz's gadget off its fast path (and for a reservation on the line) */
+void aok_ppc_helper_dcbz(CPUPPCState *env, uint64_t addr, uint64_t pc,
+                         uint64_t insn);
+void aok_ppc_helper_dcbz(CPUPPCState *env, uint64_t addr, uint64_t pc,
+                         uint64_t insn)
+{
+    aok_ppc_sync_as(env, pc, ACCESS_CACHE);
+    helper_dcbz(env, (uint32_t)addr, ppc_env_mmu_index(env, false));
+}
+
 /*
  * lwarx and stwcx., as TCG generates them where it runs one CPU at a time
  * (gen_load_locked, gen_conditional_store): an aligned load that sets the
@@ -907,7 +919,7 @@ static void aok_ppc_tlbie(CPUPPCState *env, uint64_t pc, uint64_t insn)
     env->tlb_need_flush |= TLB_NEED_GLOBAL_FLUSH;
 }
 
-/* lmw, stmw: QEMU's own helpers, at (rA|0) + d (TCG checks no form of them). */
+/* lmw whose rA it loads (multiple()): QEMU's own helper, at (rA|0) + d. */
 static void aok_ppc_lmw(CPUPPCState *env, uint64_t pc, uint64_t insn)
 {
     unsigned rd = (insn >> 21) & 31, ra = (insn >> 16) & 31;
@@ -915,15 +927,6 @@ static void aok_ppc_lmw(CPUPPCState *env, uint64_t pc, uint64_t insn)
 
     aok_ppc_sync(env, pc);
     helper_lmw(env, ea, rd);
-}
-
-static void aok_ppc_stmw(CPUPPCState *env, uint64_t pc, uint64_t insn)
-{
-    unsigned rs = (insn >> 21) & 31, ra = (insn >> 16) & 31;
-    target_ulong ea = (ra ? env->gpr[ra] : 0) + (int16_t)insn;
-
-    aok_ppc_sync(env, pc);
-    helper_stmw(env, ea, rs);
 }
 
 typedef struct Ctx {
@@ -1086,6 +1089,32 @@ static int dform(Ctx *c, unsigned op, unsigned rt, unsigned ra, int32_t d)
         return UNKNOWN;
     }
     return ldst(c, g[i], rt, ra, (int64_t)d);
+}
+
+/*
+ * lmw and stmw, which Mac OS X's functions use to save and restore the
+ * non-volatile registers: a lwz or stw gadget for each register, at
+ * d, d + 4, ..., all naming this insn. A fault part way restarts the insn,
+ * which the architecture allows of both (an stmw's stores before it are
+ * done again). An lmw whose rA it loads is QEMU's helper's still, as the
+ * gadgets would take the address from the new value. An insn that does not
+ * fit in what is left of the TB starts the next.
+ */
+static int call(Ctx *c, void (*fn)(CPUPPCState *, uint64_t, uint64_t));
+
+static int multiple(Ctx *c, bool store, unsigned rt, unsigned ra, int32_t d)
+{
+    if (!store && ra >= rt) {
+        return call(c, aok_ppc_lmw);
+    }
+    if (!aok_gen_room(&c->g, (32 - rt) * 5)) {
+        return UNKNOWN;
+    }
+    for (unsigned r = rt; r < 32; r++) {
+        ldst(c, store ? G(stw_d) : G(lwz_d), r, ra,
+             (int64_t)d + 4 * (r - rt));
+    }
+    return NEXT;
 }
 
 /* An X-form one, by its own gadget; rB's offset is the third operand */
@@ -1951,7 +1980,12 @@ static int op31(Ctx *c)
     case 4:     /* tw: with TO 0, nothing */
         return d ? UNKNOWN : NEXT;
     case 1014:  /* dcbz (bit 21, dcbzl's, is ignored on a G4) */
-        return (insn & 0x03c00001) ? UNKNOWN : call(c, aok_ppc_dcbz);
+        if (insn & 0x03c00001) {
+            return UNKNOWN;
+        }
+        /* a gadget for a CPU whose line is 32 bytes (the G3 and G4) */
+        return c->env->dcache_line_size == 32
+               ? ldst(c, G(dcbz), 0, a, gpr(b)) : call(c, aok_ppc_dcbz);
     case 20:    /* lwarx (EH ignored) */
         return call(c, aok_ppc_lwarx);
     case 150:   /* stwcx. (with Rc 0 too) */
@@ -2039,8 +2073,8 @@ static int insn32(Ctx *c)
     case 31: return op31(c);
     case 32 ... 45:
         return dform(c, op, d, a, simm);
-    case 46: return call(c, aok_ppc_lmw);
-    case 47: return call(c, aok_ppc_stmw);
+    case 46: return multiple(c, false, d, a, simm);
+    case 47: return multiple(c, true, d, a, simm);
     case 48: return fldst(c, G(lfs_d), false, d, a, (int64_t)simm);
     case 49: return fldst(c, G(lfsu_d), true, d, a, (int64_t)simm);
     case 50: return fldst(c, G(lfd_d), false, d, a, (int64_t)simm);

@@ -866,6 +866,27 @@ _addr   .req x7
     bl SYM(aok_ppc_helper_stvx)
     gret 4
 
+/*
+ * dcbz on a 32-byte line: [unused][rA offset][rB offset][word]. The line is
+ * within a page; a reservation (lwarx) on it is given up, as helper_dcbz
+ * does, by that helper: a line with one takes the slow path.
+ */
+.gadget ppc_dcbz
+    ea_x
+    and w7, w7, #0xffffffe0
+    ldr w9, [_cpu, #AOK_PPC_ENV_RESERVE]
+    and w9, w9, #0xffffffe0
+    cmp w9, w7
+    b.eq 8f
+    tlb_probe 8, AOK_TLBE_WRITE, 8f
+    stp xzr, xzr, [_addr]
+    stp xzr, xzr, [_addr, #16]
+    gret 4
+8:  aok_fp_end
+    slow_args 2, 3
+    bl SYM(aok_ppc_helper_dcbz)
+    gret 4
+
 /* ---- Floating point --------------------------------------------------------
  *
  * The FPRs are doublewords of vsr[] (fpr_offset()); an operand is the

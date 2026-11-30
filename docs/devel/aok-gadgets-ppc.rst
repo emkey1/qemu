@@ -320,6 +320,13 @@ one per ``tlbie``. Over Xbench's UI tests under Tiger the switches that
 found nothing fell from 55,828 to 42,574 and the tables flushed to grow
 from 6,072 to 4,941 (the Air was also running another job, so no times).
 
+But 128 runs are 2,048 pages, each a flush in every dirty mode and two
+jump-cache pages when the context comes back, and timed on an idle M6 that
+made Xbench's GCD Loop on one CPU 9% slower than before (418 against 461,
+with runs down to 381). A context now also counts the pages it owes and is
+flushed whole past 512 (``QEMU_AOK_CTX_PAGES`` sets that, for measuring);
+four runs each read 418 with no limit, 461 at 128 pages and 468 at 512.
+
 ``ctxtest`` (aok-vm's ``aok/bench-pm/ctx``) is a firmware for ``-M mac99
 -bios`` that builds a page table in which one address means different pages
 under different VSIDs and walks a segment register through them: data and

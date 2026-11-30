@@ -371,6 +371,15 @@ void tlb_init(CPUState *cpu)
  * tlbie: one page in 16 segments), flushed from it when it comes back
  */
 #define TLB_CONTEXT_PENDING 128
+/*
+ * and the pages they may hold in all: each costs a flush in every dirty mode
+ * and two jump-cache pages when the context comes back, and past this many a
+ * context costs less flushed whole. Xbench's GCD Loop on one CPU, four runs
+ * each: 418 with up to 2048 pages owed (128 runs of 16), 461 at 128, 468 at
+ * 512. QEMU_AOK_CTX_PAGES sets it, for measuring.
+ */
+#define TLB_CONTEXT_PAGES 512
+static unsigned tlb_context_pages = TLB_CONTEXT_PAGES;
 
 static void tlb_flush_page_locked(CPUState *cpu, int midx, vaddr page);
 
@@ -384,6 +393,7 @@ typedef struct CPUTLBContext {
     CPUTLBDescFast f[NB_MMU_MODES];
     CPUJumpCache *jc;
     unsigned npend;
+    unsigned npages;            /* in pend[] */
     TLBPageRun pend[TLB_CONTEXT_PENDING];
 } CPUTLBContext;
 
@@ -460,12 +470,14 @@ void tlb_flush_pages_all_contexts(CPUState *cpu, vaddr addr, vaddr stride,
         if (k == cs->cur || !c->valid) {
             continue;
         }
-        if (c->npend == TLB_CONTEXT_PENDING) {
+        if (c->npend == TLB_CONTEXT_PENDING ||
+            c->npages + n > tlb_context_pages) {
             /* Too many: flushed whole when next put to use. */
             c->valid = false;
             continue;
         }
         c->pend[c->npend++] = r;
+        c->npages += n;
     }
     qemu_spin_unlock(&cpu->neg.tlb.c.lock);
 }
@@ -558,6 +570,11 @@ bool tlb_context_switch(CPUState *cpu, const void *old_key,
     }
 
     if (unlikely(!cs)) {
+        const char *e = getenv("QEMU_AOK_CTX_PAGES");
+
+        if (e) {
+            tlb_context_pages = strtoul(e, NULL, 0);
+        }
         cs = g_new0(CPUTLBContexts, 1);
         cs->c[0].allocated = true;
     }
@@ -578,6 +595,7 @@ bool tlb_context_switch(CPUState *cpu, const void *old_key,
     from->used = ++cs->clock;
     from->valid = true;
     from->npend = 0;
+    from->npages = 0;
 
     /*
      * ... for the one with the new key; or else one to start empty: one
@@ -634,6 +652,7 @@ bool tlb_context_switch(CPUState *cpu, const void *old_key,
         }
     }
     to->npend = 0;
+    to->npages = 0;
 
     if (!found && !fresh) {
         /* It holds what it was discarded with, or lost its turn with. */

@@ -327,6 +327,13 @@ with runs down to 381). A context now also counts the pages it owes and is
 flushed whole past 512 (``QEMU_AOK_CTX_PAGES`` sets that, for measuring);
 four runs each read 418 with no limit, 461 at 128 pages and 468 at 512.
 
+The jump cache is hashed on the low bits of the page number, so a run's 16
+pages, a segment apart, all hash to the same two jump-cache pages; each is
+now cleared once per run, not 16 times. That clearing was 1.5% of the vCPU's
+time over the UI tests on the M6 and is now 0.1-0.2% (two samples each way);
+three runs each way, interleaved: User Interface 24.5 against 23.4, Quartz
+51.1 against 50.4, the CPU tests unchanged within their noise.
+
 ``ctxtest`` (aok-vm's ``aok/bench-pm/ctx``) is a firmware for ``-M mac99
 -bios`` that builds a page table in which one address means different pages
 under different VSIDs and walks a segment register through them: data and

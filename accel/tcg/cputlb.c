@@ -206,7 +206,8 @@ static void tb_jmp_cache_clear_page(CPUState *cpu, vaddr page_addr)
  * conflict misses.
  */
 static void tlb_mmu_resize_locked(CPUTLBDesc *desc, CPUTLBDescFast *fast,
-                                  int64_t now, size_t max_size)
+                                  int64_t now, size_t max_size,
+                                  size_t min_size)
 {
     size_t old_size = tlb_n_entries(fast);
     size_t rate;
@@ -241,6 +242,8 @@ static void tlb_mmu_resize_locked(CPUTLBDesc *desc, CPUTLBDescFast *fast,
         }
         new_size = MAX(ceil, 1 << CPU_TLB_DYN_MIN_BITS);
     }
+    /* and not below the floor for this CPU, see tlb_min_entries() */
+    new_size = MAX(new_size, MIN(min_size, max_size));
 
     if (new_size == old_size) {
         if (window_expired) {
@@ -308,13 +311,32 @@ static inline size_t tlb_max_entries(CPUState *cpu)
                          : CPU_TLB_DYN_MAX_BITS);
 }
 
+/*
+ * And how small. A table is direct-mapped, and the resizing above goes by how
+ * full it is, not by how often entries evict one another: a small one half
+ * empty still loses entries to collisions. For a CPU that keeps TLB contexts
+ * (PowerPC's gadgets) a table in use is not left below 4096 entries when it
+ * is flushed, the size of its next life; a mode that is never used is never
+ * flushed, and keeps its first size. Over aok-vm's workload suite under Tiger,
+ * the floor for every table: 512 entries 0.9% faster, 1024 1.1%, 4096 2.5%;
+ * this, for the tables in use: 4.0% (sqlite 8%), phys_footprint the same.
+ */
+#define TLB_CONTEXT_DYN_MIN_BITS 12
+
+static inline size_t tlb_min_entries(CPUState *cpu)
+{
+    return (size_t)1 << (cpu->tlb_contexts ? TLB_CONTEXT_DYN_MIN_BITS
+                                           : CPU_TLB_DYN_MIN_BITS);
+}
+
 static void tlb_flush_one_mmuidx_locked(CPUState *cpu, int mmu_idx,
                                         int64_t now)
 {
     CPUTLBDesc *desc = &cpu->neg.tlb.d[mmu_idx];
     CPUTLBDescFast *fast = cpu_tlb_fast(cpu, mmu_idx);
 
-    tlb_mmu_resize_locked(desc, fast, now, tlb_max_entries(cpu));
+    tlb_mmu_resize_locked(desc, fast, now, tlb_max_entries(cpu),
+                          tlb_min_entries(cpu));
     tlb_mmu_flush_locked(desc, fast);
     tlb_flush_stats[0]++;
     tlb_flush_stats[1] += tlb_n_entries(fast);

@@ -159,6 +159,16 @@ entered 12.1 million times over a 90-second Tiger boot, now 4.1 million.
 The suite: 0.5% faster on one CPU (M6), 0.6% on two (MBP5), all but a few
 tests the same or faster, checksums the same; the gates and Mac OS 9 pass.
 
+TLB size (2026-12-01): the softmmu table is resized at a flush by how full
+it is, but it is direct-mapped, and a small one half empty still loses
+entries to collisions; Tiger's tables averaged 200-400 entries. On a CPU
+that keeps TLB contexts a table in use is now not left below 4096 entries
+at a flush (``tlb_min_entries``); a mode never used is never flushed and
+keeps its first 256. Suite, three interleaved runs on the M6: 4.0% faster
+(shell loop 13%, sqlite 8%), every test the same or faster, checksums the
+same; QEMU's phys_footprint after the suite 442 MB against 446. Gates and
+Mac OS 9 pass.
+
 Floating point
 ==============
 

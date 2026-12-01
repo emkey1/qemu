@@ -463,7 +463,7 @@ static void tlb_flush_run_locked(CPUState *cpu, const TLBPageRun *r)
         for (MMUIdxMap w = cpu->neg.tlb.c.dirty; w; w &= w - 1) {
             tlb_flush_page_locked(cpu, ctz32(w), addr);
         }
-        for (int j = 0; j < 2; j++) {
+        for (int j = 0; !r->data && j < 2; j++) {
             if (h[j] != done[0] && h[j] != done[1]) {
                 tb_jmp_cache_clear_bucket(cpu, h[j]);
             }
@@ -473,11 +473,10 @@ static void tlb_flush_run_locked(CPUState *cpu, const TLBPageRun *r)
     }
 }
 
-void tlb_flush_pages_all_contexts(CPUState *cpu, vaddr addr, vaddr stride,
-                                  unsigned n)
+static void tlb_flush_run_all_contexts(CPUState *cpu, TLBPageRun r)
 {
     CPUTLBContexts *cs = cpu->tlb_contexts;
-    TLBPageRun r = { addr, stride, n };
+    unsigned n = r.n;
 
     assert_cpu_is_self(cpu);
     qemu_spin_lock(&cpu->neg.tlb.c.lock);
@@ -498,6 +497,18 @@ void tlb_flush_pages_all_contexts(CPUState *cpu, vaddr addr, vaddr stride,
         c->npages += n;
     }
     qemu_spin_unlock(&cpu->neg.tlb.c.lock);
+}
+
+void tlb_flush_pages_all_contexts(CPUState *cpu, vaddr addr, vaddr stride,
+                                  unsigned n)
+{
+    tlb_flush_run_all_contexts(cpu, (TLBPageRun){ addr, stride, n, false });
+}
+
+void tlb_flush_data_pages_all_contexts(CPUState *cpu, vaddr addr, vaddr stride,
+                                       unsigned n)
+{
+    tlb_flush_run_all_contexts(cpu, (TLBPageRun){ addr, stride, n, true });
 }
 
 void tlb_flush_page_all_contexts(CPUState *cpu, vaddr addr)

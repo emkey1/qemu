@@ -131,6 +131,14 @@ interleaved runs on the M6: the suite 8.4% faster (md5 42%, sha1 37%, aes
 18%, gunzip 10%), checksums the same; the gates as above, and Mac OS 9 to
 the Finder.
 
+A data BAT's run then leaves the jump cache alone (``TLBPageRun.data``,
+``tlb_flush_data_pages_all_contexts``): code is fetched through the IBATs
+and the page table, never a DBAT, and the jump cache finds code by its
+virtual address, so a DBAT write changes nothing it holds. Clearing it was
+the next 2.3% of the vCPU (33 jump-cache pages for a 32-page run). Three
+interleaved runs: the suite 6.9% faster again (md5 46%, sha1 36%, tar and
+aes 17%), checksums the same; the gates and Mac OS 9 as above.
+
 Floating point
 ==============
 

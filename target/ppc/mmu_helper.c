@@ -164,7 +164,7 @@ static inline bool bat_switched(target_ulong old, target_ulong new)
 }
 
 static inline void do_invalidate_BAT(CPUPPCState *env, target_ulong BATu,
-                                     target_ulong mask)
+                                     target_ulong mask, bool data)
 {
     CPUState *cs = env_cpu(env);
     target_ulong base, end;
@@ -186,8 +186,14 @@ static inline void do_invalidate_BAT(CPUPPCState *env, target_ulong BATu,
      * jump-cache page cleared once, and kept for the TLB contexts set aside
      * rather than all of them discarded (tlb_flush_page() would).
      */
-    tlb_flush_pages_all_contexts(cs, base, TARGET_PAGE_SIZE,
-                                 (end - base) >> TARGET_PAGE_BITS);
+    if (data) {
+        /* code is fetched through the IBATs: the jump cache stays as it is */
+        tlb_flush_data_pages_all_contexts(cs, base, TARGET_PAGE_SIZE,
+                                          (end - base) >> TARGET_PAGE_BITS);
+    } else {
+        tlb_flush_pages_all_contexts(cs, base, TARGET_PAGE_SIZE,
+                                     (end - base) >> TARGET_PAGE_BITS);
+    }
     qemu_log_mask(CPU_LOG_MMU, "Flush done\n");
 }
 #endif
@@ -209,7 +215,7 @@ void helper_store_ibatu(CPUPPCState *env, uint32_t nr, target_ulong value)
         mask = (env->IBAT[0][nr] << 15) & 0x0FFE0000UL;
 #if !defined(FLUSH_ALL_TLBS)
         if (!bat_switched(old, value) || (old & BATU_VALID)) {
-            do_invalidate_BAT(env, env->IBAT[0][nr], mask);
+            do_invalidate_BAT(env, env->IBAT[0][nr], mask, false);
         }
 #endif
         /*
@@ -223,7 +229,7 @@ void helper_store_ibatu(CPUPPCState *env, uint32_t nr, target_ulong value)
             (env->IBAT[1][nr] & ~0x0001FFFF & ~mask);
 #if !defined(FLUSH_ALL_TLBS)
         if (!bat_switched(old, value) || (value & BATU_VALID)) {
-            do_invalidate_BAT(env, env->IBAT[0][nr], mask);
+            do_invalidate_BAT(env, env->IBAT[0][nr], mask, false);
         }
 #else
         tlb_flush(env_cpu(env));
@@ -250,7 +256,7 @@ void helper_store_dbatu(CPUPPCState *env, uint32_t nr, target_ulong value)
         mask = (env->DBAT[0][nr] << 15) & 0x0FFE0000UL;
 #if !defined(FLUSH_ALL_TLBS)
         if (!bat_switched(old, value) || (old & BATU_VALID)) {
-            do_invalidate_BAT(env, env->DBAT[0][nr], mask);
+            do_invalidate_BAT(env, env->DBAT[0][nr], mask, true);
         }
 #endif
         mask = (value << 15) & 0x0FFE0000UL;
@@ -260,7 +266,7 @@ void helper_store_dbatu(CPUPPCState *env, uint32_t nr, target_ulong value)
             (env->DBAT[1][nr] & ~0x0001FFFF & ~mask);
 #if !defined(FLUSH_ALL_TLBS)
         if (!bat_switched(old, value) || (value & BATU_VALID)) {
-            do_invalidate_BAT(env, env->DBAT[0][nr], mask);
+            do_invalidate_BAT(env, env->DBAT[0][nr], mask, true);
         }
 #else
         tlb_flush(env_cpu(env));

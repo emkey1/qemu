@@ -146,6 +146,8 @@ typedef struct TLBPageRun {
     vaddr addr;
     vaddr stride;
     unsigned n;
+    /* a data translation only: the jump cache, which code is found by, stays */
+    bool data;
 } TLBPageRun;
 
 /**
@@ -163,6 +165,12 @@ void tlb_flush_pages_all_contexts(CPUState *cpu, vaddr addr, vaddr stride,
                                   unsigned n);
 /* One page */
 void tlb_flush_page_all_contexts(CPUState *cpu, vaddr addr);
+/*
+ * The same for pages whose data translation alone changed (a PowerPC data
+ * BAT): the jump cache keeps its entries, since code is not fetched through it.
+ */
+void tlb_flush_data_pages_all_contexts(CPUState *cpu, vaddr addr, vaddr stride,
+                                       unsigned n);
 
 /**
  * tlb_flush_pages_all_contexts_others_synced:

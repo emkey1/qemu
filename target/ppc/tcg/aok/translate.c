@@ -50,7 +50,7 @@ DECL(mfcr) DECL(mtcrf) DECL(mfxer) DECL(mtxer) DECL(mcrxr) DECL(sync)
 DECL(b) DECL(bl) DECL(set_lr) DECL(bc_t) DECL(bc_f) DECL(bdnz) DECL(bdz)
 DECL(blr) DECL(blrl) DECL(bctr) DECL(bctrl)
 DECL(blr_exit) DECL(blrl_exit) DECL(bctr_exit) DECL(bctrl_exit)
-DECL(lookup) DECL(call) DECL(call_sync) DECL(call_leave) DECL(call_exit)
+DECL(lookup) DECL(tbcount) DECL(call) DECL(call_sync) DECL(call_leave) DECL(call_exit)
 DECL(mfocrf) DECL(lvx) DECL(stvx) DECL(dcbz)
 #define LDST(n) DECL(n##_d) DECL(n##_x)
 LDST(lbz) LDST(lhz) LDST(lha) LDST(lwz) LDST(lbzu) LDST(lhzu) LDST(lhau)
@@ -145,6 +145,26 @@ typedef void (*Gadget)(void);
 #define DECL_CMP(a, b) void G(f2_##a##__##b)(void); void G(f2n_##a##__##b)(void);
 RC_PAIRS(DECL_RC)
 CMP_PAIRS(DECL_CMP)
+/* two loads or two stores: each half names its own insn should it fault */
+#define MEM_PAIRS(X) X(lwz_d, lwz_d) X(stw_d, stw_d)
+#define DECL_MEM(a, b) void G(f2_##a##__##b)(void);
+MEM_PAIRS(DECL_MEM)
+/* General pairs (genpairs.py): [first][its operands][second's operands] */
+#define GEN_PAIRS(X) \
+    X(lwz_d, addi, 5) X(mov, mov, 3) X(lwz_d, mov, 5) X(addi, bdnz, 4) \
+    X(addi, lwz_d, 4) X(addi, stw_d, 4) X(rlwinm, lwz_x, 4) X(li, lwz_d, 3) \
+    X(mov, lwz_d, 3) X(mov, bl, 3) X(stb_x, addi, 5) X(lbz_x, stb_x, 5) \
+    X(lwz_d, rlwinm, 5) X(mov, stw_d, 3) X(addi, addi, 4) X(rlwinm, addi, 4) \
+    X(addi, mov, 4) X(stw_d, lwz_d, 5) X(rlwinm, add, 4) X(stw_d, mov, 5) \
+    X(addi, rlwinm, 4) X(lwz_x, add, 5) X(rlwinm, lhz_x, 4) X(mov, b, 3) \
+    X(rlwinm, rlwinm, 4) X(add, lbz_x, 4) X(stw_d, li, 5) X(stw_d, addi, 5) \
+    X(lwz_d, li, 5) X(lwz_d, lbz_x, 5) X(add, lwz_d, 4) X(li, li, 3) \
+    X(lwz_d, stw_d, 5) X(li, addi, 3) X(addi, lwz_x, 4) X(lwz_d, add, 5) \
+    X(mov, li, 3) X(li, stw_d, 3) X(add, add, 4) X(lbz_d, rlwinm, 5) \
+    X(lbz_d, addi, 5) X(mov, addi, 3) X(stwu_d, mov, 5) X(xor, add, 4) \
+    X(rlwinm, xor, 4) X(li, mov, 3) X(add, addi, 4) X(add, rlwinm, 4)
+#define DECL_GEN(a, b, w) void G(f2_##a##__##b)(void);
+GEN_PAIRS(DECL_GEN)
 
 static const AokPair ppc_pair_list[] = {
 #define PAIR_RC(a, w) \
@@ -153,8 +173,12 @@ static const AokPair ppc_pair_list[] = {
 #define PAIR_CMP(a, b) \
     { G(a), G(b), G(f2_##a##__##b), { G(f2n_##a##__##b) }, 4, \
       { { 0, AOK_PAIR_OP_SLOT } } },
+#define PAIR_MEM(a, b) { G(a), G(b), G(f2_##a##__##b), { NULL }, 5 },
     RC_PAIRS(PAIR_RC)
     CMP_PAIRS(PAIR_CMP)
+    MEM_PAIRS(PAIR_MEM)
+#define PAIR_GEN(a, b, w) { G(a), G(b), G(f2_##a##__##b), { NULL }, w },
+    GEN_PAIRS(PAIR_GEN)
 };
 
 static AokPairSet ppc_pairs = { ppc_pair_list, ARRAY_SIZE(ppc_pair_list) };
@@ -942,7 +966,59 @@ typedef struct Ctx {
     uint64_t *gs[8];
     int ngs;
     bool no_goto_ptr;
+    struct TBCount *tbc;    /* QEMU_AOK_TBCOUNT: this TB's */
 } Ctx;
+
+/*
+ * QEMU_AOK_TBCOUNT=FILE: each TB counts its entries (a tbcount gadget first),
+ * and keeps the gadgets its insns put down, before any were fused; at exit
+ * FILE has a line per TB, "entries pc gadget...", the gadgets as addresses
+ * (a first line gives ppc_lookup's, for nm). Which pairs to fuse is
+ * then counted rather than guessed (aok-gadgets-ppc.rst, "Counting").
+ */
+typedef struct TBCount {
+    uint64_t n;
+    struct TBCount *next;
+    uint32_t pc;
+    unsigned ng, max;
+    uintptr_t g[];
+} TBCount;
+static const char *tbcount_file;
+static TBCount *tbcount_list;
+static QemuMutex tbcount_lock;
+
+static void tbcount_dump(void)
+{
+    FILE *f = fopen(tbcount_file, "w");
+
+    if (!f) {
+        return;
+    }
+    /* the gadgets as addresses, named offline by nm: one known, for the slide */
+    fprintf(f, "base %" PRIxPTR "\n", (uintptr_t)G(lookup));
+    qemu_mutex_lock(&tbcount_lock);
+    for (TBCount *t = tbcount_list; t; t = t->next) {
+        if (!t->n) {
+            continue;
+        }
+        fprintf(f, "%" PRIu64 " %08x", t->n, t->pc);
+        for (unsigned i = 0; i < t->ng; i++) {
+            fprintf(f, " %" PRIxPTR, t->g[i]);
+        }
+        fputc('\n', f);
+    }
+    qemu_mutex_unlock(&tbcount_lock);
+    fclose(f);
+}
+
+static void __attribute__((constructor)) tbcount_init(void)
+{
+    tbcount_file = getenv("QEMU_AOK_TBCOUNT");
+    if (tbcount_file) {
+        qemu_mutex_init(&tbcount_lock);
+        atexit(tbcount_dump);
+    }
+}
 
 /* What translating one insn came to. */
 enum { UNKNOWN, NEXT, END };
@@ -958,6 +1034,11 @@ static inline void emitg(Ctx *c, Gadget gadget)
 /* The insn's gadgets, in order, offered to the pair table */
 static void pair_steps(Ctx *c)
 {
+    for (int i = 0; c->tbc && i < c->ngs; i++) {
+        if (c->tbc->ng < c->tbc->max) {
+            c->tbc->g[c->tbc->ng++] = *c->gs[i];
+        }
+    }
     for (int i = 0; ppc_pairs_on && i < c->ngs; i++) {
         uint64_t *end = c->g.p;
 
@@ -2162,6 +2243,15 @@ int ppc_aok_translate_code(CPUState *cs, TranslationBlock *tb,
     c.no_goto_ptr = cflags & CF_NO_GOTO_PTR;
     aok_gen_begin(&c.g, cs, tb, *max_insns, (flags >> HFLAGS_DMMU_IDX) & 7);
     c.g.lookup = G(lookup);
+    if (tbcount_file) {
+        unsigned max = 4 * c.g.max_insns + 32;
+
+        c.tbc = g_malloc0(sizeof(TBCount) + max * sizeof(uintptr_t));
+        c.tbc->pc = pc;
+        c.tbc->max = max;
+        aok_emit_gadget(&c.g, G(tbcount));
+        aok_emit(&c.g, (uintptr_t)&c.tbc->n);
+    }
 
     /* A TB stays in its page, as TCG's do. */
     while (aok_gen_room(&c.g, 16) && c.page_off + c.off < TARGET_PAGE_SIZE) {
@@ -2183,6 +2273,16 @@ int ppc_aok_translate_code(CPUState *cs, TranslationBlock *tb,
         c.off += 4;
         if (r == END) {
             break;
+        }
+    }
+    if (c.tbc) {
+        if (c.g.n_insns == 0) {
+            g_free(c.tbc);
+        } else {
+            qemu_mutex_lock(&tbcount_lock);
+            c.tbc->next = tbcount_list;
+            tbcount_list = c.tbc;
+            qemu_mutex_unlock(&tbcount_lock);
         }
     }
     if (c.g.n_insns == 0) {

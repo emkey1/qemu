@@ -740,6 +740,10 @@ _addr   .req x7
  */
 .macro load name, size, ld, swap, ext, form, upd=0, le=
 .gadget ppc_\name
+    load_body \size, \ld, \swap, \ext, \form, \upd, \le
+.endm
+/* (\fused: the first of a fused pair, which goes on to the second's operands at 7f) */
+.macro load_body size, ld, swap, ext, form, upd=0, le=, fused=0
     ea_\form
     .if \upd
     mov w8, w7
@@ -761,7 +765,12 @@ _addr   .req x7
     .else
     str w10, [_cpu, x9]
     .endif
+    .if \fused
+    add _ip, _ip, #32
+    b 7f
+    .else
     gret 4
+    .endif
 8:  aok_fp_end
     slow_args 2, 3
     str x8, [sp, #-16]!
@@ -774,6 +783,9 @@ _addr   .req x7
 /* A store: \st writes \size bits of what \swap has put in memory's order. */
 .macro store name, size, st, swap, form, upd=0, le=
 .gadget ppc_\name
+    store_body \size, \st, \swap, \form, \upd, \le
+.endm
+.macro store_body size, st, swap, form, upd=0, le=, fused=0
     ea_\form
     ldr x9, [_ip]
     ldr w6, [_cpu, x9]
@@ -792,7 +804,12 @@ _addr   .req x7
     ldr x9, [_ip, #8]
     str w8, [_cpu, x9]
     .endif
+    .if \fused
+    add _ip, _ip, #32
+    b 7f
+    .else
     gret 4
+    .endif
 8:  aok_fp_end
     slow_args 3, 4
     mov w2, w6
@@ -1911,6 +1928,14 @@ ppc_fp_special:
  * cpu->tb_jmp_cache. Anything else, and any breakpoint at all, is
  * aok_lookup_tb_ptr's.
  */
+/* [counter] -- QEMU_AOK_TBCOUNT: a TB's first gadget counts its entries */
+.gadget ppc_tbcount
+    ldr x9, [_ip]
+    ldr x10, [x9]
+    add x10, x10, #1
+    str x10, [x9]
+    gret 1
+
 .gadget ppc_lookup
     ldr w10, [_pcp]
     /* (entered here with nip in x10, zero-extended, and _ip at the two operands) */
@@ -2019,6 +2044,368 @@ SYM(aok_ppc_lookup_pc):
 .irp name, neg, extsb, extsh, cntlzw, mov
     f2_rc r1, 2, 3, \name
 .endr
+
+/*
+ * Two loads or two stores, D form: [f2_A__B][A's four operands][B's four].
+ * Each half is its gadget whole, its slow path included, which names its own
+ * insn (the pc in its last operand): a fault in the second leaves the first
+ * done and the second to restart, as two gadgets would.
+ */
+.gadget ppc_f2_lwz_d__lwz_d
+    load_body 32, ldr, rev, , d, 0, , 1
+7:  load_body 32, ldr, rev, , d
+.gadget ppc_f2_stw_d__stw_d
+    store_body 32, str, rev, d, 0, , 1
+7:  store_body 32, str, rev, d
+
+/*
+ * General pairs (genpairs.py, from QEMU_AOK_TBCOUNT counts of the workload suite): each half is its
+ * gadget's body; the first, instead of dispatching, steps _ip on to the second's operands. A load or
+ * store half keeps its own slow path, naming its own insn.
+ */
+.gadget ppc_f2_lwz_d__addi
+    load_body 32, ldr, rev, , d, 0, , 1
+7:
+    ri
+    op_add
+    str w10, [_cpu, x9]
+    gret 3
+.gadget ppc_f2_mov__mov
+    r1
+    op_mov
+    str w10, [_cpu, x9]
+    add _ip, _ip, #16
+    r1
+    op_mov
+    str w10, [_cpu, x9]
+    gret 2
+.gadget ppc_f2_lwz_d__mov
+    load_body 32, ldr, rev, , d, 0, , 1
+7:
+    r1
+    op_mov
+    str w10, [_cpu, x9]
+    gret 2
+.gadget ppc_f2_addi__bdnz
+    ri
+    op_add
+    str w10, [_cpu, x9]
+    add _ip, _ip, #24
+    ldr w9, [_cpu, #AOK_PPC_ENV_CTR]
+    sub w9, w9, #1
+    str w9, [_cpu, #AOK_PPC_ENV_CTR]
+    cbz w9, 1f
+    leave 0
+1:  leave 16
+.gadget ppc_f2_addi__lwz_d
+    ri
+    op_add
+    str w10, [_cpu, x9]
+    add _ip, _ip, #24
+    load_body 32, ldr, rev, , d, 0, , 0
+.gadget ppc_f2_addi__stw_d
+    ri
+    op_add
+    str w10, [_cpu, x9]
+    add _ip, _ip, #24
+    store_body 32, str, rev, d, 0, , 0
+.gadget ppc_f2_rlwinm__lwz_x
+    ri
+    op_rlwinm
+    str w10, [_cpu, x9]
+    add _ip, _ip, #24
+    load_body 32, ldr, rev, , x, 0, , 0
+.gadget ppc_f2_li__lwz_d
+    ldp x9, x10, [_ip]
+    str w10, [_cpu, x9]
+    add _ip, _ip, #16
+    load_body 32, ldr, rev, , d, 0, , 0
+.gadget ppc_f2_mov__lwz_d
+    r1
+    op_mov
+    str w10, [_cpu, x9]
+    add _ip, _ip, #16
+    load_body 32, ldr, rev, , d, 0, , 0
+.gadget ppc_f2_mov__bl
+    r1
+    op_mov
+    str w10, [_cpu, x9]
+    add _ip, _ip, #16
+    ldr x9, [_ip]
+    add w9, w19, w9
+    str w9, [_cpu, #AOK_PPC_ENV_LR]
+    leave 8
+.gadget ppc_f2_stb_x__addi
+    store_body 8, strb, , x, 0, , 1
+7:
+    ri
+    op_add
+    str w10, [_cpu, x9]
+    gret 3
+.gadget ppc_f2_lbz_x__stb_x
+    load_body 8, ldrb, , , x, 0, , 1
+7:
+    store_body 8, strb, , x, 0, , 0
+.gadget ppc_f2_lwz_d__rlwinm
+    load_body 32, ldr, rev, , d, 0, , 1
+7:
+    ri
+    op_rlwinm
+    str w10, [_cpu, x9]
+    gret 3
+.gadget ppc_f2_mov__stw_d
+    r1
+    op_mov
+    str w10, [_cpu, x9]
+    add _ip, _ip, #16
+    store_body 32, str, rev, d, 0, , 0
+.gadget ppc_f2_addi__addi
+    ri
+    op_add
+    str w10, [_cpu, x9]
+    add _ip, _ip, #24
+    ri
+    op_add
+    str w10, [_cpu, x9]
+    gret 3
+.gadget ppc_f2_rlwinm__addi
+    ri
+    op_rlwinm
+    str w10, [_cpu, x9]
+    add _ip, _ip, #24
+    ri
+    op_add
+    str w10, [_cpu, x9]
+    gret 3
+.gadget ppc_f2_addi__mov
+    ri
+    op_add
+    str w10, [_cpu, x9]
+    add _ip, _ip, #24
+    r1
+    op_mov
+    str w10, [_cpu, x9]
+    gret 2
+.gadget ppc_f2_stw_d__lwz_d
+    store_body 32, str, rev, d, 0, , 1
+7:
+    load_body 32, ldr, rev, , d, 0, , 0
+.gadget ppc_f2_rlwinm__add
+    ri
+    op_rlwinm
+    str w10, [_cpu, x9]
+    add _ip, _ip, #24
+    rr
+    op_add
+    str w10, [_cpu, x9]
+    gret 3
+.gadget ppc_f2_stw_d__mov
+    store_body 32, str, rev, d, 0, , 1
+7:
+    r1
+    op_mov
+    str w10, [_cpu, x9]
+    gret 2
+.gadget ppc_f2_addi__rlwinm
+    ri
+    op_add
+    str w10, [_cpu, x9]
+    add _ip, _ip, #24
+    ri
+    op_rlwinm
+    str w10, [_cpu, x9]
+    gret 3
+.gadget ppc_f2_lwz_x__add
+    load_body 32, ldr, rev, , x, 0, , 1
+7:
+    rr
+    op_add
+    str w10, [_cpu, x9]
+    gret 3
+.gadget ppc_f2_rlwinm__lhz_x
+    ri
+    op_rlwinm
+    str w10, [_cpu, x9]
+    add _ip, _ip, #24
+    load_body 16, ldrh, rev16, , x, 0, , 0
+.gadget ppc_f2_mov__b
+    r1
+    op_mov
+    str w10, [_cpu, x9]
+    add _ip, _ip, #16
+    leave 0
+.gadget ppc_f2_rlwinm__rlwinm
+    ri
+    op_rlwinm
+    str w10, [_cpu, x9]
+    add _ip, _ip, #24
+    ri
+    op_rlwinm
+    str w10, [_cpu, x9]
+    gret 3
+.gadget ppc_f2_add__lbz_x
+    rr
+    op_add
+    str w10, [_cpu, x9]
+    add _ip, _ip, #24
+    load_body 8, ldrb, , , x, 0, , 0
+.gadget ppc_f2_stw_d__li
+    store_body 32, str, rev, d, 0, , 1
+7:
+    ldp x9, x10, [_ip]
+    str w10, [_cpu, x9]
+    gret 2
+.gadget ppc_f2_stw_d__addi
+    store_body 32, str, rev, d, 0, , 1
+7:
+    ri
+    op_add
+    str w10, [_cpu, x9]
+    gret 3
+.gadget ppc_f2_lwz_d__li
+    load_body 32, ldr, rev, , d, 0, , 1
+7:
+    ldp x9, x10, [_ip]
+    str w10, [_cpu, x9]
+    gret 2
+.gadget ppc_f2_lwz_d__lbz_x
+    load_body 32, ldr, rev, , d, 0, , 1
+7:
+    load_body 8, ldrb, , , x, 0, , 0
+.gadget ppc_f2_add__lwz_d
+    rr
+    op_add
+    str w10, [_cpu, x9]
+    add _ip, _ip, #24
+    load_body 32, ldr, rev, , d, 0, , 0
+.gadget ppc_f2_li__li
+    ldp x9, x10, [_ip]
+    str w10, [_cpu, x9]
+    add _ip, _ip, #16
+    ldp x9, x10, [_ip]
+    str w10, [_cpu, x9]
+    gret 2
+.gadget ppc_f2_lwz_d__stw_d
+    load_body 32, ldr, rev, , d, 0, , 1
+7:
+    store_body 32, str, rev, d, 0, , 0
+.gadget ppc_f2_li__addi
+    ldp x9, x10, [_ip]
+    str w10, [_cpu, x9]
+    add _ip, _ip, #16
+    ri
+    op_add
+    str w10, [_cpu, x9]
+    gret 3
+.gadget ppc_f2_addi__lwz_x
+    ri
+    op_add
+    str w10, [_cpu, x9]
+    add _ip, _ip, #24
+    load_body 32, ldr, rev, , x, 0, , 0
+.gadget ppc_f2_lwz_d__add
+    load_body 32, ldr, rev, , d, 0, , 1
+7:
+    rr
+    op_add
+    str w10, [_cpu, x9]
+    gret 3
+.gadget ppc_f2_mov__li
+    r1
+    op_mov
+    str w10, [_cpu, x9]
+    add _ip, _ip, #16
+    ldp x9, x10, [_ip]
+    str w10, [_cpu, x9]
+    gret 2
+.gadget ppc_f2_li__stw_d
+    ldp x9, x10, [_ip]
+    str w10, [_cpu, x9]
+    add _ip, _ip, #16
+    store_body 32, str, rev, d, 0, , 0
+.gadget ppc_f2_add__add
+    rr
+    op_add
+    str w10, [_cpu, x9]
+    add _ip, _ip, #24
+    rr
+    op_add
+    str w10, [_cpu, x9]
+    gret 3
+.gadget ppc_f2_lbz_d__rlwinm
+    load_body 8, ldrb, , , d, 0, , 1
+7:
+    ri
+    op_rlwinm
+    str w10, [_cpu, x9]
+    gret 3
+.gadget ppc_f2_lbz_d__addi
+    load_body 8, ldrb, , , d, 0, , 1
+7:
+    ri
+    op_add
+    str w10, [_cpu, x9]
+    gret 3
+.gadget ppc_f2_mov__addi
+    r1
+    op_mov
+    str w10, [_cpu, x9]
+    add _ip, _ip, #16
+    ri
+    op_add
+    str w10, [_cpu, x9]
+    gret 3
+.gadget ppc_f2_stwu_d__mov
+    store_body 32, str, rev, d, 1, , 1
+7:
+    r1
+    op_mov
+    str w10, [_cpu, x9]
+    gret 2
+.gadget ppc_f2_xor__add
+    rr
+    op_xor
+    str w10, [_cpu, x9]
+    add _ip, _ip, #24
+    rr
+    op_add
+    str w10, [_cpu, x9]
+    gret 3
+.gadget ppc_f2_rlwinm__xor
+    ri
+    op_rlwinm
+    str w10, [_cpu, x9]
+    add _ip, _ip, #24
+    rr
+    op_xor
+    str w10, [_cpu, x9]
+    gret 3
+.gadget ppc_f2_li__mov
+    ldp x9, x10, [_ip]
+    str w10, [_cpu, x9]
+    add _ip, _ip, #16
+    r1
+    op_mov
+    str w10, [_cpu, x9]
+    gret 2
+.gadget ppc_f2_add__addi
+    rr
+    op_add
+    str w10, [_cpu, x9]
+    add _ip, _ip, #24
+    ri
+    op_add
+    str w10, [_cpu, x9]
+    gret 3
+.gadget ppc_f2_add__rlwinm
+    rr
+    op_add
+    str w10, [_cpu, x9]
+    add _ip, _ip, #24
+    ri
+    op_rlwinm
+    str w10, [_cpu, x9]
+    gret 3
 
 /* A compare and a branch on a CR bit: [crf][rA][rB or imm][crf][bit][taken way][fall-through way] */
 .macro f2_cmpbc cmpname, kind, lt, gt, bcname, set

@@ -51,6 +51,7 @@ DECL(b) DECL(bl) DECL(set_lr) DECL(bc_t) DECL(bc_f) DECL(bdnz) DECL(bdz)
 DECL(blr) DECL(blrl) DECL(bctr) DECL(bctrl)
 DECL(blr_exit) DECL(blrl_exit) DECL(bctr_exit) DECL(bctrl_exit)
 DECL(lookup) DECL(tbcount) DECL(call) DECL(call_sync) DECL(call_leave) DECL(call_exit)
+DECL(call_lookup) DECL(call_leave_lookup)
 DECL(mfocrf) DECL(lvx) DECL(stvx) DECL(dcbz)
 #define LDST(n) DECL(n##_d) DECL(n##_x)
 LDST(lbz) LDST(lhz) LDST(lha) LDST(lwz) LDST(lbzu) LDST(lhzu) LDST(lhau)
@@ -713,7 +714,7 @@ static uint64_t aok_ppc_sync_sv(CPUPPCState *env, uint64_t pc, uint64_t insn)
     return aok_ppc_flush(env, true);
 }
 
-/* mtmsr, as gen_mtmsr: the main loop looks again afterwards (call_leave) */
+/* mtmsr, as gen_mtmsr: the gadget finds the next TB under the new flags (call_leave_lookup) */
 static void aok_ppc_mtmsr(CPUPPCState *env, uint64_t pc, uint64_t insn)
 {
     target_ulong mask = 0xffffffff, val = env->gpr[(insn >> 21) & 31];
@@ -732,7 +733,7 @@ static void aok_ppc_mtmsr(CPUPPCState *env, uint64_t pc, uint64_t insn)
     helper_store_msr(env, (val & mask) | (env->msr & ~mask));
 }
 
-/* rfi: nip and the MSR from SRR0 and SRR1 (call_exit) */
+/* rfi: nip and the MSR from SRR0 and SRR1 (call_lookup) */
 static void aok_ppc_rfi(CPUPPCState *env, uint64_t pc, uint64_t insn)
 {
     aok_no_retaddr();
@@ -1226,6 +1227,24 @@ static int call_as(Ctx *c, Gadget gadget, void *fn, int r)
     return r;
 }
 
+/*
+ * The same for an insn that changes the MSR (rfi, mtmsr), with what its
+ * gadget needs to find the next TB itself (call_lookup, call_leave_lookup):
+ * where hflags is, and this TB's cflags, which the next shares.
+ */
+static int call_lookup_as(Ctx *c, Gadget gadget, void *fn, int r)
+{
+    if (c->no_goto_ptr) {
+        /* a TB that may not look its successor up leaves, as TCG's would */
+        return call_as(c, gadget == G(call_lookup) ? G(call_exit) : G(call_leave),
+                       fn, r);
+    }
+    call_as(c, gadget, fn, r);
+    aok_emit(&c->g, offsetof(CPUPPCState, hflags));
+    aok_emit(&c->g, (uint64_t)tb_cflags(c->g.tb) << 32);
+    return r;
+}
+
 /* Whether the CPU has the insns of @flag: one it lacks is TCG's, to trap. */
 static inline bool has(Ctx *c, uint64_t flag)
 {
@@ -1709,7 +1728,7 @@ static int op19(Ctx *c)
         if ((insn & 0x03ff8001) || c->pr) {
             return UNKNOWN;
         }
-        return call_as(c, G(call_exit), aok_ppc_rfi, END);
+        return call_lookup_as(c, G(call_lookup), aok_ppc_rfi, END);
     case 257: gadget = G(crand); break;
     case 129: gadget = G(crandc); break;
     case 289: gadget = G(creqv); break;
@@ -1886,7 +1905,7 @@ static int op31(Ctx *c)
         if ((insn & 0x001ef801) || c->pr) {
             return UNKNOWN;
         }
-        return call_as(c, G(call_leave), aok_ppc_mtmsr, END);
+        return call_lookup_as(c, G(call_leave_lookup), aok_ppc_mtmsr, END);
     case 210: case 595:     /* mtsr, mfsr */
         if ((insn & 0x0010f801) || c->pr || !has(c, PPC_SEGMENT)) {
             return UNKNOWN;

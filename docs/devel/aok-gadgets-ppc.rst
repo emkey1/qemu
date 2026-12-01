@@ -148,6 +148,17 @@ call_exit and call_leave), so on the CPU's own thread it now does nothing.
 The suite on MBP5, three interleaved runs: one CPU 0.5% faster, two CPUs
 2.1% (fork and exec 5%), where the CPUs contend for the BQL.
 
+Then rfi and mtmsr find the next TB themselves (``call_lookup``,
+``call_leave_lookup``): after the function the jump cache is probed for nip
+under the flags ``env->hflags`` now has, and a stream found there is entered
+at its enter gadget, which tests for an exit request (an interrupt the new
+MSR lets in raises one), takes nip and sets the fast table for the new mmu
+index. Anything else leaves for the main loop as before; a TB that may not
+look up (CF_NO_GOTO_PTR) keeps call_exit and call_leave. The main loop was
+entered 12.1 million times over a 90-second Tiger boot, now 4.1 million.
+The suite: 0.5% faster on one CPU (M6), 0.6% on two (MBP5), all but a few
+tests the same or faster, checksums the same; the gates and Mac OS 9 pass.
+
 Floating point
 ==============
 

@@ -2001,6 +2001,65 @@ SYM(aok_ppc_lookup_pc):
     mov x0, #0
     b SYM(aok_exit)
 
+/*
+ * rfi and mtmsr without the main loop: [function][pc delta][insn][hflags
+ * offset][cflags << 32]. The function leaves nip (call_lookup; call_leave_lookup
+ * stores the next insn's) and the MSR, so new flags and perhaps another mmu
+ * index: the jump cache is probed for nip under the flags env->hflags now
+ * has, as aok_lookup_jc probes it, and a stream found there is entered at its
+ * enter gadget, which tests for an exit request (an interrupt the new MSR
+ * lets in raises one), takes nip and sets the fast table for its mode.
+ * Anything else, and any breakpoint, leaves for the main loop as before.
+ */
+.macro lookup_after_call
+    ldr w10, [_pcp]
+    ldr x9, [_ip, #24]
+    ldr w11, [_cpu, x9]
+    ldr x12, [_ip, #32]
+    orr x11, x11, x12
+    ldr x12, [_bps]
+    cbnz x12, 3f
+    eor x12, x10, x10, lsr #5
+    lsr x13, x12, #5
+    and x12, x12, #0x7f
+    and x13, x13, #0x3f80
+    orr x12, x12, x13
+    add x13, _jc, x12, lsl #4
+    ldp x14, x15, [x13, #16]
+    cmp x15, x10
+    b.ne 2f
+    cbz x14, 2f
+    ldp x15, x16, [x14, #8]
+    cmp x16, x11
+    ccmp x15, xzr, #0, eq
+    b.eq 5f
+2:  eor x12, x12, #1
+    add x13, _jc, x12, lsl #4
+    ldp x14, x15, [x13, #16]
+    cmp x15, x10
+    b.ne 3f
+    cbz x14, 3f
+    ldp x15, x16, [x14, #8]
+    cmp x16, x11
+    ccmp x15, xzr, #0, eq
+    b.ne 3f
+5:  ldrb w17, [x14, #28]
+    cbz w17, 3f
+    ldr _ip, [x14, #32]
+    gret
+3:  mov x0, #0
+    b SYM(aok_exit)
+.endm
+
+.gadget ppc_call_lookup
+    call_c
+    lookup_after_call
+
+.gadget ppc_call_leave_lookup
+    call_c
+    next_pc
+    lookup_after_call
+
 /* ---- Fused pairs -----------------------------------------------------------
  *
  * Two gadgets that follow one another as one: [f2_A__B][A's operands]

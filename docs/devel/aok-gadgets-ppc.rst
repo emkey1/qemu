@@ -114,6 +114,23 @@ find 11%, the shell loop 10%, fork and exec 8%), the outputs' checksums the
 same in every run. The gates pass: ctxtest, the kit's 166 lines, heapstress,
 tlbfold, vectors 42 of 42, AltiVec 720 of 720.
 
+BAT writes (2026-12-01): a host sample over the suite had 9% of the vCPU in
+``tlb_flush_page``, from ``helper_store_dbatu``. Mac OS X turns DBAT0 and
+DBAT1 on and off around a 128 KB window, about 450,000 times over a boot
+and one suite, and each write flushed both the old range and the new one,
+32 pages each, every page in every MMU mode, with its two jump-cache pages,
+and every TLB context set aside discarded. Now a write that turns a BAT on
+flushes only the range it maps, one that turns it off only the range it
+mapped (a BAT with neither Vs nor Vp matches nothing), and the range goes as
+one run (``tlb_flush_pages_all_contexts``): the modes in use, the jump cache
+deduplicated, the contexts kept with the run. A write that leaves a BAT off
+still flushes both ranges: Mac OS 9 stopped at 0x00f268d0 early in its boot
+without that, though the architecture does not say why. The old range is
+now measured by the old BAT's own length (QEMU took the new one's). Three
+interleaved runs on the M6: the suite 8.4% faster (md5 42%, sha1 37%, aes
+18%, gunzip 10%), checksums the same; the gates as above, and Mac OS 9 to
+the Finder.
+
 Floating point
 ==============
 

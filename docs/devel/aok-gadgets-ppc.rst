@@ -139,6 +139,15 @@ the next 2.3% of the vCPU (33 jump-cache pages for a 32-page run). Three
 interleaved runs: the suite 6.9% faster again (md5 46%, sha1 36%, tar and
 aes 17%), checksums the same; the gates and Mac OS 9 as above.
 
+rfi and mtmsr (2026-12-01): every rfi, the return from each exception and
+system call, and every mtmsr that changes IR or DR called
+``cpu_interrupt_exittb``, which takes the BQL and raises
+CPU_INTERRUPT_EXITTB so that the TB is left. Both already end their TB
+without chaining (TCG's DISAS_EXIT and DISAS_EXIT_UPDATE, the gadgets'
+call_exit and call_leave), so on the CPU's own thread it now does nothing.
+The suite on MBP5, three interleaved runs: one CPU 0.5% faster, two CPUs
+2.1% (fork and exec 5%), where the CPUs contend for the BQL.
+
 Floating point
 ==============
 

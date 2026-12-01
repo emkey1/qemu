@@ -286,10 +286,23 @@ void cpu_interrupt_exittb(CPUState *cs)
      * We don't need to worry about translation blocks
      * unless running with TCG.
      */
-    if (tcg_enabled()) {
-        BQL_LOCK_GUARD();
-        cpu_interrupt(cs, CPU_INTERRUPT_EXITTB);
+    if (!tcg_enabled()) {
+        return;
     }
+    /*
+     * On the CPU's own thread the callers are mtmsr and the rfi family, whose
+     * TB ends without chaining whatever this does (DISAS_EXIT_UPDATE and
+     * DISAS_EXIT, exit_tb(NULL); the gadgets' call_leave and call_exit), and
+     * the next lookup has the new flags: there is nothing to interrupt, and
+     * the BQL taken for it on every rfi (every exception and system call's
+     * return) cost Tiger more than the work. gdbstub, migration and reset
+     * reach here from other threads.
+     */
+    if (qemu_cpu_is_self(cs)) {
+        return;
+    }
+    BQL_LOCK_GUARD();
+    cpu_interrupt(cs, CPU_INTERRUPT_EXITTB);
 }
 #endif
 

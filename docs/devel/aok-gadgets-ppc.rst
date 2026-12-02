@@ -163,7 +163,7 @@ TLB size (2026-12-01): the softmmu table is resized at a flush by how full
 it is, but it is direct-mapped, and a small one half empty still loses
 entries to collisions; Tiger's tables averaged 200-400 entries. On a CPU
 that keeps TLB contexts a table in use is now not left below 4096 entries
-at a flush (``tlb_min_entries``); a mode never used is never flushed and
+at a flush (since 2026-12-02 on every CPU, ``TLB_IN_USE_MIN_BITS``); a mode never used is never flushed and
 keeps its first 256. Suite, three interleaved runs on the M6: 4.0% faster
 (shell loop 13%, sqlite 8%), every test the same or faster, checksums the
 same; QEMU's phys_footprint after the suite 442 MB against 446. Gates and

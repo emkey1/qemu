@@ -148,6 +148,8 @@ typedef struct TLBPageRun {
     unsigned n;
     /* a data translation only: the jump cache, which code is found by, stays */
     bool data;
+    /* how many bits of the address count; 0 for all of them */
+    uint8_t bits;
 } TLBPageRun;
 
 /**
@@ -185,6 +187,44 @@ void tlb_flush_data_pages_all_contexts(CPUState *cpu, vaddr addr, vaddr stride,
 void tlb_flush_pages_all_contexts_others_synced(CPUState *src,
                                                 const TLBPageRun *runs,
                                                 unsigned n);
+
+/**
+ * tlb_contexts_queue_flushes:
+ * @cpu: CPU whose contexts; the caller is its thread
+ *
+ * From now on a flush of pages of @cpu's TLB (tlb_flush_page(),
+ * tlb_flush_range_by_mmuidx(), all their kin) does not discard what
+ * tlb_context_switch() set aside: the pages are flushed from each context
+ * when it is next switched to, as by tlb_flush_pages_all_contexts(), from
+ * every MMU mode. Other flushes still discard everything set aside.
+ */
+void tlb_contexts_queue_flushes(CPUState *cpu);
+
+/**
+ * TLBContextMatch:
+ * @cpu: a CPU, whose thread calls this
+ * @key: of a context set aside; NULL asks about the TLB in use
+ * @arg: the flush's
+ */
+typedef bool TLBContextMatch(CPUState *cpu, const void *key, uint64_t arg);
+
+/**
+ * tlb_flush_contexts_by_mmuidx:
+ * @cpu: CPU whose TLB to flush; the caller is its thread
+ * @idxmap: MMU modes to flush of the TLB in use
+ * @match: which contents to flush
+ * @arg: passed to @match
+ *
+ * Flush the TLB in use if it matches, as tlb_flush_by_mmuidx() would, and
+ * discard the contexts set aside that do, keeping the others. The second
+ * form does it on every CPU, as tlb_flush_by_mmuidx_all_cpus_synced().
+ */
+void tlb_flush_contexts_by_mmuidx(CPUState *cpu, MMUIdxMap idxmap,
+                                  TLBContextMatch *match, uint64_t arg);
+void tlb_flush_contexts_by_mmuidx_all_cpus_synced(CPUState *src,
+                                                  MMUIdxMap idxmap,
+                                                  TLBContextMatch *match,
+                                                  uint64_t arg);
 
 /**
  * tlb_contexts_drop:

@@ -1994,6 +1994,8 @@ uint64_t gt_direct_access_timer_offset(CPUARMState *env, int timeridx);
  * all EL1" scope; this covers stage 1 and stage 2.
  */
 int alle1_tlbmask(CPUARMState *env);
+bool arm_tlb_asid_contexts(CPUARMState *env);
+uint32_t arm_tlb_asid_key(CPUARMState *env);
 /*
  * Return mask of ARMMMUIdxBit values corresponding to an "invalidate
  * all EL2&0" scope.

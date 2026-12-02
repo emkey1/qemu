@@ -336,6 +336,44 @@ static void tlbi_aa64_vmalle1_write(CPUARMState *env, const ARMCPRegInfo *ri,
     }
 }
 
+/*
+ * Invalidate by ASID, EL1&0: ASIDE1 and its IS and OS forms. Global entries
+ * need not go, so where contexts are kept per ASID (vmsa_ttbr_write()) those
+ * of other ASIDs stay, and so does the TLB in use if its ASID is another.
+ * Whether the top eight bits of an ASID count is TCR_EL1.AS's to say: not
+ * compared here, which at worst flushes more.
+ */
+static bool tlb_asid_match(CPUState *cs, const void *key, uint64_t asid)
+{
+    uint32_t k = key ? *(const uint32_t *)key : arm_tlb_asid_key(cpu_env(cs));
+
+    return (uint8_t)k == (uint8_t)asid || (uint8_t)(k >> 16) == (uint8_t)asid;
+}
+
+static void tlbi_aa64_aside1is_write(CPUARMState *env, const ARMCPRegInfo *ri,
+                                     uint64_t value)
+{
+    if (arm_tlb_asid_contexts(env)) {
+        tlb_flush_contexts_by_mmuidx_all_cpus_synced(env_cpu(env),
+                                                     vae1_tlbmask(env),
+                                                     tlb_asid_match,
+                                                     extract64(value, 48, 16));
+    } else {
+        tlbi_aa64_vmalle1is_write(env, ri, value);
+    }
+}
+
+static void tlbi_aa64_aside1_write(CPUARMState *env, const ARMCPRegInfo *ri,
+                                   uint64_t value)
+{
+    if (arm_tlb_asid_contexts(env)) {
+        tlb_flush_contexts_by_mmuidx(env_cpu(env), vae1_tlbmask(env),
+                                     tlb_asid_match, extract64(value, 48, 16));
+    } else {
+        tlbi_aa64_vmalle1_write(env, ri, value);
+    }
+}
+
 static int e2_tlbmask(CPUARMState *env)
 {
     return (ARMMMUIdxBit_E20_0 |
@@ -648,7 +686,7 @@ static const ARMCPRegInfo tlbi_v8_cp_reginfo[] = {
       .access = PL1_W, .accessfn = access_ttlbis,
       .type = ARM_CP_NO_RAW | ARM_CP_ADD_TLBI_NXS,
       .fgt = FGT_TLBIASIDE1IS,
-      .writefn = tlbi_aa64_vmalle1is_write },
+      .writefn = tlbi_aa64_aside1is_write },
     { .name = "TLBI_VAAE1IS", .state = ARM_CP_STATE_AA64,
       .opc0 = 1, .opc1 = 0, .crn = 8, .crm = 3, .opc2 = 3,
       .access = PL1_W, .accessfn = access_ttlbis,
@@ -684,7 +722,7 @@ static const ARMCPRegInfo tlbi_v8_cp_reginfo[] = {
       .access = PL1_W, .accessfn = access_ttlb,
       .type = ARM_CP_NO_RAW | ARM_CP_ADD_TLBI_NXS,
       .fgt = FGT_TLBIASIDE1,
-      .writefn = tlbi_aa64_vmalle1_write },
+      .writefn = tlbi_aa64_aside1_write },
     { .name = "TLBI_VAAE1", .state = ARM_CP_STATE_AA64,
       .opc0 = 1, .opc1 = 0, .crn = 8, .crm = 7, .opc2 = 3,
       .access = PL1_W, .accessfn = access_ttlb,
@@ -1174,7 +1212,7 @@ static const ARMCPRegInfo tlbios_reginfo[] = {
       .access = PL1_W, .accessfn = access_ttlbos,
       .type = ARM_CP_NO_RAW | ARM_CP_ADD_TLBI_NXS,
       .fgt = FGT_TLBIASIDE1OS,
-      .writefn = tlbi_aa64_vmalle1is_write },
+      .writefn = tlbi_aa64_aside1is_write },
     { .name = "TLBI_VAAE1OS", .state = ARM_CP_STATE_AA64,
       .opc0 = 1, .opc1 = 0, .crn = 8, .crm = 1, .opc2 = 3,
       .access = PL1_W, .accessfn = access_ttlbos,

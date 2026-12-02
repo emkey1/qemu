@@ -521,6 +521,8 @@ struct CPUState {
     struct CPUJumpCache *tb_jmp_cache;
     /* TLBs and jump caches set aside by tlb_context_switch() (cputlb.c). */
     struct CPUTLBContexts *tlb_contexts;
+    /* Page flushes wait for those set aside, and do not discard them. */
+    bool tlb_contexts_queue;
 #ifdef CONFIG_AOK_GADGETS
     /* Host FPSR flags raised by AOK FP gadgets, not yet folded (aok.h). */
     uint32_t aok_host_fpsr;

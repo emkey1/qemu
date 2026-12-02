@@ -2810,14 +2810,55 @@ static void vmsa_tcr_el12_write(CPUARMState *env, const ARMCPRegInfo *ri,
     raw_write(env, ri, value);
 }
 
+/*
+ * Whether a change of ASID keeps the old one's TLB entries. An EL1 without
+ * an EL2 over it: no VMIDs, and no other regime with ASIDs.
+ * QEMU_AOK_NO_TLB_CONTEXTS in the environment: a flush for every change.
+ */
+bool arm_tlb_asid_contexts(CPUARMState *env)
+{
+    static int on = -1;
+
+    if (unlikely(on < 0)) {
+        on = getenv("QEMU_AOK_NO_TLB_CONTEXTS") == NULL;
+    }
+    return on && arm_current_el(env) == 1 && arm_el_is_aa64(env, 1) &&
+           !arm_is_el2_enabled(env);
+}
+
+/* The ASIDs of TTBR0_EL1 (the low half) and of TTBR1_EL1. */
+uint32_t arm_tlb_asid_key(CPUARMState *env)
+{
+    return extract64(env->cp15.ttbr0_el[1], 48, 16) |
+           extract64(env->cp15.ttbr1_el[1], 48, 16) << 16;
+}
+
 static void vmsa_ttbr_write(CPUARMState *env, const ARMCPRegInfo *ri,
                             uint64_t value)
 {
     /* If the ASID changes (with a 64-bit write), we must flush the TLB.  */
     if (cpreg_field_type(ri) == MO_64 &&
         extract64(raw_read(env, ri) ^ value, 48, 16) != 0) {
-        ARMCPU *cpu = env_archcpu(env);
-        tlb_flush(CPU(cpu));
+        CPUState *cs = env_cpu(env);
+
+        if (arm_tlb_asid_contexts(env) && ri->state != ARM_CP_STATE_AA32) {
+            /*
+             * The hardware's TLB is tagged with the ASID, and entries of the
+             * old one stay: they are set aside (tlb_context_switch()). Both
+             * registers' ASIDs are the key, rather than the one that
+             * TCR_EL1.A1 chooses. A TLBI by address reaches the contexts set
+             * aside, one by ASID those of that ASID, all else discards them.
+             */
+            uint32_t old_key = arm_tlb_asid_key(env);
+            uint32_t new_key;
+
+            raw_write(env, ri, value);
+            new_key = arm_tlb_asid_key(env);
+            tlb_contexts_queue_flushes(cs);
+            tlb_context_switch(cs, &old_key, &new_key, sizeof(new_key));
+            return;
+        }
+        tlb_flush(cs);
     }
     raw_write(env, ri, value);
 }

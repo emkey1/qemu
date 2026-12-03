@@ -26,6 +26,7 @@
 #endif
 #include "internals.h"
 #include "exec/cputlb.h"
+#include "exec/target_page.h"
 #include "accel/tcg/cpu-ldst.h"
 #include "accel/tcg/cpu-loop.h"
 #include "accel/tcg/probe.h"
@@ -588,18 +589,41 @@ void helper_wrs_nto(CPURISCVState *env)
     }
 }
 
-void helper_tlb_flush(CPURISCVState *env)
+static void check_sfence(CPURISCVState *env, uintptr_t ra)
 {
-    CPUState *cs = env_cpu(env);
     if (!env->virt_enabled &&
         (env->priv == PRV_U ||
          (env->priv == PRV_S && get_field(env->mstatus, MSTATUS_TVM)))) {
-        riscv_raise_exception(env, RISCV_EXCP_ILLEGAL_INST, GETPC());
+        riscv_raise_exception(env, RISCV_EXCP_ILLEGAL_INST, ra);
     } else if (env->virt_enabled &&
                (env->priv == PRV_U || get_field(env->hstatus, HSTATUS_VTVM))) {
-        riscv_raise_exception(env, RISCV_EXCP_VIRT_INSTRUCTION_FAULT, GETPC());
+        riscv_raise_exception(env, RISCV_EXCP_VIRT_INSTRUCTION_FAULT, ra);
+    }
+}
+
+void helper_tlb_flush(CPURISCVState *env)
+{
+    check_sfence(env, GETPC());
+    tlb_flush(env_cpu(env));
+}
+
+/*
+ * sfence.vma with an address: the leaf PTE of that address alone. With two
+ * stages, or with 32-bit addresses, as without one. QEMU_AOK_SFENCE_ALL in
+ * the environment: always.
+ */
+void helper_tlb_flush_page(CPURISCVState *env, target_ulong addr)
+{
+    static int all = -1;
+
+    check_sfence(env, GETPC());
+    if (unlikely(all < 0)) {
+        all = getenv("QEMU_AOK_SFENCE_ALL") != NULL;
+    }
+    if (all || env->virt_enabled || riscv_cpu_sxl(env) != MXL_RV64) {
+        tlb_flush(env_cpu(env));
     } else {
-        tlb_flush(cs);
+        tlb_flush_page(env_cpu(env), addr & TARGET_PAGE_MASK);
     }
 }
 

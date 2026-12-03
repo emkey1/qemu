@@ -997,13 +997,37 @@ static bool check_svukte_addr(CPURISCVState *env, vaddr addr)
  *               Second stage is used for hypervisor guest translation
  * @two_stage: Are we going to perform two stage translation
  * @is_debug: Is this access from a debugger or the monitor?
+ * @lg_size: If not NULL, and the translation was a leaf PTE's, this will be
+ *           set to the log2 of the size of the page it maps.
  */
+static int get_physical_address_size(CPURISCVState *env, hwaddr *physical,
+                                     int *ret_prot, vaddr addr,
+                                     hwaddr *fault_pte_addr,
+                                     int access_type, int mmu_idx,
+                                     bool first_stage, bool two_stage,
+                                     bool is_debug, bool is_probe,
+                                     int *lg_size);
+
 static int get_physical_address(CPURISCVState *env, hwaddr *physical,
                                 int *ret_prot, vaddr addr,
                                 hwaddr *fault_pte_addr,
                                 int access_type, int mmu_idx,
                                 bool first_stage, bool two_stage,
                                 bool is_debug, bool is_probe)
+{
+    return get_physical_address_size(env, physical, ret_prot, addr,
+                                     fault_pte_addr, access_type, mmu_idx,
+                                     first_stage, two_stage, is_debug,
+                                     is_probe, NULL);
+}
+
+static int get_physical_address_size(CPURISCVState *env, hwaddr *physical,
+                                     int *ret_prot, vaddr addr,
+                                     hwaddr *fault_pte_addr,
+                                     int access_type, int mmu_idx,
+                                     bool first_stage, bool two_stage,
+                                     bool is_debug, bool is_probe,
+                                     int *lg_size)
 {
     /*
      * NOTE: the env->pc value visible here will not be
@@ -1518,6 +1542,9 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
         prot &= ~PAGE_WRITE;
     }
     *ret_prot = prot;
+    if (lg_size) {
+        *lg_size = PGSHIFT + ptshift + napot_bits;
+    }
 
     return TRANSLATE_SUCCESS;
 }
@@ -1690,6 +1717,7 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
     privilege_mode_t mode = mmuidx_priv(mmu_idx);
     /* default TLB page size */
     hwaddr tlb_size = TARGET_PAGE_SIZE;
+    int lg_size = TARGET_PAGE_BITS;
 
     env->guest_phys_fault_addr = 0;
 
@@ -1759,9 +1787,9 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
         }
     } else {
         /* Single stage lookup */
-        ret = get_physical_address(env, &pa, &prot, address, NULL,
-                                   access_type, mmu_idx, true, false, false,
-                                   probe);
+        ret = get_physical_address_size(env, &pa, &prot, address, NULL,
+                                        access_type, mmu_idx, true, false,
+                                        false, probe, &lg_size);
 
         qemu_log_mask(CPU_LOG_MMU,
                       "%s address=%" VADDR_PRIx " ret %d physical "
@@ -1787,8 +1815,18 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
     }
 
     if (ret == TRANSLATE_SUCCESS) {
-        tlb_set_page(cs, address & ~(tlb_size - 1), pa & ~(tlb_size - 1),
-                     prot, mmu_idx, tlb_size);
+        vaddr page = address & ~(tlb_size - 1);
+
+        /*
+         * The entry is of one page. The size tells cputlb.c how large the
+         * guest's is, all of which an sfence.vma of one address in it means
+         * (helper_tlb_flush_page()).
+         */
+        pa &= ~(tlb_size - 1);
+        if (tlb_size == TARGET_PAGE_SIZE && lg_size > TARGET_PAGE_BITS) {
+            tlb_size = (hwaddr)1 << lg_size;
+        }
+        tlb_set_page(cs, page, pa, prot, mmu_idx, tlb_size);
         return true;
     } else if (probe) {
         return false;

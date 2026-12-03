@@ -40,7 +40,11 @@ static bool trans_sinval_vma(DisasContext *ctx, arg_sinval_vma *a)
     REQUIRE_PRIV_MS(ctx);
 #ifndef CONFIG_USER_ONLY
     decode_save_opc(ctx, 0);
-    gen_helper_tlb_flush(tcg_env);
+    if (a->rs1) {
+        gen_helper_tlb_flush_page(tcg_env, get_gpr(ctx, a->rs1, EXT_NONE));
+    } else {
+        gen_helper_tlb_flush(tcg_env);
+    }
     return true;
 #endif
     return false;

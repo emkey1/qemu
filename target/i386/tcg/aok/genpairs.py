@@ -126,8 +126,25 @@ def last(g):                    # a second half only: it leaves the TB
     if g == 'jmp32': return ['x86_leave 0, w']
     raise No(g)
 
+def branch(g, id):              # a second half only, with a slow path: call and ret
+    n = g[:-3] if g.endswith('_mp') else g
+    m = re.fullmatch(r'(call|ret)(32|)', n)
+    if not m: raise No(g)
+    r, by, b = ('w', 4, 32) if m[2] else ('x', 8, 64)
+    if m[1] == 'call':
+        return ['ldr x8, [_ip]', 'add _ip, _ip, #24', f'add {r}17, {r}19, {r}8', f'ldr {r}5, [_cpu, #AOK_X86_ENV_RSP]',
+                f'sub {r}5, {r}5, #{by}', 'mov _addr, x5', f'x86_probe {b}, {id}, AOK_TLBE_WRITE', 'st_barrier',
+                f'str {r}17, [_addr]', 'str x5, [_cpu, #AOK_X86_ENV_RSP]', 'sub _ip, _ip, #8', f'x86_leave 0, {r}'], \
+               [f'x86_slow_st {b}, {id}']
+    chk = ['sbfx x9, x10, #0, #48', 'cmp x9, x10', f'b.ne nc_{id}', f'ncb_{id}:'] if b == 64 else []
+    nc = [f'nc_{id}:', 'mov x17, x10', 'x86_branch_target x17', 'mov x10, x17', f'b ncb_{id}'] if b == 64 else []
+    return ['ldr x8, [_ip]', 'add _ip, _ip, #24', f'ldr {r}5, [_cpu, #AOK_X86_ENV_RSP]', 'mov _addr, x5',
+            f'x86_probe {b}, {id}, AOK_TLBE_READ', f'ldr {r}10, [_addr]', 'ld_barrier'] + chk + \
+           [f'add {r}5, {r}5, #{by}', f'add {r}5, {r}5, {r}8', 'str x5, [_cpu, #AOK_X86_ENV_RSP]', 'str x10, [_pcp]',
+            'sub _ip, _ip, #8', 'b SYM(aok_x86_lookup_pc)'], [f'x86_slow_ld {b}, {id}'] + nc
+
 def ok(g, first):
-    for f in ([simple, lambda g: memory(g, 'x', first)] + ([] if first else [last])):
+    for f in ([simple, lambda g: memory(g, 'x', first)] + ([] if first else [last, lambda g: branch(g, 'x')])):
         try:
             f(g); return True
         except No: pass
@@ -146,7 +163,10 @@ def pair(a, b):                 # (the asm, words of a)
         try:
             l, m, s = memory(b, name + '_2', False); out += l + ['gret_ahead']; slow.append(s)
         except No:
-            out += last(b)
+            try:
+                out += last(b)
+            except No:
+                l, s = branch(b, name + '_2'); out += l; slow += s
     return out + slow, n + 1
 
 if __name__ == '__main__':

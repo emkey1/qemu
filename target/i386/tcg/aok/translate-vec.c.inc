@@ -2061,7 +2061,7 @@ static void vmem_w(Ctx *c, const Insn *d, const MemTab tab, bool has_own,
     if (ea) {
         emit_ea(c, d);
     }
-    aok_emit_gadget(&c->g, tab[ea ? F_EA : c->c64 && !d->a32 ? F_BD : F_B3][c->mb]);
+    emitg(c, tab[ea ? F_EA : c->c64 && !d->a32 ? F_BD : F_B3][c->mb]);
     if (has_own) {
         aok_emit(&c->g, own);
     }
@@ -2119,7 +2119,7 @@ static void vex_frame(Ctx *c, const Insn *d, const struct vex_entry *e,
     if (p->st_after) {
         vmem(c, d, vwp_tab[vlog2(p->st_after)], false, 0, p->st_after, false);
     }
-    aok_emit_gadget(&c->g, p->gadget);
+    emitg(c, p->gadget);
     aok_emit(&c->g, p->word | (legacy ? 1ull << 15 : 0));
     for (unsigned i = 0; i < p->nextra; i++) {
         aok_emit(&c->g, p->extra[i]);
@@ -2672,7 +2672,7 @@ static int evex_at(Ctx *c, Insn *d, const uint8_t *code, unsigned p0,
             vmem(c, d, vwp_tab[vlog2(p.st_bytes)], false, 0, p.st_bytes, false);
         }
     }
-    aok_emit_gadget(&c->g, e->gadget);
+    emitg(c, e->gadget);
     aok_emit(&c->g, p.word);
     if (p.st_bytes) {
         if (p.st_masked) {

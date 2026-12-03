@@ -205,7 +205,7 @@ static const Gadget jcc_tab[2][A_N] = {
     { CONDS(ENTRY, jcc32_) }, { CONDS(ENTRY, jcc_) },
 };
 
-DECL(jmp) DECL(jmp32) DECL(jmpi) DECL(jmpi32) DECL(lookup)
+DECL(jmp) DECL(jmp32) DECL(jmpi) DECL(jmpi32) DECL(lookup) DECL(tbcount)
 DECL(call_c) DECL(call_c_exit)
 DECL(call_c_ea) DECL(call_c_stop) DECL(exit) DECL(irq_check)
 /* The stack: [64-bit code][with barriers] */
@@ -276,6 +276,7 @@ enum { HF_NONE, HF_SUB, HF_ADD, HF_LOGIC, HF_INCDEC, HF_NZ, HF_BT, HF_FCMP,
 enum { CLS_MUL, CLS_ADD, CLS_ADC, CLS_SUB, CLS_SBB, CLS_LOGIC, CLS_INC,
        CLS_DEC, CLS_SHL, CLS_SAR, CLS_N };
 
+#define TBC_MAX 4096
 typedef struct Ctx {
     AokGen g;
     uint64_t page_off;      /* of the TB's first insn in its page */
@@ -310,7 +311,108 @@ typedef struct Ctx {
     bool after_sti;         /* this insn follows one */
     bool sti_jmp;           /* and is a jmp that has looked for an interrupt */
     bool cut;               /* this insn has bytes beyond the page */
+    struct TBCount *tbc;    /* QEMU_AOK_TBCOUNT: this TB's */
+    /* Where each gadget of the insn began (pair_steps()). */
+    unsigned ngs;
+    uint64_t *gs[64];
 } Ctx;
+
+/*
+ * QEMU_AOK_TBCOUNT=FILE: each TB counts its entries (a tbcount gadget first),
+ * and keeps the gadgets its insns put down; at exit FILE has a line per TB,
+ * "entries pc gadget...", the gadgets as addresses (a first line gives
+ * x86_lookup's, for nm), as the PowerPC front end's does.
+ */
+typedef struct TBCount {
+    uint64_t n;
+    struct TBCount *next;
+    uint64_t pc;
+    unsigned ng;
+    uintptr_t *g;
+} TBCount;
+static const char *tbcount_file;
+static TBCount *tbcount_list;
+static QemuMutex tbcount_lock;
+
+static void tbcount_dump(void)
+{
+    FILE *f = fopen(tbcount_file, "w");
+
+    if (!f) {
+        return;
+    }
+    fprintf(f, "base %" PRIxPTR "\n", (uintptr_t)G(lookup));
+    qemu_mutex_lock(&tbcount_lock);
+    for (TBCount *t = tbcount_list; t; t = t->next) {
+        if (!t->n) {
+            continue;
+        }
+        fprintf(f, "%" PRIu64 " %" PRIx64, t->n, t->pc);
+        for (unsigned i = 0; i < t->ng; i++) {
+            fprintf(f, " %" PRIxPTR, t->g[i]);
+        }
+        fputc('\n', f);
+    }
+    qemu_mutex_unlock(&tbcount_lock);
+    fclose(f);
+}
+
+static void __attribute__((constructor)) tbcount_init(void)
+{
+    tbcount_file = getenv("QEMU_AOK_TBCOUNT");
+    if (tbcount_file) {
+        qemu_mutex_init(&tbcount_lock);
+        atexit(tbcount_dump);
+    }
+}
+
+static void emitg(Ctx *c, Gadget gadget)
+{
+    if (c->ngs < ARRAY_SIZE(c->gs)) {
+        c->gs[c->ngs++] = c->g.p;
+    }
+    aok_emit_gadget(&c->g, gadget);
+}
+
+/*
+ * Fused pairs (include/accel/tcg/aok.h): what genpairs.py made of pairs.txt.
+ * QEMU_AOK_NO_PAIRS: none.
+ */
+#include "pairs.h.inc"
+#define DECL_PAIR(a, b, w) DECL(f2_##a##__##b)
+X86_PAIRS(DECL_PAIR)
+#define PAIR(a, b, w) { G(a), G(b), G(f2_##a##__##b), { NULL }, w },
+static const AokPair x86_pair_list[] = { X86_PAIRS(PAIR) };
+static AokPairSet x86_pairs = { x86_pair_list, ARRAY_SIZE(x86_pair_list) };
+static bool x86_pairs_on;
+
+/* The insn's gadgets, in order, offered to the pair table. */
+static void pair_steps(Ctx *c)
+{
+    for (unsigned i = 0; c->tbc && i < c->ngs; i++) {
+        if (c->tbc->ng < TBC_MAX) {
+            c->tbc->g[c->tbc->ng++] = *c->gs[i];
+        }
+    }
+    if (!x86_pairs_on || c->g.overflow) {
+        return;
+    }
+    if (c->ngs == ARRAY_SIZE(c->gs)) {
+        c->g.pair_prev = NULL;      /* (some were not recorded) */
+        return;
+    }
+    for (unsigned i = 0; i < c->ngs; i++) {
+        uint64_t *end = c->g.p;
+
+        aok_gen_pair(&c->g, c->gs[i], &x86_pairs);
+        if (c->g.p != end) {
+            /* fused: the gadget's word is gone, and what followed moved up */
+            for (unsigned j = i + 1; j < c->ngs; j++) {
+                c->gs[j]--;
+            }
+        }
+    }
+}
 
 /* ---- Operands --------------------------------------------------------- */
 
@@ -457,7 +559,7 @@ static void emit(Ctx *c, Gadget gadget, int n, ...)
 {
     va_list ap;
 
-    aok_emit_gadget(&c->g, gadget);
+    emitg(c, gadget);
     va_start(ap, n);
     while (n--) {
         aok_emit(&c->g, va_arg(ap, uint64_t));
@@ -527,7 +629,7 @@ static void mem2(Ctx *c, const Insn *d, const MemTab tab, uint64_t own, int sz,
     if (ea && !again) {
         emit_ea(c, d);
     }
-    aok_emit_gadget(&c->g, tab[ea ? F_EA : c->c64 && !d->a32 ? F_BD : F_B3][c->mb]);
+    emitg(c, tab[ea ? F_EA : c->c64 && !d->a32 ? F_BD : F_B3][c->mb]);
     aok_emit(&c->g, own);
     if (!ea) {
         aok_emit(&c->g, ro(m->base));
@@ -2648,7 +2750,7 @@ static int jcc(Ctx *c, unsigned cc, int64_t rel)
 {
     int a = cond_arm(c, cc);
 
-    aok_emit_gadget(&c->g, jcc_tab[c->c64][a]);
+    emitg(c, jcc_tab[c->c64][a]);
     way(c, 0, (int64_t)c->off + c->len + rel);
     way(c, 1, c->off + c->len);
     return END;
@@ -2687,6 +2789,8 @@ static void __attribute__((constructor)) x86_aok_init(void)
     if (s) {
         x86_nohf = strtoul(s, NULL, 16);
     }
+    x86_pairs_on = !getenv("QEMU_AOK_NO_PAIRS");
+    aok_pair_set_init(&x86_pairs);
     x86_nolive = getenv("QEMU_AOK_X86_NOLIVE");
     x86_nomb = getenv("QEMU_AOK_X86_NOMB");
     x86_nofp = getenv("QEMU_AOK_X86_NOFP");
@@ -4670,6 +4774,17 @@ static bool translate(Ctx *c, CPUState *cs, TranslationBlock *tb,
     *r = NEXT;
     aok_gen_begin(&c->g, cs, tb, max_insns, cpu_mmu_index(cs, false));
     c->g.lookup = G(lookup);
+    c->ngs = 0;
+    if (tbcount_file) {
+        if (!c->tbc) {
+            c->tbc = g_new0(TBCount, 1);
+            c->tbc->g = g_new(uintptr_t, TBC_MAX);
+        }
+        c->tbc->ng = 0;
+        c->tbc->pc = pc;
+        aok_emit_gadget(&c->g, G(tbcount));
+        aok_emit(&c->g, (uintptr_t)&c->tbc->n);
+    }
     if (tb->flags & HF_RF_MASK) {
         /*
          * The insn a fault is returned to: the resume flag is what tells this
@@ -4694,6 +4809,7 @@ static bool translate(Ctx *c, CPUState *cs, TranslationBlock *tb,
         c->live = live && !after_sti;
         c->after_sti = after_sti;
         c->sti_jmp = false;
+        c->ngs = 0;
         *r = insn(c, code + c->off, code + (TARGET_PAGE_SIZE - c->page_off));
         c->live = live;
         if (*r == UNKNOWN && c->cut && c->off == 0) {
@@ -4714,6 +4830,7 @@ static bool translate(Ctx *c, CPUState *cs, TranslationBlock *tb,
             c->g.p = start;
             c->g.n_fix = n_fix;
             c->live = false;
+            c->ngs = 0;
             *r = insn(c, buf, buf + rem + 16);
             c->live = live;
             if (*r == UNKNOWN || c->sti) {
@@ -4735,6 +4852,7 @@ static bool translate(Ctx *c, CPUState *cs, TranslationBlock *tb,
              * the sti is not ours.
              */
             c->g.p = sti_start;
+            c->g.pair_prev = NULL;
             c->g.n_fix = sti_fix;
             c->g.n_insns--;
             c->off = sti_off;
@@ -4747,6 +4865,7 @@ static bool translate(Ctx *c, CPUState *cs, TranslationBlock *tb,
             c->g.n_fix = n_fix;
             return !owed;
         }
+        pair_steps(c);
         aok_gen_insn_end(&c->g, c->page_off + c->off, CC_OP_DYNAMIC);
         if (c->sti) {
             sti_start = start;
@@ -4768,6 +4887,7 @@ static bool translate(Ctx *c, CPUState *cs, TranslationBlock *tb,
     if (c->sti) {
         /* Nothing after it fits: as above. */
         c->g.p = sti_start;
+        c->g.pair_prev = NULL;
         c->g.n_fix = sti_fix;
         c->g.n_insns--;
         c->off = sti_off;
@@ -4895,6 +5015,10 @@ int x86_aok_translate_code(CPUState *cs, TranslationBlock *tb,
         translate(c, cs, tb, *max_insns, pc, host_pc, &r);
     }
     if (c->g.n_insns == 0) {
+        if (c->tbc) {
+            g_free(c->tbc->g);
+            g_free(c->tbc);
+        }
         aok_stats.declined_first++;
         aok_stats.declined_op[(c->op >> 1) & 0x7f]++;
         return 0;
@@ -4903,8 +5027,19 @@ int x86_aok_translate_code(CPUState *cs, TranslationBlock *tb,
         E4(G(call_c_exit), flags & HF_TF_MASK ? aok_x86_helper_tf : aok_x86_helper_eob,
            c->off, 0, 0);
     } else if (r != END) {
+        c->ngs = 0;
         E0(c->c64 ? G(jmp) : G(jmp32));
         way(c, 0, c->off);
+        pair_steps(c);
+    }
+    if (c->tbc) {
+        TBCount *t = c->tbc;
+
+        t->g = g_renew(uintptr_t, t->g, t->ng);
+        qemu_mutex_lock(&tbcount_lock);
+        t->next = tbcount_list;
+        tbcount_list = t;
+        qemu_mutex_unlock(&tbcount_lock);
     }
     return aok_gen_finish(&c->g, c->off);
 }

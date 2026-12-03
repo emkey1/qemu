@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+# genpairs.py PAIRS-FILE -- writes pairs.S.inc (gadgets) and pairs.h.inc (the list) here. PAIRS-FILE has "first second"
+# lines, from QEMU_AOK_TBCOUNT's counts. Each half is its gadget's own body; the first, instead of dispatching, steps
+# _ip on to the second's operands, and has its own slow path, its word one nearer (there is no next gadget's between).
+import re, sys
+SUF = {'ldrb w17': 0}
+def ld(bits, reg, m): return f'ldsz {bits}, {reg}, {m}'
+ALU = {'add': ('add', 1), 'or': ('or', 1), 'and': ('and', 1), 'sub': ('sub', 1), 'xor': ('xor', 1),
+       'cmp': ('sub', 0), 'test': ('and', 0)}
+LOADS = {'load8': (8, 8, 'ldrb w17'), 'load16': (16, 16, 'ldrh w17'), 'load32': (32, 64, 'ldr w17'),
+         'load64': (64, 64, 'ldr x17'), 'loadzx8': (8, 64, 'ldrb w17'), 'loadzx16': (16, 64, 'ldrh w17'),
+         'loadsx8_32': (8, 64, 'ldrsb w17'), 'loadsx8_64': (8, 64, 'ldrsb x17'), 'loadsx16_32': (16, 64, 'ldrsh w17'),
+         'loadsx16_64': (16, 64, 'ldrsh x17'), 'loadsx32_64': (32, 64, 'ldrsw x17')}
+MOVX = {'movzx8': 'ldrb w12', 'movzx16': 'ldrh w12', 'movsx8_32': 'ldrsb w12', 'movsx8_64': 'ldrsb x12',
+        'movsx16_32': 'ldrsh w12', 'movsx16_64': 'ldrsh x12', 'movsx32_64': 'ldrsw x12'}
+SH = {'shl': ('lsl', 'AOK_CC_OP_SHL'), 'shr': ('lsr', 'AOK_CC_OP_SAR')}
+FORMOPS = {'bd': 2, 'b3': 2, 'ea': 0}
+class No(Exception): pass
+
+def simple(g):                  # (body, operand words) of a gadget that touches no memory
+    m = re.fullmatch(r'mov(8|16|32|64)', g)
+    if m: return ['ldp x8, x9, [_ip]', ld(m[1], 12, '[_cpu, x9]'), f'streg {m[1]}, 12, [_cpu, x8]'], 2
+    m = re.fullmatch(r'movi(8|16|64)', g)
+    if m: return ['ldp x8, x12, [_ip]', f'streg {m[1]}, 12, [_cpu, x8]'], 2
+    if g in MOVX: return ['ldp x8, x9, [_ip]', 'add x9, _cpu, x9', MOVX[g] + ', [x9]', 'str x12, [_cpu, x8]'], 2
+    if g == 'pcrel': return ['ldp x8, x9, [_ip]', 'add x9, _pc, x9', 'str x9, [_cpu, x8]'], 2
+    if g in ('lea64', 'lea32'):
+        return ['ldp x8, x9, [_ip]', 'ldp x10, x11, [_ip, #16]', 'ldr x12, [_ip, #32]', 'ldr x9, [_cpu, x9]',
+                'ldr x10, [_cpu, x10]', 'lsl x10, x10, x11', 'add x9, x9, x12',
+                'add x9, x9, x10' if g == 'lea64' else 'add w9, w9, w10', 'str x9, [_cpu, x8]'], 5
+    if g == 'ea':
+        return ['ldp x9, x10, [_ip]', 'ldp x11, x12, [_ip, #16]', 'ldr x9, [_cpu, x9]', 'ldr x10, [_cpu, x10]',
+                'lsl x10, x10, x11', 'add x9, x9, x12', 'add _ea, x9, x10'], 4
+    if g == 'ea_seg':
+        return ['ldp x9, x10, [_ip]', 'ldp x11, x12, [_ip, #16]', 'ldr x13, [_ip, #32]', 'ldr x9, [_cpu, x9]',
+                'ldr x10, [_cpu, x10]', 'ldr x13, [_cpu, x13]', 'lsl x10, x10, x11', 'add x9, x9, x12',
+                'add x9, x9, x13', 'add _ea, x9, x10'], 5
+    if g == 'ea32':
+        return ['ldp x9, x10, [_ip]', 'ldp x11, x12, [_ip, #16]', 'ldr w9, [_cpu, x9]', 'ldr w10, [_cpu, x10]',
+                'lsl w10, w10, w11', 'add w9, w9, w12', 'add w6, w9, w10'], 4
+    if g == 'ea_pc': return ['ldr x9, [_ip]', 'add _ea, _pc, x9'], 1
+    m = re.fullmatch(r'(add|or|and|sub|xor|cmp|test)(8|16|32|64)_(rr|ri)', g)
+    if m:
+        op, st = ALU[m[1]]; b = m[2]
+        return ([f'ldp x8, {"x9" if m[3] == "rr" else "x11"}, [_ip]', ld(b, 10, '[_cpu, x8]')] +
+                ([ld(b, 11, '[_cpu, x9]')] if m[3] == 'rr' else []) + [f'alu_core {op}, {b}'] +
+                ([f'streg {b}, 12, [_cpu, x8]'] if st else []) + [f'alu_setcc {op}, {b}']), 2
+    m = re.fullmatch(r'ror(32|64)', g)
+    if m:
+        r = 'w' if m[1] == '32' else 'x'
+        return ['ldp x8, x9, [_ip]', f'ldr {r}10, [_cpu, x8]', f'ror {r}10, {r}10, {r}9', 'str x10, [_cpu, x8]'], 2
+    m = re.fullmatch(r'(shl|shr)(32|64)', g)
+    if m:
+        i, cc = SH[m[1]]; r = 'w' if m[2] == '32' else 'x'
+        return ['ldp x8, x9, [_ip]', f'ldr {r}10, [_cpu, x8]', 'sub x13, x9, #1', f'{i} {r}11, {r}10, {r}13',
+                f'{i} {r}12, {r}10, {r}9', f'cmp {r}12, #0', f'streg {m[2]}, 12, [_cpu, x8]', f'setcc {cc}, {m[2]}'], 2
+    m = re.fullmatch(r'not(32|64)', g)
+    if m:
+        r = 'w' if m[1] == '32' else 'x'
+        return ['ldr x8, [_ip]', ld(m[1], 10, '[_cpu, x8]'), f'mvn {r}12, {r}10', f'streg {m[1]}, 12, [_cpu, x8]'], 1
+    m = re.fullmatch(r'imul(32|64)_(rr|ri)', g)
+    if m:
+        L = ['ldp x8, x9, [_ip]', 'ldr x11, [_ip, #16]']; rr = m[2] == 'rr'
+        if m[1] == '64':
+            L += ['ldr x10, [_cpu, x9]'] + (['ldr x11, [_cpu, x11]'] if rr else []) + \
+                 ['mul x12, x10, x11', 'smulh x13, x10, x11', 'sub x11, x13, x12, asr #63']
+        else:
+            L += ['ldrsw x10, [_cpu, x9]'] + (['ldrsw x11, [_cpu, x11]'] if rr else []) + \
+                 ['mul x12, x10, x11', 'sxtw x13, w12', 'sub x11, x12, x13', 'mov w12, w12']
+        return L + ['str x12, [_cpu, x8]', f'setcc AOK_CC_OP_MUL, {m[1]}'], 3
+    m = re.fullmatch(r'hf_logic(32|64)', g)
+    if m: return ['ldp x12, x11, [_cpu, #AOK_X86_ENV_CC_DST]', f'cmp {"w" if m[1] == "32" else "x"}12, #0'], 0
+    if g == 'vmov128': return ['ldp x8, x9, [_ip]', 'ldr q16, [_cpu, x9]', 'str q16, [_cpu, x8]'], 2
+    raise No(g)
+
+def memory(g, id, first):       # (body, operand words, slow path)
+    mp = g.endswith('_mp'); n = g[:-3] if mp else g
+    w = ', -8' if first else ''
+    def beg(form): return f'mem_begin {form}, 1' + (', 1' if first else '')
+    for k, (bits, st, ins) in LOADS.items():
+        m = re.fullmatch(k + r'_(bd|b3|ea)', n)
+        if m:
+            return ['ldr x8, [_ip]', beg(m[1]), f'x86_probe {bits}, {id}, AOK_TLBE_READ', ins + ', [_addr]', 'ld_barrier',
+                    f'streg {st}, 17, [_cpu, x8]'], 2 + FORMOPS[m[1]], f'x86_slow_ld {bits}, {id}{w}'
+    m = re.fullmatch(r'store(8|16|32|64)_(bd|b3|ea)', n)
+    if m:
+        return ['ldr x8, [_ip]', beg(m[2]), 'ldr x17, [_cpu, x8]', f'x86_probe {m[1]}, {id}, AOK_TLBE_WRITE', 'st_barrier',
+                f'stmem {m[1]}, 17, [_addr]'], 2 + FORMOPS[m[2]], f'x86_slow_st {m[1]}, {id}{w}'
+    m = re.fullmatch(r'storei(8|16|32|64)_(bd|b3|ea)', n)
+    if m:
+        return ['ldr x17, [_ip]', beg(m[2]), f'x86_probe {m[1]}, {id}, AOK_TLBE_WRITE', 'st_barrier',
+                f'stmem {m[1]}, 17, [_addr]'], 2 + FORMOPS[m[2]], f'x86_slow_st {m[1]}, {id}{w}'
+    m = re.fullmatch(r'(add|or|and|sub|xor|cmp|test)(8|16|32|64)_rm_(bd|b3|ea)', n)
+    if m:
+        op, st = ALU[m[1]]; b = m[2]
+        return (['ldr x8, [_ip]', beg(m[3]), f'x86_probe {b}, {id}, AOK_TLBE_READ', ld(b, 11, '[_addr]'), 'ld_barrier',
+                 ld(b, 10, '[_cpu, x8]'), f'alu_core {op}, {b}'] + ([f'streg {b}, 12, [_cpu, x8]'] if st else []) +
+                [f'alu_setcc {op}, {b}']), 2 + FORMOPS[m[3]], f'x86_slow_ld {b}, {id}{w}'
+    m = re.fullmatch(r'(cmp|test)(8|16|32|64)_(mr|mi)_(bd|b3|ea)', n)
+    if m:
+        op, st = ALU[m[1]]; b = m[2]
+        return (['ldr x8, [_ip]', beg(m[4]), f'x86_probe {b}, {id}, AOK_TLBE_READ', ld(b, 10, '[_addr]'), 'ld_barrier',
+                 ld(b, 11, '[_cpu, x8]') if m[3] == 'mr' else 'mov x11, x8', f'alu_core {op}, {b}',
+                 f'alu_setcc {op}, {b}']), 2 + FORMOPS[m[4]], f'x86_slow_ld {b}, {id}{w}'
+    m = re.fullmatch(r'(push|pushi|pop)(32|)', n)
+    if m:
+        r, by, b = ('w', 4, 32) if m[2] else ('x', 8, 64)
+        L = ['ldr x8, [_ip]', f'add _ip, _ip, #{16 if first else 24}']
+        if m[1] == 'pop':
+            L += [f'ldr {r}5, [_cpu, #AOK_X86_ENV_RSP]', 'mov _addr, x5', f'x86_probe {b}, {id}, AOK_TLBE_READ',
+                  f'ldr {r}17, [_addr]', 'ld_barrier', f'add {r}5, {r}5, #{by}', 'str x5, [_cpu, #AOK_X86_ENV_RSP]',
+                  'str x17, [_cpu, x8]']
+            return L, 2, f'x86_slow_ld {b}, {id}{w}'
+        L += ['mov x17, x8' if m[1] == 'pushi' else f'ldr {r}17, [_cpu, x8]', f'ldr {r}5, [_cpu, #AOK_X86_ENV_RSP]',
+              f'sub {r}5, {r}5, #{by}', 'mov _addr, x5', f'x86_probe {b}, {id}, AOK_TLBE_WRITE', 'st_barrier',
+              f'str {r}17, [_addr]', 'str x5, [_cpu, #AOK_X86_ENV_RSP]']
+        return L, 2, f'x86_slow_st {b}, {id}{w}'
+    raise No(g)
+
+def last(g):                    # a second half only: it leaves the TB
+    m = re.fullmatch(r'jcc(32|)_(\w+)', g)
+    if m:
+        r = ', w' if m[1] else ''
+        return [f'b.{m[2]} 1f', 'x86_leave 16' + r, '1:', 'x86_leave 0' + r]
+    if g == 'jmp': return ['x86_leave 0']
+    if g == 'jmp32': return ['x86_leave 0, w']
+    raise No(g)
+
+def ok(g, first):
+    for f in ([simple, lambda g: memory(g, 'x', first)] + ([] if first else [last])):
+        try:
+            f(g); return True
+        except No: pass
+    return False
+
+def pair(a, b):                 # (the asm, words of a)
+    name = f'f2_{a}__{b}'; out = [f'.gadget {name}']; slow = []
+    try:
+        body, n = simple(a); body = body + [f'add _ip, _ip, #{8 * n}'] if n else body
+    except No:
+        body, n, s = memory(a, name + '_1', True); slow.append(s)
+    out += body
+    try:
+        l, m = simple(b); out += l + [f'gret {m}']
+    except No:
+        try:
+            l, m, s = memory(b, name + '_2', False); out += l + ['gret_ahead']; slow.append(s)
+        except No:
+            out += last(b)
+    return out + slow, n + 1
+
+if __name__ == '__main__':
+    P = [tuple(l.split()) for l in open(sys.argv[1]) if l.strip() and l[0] != '#']
+    S = ['/* Fused pairs: genpairs.py\'s, not to be edited. */']; H = ['/* genpairs.py\'s: X(first, second, the first\'s words) */', '#define X86_PAIRS(X) \\']
+    mpnow = False
+    for a, b in P:
+        mp = a.endswith('_mp') or b.endswith('_mp')
+        if mp != mpnow: S.append(f'.set X86_MP, {int(mp)}'); mpnow = mp
+        o, n = pair(a, b); S += [l if l[0] == '.' or l.endswith(':') else '    ' + l for l in o]
+        H.append(f'    X({a}, {b}, {n}) \\')
+    if mpnow: S.append('.set X86_MP, 0')
+    H[-1] = H[-1][:-2]
+    open('pairs.S.inc', 'w').write('\n'.join(S) + '\n'); open('pairs.h.inc', 'w').write('\n'.join(H) + '\n')
+    print(len(P), 'pairs')

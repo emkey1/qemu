@@ -242,22 +242,23 @@ miss_\id:
  *   bd: [...][base offset][displacement][word]
  *   b3: the same in 32-bit code, where the sum wraps
  *   ea: [...][word], the address what the ea gadget before it left
+ * \first: the first half of a pair, whose operands the next gadget's follow.
  */
-.macro mem_begin form, n
+.macro mem_begin form, n, first=0
     .ifc \form, bd
     ldp x9, x10, [_ip, #(8 * \n)]
-    add _ip, _ip, #(8 * (\n + 4))
+    add _ip, _ip, #(8 * (\n + 4 - \first))
     ldr x9, [_cpu, x9]
     add _addr, x9, x10
     .endif
     .ifc \form, b3
     ldp x9, x10, [_ip, #(8 * \n)]
-    add _ip, _ip, #(8 * (\n + 4))
+    add _ip, _ip, #(8 * (\n + 4 - \first))
     ldr w9, [_cpu, x9]
     add w7, w9, w10
     .endif
     .ifc \form, ea
-    add _ip, _ip, #(8 * (\n + 2))
+    add _ip, _ip, #(8 * (\n + 2 - \first))
     mov _addr, _ea
     .endif
 .endm
@@ -1893,6 +1894,14 @@ nc_jmpi:
     add _ip, _ip, #8
     b SYM(aok_x86_lookup_pc)
 
+/* [counter] -- QEMU_AOK_TBCOUNT: a TB's first gadget counts its entries */
+.gadget tbcount
+    ldr x9, [_ip]
+    ldr x10, [x9]
+    add x10, x10, #1
+    str x10, [x9]
+    gret 1
+
 /*
  * [flags | cflags << 32][cs_base] -- aok_gadget_lookup with tb_lookup()'s
  * first step done here, as the other front ends do it (the RISC-V one's
@@ -2387,3 +2396,7 @@ x86_fp_cvtt fp_cvttsd2sq, x, 0x43e, call_hret64
     b SYM(aok_exit)
 
 #include "x87-host.S"
+
+/* ---- Fused pairs (genpairs.py) ------------------------------------------- */
+
+#include "pairs.S.inc"

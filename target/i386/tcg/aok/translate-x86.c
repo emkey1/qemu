@@ -315,6 +315,9 @@ typedef struct Ctx {
     /* Where each gadget of the insn began (pair_steps()). */
     unsigned ngs;
     uint64_t *gs[64];
+    /* QEMU_AOK_STITCH: every step of the TB, for x86_stitch_pass(). */
+    unsigned nsteps;
+    uint64_t *steps[2048];
 } Ctx;
 
 /*
@@ -386,6 +389,183 @@ static const AokPair x86_pair_list[] = { X86_PAIRS(PAIR) };
 static AokPairSet x86_pairs = { x86_pair_list, ARRAY_SIZE(x86_pair_list) };
 static bool x86_pairs_on;
 
+/*
+ * Stitched gadgets (genstitch.py, prototype): a run of gadgets as one, with one
+ * dispatch. QEMU_AOK_STITCH=N uses table N (1: chosen from all 19 lws programs,
+ * 2: from 10 of them); 9 runs only the pairs, through the same pass. The pass
+ * runs at the end of the TB in place of aok_gen_pair: at each step the longest
+ * run (or pair) that matches is fused, and the stream is closed up.
+ */
+typedef struct X86Stitch {
+    Gadget fused;
+    uint32_t g, w;          /* its gadgets in x86_st_g, words in x86_st_w */
+    uint16_t n;
+    uint8_t table;
+} X86Stitch;
+#include "stitch.h.inc"
+typedef struct X86Cand {
+    uintptr_t first, fused;
+    const Gadget *g;
+    const uint8_t *w;       /* words of each but the last; NULL: a pair */
+    unsigned n, a_words;
+} X86Cand;
+static X86Cand *x86_cand;
+static unsigned x86_ncand;
+static int x86_stitch;
+static uint64_t x86_st_count[3];
+
+static int x86_cand_cmp(const void *a, const void *b)
+{
+    const X86Cand *x = a, *y = b;
+
+    if (x->first != y->first) {
+        return x->first < y->first ? -1 : 1;
+    }
+    return (int)y->n - (int)x->n;
+}
+
+static void x86_stitch_stats(void);
+
+static void x86_stitch_init(void)
+{
+    const char *s = getenv("QEMU_AOK_STITCH");
+    unsigned n = 0;
+
+    x86_stitch = s ? atoi(s) : 0;
+    if (x86_stitch <= 0) {
+        x86_stitch = 0;
+        return;
+    }
+    x86_cand = g_new0(X86Cand, ARRAY_SIZE(x86_stl) + ARRAY_SIZE(x86_pair_list));
+    for (unsigned i = 0; x86_stitch <= X86_ST_TABLES && i < ARRAY_SIZE(x86_stl); i++) {
+        const X86Stitch *e = &x86_stl[i];
+
+        if (e->table + 1 == x86_stitch) {
+            x86_cand[n++] = (X86Cand){ (uintptr_t)x86_st_g[e->g], (uintptr_t)e->fused,
+                                       &x86_st_g[e->g], &x86_st_w[e->w], e->n, 0 };
+        }
+    }
+    for (unsigned i = 0; x86_pairs_on && i < ARRAY_SIZE(x86_pair_list); i++) {
+        const AokPair *p = &x86_pair_list[i];
+
+        x86_cand[n] = (X86Cand){ (uintptr_t)p->a, (uintptr_t)p->fused, NULL, NULL, 2, p->a_words };
+        x86_cand[n].g = (const Gadget *)&x86_pair_list[i].a;  /* a, b are adjacent */
+        n++;
+    }
+    qsort(x86_cand, n, sizeof(*x86_cand), x86_cand_cmp);
+    x86_ncand = n;
+    if (getenv("QEMU_AOK_STITCH_STATS")) {
+        atexit(x86_stitch_stats);
+    }
+}
+
+static void x86_stitch_stats(void)
+{
+    fprintf(stderr, "aok stitch: %" PRIu64 " stitches (%" PRIu64 " gadgets), %" PRIu64 " pairs\n",
+            x86_st_count[0], x86_st_count[1], x86_st_count[2]);
+}
+
+static void x86_stitch_pass(Ctx *c)
+{
+    AokGen *g = &c->g;
+    uint64_t **st = c->steps;
+    unsigned n = c->nsteps, ndel = 0, i = 0;
+    uint64_t *del[ARRAY_SIZE(c->steps)];
+
+    while (n && st[n - 1] >= g->p) {
+        n--;
+    }
+    while (i + 1 < n) {
+        uintptr_t first = st[i][0];
+        unsigned lo = 0, hi = x86_ncand, best = UINT_MAX;
+
+        while (lo < hi) {           /* the first candidate for this gadget */
+            unsigned m = (lo + hi) / 2;
+            if (x86_cand[m].first < first) {
+                lo = m + 1;
+            } else {
+                hi = m;
+            }
+        }
+        for (unsigned k = lo; k < x86_ncand && x86_cand[k].first == first; k++) {
+            const X86Cand *e = &x86_cand[k];
+            unsigned j;
+
+            if (i + e->n > n) {
+                continue;
+            }
+            for (j = 1; j < e->n; j++) {
+                unsigned w = e->w ? e->w[j - 1] : e->a_words;
+                if (st[i + j - 1] + w != st[i + j] ||
+                    st[i + j][0] != (uintptr_t)e->g[j]) {
+                    break;
+                }
+            }
+            if (j == e->n) {
+                best = k;
+                break;              /* longest first */
+            }
+        }
+        if (best == UINT_MAX) {
+            i++;
+            continue;
+        }
+        st[i][0] = x86_cand[best].fused;
+        for (unsigned j = 1; j < x86_cand[best].n; j++) {
+            del[ndel++] = st[i + j];
+        }
+        if (x86_cand[best].w) {
+            x86_st_count[0]++;
+            x86_st_count[1] += x86_cand[best].n;
+        } else {
+            x86_st_count[2]++;
+        }
+        i += x86_cand[best].n;
+    }
+    if (!ndel) {
+        return;
+    }
+    /* Close up: each word moves down by the deleted words before it. */
+    {
+        uint64_t *to = del[0];
+        unsigned d = 0;
+
+        for (uint64_t *from = del[0]; from < g->p; from++) {
+            if (d < ndel && from == del[d]) {
+                d++;
+                continue;
+            }
+            *to++ = *from;
+        }
+        g->p = to;
+    }
+    for (int k = 0; k < g->n_insns; k++) {
+        uint64_t *end = g->base + g->insn_end_off[k] / sizeof(uint64_t);
+        unsigned d = 0;
+
+        while (d < ndel && del[d] < end) {
+            d++;
+        }
+        g->insn_end_off[k] -= d * sizeof(uint64_t);
+    }
+    for (int k = 0; k < g->n_fix; k++) {
+        unsigned d = 0;
+
+        while (d < ndel && del[d] < g->fix[k].word) {
+            d++;
+        }
+        g->fix[k].word -= d;
+    }
+}
+
+/* After a rewind: the steps that were not kept. */
+static void steps_cut(Ctx *c)
+{
+    while (c->nsteps && c->steps[c->nsteps - 1] >= c->g.p) {
+        c->nsteps--;
+    }
+}
+
 /* The insn's gadgets, in order, offered to the pair table. */
 static void pair_steps(Ctx *c)
 {
@@ -393,6 +573,17 @@ static void pair_steps(Ctx *c)
         if (c->tbc->ng < TBC_MAX) {
             c->tbc->g[c->tbc->ng++] = *c->gs[i];
         }
+    }
+    if (x86_stitch) {
+        for (unsigned i = 0; i < c->ngs; i++) {
+            while (c->nsteps && c->steps[c->nsteps - 1] >= c->gs[i]) {
+                c->nsteps--;        /* emitted again after a rewind */
+            }
+            if (c->nsteps < ARRAY_SIZE(c->steps)) {
+                c->steps[c->nsteps++] = c->gs[i];
+            }
+        }
+        return;
     }
     if (!x86_pairs_on || c->g.overflow) {
         return;
@@ -2791,6 +2982,7 @@ static void __attribute__((constructor)) x86_aok_init(void)
     }
     x86_pairs_on = !getenv("QEMU_AOK_NO_PAIRS");
     aok_pair_set_init(&x86_pairs);
+    x86_stitch_init();
     x86_nolive = getenv("QEMU_AOK_X86_NOLIVE");
     x86_nomb = getenv("QEMU_AOK_X86_NOMB");
     x86_nofp = getenv("QEMU_AOK_X86_NOFP");
@@ -4775,6 +4967,7 @@ static bool translate(Ctx *c, CPUState *cs, TranslationBlock *tb,
     aok_gen_begin(&c->g, cs, tb, max_insns, cpu_mmu_index(cs, false));
     c->g.lookup = G(lookup);
     c->ngs = 0;
+    c->nsteps = 0;
     if (tbcount_file) {
         if (!c->tbc) {
             c->tbc = g_new0(TBCount, 1);
@@ -4828,6 +5021,7 @@ static bool translate(Ctx *c, CPUState *cs, TranslationBlock *tb,
             memcpy(buf, code, rem);
             memcpy(buf + rem, next, 16);
             c->g.p = start;
+            steps_cut(c);
             c->g.n_fix = n_fix;
             c->live = false;
             c->ngs = 0;
@@ -4835,6 +5029,7 @@ static bool translate(Ctx *c, CPUState *cs, TranslationBlock *tb,
             c->live = live;
             if (*r == UNKNOWN || c->sti) {
                 c->g.p = start;
+                steps_cut(c);
                 c->g.n_fix = n_fix;
                 c->sti = false;
                 *r = UNKNOWN;
@@ -4852,6 +5047,7 @@ static bool translate(Ctx *c, CPUState *cs, TranslationBlock *tb,
              * the sti is not ours.
              */
             c->g.p = sti_start;
+            steps_cut(c);
             c->g.pair_prev = NULL;
             c->g.n_fix = sti_fix;
             c->g.n_insns--;
@@ -4862,6 +5058,7 @@ static bool translate(Ctx *c, CPUState *cs, TranslationBlock *tb,
         }
         if (*r == UNKNOWN) {
             c->g.p = start;
+            steps_cut(c);
             c->g.n_fix = n_fix;
             return !owed;
         }
@@ -4887,6 +5084,7 @@ static bool translate(Ctx *c, CPUState *cs, TranslationBlock *tb,
     if (c->sti) {
         /* Nothing after it fits: as above. */
         c->g.p = sti_start;
+        steps_cut(c);
         c->g.pair_prev = NULL;
         c->g.n_fix = sti_fix;
         c->g.n_insns--;
@@ -5040,6 +5238,9 @@ int x86_aok_translate_code(CPUState *cs, TranslationBlock *tb,
         t->next = tbcount_list;
         tbcount_list = t;
         qemu_mutex_unlock(&tbcount_lock);
+    }
+    if (x86_stitch && !c->g.overflow) {
+        x86_stitch_pass(c);
     }
     return aok_gen_finish(&c->g, c->off);
 }

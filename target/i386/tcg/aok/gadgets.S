@@ -2400,3 +2400,4 @@ x86_fp_cvtt fp_cvttsd2sq, x, 0x43e, call_hret64
 /* ---- Fused pairs (genpairs.py) ------------------------------------------- */
 
 #include "pairs.S.inc"
+#include "stitch.S.inc"

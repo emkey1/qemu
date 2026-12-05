@@ -23,6 +23,14 @@ _addr   .req x7
 
     .text
 
+/* [counter's address]: QEMU_AOK_TBCOUNT's first gadget (translate-a64.c) */
+.gadget tbcount
+    ldr x9, [_ip]
+    ldr x10, [x9]
+    add x10, x10, #1
+    str x10, [x9]
+    gret 1
+
 /* ---- Constants and moves -------------------------------------------------- */
 
 /* [rd offset][delta]: rd = entry pc + delta (adr, and the link of a bl) */

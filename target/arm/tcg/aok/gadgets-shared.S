@@ -701,3 +701,10 @@ f_gadget fused_cmpr32_\cc, f_fused_cmpr, subs, wzr, w15, w13, \cc
 #define A64_HOST_11(a, b) fuse2 a##__##b, R_##a, K_##b, F_##a, F_##b
 #include "shared/pairs.h"
 #undef FUSE2
+
+/*
+ * ---- Stitched gadgets ---------------------------------------------------------------
+ *
+ * Runs of the same bodies with one dispatch (genstitch.py, stitch-table.txt).
+ */
+#include "stitch.S.inc"

@@ -169,6 +169,50 @@ typedef struct AokPairSet {
 void aok_pair_set_init(AokPairSet *set);
 /* After each step of a translator: FROM is where the step put its first word. */
 void aok_gen_pair(AokGen *g, uint64_t *from, const AokPairSet *set);
+/*
+ * The pair, if any, of the step at PREV and the one after it at FROM: the
+ * fused gadget, its forwarding form where the operand allows, or NULL.
+ */
+void (*aok_pair_match(const AokPairSet *set, const uint64_t *prev,
+                      const uint64_t *from))(void);
+
+/*
+ * Stitched gadgets: a run of gadgets as one, with one dispatch (iSH-AOK's
+ * gadget stitching, docs/gadget_stitching_plan.md there). Each body falls
+ * through to the next with its operands done, as the first half of a pair
+ * does, and may take an operand from the body just before it in a host
+ * register, as the second half of a forwarding pair does. A front end
+ * records where each step began and calls aok_gen_stitch at the TB's end in
+ * place of aok_gen_pair: at each step the longest run the table has is
+ * fused, then a pair, and the stream is closed up.
+ */
+typedef struct AokStitch {
+    void (*fused)(void);
+    uint32_t e;                 /* its first element in the set's arrays */
+    uint16_t n;                 /* its length */
+} AokStitch;
+typedef struct AokStitchOp {
+    uint8_t index, kind;        /* as AokPair's op */
+} AokStitchOp;
+typedef struct AokStitchSet {
+    const AokStitch *st;
+    unsigned n;
+    /* Per element: its gadget; the words its step takes, its gadget and
+     * operands (0: a gadget that ends the TB, only ever last); which operand
+     * it takes from the body before (0 none, 1 or 2) and that operand's word. */
+    void (*const *elem)(void);
+    const uint8_t *words;
+    const uint8_t *fw;
+    const AokStitchOp *op;
+    /* aok_stitch_set_init: the entries by first gadget, longest first. */
+    unsigned *order;
+    unsigned norder;
+    uint64_t count[3];          /* stitches made, the gadgets in them, pairs */
+} AokStitchSet;
+/* Only entries [LO, HI) at most MAXLEN long; QEMU_AOK_STITCH_STATS counts. */
+void aok_stitch_set_init(AokStitchSet *s, const AokPairSet *pairs);
+void aok_gen_stitch(AokGen *g, uint64_t **steps, unsigned nsteps,
+                    AokStitchSet *s, const AokPairSet *pairs);
 
 void aok_gen_begin(AokGen *g, CPUState *cpu, TranslationBlock *tb,
                    int max_insns, int mmu_idx);

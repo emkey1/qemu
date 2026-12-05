@@ -103,7 +103,7 @@ ALUS(adds) ALUS(subs) ALUS(ands) ALUS(bics)
     DECL(op##_uxtb32) DECL(op##_uxth32) DECL(op##_uxtx32) \
     DECL(op##_sxtb32) DECL(op##_sxth32)
 ALUXS(adds) ALUXS(subs)
-DECL(br_exit) DECL(blr_exit) DECL(lookup) DECL(barrier)
+DECL(br_exit) DECL(blr_exit) DECL(lookup) DECL(barrier) DECL(tbcount)
 DECL(call) DECL(call_exit) DECL(mrs_sp_el0)
 
 /* FP and SIMD registers: loads and stores (gadgets-shared.S) ... */
@@ -216,12 +216,79 @@ static const AokPair a64_pair_list[] = {
 static AokPairSet a64_pairs = { a64_pair_list, ARRAY_SIZE(a64_pair_list) };
 static bool a64_pairs_on;
 
+/*
+ * Stitched gadgets (genstitch.py, from stitch-table.txt): QEMU_AOK_STITCH=0
+ * turns them off and leaves the pairs as they were, step by step. With them
+ * on, the pass at the TB's end (aok_gen_stitch) makes the pairs as well.
+ */
+#include "stitch.h.inc"
+static AokStitchSet a64_stitch = {
+    a64_st, ARRAY_SIZE(a64_st), a64_st_g, a64_st_w, a64_st_f, a64_st_op
+};
+static bool a64_stitch_on;
+
+/*
+ * QEMU_AOK_TBCOUNT=FILE: each TB counts its entries (a tbcount gadget first)
+ * and keeps its steps' words; at exit FILE has "base LOOKUP REG_BASE", then a
+ * line per TB entered, "entries pc" and each step as ~0 and its words, the
+ * gadgets as addresses (LOOKUP is aok_gadget_a64_lookup's, for nm). What
+ * bench/stitch in aok-vm chooses the table from.
+ */
+typedef struct A64Count {
+    uint64_t n;
+    struct A64Count *next;
+    uint64_t pc;
+    unsigned nw;
+    uint64_t *w;
+} A64Count;
+static const char *a64_count_file;
+static A64Count *a64_count_list;
+static QemuMutex a64_count_lock;
+
+static void a64_count_dump(void)
+{
+    FILE *f = fopen(a64_count_file, "w");
+
+    if (!f) {
+        return;
+    }
+    fprintf(f, "base %" PRIxPTR " %zx\n", (uintptr_t)G(lookup),
+            offsetof(CPUARMState, xregs[0]));
+    qemu_mutex_lock(&a64_count_lock);
+    for (A64Count *t = a64_count_list; t; t = t->next) {
+        if (!t->n) {
+            continue;
+        }
+        fprintf(f, "%" PRIu64 " %" PRIx64, t->n, t->pc);
+        for (unsigned i = 0; i < t->nw; i++) {
+            fprintf(f, " %" PRIx64, t->w[i]);
+        }
+        fputc('\n', f);
+    }
+    qemu_mutex_unlock(&a64_count_lock);
+    fclose(f);
+}
+
 static void __attribute__((constructor)) a64_pairs_init(void)
 {
+    const char *st = getenv("QEMU_AOK_STITCH");
+
     a64_pairs_on = !getenv("QEMU_AOK_NO_PAIRS");
     a64_pairs.forward = !getenv("QEMU_AOK_NO_FWD");
     a64_pairs.reg_base = offsetof(CPUARMState, xregs[0]);
     aok_pair_set_init(&a64_pairs);
+    if (!a64_pairs_on) {
+        a64_pairs.n = 0;        /* (the stitch pass makes no pairs either) */
+    }
+    a64_stitch_on = !st || atoi(st) > 0;
+    if (a64_stitch_on) {
+        aok_stitch_set_init(&a64_stitch, &a64_pairs);
+    }
+    a64_count_file = getenv("QEMU_AOK_TBCOUNT");
+    if (a64_count_file) {
+        qemu_mutex_init(&a64_count_lock);
+        atexit(a64_count_dump);
+    }
 }
 
 #define CSEL_DECL(op) COND_DECL(op##64_) COND_DECL(op##32_)
@@ -2840,6 +2907,32 @@ static int ldst(Ctx *c, uint32_t insn)
 
 /* ---- The translator ------------------------------------------------------------ */
 
+/*
+ * A step (an insn's gadgets, or the closing b) is down from START: kept for
+ * the profile and the stitch pass, or offered to the pairs as it comes.
+ */
+static void a64_step(Ctx *c, uint64_t *start, uint64_t **steps,
+                     unsigned *nsteps, A64Count *cnt)
+{
+    if (c->g.p == start || c->g.overflow) {
+        if (!a64_stitch_on && a64_pairs_on) {
+            aok_gen_pair(&c->g, start, &a64_pairs);     /* (ends a pair) */
+        }
+        return;
+    }
+    if (cnt && cnt->nw + (c->g.p - start) + 1 <= 4096) {
+        cnt->w[cnt->nw++] = ~0ull;
+        for (uint64_t *q = start; q < c->g.p; q++) {
+            cnt->w[cnt->nw++] = *q;
+        }
+    }
+    if (a64_stitch_on) {
+        steps[(*nsteps)++] = start;
+    } else if (a64_pairs_on) {
+        aok_gen_pair(&c->g, start, &a64_pairs);
+    }
+}
+
 int arm_aok_translate_code(CPUState *cs, TranslationBlock *tb,
                            int *max_insns, vaddr pc, void *host_pc)
 {
@@ -2850,6 +2943,9 @@ int arm_aok_translate_code(CPUState *cs, TranslationBlock *tb,
     ARMMMUIdx mmu_idx;
     Ctx c = { 0 };
     int r = NEXT;
+    uint64_t *steps[TCG_MAX_INSNS + 2];     /* where each step began, for the stitch pass */
+    unsigned nsteps = 0;
+    A64Count *cnt = NULL;
 
     /*
      * The states this translator knows: A64 with a little-endian guest and
@@ -2913,6 +3009,13 @@ int arm_aok_translate_code(CPUState *cs, TranslationBlock *tb,
     }
     aok_gen_begin(&c.g, cs, tb, *max_insns, EX_TBFLAG_ANY(f, MMUIDX));
     c.g.lookup = G(lookup);
+    if (a64_count_file) {
+        cnt = g_new0(A64Count, 1);
+        cnt->pc = pc;
+        cnt->w = g_new(uint64_t, 4096);
+        aok_emit_gadget(&c.g, G(tbcount));
+        aok_emit(&c.g, (uintptr_t)&cnt->n);
+    }
 
     /* A TB stays in its page. */
     while (aok_gen_room(&c.g, 12) &&
@@ -2945,9 +3048,7 @@ int arm_aok_translate_code(CPUState *cs, TranslationBlock *tb,
             c.g.p = start;
             break;
         }
-        if (a64_pairs_on) {
-            aok_gen_pair(&c.g, start, &a64_pairs);
-        }
+        a64_step(&c, start, steps, &nsteps, cnt);
         aok_gen_insn_end(&c.g, c.page_off + c.off, 0);
         c.off += 4;
         if (c.fused_bcond) {
@@ -2971,9 +3072,17 @@ int arm_aok_translate_code(CPUState *cs, TranslationBlock *tb,
 
         emit(&c, G(b), 0);
         way(&c, 0, c.off);
-        if (a64_pairs_on) {
-            aok_gen_pair(&c.g, start, &a64_pairs);
-        }
+        a64_step(&c, start, steps, &nsteps, cnt);
+    }
+    if (cnt) {
+        cnt->w = g_renew(uint64_t, cnt->w, cnt->nw);
+        qemu_mutex_lock(&a64_count_lock);
+        cnt->next = a64_count_list;
+        a64_count_list = cnt;
+        qemu_mutex_unlock(&a64_count_lock);
+    }
+    if (a64_stitch_on) {
+        aok_gen_stitch(&c.g, steps, nsteps, &a64_stitch, &a64_pairs);
     }
     return aok_gen_finish(&c.g, c.off);
 }

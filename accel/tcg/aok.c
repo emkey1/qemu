@@ -217,23 +217,32 @@ void aok_pair_set_init(AokPairSet *set)
     }
 }
 
-void aok_gen_pair(AokGen *g, uint64_t *from, const AokPairSet *set)
+/* The CPU state offset an operand word names (AOK_PAIR_OP_*), or ~0. */
+static uint64_t aok_op_slot(uint64_t word, unsigned kind, uintptr_t reg_base)
 {
-    uint64_t *prev = g->pair_prev;
-    unsigned slot;
+    switch (kind) {
+    case AOK_PAIR_OP_SLOT:
+        return word;
+    case AOK_PAIR_OP_REG:
+        return reg_base + 8 * (word & 0x1f);
+    case AOK_PAIR_OP_REG8:
+        return reg_base + 8 * ((word >> 8) & 0x1f);
+    case AOK_PAIR_OP_REG_NOT31:
+        if ((word & 0x1f) != 31) {
+            return reg_base + 8 * (word & 0x1f);
+        }
+        break;
+    }
+    return ~(uint64_t)0;
+}
 
-    g->pair_prev = NULL;
-    if (g->p == from || g->overflow) {
-        return;
-    }
-    if (!prev) {
-        g->pair_prev = from;
-        return;
-    }
-    slot = aok_pair_slot(prev[0], from[0]);
+void (*aok_pair_match(const AokPairSet *set, const uint64_t *prev,
+                      const uint64_t *from))(void)
+{
+    unsigned slot = aok_pair_slot(prev[0], from[0]);
+
     for (unsigned i; (i = set->hash[slot]); slot = (slot + 1) & (AOK_PAIR_HASH - 1)) {
         const AokPair *p = &set->pairs[i - 1];
-        void (*fused)(void) = p->fused;
 
         if ((uintptr_t)p->a != prev[0] || (uintptr_t)p->b != from[0]) {
             continue;
@@ -243,33 +252,39 @@ void aok_gen_pair(AokGen *g, uint64_t *from, const AokPairSet *set)
          * it, or what follows its operands is not this step.
          */
         if (from - prev != p->a_words) {
-            break;
+            return NULL;
         }
         /* The first's result goes to the register its first operand names. */
         for (unsigned k = 0; set->forward && k < 2 && p->fused_fw[k]; k++) {
-            uint64_t word = from[1 + p->op[k].index], slot = ~(uint64_t)0;
-
-            switch (p->op[k].kind) {
-            case AOK_PAIR_OP_SLOT:
-                slot = word;
-                break;
-            case AOK_PAIR_OP_REG:
-                slot = set->reg_base + 8 * (word & 0x1f);
-                break;
-            case AOK_PAIR_OP_REG8:
-                slot = set->reg_base + 8 * ((word >> 8) & 0x1f);
-                break;
-            case AOK_PAIR_OP_REG_NOT31:
-                if ((word & 0x1f) != 31) {
-                    slot = set->reg_base + 8 * (word & 0x1f);
-                }
-                break;
-            }
-            if (slot == prev[1]) {
-                fused = p->fused_fw[k];
+            if (aok_op_slot(from[1 + p->op[k].index], p->op[k].kind,
+                            set->reg_base) == prev[1]) {
                 aok_stats.pairs_fw++;
-                break;
+                return p->fused_fw[k];
             }
+        }
+        return p->fused;
+    }
+    return NULL;
+}
+
+void aok_gen_pair(AokGen *g, uint64_t *from, const AokPairSet *set)
+{
+    uint64_t *prev = g->pair_prev;
+
+    g->pair_prev = NULL;
+    if (g->p == from || g->overflow) {
+        return;
+    }
+    if (!prev) {
+        g->pair_prev = from;
+        return;
+    }
+    {
+        void (*fused)(void) = aok_pair_match(set, prev, from);
+
+        if (!fused) {
+            g->pair_prev = from;
+            return;
         }
         prev[0] = (uintptr_t)fused;
         memmove(from, from + 1, (g->p - from - 1) * sizeof(*from));
@@ -283,7 +298,202 @@ void aok_gen_pair(AokGen *g, uint64_t *from, const AokPairSet *set)
         aok_stats.pairs++;
         return;                 /* a pair is not the head of another */
     }
-    g->pair_prev = from;
+}
+
+static const AokStitchSet *aok_sort_set;
+
+static int aok_stitch_cmp(const void *a, const void *b)
+{
+    const AokStitchSet *s = aok_sort_set;
+    const AokStitch *x = &s->st[*(const unsigned *)a];
+    const AokStitch *y = &s->st[*(const unsigned *)b];
+    uintptr_t fx = (uintptr_t)s->elem[x->e], fy = (uintptr_t)s->elem[y->e];
+    unsigned wx = 0, wy = 0;
+
+    if (fx != fy) {
+        return fx < fy ? -1 : 1;
+    }
+    if (x->n != y->n) {
+        return (int)y->n - (int)x->n;       /* longest first */
+    }
+    for (unsigned j = 0; j < x->n; j++) {
+        wx += s->fw[x->e + j] != 0;
+        wy += s->fw[y->e + j] != 0;
+    }
+    return (int)wy - (int)wx;               /* then the forwarding forms */
+}
+
+static AokStitchSet *aok_stitch_stats_set[4];
+
+static void aok_stitch_stats(void)
+{
+    for (int i = 0; i < ARRAY_SIZE(aok_stitch_stats_set); i++) {
+        AokStitchSet *s = aok_stitch_stats_set[i];
+
+        if (s) {
+            fprintf(stderr, "aok stitch: %" PRIu64 " stitches (%" PRIu64
+                    " gadgets), %" PRIu64 " pairs\n",
+                    s->count[0], s->count[1], s->count[2]);
+        }
+    }
+}
+
+void aok_stitch_set_init(AokStitchSet *s, const AokPairSet *pairs)
+{
+    const char *lo_s = getenv("QEMU_AOK_STITCH_LO");
+    const char *hi_s = getenv("QEMU_AOK_STITCH_HI");
+    const char *ml_s = getenv("QEMU_AOK_STITCH_MAXLEN");
+    unsigned lo = lo_s ? atoi(lo_s) : 0, hi = hi_s ? atoi(hi_s) : UINT_MAX;
+    /* 32: longer stitches made x86's md5 17% slower on the M5 (aok-vm bench/stitch) */
+    unsigned maxlen = ml_s ? atoi(ml_s) : 32;
+
+    s->order = g_new(unsigned, s->n);
+    s->norder = 0;
+    for (unsigned i = lo; i < s->n && i < hi; i++) {
+        bool fw = false;
+
+        for (unsigned j = 0; j < s->st[i].n; j++) {
+            fw |= s->fw[s->st[i].e + j] != 0;
+        }
+        if (s->st[i].n <= maxlen && (!fw || pairs->forward)) {
+            s->order[s->norder++] = i;
+        }
+    }
+    aok_sort_set = s;
+    qsort(s->order, s->norder, sizeof(*s->order), aok_stitch_cmp);
+    if (getenv("QEMU_AOK_STITCH_STATS")) {
+        for (int i = 0; i < ARRAY_SIZE(aok_stitch_stats_set); i++) {
+            if (!aok_stitch_stats_set[i]) {
+                if (i == 0) {
+                    atexit(aok_stitch_stats);
+                }
+                aok_stitch_stats_set[i] = s;
+                break;
+            }
+        }
+    }
+}
+
+/* Does the entry match the steps from I? */
+static bool aok_stitch_fits(const AokStitchSet *s, const AokStitch *e,
+                            uint64_t **st, unsigned i, unsigned n,
+                            uintptr_t reg_base)
+{
+    if (i + e->n > n) {
+        return false;
+    }
+    for (unsigned j = 1; j < e->n; j++) {
+        unsigned x = e->e + j, f = s->fw[x];
+
+        /* The step before is its gadget and its operands, nothing more. */
+        if (!s->words[x - 1] || st[i + j - 1] + s->words[x - 1] != st[i + j] ||
+            st[i + j][0] != (uintptr_t)s->elem[x]) {
+            return false;
+        }
+        /* A gadget that ends the TB is the TB's last step. */
+        if (!s->words[x] && (j != e->n - 1 || i + j != n - 1)) {
+            return false;
+        }
+        /* A forwarding body: its operand names what the one before wrote. */
+        if (f && aok_op_slot(st[i + j][1 + s->op[x].index], s->op[x].kind,
+                             reg_base) != st[i + j - 1][1]) {
+            return false;
+        }
+    }
+    return true;
+}
+
+void aok_gen_stitch(AokGen *g, uint64_t **st, unsigned n, AokStitchSet *s,
+                    const AokPairSet *pairs)
+{
+    uint64_t *del[512];
+    unsigned ndel = 0, i = 0;
+
+    if (g->overflow) {
+        return;
+    }
+    while (n && st[n - 1] >= g->p) {
+        n--;
+    }
+    while (i + 1 < n) {
+        uintptr_t first = st[i][0];
+        unsigned lo = 0, hi = s->norder, len = 0;
+        void (*fused)(void) = NULL;
+
+        while (lo < hi) {           /* the first entry for this gadget */
+            unsigned m = (lo + hi) / 2;
+
+            if ((uintptr_t)s->elem[s->st[s->order[m]].e] < first) {
+                lo = m + 1;
+            } else {
+                hi = m;
+            }
+        }
+        for (unsigned k = lo; k < s->norder; k++) {
+            const AokStitch *e = &s->st[s->order[k]];
+
+            if ((uintptr_t)s->elem[e->e] != first) {
+                break;
+            }
+            if (ndel + e->n - 1 <= ARRAY_SIZE(del) &&
+                aok_stitch_fits(s, e, st, i, n, pairs->reg_base)) {
+                fused = e->fused;
+                len = e->n;
+                s->count[0]++;
+                s->count[1] += len;
+                break;
+            }
+        }
+        if (!fused && pairs->n && ndel < ARRAY_SIZE(del) &&
+            st[i + 1] < g->p && (fused = aok_pair_match(pairs, st[i], st[i + 1]))) {
+            len = 2;
+            s->count[2]++;
+            aok_stats.pairs++;
+        }
+        if (!fused) {
+            i++;
+            continue;
+        }
+        st[i][0] = (uintptr_t)fused;
+        for (unsigned j = 1; j < len; j++) {
+            del[ndel++] = st[i + j];
+        }
+        i += len;
+    }
+    if (!ndel) {
+        return;
+    }
+    /* Close up: each word moves down by the deleted words before it. */
+    {
+        uint64_t *to = del[0];
+        unsigned d = 0;
+
+        for (uint64_t *from = del[0]; from < g->p; from++) {
+            if (d < ndel && from == del[d]) {
+                d++;
+                continue;
+            }
+            *to++ = *from;
+        }
+        g->p = to;
+    }
+    for (int k = 0; k < g->n_insns; k++) {
+        uint64_t *end = g->base + g->insn_end_off[k] / sizeof(uint64_t);
+        unsigned d = 0;
+
+        while (d < ndel && del[d] < end) {
+            d++;
+        }
+        g->insn_end_off[k] -= d * sizeof(uint64_t);
+    }
+    for (int k = 0; k < g->n_fix; k++) {
+        unsigned d = 0;
+
+        while (d < ndel && del[d] < g->fix[k].word) {
+            d++;
+        }
+        g->fix[k].word -= d;
+    }
 }
 
 const void *aok_gen_next_page(AokGen *g, CPUState *cpu, vaddr addr)

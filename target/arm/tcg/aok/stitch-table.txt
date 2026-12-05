@@ -1,0 +1,1024 @@
+ospec_addi32 ospec_addi64 fused_cmpi32_ne
+load64_rxl ospec_ror32 ospec_eor_ror32+n ospec_andr32 ospec_eor_ror32 ospec_ubfm64 ospec_addr32+m ospec_bicr32 ospec_eorr32+n load32_rxl ospec_addi64 ospec_addr32 ospec_andr32 ospec_addr32 ospec_ror32 ospec_addr32 ospec_eorr32 ospec_eor_ror32 ospec_andr32 ospec_eorr32+n ospec_eor_ror32 ospec_addr32+n ospec_addr32 vspec_umov32 ospec_addr32 vspec_umov32 fused_cmpi64_ne
+ospec_addr32 ospec_addr32+n ospec_ror32+n ospec_addr32+m ospec_eorr32+m ospec_andr32+n ospec_eorr32+n ospec_addr32+n mov_const
+ospec_addr32 ospec_addr32+n ospec_eorr32 ospec_ror32 ospec_addr32+m ospec_eorr32+m ospec_addr32+n mov_const
+ospec_eorr32 ospec_ubfm64+n load32_rxl+m ospec_eor_lsr32+n b
+load32_fast ospec_subi32 ospec_addi32 ospec_addi32 store32_fast+n load8_rxl load32_fast ospec_eor_lsl32+m ospec_ubfm64 ospec_andi32 store32_fast+n ospec_addi32 ospec_ubfm64+n load16_rxl+m store16_rxl+n store16_rxl store32_fast cbnz_w_bk
+loads16_32_rxu ospec_addr32 loads16_32_rxu ospec_addi32 ospec_mul32 ospec_ubfm64+n ospec_ubfm64 ospec_madd32+m fused_cmpr32_ne
+ospec_addr32 ospec_addr32+n ospec_ror32+n ospec_addr32+m ospec_ornr32+n ospec_eorr32+n ospec_addr32+n mov_const
+ospec_addi64 ospec_ror32 ospec_eor_ror32+n ospec_eor_lsr32+n ospec_addr32+m load32_fast ospec_addr32+n ospec_addr32+m store32_fast+n fused_cmpi32_ne
+load8_rxl load8_rxl ospec_addi64 fused_cmpr32_ne
+stp64_pre vspec_umov64 stp64_fast vspec_umov64 vspec_umov32 stp64_fast mov_const mov_const store64_fast mov_const load32_fast fused_cmpr32_cc+n
+load64_fast load32_fast load32_fast ospec_add_uxtw64 load8_rxu ospec_addr32 load8_fast load8_fast load32_rxs load8_fast load32_rxs ospec_eorr32 ldp64_fast ospec_eor_lsl32 ospec_eor_lsl32+n ospec_ubfm64 ospec_andr32 ospec_ubfm64 ospec_addr32 ospec_addi64 ospec_ubfm64 load32_rxl+m store32_rxl store32_rxl store32_rxl load32_fast store32_rxl
+ospec_addr32 ospec_addr32+n ospec_eorr32 ospec_ror32 ospec_addr32+m ospec_andr32+m ospec_eorr32 ospec_eorr32 ospec_addr32+n mov_const
+ospec_addr32 ospec_addr32+n ospec_eorr32 ospec_ror32 ospec_addr32+m ospec_andr32+m ospec_eorr32+n ospec_addr32+n mov_const
+load64_fast ospec_addi64 br_cached
+loads16_32_rxu ospec_addi32 loads16_32_rxu ospec_addr32 ospec_madd32 fused_cmpr32_ne
+vspec_umov64 load64_fast+n store64_fast vspec_umov64 cbnz_x_bk
+loads32_64_fast ospec_addi64 ospec_addi64 ospec_ubfm64 store64_rxl loads32_64_fast ospec_addr_lsl64+m store64_fast+m ospec_addi64 load64_fast+n cbz_x+n
+ospec_add_uxtw64 load8_rxs+n fused_cmpr32_ne+n
+vspec_umov32 vspec_umov32 vspec_umov32 vspec_umov32 vspec_umov32 vspec_umov32 b
+load64_fast load64_fast load64_fast ospec_subsr64+m mov_const bcond_nf_ne
+ospec_ubfm64 load64_rxl+m ospec_orrr64+m store64_rxl+n b
+ospec_addr32 ospec_addr32+n ldp64_fast ospec_ror32 ospec_addr32+m ospec_ornr32+n ospec_eorr32+n ospec_addr32+n mov_const
+ospec_ornr32 ospec_addr32 ospec_eorr32 ospec_addr32+n ospec_addr32+m ospec_ror32+n ospec_addr32+m ospec_ornr32+n ospec_eorr32+n ospec_addr32+n ospec_addr32+m ospec_ror32+n ospec_addr32+m ospec_ornr32+n ospec_eorr32+n ospec_addr32+n mov_const
+stp64_pre vspec_umov64 stp64_fast load32_fast store64_fast fused_cmpi32_ne
+ospec_addr64 ospec_andsi64+n bcond_nf_ne
+ospec_addr_lsl32 ospec_addi64 ospec_addr32 load8_fast cbnz_w_bk+n
+ospec_addr64 ospec_subsr64 bcond_nf_ge
+ospec_addi64 ospec_ubfm32 mov_const load64_rxl load16_fast+n ospec_subr32+m ospec_mul32 ospec_ubfm64 store32_fast ospec_addr32 store16_fast+n b
+ospec_addr32 ospec_addr32+n ospec_ror32+n ospec_addr32+m ospec_ornr32+n ospec_eorr32+n ospec_addr32+n ospec_addr32+m ospec_ror32+n ospec_addr32+m ospec_ornr32+n ospec_eorr32+n ospec_addr32+n mov_const
+ospec_addr32 ospec_ror32 ospec_addr32+m ospec_ornr32+n ospec_addr32 ospec_eorr32 ospec_addr32+n ospec_addr32+m ospec_ror32+n ospec_addr32+m ospec_ornr32+n mov_const ospec_eorr32
+load32_fast mov_const store64_fast ospec_andr32 ospec_orri32+n store32_fast+n ldp64_post ret_cached
+load32_fast ospec_addi32 ospec_ror32 ospec_eor_ror32+n ospec_eor_lsr32+n
+ospec_addr32 ospec_sub_uxtw64 ospec_addr32
+load8_rxu load8_rxu load32_rxl fused_cmpr32_ne
+ospec_addi64 ospec_ubfm32 load64_fast load64_rxl load16_fast+n ospec_subr_lsr32+n ospec_mul32 ospec_subr32+m store32_fast+n ospec_add_uxtw64 store64_fast+n store16_fast store64_fast fused_cmpr64_eq
+ospec_addr32 ospec_addr32+n ospec_ror32+n ospec_addr32+m ospec_eorr32+m ospec_addr32+n ospec_subi32 ospec_subi32+n ospec_addr32+n ospec_eorr32 ospec_ror32 ospec_addr32+m ospec_eorr32+m ospec_addr32+n mov_const
+ldp64_fast ospec_addi32 ospec_ubfm64 load8_rxl load32_fast ospec_eor_lsl32+m ospec_andi32+n store32_fast+n ospec_addi32 ospec_ubfm64+n load16_rxl+m store16_rxl+n store16_rxl store32_fast load32_fast cbz_w
+load64_fast vspec_umov64 ldp64_fast ldp64_post ret_cached
+ospec_addi64 load8_fast+n cbnz_w_bk+n
+ospec_addr32 ospec_ror32 ospec_addr32+m ospec_ornr32+n ospec_eorr32+n ospec_addr32+n ospec_addr32+m ospec_ror32+n ospec_addr32+m mov_const ospec_ornr32
+vspec_umov32 load64_fast ldp64_fast ldp64_fast ldp64_fast ldp64_fast ldp64_fast ospec_addi64 ret_cached
+ospec_andr32 ospec_orrr32+n cbz_w+n
+ospec_addi64 store64_fast+n load8_fast ret_cached
+load32_fast load64_fast ospec_andr32 store32_fast ospec_ubfm64 ospec_addr_lsl64 load8_rxl fused_cmpi32_ls+n
+load64_fast ospec_addi64 blr_cached
+load64_fast loads16_32_fast+n fused_cmpr32_ne+n
+ospec_ubfm64 load16_rxl+m fused_cmpr32_cs+m
+ospec_ubfm32 mov_const ospec_sub_sxtw64+n ospec_addr64+m load64_rxl load64_fast+n fused_cmpr64_eq+n
+ospec_addi64 load16_rxs+n ospec_ubfm64+n load64_fast ospec_andi32 ospec_addi64 ospec_madd64 load8_fast+n cbz_w+n
+mov_const mov_const mov_const mov_const ret_cached
+load64_fast vspec_umov32 ldp64_fast ldp64_fast ldp64_post ret_cached
+ospec_subsi32 bcond_nf_ne
+ospec_ror32 ospec_addr32+m stp64_fast ospec_andr32 ospec_eorr32+n mov_const ospec_addr32 mov_const ospec_addr32 ospec_eorr32
+ospec_addr32 ospec_ror32 ospec_addr32+m ospec_andr32+m ospec_eorr32 ospec_eorr32 ospec_addr32+n mov_const ospec_addr32
+mov_const load8_rxl+m load8_rxl ospec_addi64 fused_cmpr32_ne
+load64_fast load64_fast ospec_subsr64+m mov_const bcond_nf_ne
+load32_fast vspec_umov32 ospec_subi32 ospec_andr32+n mov_const ospec_add_uxtw64+n load64_rxl+m ospec_andsr64+n bcond_nf_eq
+load64_fast ldp64_fast store64_fast stp64_fast load64_fast tb_nz_bk+n
+load32_fast ldp64_fast ospec_andi32 store32_fast+n b
+ospec_subr64 store8_fast vspec_umov32 ospec_ubfm64 store16_fast+n ospec_subr64 ospec_subsr32+n bcond_nf_eq
+vspec_umov64 vspec_umov64 bl
+load64_fast load64_fast+n load64_fast load64_fast ospec_subsr64+m mov_const bcond_nf_eq
+ospec_sbfm64 ospec_madd64 store32_fast+n ospec_ubfm64 fused_cmpi32_le
+ldp64_fast load32_fast load32_fast ospec_addi32 ospec_subr32+n ospec_subi32 store32_fast+n store32_fast load32_fast ospec_subi32 ospec_addi32 ospec_addi32 store32_fast+n load8_rxl load32_fast ospec_eor_lsl32+m ospec_ubfm64 ospec_andi32 store32_fast+n ospec_addi32 ospec_ubfm64+n load16_rxl+m store16_rxl+n store16_rxl store32_fast cbnz_w_bk
+ospec_addr32 ospec_addr32+n ospec_eorr32 ospec_subi32 ospec_subi32+n ospec_ror32 ospec_addr32+m ospec_eorr32+m ospec_addr32+n mov_const
+ospec_ror32 ospec_addr32+m stp64_pre ospec_andr32 ospec_eorr32+n ospec_addr32 ospec_addr32 ospec_addr32 ospec_addr32 ospec_eorr32
+ospec_ror32 ospec_addr32+m ospec_andr32+m ospec_eorr32+n ospec_addr32+n
+load32_fast load64_fast store64_fast ospec_addi64 store64_fast+n ospec_addi64 store64_fast+n
+ospec_addi32 store8_fast ospec_addr64 fused_cmpr32_ge
+ospec_sbfm64 ospec_addi64 ospec_subi64 ospec_addi64 ospec_addr64 ospec_addr64 load32_rxl load32_rxl fused_cmpr32_eq+m
+load8_fast ospec_subi64 load8_fast ospec_addi64 ospec_addi64 fused_cmpr32_eq
+load64_fast ospec_subi64+n store32_fast+n cbz_x
+ospec_addr64 ospec_addr64 fused_cmpi64_hi
+ospec_andsi64 stp64_fast ldp64_fast stp64_fast ldp64_fast stp64_fast ldp64_fast stp64_fast ldp64_fast stp64_fast ldp64_fast stp64_fast ldp64_fast stp64_fast ldp64_fast stp64_fast ldp64_fast ospec_addi64 ospec_addi64 bcond_ne
+load64_fast fused_cmpr64_ne+m
+stp64_fast ospec_ror32 ospec_addr32+m stp64_fast ospec_andr32 ospec_eorr32+n ospec_addr32+n
+mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+vspec_umov32 ospec_add_uxtw64 ospec_addi64 ospec_subsr32 ospec_addr64 ospec_add_sxtw64 load8_rxs vspec_umov32 load32_fast
+ospec_addi64 load32_fast load32_fast ospec_orrr32+m ospec_andsr32+m bcond_nf_eq
+mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+vspec_umov64 vspec_umov64 load8_fast+n cbnz_w+n
+ospec_addi64 load8_fast cbz_w_bk+n
+ospec_subr32 ospec_subi32
+ospec_addi64 load16_rxs+n ospec_mul32+n fused_cmpr32_gt+n
+ospec_addi64 load32_fast load64_fast ospec_add_uxtw64 load8_rxu load32_fast load8_fast load8_fast ospec_addr32 load32_rxs load8_fast load32_rxs ospec_eorr32 ospec_eor_lsl32+n ospec_ubfm64 ospec_eor_lsl32 ospec_andr32+n ospec_ubfm64 ospec_addi32 ospec_addi64 ospec_addi32 load32_rxl ospec_ubfm64 load32_rxl ospec_subr32
+stp64_fast ldp64_fast stp64_fast ldp64_fast stp64_fast ldp64_fast stp64_pre
+ospec_andi32 ospec_ubfm64 mov_const mov_const ospec_orr_lsl32 mov_const ospec_andr32 ospec_andr32 ospec_andi32 mov_const ospec_ubfm32 mov_const ospec_orr_lsl32 mov_const ospec_andr32+m ospec_andr32 mov_const mov_const ospec_ubfm32 mov_const ospec_orr_lsl32 ospec_ubfm64 ospec_orr_lsl32+n mov_const ospec_andr32+m ospec_andr32 ospec_andr32 ospec_andr32 ospec_ubfm32 ospec_ubfm32 ospec_orr_lsl32 ospec_ubfm32
+load64_fast load32_fast load8_rxu ospec_addi32 store32_fast+n
+ospec_orrr32 load32_fast ospec_addi32+n store32_fast+n b
+load8_fast ospec_sbfm32+n tb_z
+loads32_64_fast ospec_ubfm64+n load64_rxl+m fused_cmpr64_ge+n
+ospec_addi64 ospec_andi32 ospec_orrr32+m store32_fast+n b
+vspec_umov64 ospec_andi32 ospec_orr_lsl32+n ospec_orr_lsl32+n ospec_orr_lsl64+n fused_cmpi64_hi
+load32_fast ospec_madd64+n store32_fast+n ospec_ubfm64 fused_cmpi32_eq
+load32_fast vspec_umov64 ospec_eorr32 ospec_andi64+n ospec_ubfm32 ospec_ubfm64 ospec_addi64 ospec_ubfm64 ospec_addi64 ospec_addi64 load64_rxl load64_rxl load64_rxl ospec_eorr64 load64_rxl ospec_eor_lsr64 ospec_eorr64 ospec_eorr64+n fused_cmpr64_hi
+ospec_andsi32 bcond_nf_ne
+load64_fast ospec_addr64 ospec_addr64 store64_fast+n load32_fast cbz_w+n
+ospec_sbfm64 store64_fast+n fused_cmpi64_le
+ospec_orr_lsr64 ospec_orr_lsr64+n ospec_orr_lsr64+n ospec_andr32+m
+ospec_addr32 vspec_umov32 vspec_umov32 mov_const ospec_ubfm64 loads16_32_rxu ospec_addr32 loads16_32_rxu ospec_addi32 ospec_mul32 ospec_ubfm64+n ospec_ubfm64 ospec_madd32+m fused_cmpr32_ne
+ospec_orr_lsl32 ospec_addi64 ospec_eor_lsr32 ospec_ubfm64 ospec_orr_lsl32+n ospec_ubfm64 load16_rxl+m ospec_eor_lsl32+n ospec_andi32 ospec_ubfm64 ospec_orr_lsl32+n ospec_andr32+n ospec_andr32 ospec_ubfm32+n ospec_orr_lsl32+n ospec_andr32+n ospec_andr32 ospec_ubfm32+n ospec_orr_lsl32+n ospec_andr32+n ospec_andr32 ospec_ubfm32+n ospec_orr_lsl32+n ospec_andi32+n ospec_ubfm32 ospec_orr_lsl32+n ospec_andr32+n ospec_andr32 ospec_ubfm32+n ospec_orr_lsl32+n ospec_andr32+n ospec_andr32
+ospec_ubfm32 ospec_orr_lsl32+n ospec_andr32 ospec_andr32 ospec_andr32 ospec_andi32 ospec_andr32 ospec_ubfm32 ospec_ubfm32 ospec_orr_lsl32 ospec_orr_lsl32 ospec_andr32 ospec_andr32 ospec_ubfm32 ospec_orr_lsl32+n ospec_eor_lsr32+n ospec_ubfm64+n load16_rxl+m ospec_eor_lsl32+n ospec_andi32 ospec_ubfm64 ospec_orr_lsl32+n ospec_andr32+n ospec_andr32 ospec_ubfm32+n ospec_orr_lsl32+n ospec_andr32+n ospec_andr32 ospec_ubfm32+n ospec_orr_lsl32+n ospec_andr32+n ospec_andr32
+load8_fast ospec_addi64 ospec_ubfm64
+ospec_addi64 ldp64_post
+ospec_addi64 ldp64_post ospec_subsi64 bcond_nf_ge
+ospec_addr32 ospec_addr32+n ospec_ror32+n ospec_addr32+m ospec_andr32+m ospec_eorr32+n ospec_addr32+n
+ospec_ror32 ospec_addr32+m ospec_andr32+m ospec_eorr32+n ospec_addr32+n mov_const
+vspec_umov64 load64_rxl+n load64_fast+n load64_fast+n ospec_ubfm64 ospec_addr_lsl64+m load64_fast+n cbz_x+n
+stp64_pre load64_fast stp64_fast mov_const ospec_subi64 store64_fast mov_const load32_fast fused_cmpi32_hi+n
+vspec_umov64 load64_fast vspec_umov32 vspec_umov64 bl
+load32_fast load64_fast vspec_umov32 vspec_umov64 vspec_umov32 bl
+stp64_pre ospec_addi64 stp64_fast vspec_umov64 vspec_umov64 load32_fast load32_fast ospec_subr32+m cbnz_w+n
+ospec_subi32 ospec_addi64 ospec_addi64 ospec_sbfm64 ospec_addr64+m ospec_addr64 load32_rxl load32_rxl ospec_addi32
+ospec_ubfm64 vspec_umov64 ospec_madd64 vspec_umov64+n blr_cached
+ospec_subi32 ospec_addr64 load64_fast vspec_umov64 load64_rxl ospec_subr64+m ospec_addr64+m vspec_umov64 vspec_umov64 blr_cached
+ospec_addi64 cbnz_w_bk
+ldp64_fast vspec_umov64 fused_cmpr64_eq
+ospec_subi64 store64_fast ospec_addi64 ospec_subi64 vspec_umov64 store64_fast store64_fast load64_fast store64_fast ospec_andi64 load64_fast+n ospec_add_sxtw64+n load64_fast+n ospec_subi64 store64_fast store64_fast vspec_umov64 bl
+load64_fast load32_fast load32_fast ospec_ubfm64 ospec_ubfm32 ospec_orrr32 mov_const
+load64_fast load8_fast+n fused_cmpr32_ne+n
+stp64_pre vspec_umov64 stp64_fast vspec_umov64 vspec_umov32 stp64_fast mov_const ospec_subsi32 bcond_nf_pl
+vspec_umov64 load8_fast mov_const ospec_andi32 load64_fast store16_fast
+store8_rxl ospec_addi64 cbz_w_bk
+ospec_andsi64 bcond_nf_eq
+ospec_addi64 load8_fast+n ospec_add_uxtb64+m load16_fast+n ospec_addi32+n store16_fast+n load64_fast load32_fast ospec_addi32+n store32_fast+n store16_rxu load8_fast load8_fast ospec_orrr32+m store8_fast+n b
+load32_fast ospec_addi64 load32_fast ospec_umull ospec_sub_uxtw64+m store32_fast+n fused_cmpr64_cc
+load16_fast ospec_addi32+n ospec_andi32+n load8_fast cbz_w+n
+vspec_umov32 ospec_ubfm64 ospec_subr64+n ospec_addi64 ospec_addr_lsl64 ospec_addr_lsl64+m load8_rxs+n ospec_subi32+n fused_cmpi32_ls+n
+load32_fast store32_fast+n load64_fast ospec_orrr64+m ospec_eorr64+n ospec_addr64 ospec_eor_ror64+n ospec_addr64 ospec_eor_ror64+n ospec_ror64 ospec_addr64 ospec_addr64 ospec_eor_ror64 ospec_eor_ror64 ospec_ror64 ospec_eorr64 ospec_eori64 ospec_addr64 ospec_addr64 ospec_eor_ror64 ospec_eor_ror64 ospec_addr64 ospec_ror64 ospec_eor_ror64 ospec_addr64 ospec_eor_ror64+n ospec_ror64 ospec_addr64 ospec_addr64 ospec_eor_ror64 ospec_eor_ror64 ospec_addr64
+load32_fast ospec_sbfm64 ospec_addi64 store64_fast store32_fast store64_fast bl
+store8_fast store32_fast load8_fast ospec_andi32+n ospec_subi32+n b
+load8_rxl load8_rxl fused_cmpr32_ne+m
+load64_fast load64_fast store64_fast store64_fast ret_cached
+stp64_pre vspec_umov64 vspec_umov64 ospec_addi64 load8_fast load8_fast mov_const ospec_addi64
+vspec_umov64 ret_cached
+vspec_umov64 vspec_umov64 vspec_umov64 vspec_umov64 stp64_pre b
+vspec_umov64 vspec_umov64 vspec_umov64 store64_fast store32_fast stp64_fast bl
+stp64_fast stp64_fast stp64_fast stp64_fast stp64_fast stp64_fast stp64_fast stp64_fast stp64_fast stp64_fast stp64_fast stp64_fast stp64_fast stp64_fast stp64_fast vspec_umov64 vspec_umov64 vspec_umov64 vspec_umov64 vspec_umov64 vspec_umov64 vspec_umov64 vspec_umov64 vspec_umov64 vspec_umov64 vspec_umov64 vspec_umov64 vspec_umov64 vspec_umov64 vspec_umov64 vspec_umov64 vspec_umov64
+ospec_ubfm64 load64_fast load32_rxl load8_fast ospec_addi32 store32_rxl+n cbnz_w_bk
+ospec_subi64 stp64_fast+n ospec_addi64 stp64_fast vspec_umov64
+ospec_andi64 load64_fast+n store64_fast+n store64_fast load32_fast ospec_subi32+n store32_fast+n cbz_x
+load32_fast ospec_addr32+n store32_fast+n load32_fast ospec_addr32+n store32_fast+n load32_fast load32_fast fused_cmpi32_ne
+load64_fast ospec_add_uxtw64+n ospec_add_uxtw64 vspec_umov32 fused_cmpr64_cs
+load32_fast ospec_subr32+m mov_const ret_cached
+stp64_fast vspec_umov64 load64_fast load64_fast+n store64_fast+n mov_const mov_const load32_fast ospec_andsr32+n bcond_nf_ne
+stp64_pre vspec_umov64 ospec_addi64 stp64_fast vspec_umov64 vspec_umov64 load64_fast cbz_x+n
+load64_fast load64_fast ospec_addr64+n store64_fast+n vspec_umov64 ldp64_fast ldp64_post ret_cached
+load32_fast ospec_addi32+n store32_fast+n mov_const mov_const ret_cached
+load64_fast ospec_subr64 ospec_addr64 vspec_umov64 mov_const blr_cached
+ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+stp64_pre load64_fast ospec_subi64+n load64_fast+n load32_fast store64_fast ospec_ubfm32 ospec_add_uxtw64 store8_rxu mov_const fused_cmpr32_hi+m
+ospec_addr_lsl64 load32_fast vspec_umov32 ospec_subr32 store32_fast+n ospec_sub_uxtw64 ospec_addi64 b
+ospec_sbfm64 ospec_subi64+n ospec_addr64+m ospec_addr64 load32_rxl load32_rxl fused_cmpr32_eq+n
+ospec_subi32 ospec_andi32+n fused_cmpi32_ls+n
+vspec_umov64 load64_rxl+n load64_fast+n ospec_add_sxtw64+n load64_fast+n cbz_x+n
+load32_fast ospec_subr32+m ospec_andsr32+n bcond_nf_eq
+ospec_addr_lsl64 ospec_subi32 ospec_addr_lsl64 ospec_ubfm64 mov_const ospec_ubfm64 ospec_addi32 ospec_addr64 store32_fast ospec_addr64 ospec_ubfm64 ospec_addi64 store64_fast+n ospec_ubfm64 ospec_addr_lsl32 store32_fast ospec_addr64 ospec_ubfm64 store64_fast ospec_ubfm64 ospec_addr_lsl32 store32_fast ospec_addr64 ospec_ubfm64 store64_fast ospec_ubfm64 ospec_addr_lsl32 store32_fast ospec_addr64 ospec_ubfm64 store64_fast ospec_ubfm64
+ospec_addi64 fused_cmpr64_cc+m
+ospec_ubfm32 ospec_addi64 ospec_subr32 ospec_addr32+m b
+store8_fast ospec_andi32 load16_fast ospec_orri32 ospec_orr_lsl32+n ospec_andi32 ospec_orrr32+m store16_fast+n load32_fast ospec_subi32+n store32_fast+n load64_fast cbz_x+n
+load64_fast load8_fast ospec_andi32 ospec_andi32 fused_cmpr32_lt+m
+ospec_addi64 fused_cmpr32_hi
+ospec_addr32 vspec_umov32 vspec_umov32 mov_const ospec_ubfm64 loads16_32_rxu ospec_addi32 loads16_32_rxu ospec_addr32 ospec_madd32 fused_cmpr32_ne
+ldp64_fast ldp64_post ret_cached
+load32_fast load32_fast ospec_subsr32+n bcond_nf_ne
+ospec_addr32 ospec_addr32+n mov_const
+ospec_addr32 ospec_addr32 ospec_addr32+n ospec_eorr32 mov_const ospec_addr32
+ospec_eorr32 mov_const ospec_addr32 ospec_eorr32 ospec_addr32
+ospec_ubfm64 ospec_andi32 ospec_ubfm64 ospec_addr_lsl64 load32_fast+n fused_cmpr32_le+n
+load32_fast fused_cmpr32_cc+m
+ospec_addi64 load64_fast+n cbz_x+n
+ospec_addi64 load8_fast+n ospec_ubfm64+n cbz_w
+load64_fast fused_cmpr64_eq+n
+load32_fast ospec_sub_uxtw64+n ospec_subr64+n ospec_addi64 store32_fast fused_cmpr64_cc
+load32_rxl fused_cmpi32_eq+n
+load64_fast ldp64_fast ldp64_fast ldp64_fast ldp64_fast ldp64_fast ospec_addi64 ret_cached
+stp64_pre ospec_addi64 stp64_fast vspec_umov64 mov_const
+ospec_andsi64 bcond_nf_ne
+load8_rxl load8_rxl fused_cmpr32_eq+n
+ldp64_fast ldp64_fast ldp64_fast ldp64_fast fused_cmpi64_hi
+ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+load8_fast load8_fast fused_cmpr32_eq+m
+load32_fast ospec_subi32+n store32_fast+n cbnz_w_bk
+ospec_subi64 stp64_fast+n vspec_umov64
+load64_fast fused_cmpr64_eq+m
+load64_fast ldp64_post ospec_subr_asr64 ospec_addr_lsl64+m mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+ospec_ubfm64 load32_rxl+m ospec_addi32+n store32_rxl+n load64_fast load8_fast+n cbnz_w_bk+n
+stp64_fast stp64_fast stp64_fast stp64_fast ret_cached
+ldp64_fast ldp64_fast ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+ospec_andi32 ospec_sbfm64 ospec_addi64 ospec_addi64 ospec_addi32 load64_rxl ospec_sub_sxtw64+n store64_rxl+n load64_fast fused_cmpi64_ls+n
+store64_fast load32_fast load64_fast ospec_addi32 store32_fast+n load32_fast vspec_umov32+n load32_fast ospec_addi32+n store32_fast+n load64_fast ospec_addi64 vspec_umov64 ospec_sbfm64 ospec_addr_lsl64 ospec_addr64+n
+load8_fast ospec_andsi32+n bcond_nf_ne
+load64_fast ospec_eorr64+m ospec_addr64+n ospec_bicr64+n ospec_andsi64+n bcond_nf_eq
+vspec_umov32 ospec_addr32 load32_rxl+m ospec_addr32+m fused_cmpr32_le+n
+vspec_umov32 load32_rxu ospec_addr32+m fused_cmpr32_ge+m
+stp64_pre vspec_umov64 ospec_addi64 stp64_fast load64_fast load64_fast+n load64_fast
+load64_fast ospec_umull load64_fast ospec_addr64 load32_rxl ospec_addr64+m mov_const load8_rxl+m load8_rxl fused_cmpr32_ne+m
+load64_fast load64_fast fused_cmpr64_eq+m
+load64_fast load64_fast load64_fast load32_fast ospec_andi64
+ospec_addi64 ospec_ubfm64+n vspec_umov32+n fused_cmpi64_ls
+ospec_subi64 ospec_andr64+m fused_cmpi32_gt
+stp64_pre ospec_addi64 cbz_x
+store64_fast mov_const load64_fast ospec_eorr64+n ospec_eorr64 ospec_addr64 load64_fast ospec_andr64 ospec_addr64 ospec_bicr64+n vspec_umov64 ospec_orrr64 ospec_andsi64+n bcond_nf_ne
+vspec_umov64 load64_rxl+n load64_fast+n load64_fast+n ospec_subi64 fused_cmpi64_hi+n
+ospec_subr32 store8_rxs fused_cmpi32_gt
+ospec_subi32 ospec_ubfm32+n ospec_ubfm64+n load64_rxl+m load64_fast+n fused_cmpr64_eq+m
+mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+load32_fast ospec_addi32+n store32_fast+n load64_fast load64_fast+n store64_fast+n cbz_x
+ospec_addi64 ospec_addi64 load32_fast vspec_umov64 load32_fast vspec_umov64 bl
+load32_fast ospec_subr32 ospec_subr32 load16_rxu ospec_andr32+n
+load16_rxu load32_fast ospec_andr32 load32_fast ospec_addr32 store32_fast+n
+ospec_subr32 ret_cached
+mov_const ospec_subi32 store8_fast
+stp64_pre vspec_umov64 mov_const ospec_addi64 store64_fast bl
+vspec_umov32 store32_fast ospec_addi64 ospec_orrr64 store64_rxl+n load32_fast mov_const ospec_subi32 fused_cmpr32_cs+m
+mov_const ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+store8_fast ldp64_fast ldp64_post ret_cached
+ospec_addi64 load64_fast+n ospec_addr64+n ospec_bicr64+n ospec_andsi64+n bcond_nf_eq
+store16_fast ospec_ubfm32 mov_const store8_fast+n ospec_add_sxtw64 store8_fast+m load64_fast ospec_addi64+n ospec_subr64+m store8_fast vspec_umov32 ospec_ubfm64 store16_fast+n ospec_subr64 ospec_subsr32+n bcond_nf_eq
+ospec_add_sxtw64 ospec_subi32 ospec_addi64 load8_fast+n ospec_addr_lsl64+m load16_fast+n ospec_addi32+n store16_fast+n fused_cmpi32_gt
+ospec_subr64 ospec_andsi64+n bcond_nf_eq
+ospec_subi32 ospec_ubfm32+n ospec_addi32+n load16_rxs+m ospec_addi32
+load64_fast ldp64_post ret_cached
+ospec_addi64 load16_rxs+n mov_const ospec_ubfm32 ospec_subi32+n ospec_sub_sxtw64+m ospec_addr64+n ospec_ubfm64+n
+load64_fast load64_fast ospec_subi64 load8_fast ospec_addi64 store64_fast ospec_addr32 store8_rxl+n ospec_addi64 store64_fast+n store8_fast store64_fast cbz_x
+load64_fast ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+ospec_addi64 load64_fast vspec_umov64+n load8_fast cbz_w+n
+vspec_umov64 stp64_fast vspec_umov64 stp64_fast vspec_umov64 vspec_umov64 store64_fast vspec_umov64 ospec_ubfm64 vspec_umov64 ospec_madd64 vspec_umov64+n blr_cached
+ospec_subi32 fused_cmpi32_hi+n
+load64_fast load64_fast+n load32_fast ospec_addi32+n store32_fast+n store8_rxu ospec_addi64 cbnz_w
+load32_fast load64_fast vspec_umov64 ldp64_fast tb_z
+load64_rxl load64_fast+n ospec_add_sxtw64+n load64_fast+n store64_fast+n store64_fast tb_nz
+ospec_addi64 load64_fast+n cbnz_x_bk+n
+ospec_subsi64 bcond_nf_hi
+load32_fast fused_cmpr32_cc+n
+load32_fast vspec_umov32 load32_fast ospec_subsr32+m bcond_nf_eq
+ospec_ror32 ospec_addr32+m ospec_ror32 ospec_addr32+m ospec_ror32 ospec_addr32+m ospec_ror32 ospec_addr32+m ospec_eorr32 ospec_eorr32 ospec_eorr32 ospec_eorr32 ospec_ror32 ospec_addr32+m ospec_ror32 ospec_addr32+m ospec_ror32 ospec_addr32+m ospec_ror32 ospec_addr32+m ospec_eorr32 ospec_eorr32 ospec_eorr32 ospec_eorr32 ospec_ror32 ospec_addr32+m ospec_ror32 ospec_addr32+m ospec_ror32 ospec_addr32+m ospec_ror32 ospec_addr32+m
+ospec_eorr32 ospec_eorr32 ospec_eorr32 ospec_eorr32 ospec_ror32 ospec_addr32+m ospec_ror32 ospec_addr32+m ospec_ror32 ospec_addr32+m ospec_ror32 ospec_addr32+m ospec_eorr32 ospec_eorr32 ospec_eorr32 ospec_eorr32 ospec_ror32 ospec_addr32+m ospec_ror32 ospec_addr32+m ospec_ror32 ospec_addr32+m ospec_ror32 ospec_addr32+m ospec_eorr32 ospec_eorr32 ospec_eorr32 ospec_eorr32 ospec_addi32 ospec_ror32 ospec_ror32 ospec_ror32
+mov_const store64_fast b
+stp64_fast vspec_umov64 load64_fast stp64_fast stp64_fast stp64_fast store64_fast
+load64_fast vspec_umov64 ldp64_fast ldp64_fast ldp64_fast ldp64_fast ldp64_fast
+load64_fast load64_fast+n load64_fast load64_fast ospec_subsr64+m mov_const bcond_nf_ne
+load32_fast ospec_orri32 mov_const ospec_subr32 ospec_add_uxtw64+n ospec_addr_lsl64+m b
+load8_fast vspec_umov64 ospec_addi64 ospec_andi32 cbz_w+n
+ldp64_fast ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+ospec_andi32 vspec_umov64 store32_fast mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+load32_fast load32_fast ospec_subr32+n fused_cmpi32_ls+n
+stp64_pre ospec_addi64 stp64_fast ospec_sbfm64 ospec_addi64+n stp64_fast
+load64_fast ospec_eorr64+n ospec_eonr64 ospec_addr64 ospec_addr64 ospec_andr64 ospec_bicr64 ospec_orrr64+n ospec_andsi64+n bcond_nf_ne
+vspec_umov64 ldp64_fast ldp64_fast ldp64_fast ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+ospec_addi64 ospec_addr64 ospec_addi32 store64_rxl ospec_addr64 store64_rxl load32_fast fused_cmpr32_lt+m
+store64_fast fused_cmpr64_eq
+load64_fast mov_const load64_fast bl
+stp64_pre vspec_umov64 vspec_umov64 ospec_addi64 vspec_umov64 mov_const stp64_fast vspec_umov32 stp64_fast store64_fast b
+stp64_pre vspec_umov64 bl
+load64_fast ospec_subi64+n store32_fast+n cbnz_x
+vspec_umov64 vspec_umov64 ospec_addr32 bl
+mov_const ospec_smull+m ospec_addr64+m load32_rxl load64_fast ospec_addr64+n fused_cmpi32_eq
+ospec_subr64 ospec_sbfm64 ospec_subr_lsl64+m load64_fast ospec_subr64 ospec_sbfm64+n ospec_orr_lsl64+m ospec_ubfm64 fused_cmpr64_ls+n
+ldp64_fast ldp64_fast ldp64_fast ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+load64_fast store64_fast+n store64_fast ldp64_post ret_cached
+load64_fast stp64_fast vspec_umov64 stp64_fast stp64_fast stp64_fast store64_fast load64_fast store64_fast+n mov_const load32_fast tb_z+n
+ldp64_fast ldp64_fast ldp64_fast ospec_addi64 ret_cached
+load64_fast ospec_subi64 ospec_subi64 store64_fast load64_rxs ospec_subi64 store64_fast store64_fast store64_fast store64_fast ospec_andi64 store64_fast ospec_andi64 store64_fast blr_cached
+stp64_pre vspec_umov32 ospec_addi64 fused_cmpi32_gt
+vspec_umov64 vspec_umov64 store8_rxl mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+vspec_umov32 mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+load64_fast load64_fast ospec_addr64 store64_fast+n load64_fast ospec_subr64+n store64_fast+n ldp64_fast ldp64_post ret_cached
+ldp64_fast load64_fast ldp64_fast ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+ospec_addr32 ospec_addr32 ospec_addr32 ospec_addr32 ospec_eorr32 ospec_eorr32 ospec_eorr32 ospec_eorr32 ospec_ror32 ospec_addr32+n ospec_ror32 ospec_addr32+n ospec_ror32 ospec_addr32+n ospec_ror32 ospec_addr32+n ospec_eorr32 ospec_eorr32 ospec_eorr32 ospec_eorr32 ospec_ror32 ospec_addr32+m ospec_ror32 ospec_addr32+m ospec_ror32 ospec_addr32+m ospec_ror32 ospec_addr32+m ospec_eorr32 ospec_eorr32 ospec_eorr32 ospec_eorr32
+ospec_addi32 b
+ospec_subi64 ospec_subi64 stp64_fast stp64_fast stp64_fast stp64_pre ospec_subsi64 bcond_nf_ge
+load64_rxl ospec_addr64+m store64_rxl+n b
+load64_fast fused_cmpr64_ne+n
+vspec_umov64 ospec_addi64 bl
+load64_fast store64_fast+n mov_const
+store64_fast vspec_umov64 load64_fast stp64_fast vspec_umov32 stp64_fast stp64_fast stp64_fast load64_fast store64_fast+n mov_const mov_const ospec_andr32+m store32_fast+n ospec_ubfm64 ospec_ubfm64 ospec_eori64 ospec_addr_lsl64+m
+ospec_add_uxtw64 ospec_addi64+n load8_fast+n store32_fast+n ospec_addi32 ospec_ubfm64+n ospec_addr64+m load16_rxl load16_fast bl
+load64_rxl ospec_subsr64+m bcond_nf_eq
+ospec_addr32 mov_const ospec_ror32 ospec_addr32+m
+ospec_eorr32 ospec_addr32 ospec_addr32 ospec_addr32 ospec_addr32 mov_const
+ospec_addr32 ospec_addr32 ospec_addr32+n ospec_addr32 ospec_addr32
+ospec_ror32 ospec_addr32+m mov_const ospec_andr32
+load8_fast ospec_subi64 fused_cmpr32_ne
+ospec_sbfm64 ospec_addi64 ospec_subi64 ospec_addi64 ospec_addr64 ospec_addr64 load32_rxl load32_rxl fused_cmpr32_eq+n
+ospec_addi64 ospec_ubfm32 load16_rxs+m ospec_ubfm64+n load64_fast ospec_sbfm64 ospec_addi64 ospec_madd64 load8_fast+n cbz_w+n
+ospec_addi64 ospec_ubfm32+n ospec_orr_lsr32+n ospec_orr_lsr32+n ospec_orr_lsr32+n ospec_orr_lsr32+n ospec_orr_lsr32+n ospec_addi32+n ospec_addi64
+stp64_pre vspec_umov64 load32_fast tb_nz+n
+ospec_addi64 load16_rxu+n
+load64_fast stp64_fast stp64_fast stp64_fast
+vspec_umov64 ospec_andi32 fused_cmpi32_eq+n
+ospec_ubfm64 ospec_subi32+n fused_cmpi32_hi+n
+load64_fast vspec_umov64 ldp64_fast ldp64_fast ldp64_fast ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+load32_fast ospec_addi64 ospec_addi64 ospec_subr64 ospec_subr64 store32_fast+n vspec_umov32 ospec_ubfm64 fused_cmpr64_hi
+vspec_umov64 load64_fast+n b
+vspec_umov32 load64_fast fused_cmpr64_eq+n
+load32_fast ospec_subr32+n
+load64_fast load64_fast load64_fast ospec_subsr64+m mov_const bcond_nf_eq
+ospec_addr64 fused_cmpi64_hi
+ospec_add_uxtw64 ospec_andi32 ospec_addi32+n ospec_ubfm64 ospec_addr_lsl64 ospec_addr_lsl64 mov_const ospec_addr64+m ospec_ubfm64 mov_const store32_fast ospec_addr64 store64_fast ospec_addr_lsl32 store32_fast ospec_ubfm64 ospec_addr64 store64_fast+n ospec_addr_lsl32 ospec_ubfm64 store32_fast ospec_addr64 store64_fast+n ospec_addi64 ospec_ubfm64 ospec_ubfm64 store32_fast ospec_addr64 store64_fast+n ospec_addi64 store64_fast+n load32_fast
+ospec_subi32 ospec_andi32+n fused_cmpi32_hi+n
+stp64_pre ospec_addi64 stp64_fast vspec_umov64 stp64_fast vspec_umov64 stp64_fast vspec_umov64 load64_fast ospec_andsi64+n
+ospec_eorr64 ospec_addr64 ospec_eor_ror64+n ospec_addr64 ospec_eor_ror64+n ospec_ror64 ospec_addr64 ospec_addr64 ospec_eor_ror64 ospec_eor_ror64 ospec_eorr64 ospec_ror64 fused_cmpi64_ls
+ospec_eorr64 ospec_addi64 ospec_eorr64 ospec_addr64 ospec_ror64 ospec_addr64+m ospec_ror64 load64_fast ospec_addr_lsl64 ospec_eorr64 ospec_addr64+n ospec_eorr64 ospec_addr64 ospec_andr64 ospec_bicr64 ospec_orrr64+m ospec_andsi64+n bcond_nf_eq
+vspec_umov64 load32_fast tb_nz+n
+ospec_andi64 ospec_ubfm64 load64_fast load64_fast ospec_subr64 ospec_orri64+n ldp64_fast ospec_add_uxtw64 ldp64_post mov_const mov_const mov_const mov_const mov_const ret_cached
+ospec_ubfm64 ospec_addr_lsl64 ospec_addi64 ospec_addr64+n ospec_andr64+m fused_cmpi32_gt
+ospec_subi64 load64_rxl+m store64_rxl+n fused_cmpr64_ne
+load16_fast ospec_andi64+n ospec_orrr64+m store64_fast+n ospec_subi64 load64_fast+n load64_fast load64_fast ospec_andsi64 bcond_nf_eq
+ldp64_fast vspec_umov64 ldp64_fast ospec_addi64 mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+stp64_pre ospec_addi64 stp64_fast vspec_umov64 stp64_fast vspec_umov64 stp64_fast vspec_umov64 vspec_umov64 load64_fast vspec_umov32 load32_fast
+load8_fast load16_fast cbz_w
+ospec_ubfm32 fused_cmpi32_hi+n
+vspec_umov64 ldp64_post ret_cached
+vspec_umov64 vspec_umov64 ospec_addi64 loads8_64_rxl vspec_umov64 ospec_addsr64 loads8_64_rxl
+stp64_fast ospec_addi64 stp64_fast vspec_umov32 load32_fast load64_fast store64_fast+n mov_const load64_fast store8_fast stp64_fast tb_z
+load8_fast ospec_addi64 store8_fast cbnz_w_bk
+vspec_umov64 store64_fast bl
+stp64_pre vspec_umov64 ospec_addi64 store64_fast vspec_umov64 load8_fast cbz_w+n
+load64_fast load64_fast vspec_umov64 ospec_addi64 ospec_addi64 load64_fast store64_fast store64_fast store64_fast load64_fast cbnz_x+n
+load64_fast ldp64_fast ldp64_post ret_cached
+ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+ospec_subi32 mov_const ospec_andsr32+m bcond_nf_eq
+ospec_addi32 store32_rxl fused_cmpr32_eq
+ospec_eorr32 cbnz_w+n
+ospec_orr_lsl32 ospec_andr32+n ospec_andr32 ospec_ubfm32+n ospec_orr_lsl32+n ospec_ubfm64 ospec_ubfm32 ospec_andr32 ospec_orr_lsl32 ospec_andr32 ospec_andr32 ospec_andr32 ospec_andi32+n ospec_ubfm32 ospec_orr_lsl32+n ospec_ubfm32 ospec_orr_lsl32+n ospec_andr32+n ospec_andr32 ospec_ubfm32 ospec_orr_lsl32+n ospec_eor_lsr32+n ospec_ubfm64+n load16_rxl+m ospec_eor_lsl32+n ospec_andi32 ospec_ubfm64 ospec_orr_lsl32+n ospec_andr32+n ospec_andr32 ospec_ubfm32+n ospec_orr_lsl32+n
+ospec_andi32 ospec_ubfm64 mov_const mov_const ospec_orr_lsl32 mov_const ospec_andr32+m ospec_andr32 ospec_andi32 mov_const ospec_ubfm32 mov_const ospec_orr_lsl32 mov_const ospec_andr32+m ospec_andr32 mov_const mov_const ospec_ubfm32 ospec_ubfm32 ospec_orr_lsl32 ospec_ubfm64 ospec_orr_lsl32+n mov_const ospec_andr32+m ospec_andr32 ospec_andr32 ospec_andr32 ospec_ubfm32 ospec_orr_lsl32+n mov_const ospec_andr32+m
+ospec_andr32 ospec_ubfm32+n ospec_orr_lsl32+n ospec_andi32+n ospec_ubfm32 ospec_orr_lsl32+n ospec_andr32+n ospec_andr32 ospec_ubfm32+n ospec_orr_lsl32+n ospec_andr32+n ospec_andr32 ospec_ubfm32+n ospec_orr_lsl32+n ospec_ubfm64 ospec_orr_lsl32+n ospec_andr32 ospec_andr32 ospec_andr32 ospec_andi32 ospec_andr32 ospec_ubfm32 ospec_ubfm32 ospec_orr_lsl32 ospec_orr_lsl32 ospec_andr32 ospec_andr32 ospec_ubfm32 ospec_orr_lsl32+n ospec_eor_lsr32+n ospec_ubfm64+n load16_rxl+m
+ospec_subi64 ospec_addi64 cbz_x
+vspec_umov64 vspec_umov32 vspec_umov64 vspec_umov64 vspec_umov32 bl
+ospec_subi64 stp64_fast+n
+load64_fast mov_const ospec_subr64 ospec_addr_lsl64+m store64_fast+n ospec_addr_lsl64 load64_fast load64_fast tb_z
+load64_fast load64_fast+n cbnz_x+n
+load8_fast ospec_ubfm32+n store8_fast+n load32_fast ospec_andsi64+n bcond_nf_ne
+vspec_umov32 vspec_umov32 vspec_umov32 vspec_umov32 vspec_umov32 vspec_umov32 ospec_addi64 mov_const load64_rxl+m ospec_ror32 ospec_eor_ror32+n ospec_andr32 ospec_eor_ror32 ospec_ubfm64 ospec_addr32+m ospec_bicr32 ospec_eorr32+n load32_rxl ospec_addi64 ospec_addr32 ospec_andr32 ospec_addr32 ospec_ror32 ospec_addr32 ospec_eorr32 ospec_eor_ror32 ospec_andr32 ospec_eorr32+n ospec_eor_ror32 ospec_addr32+n ospec_addr32 vspec_umov32
+load16_fast load64_fast ospec_ubfm32 ospec_andi32 ospec_addi64 load64_rxs+n br_cached+n
+store8_fast ospec_addi64 load64_fast ospec_andi64+n store64_fast+n load8_fast ospec_andi32+n ospec_orri32+n store8_fast+n mov_const b
+ospec_subr64 store8_fast ospec_ubfm64 store16_fast+n ospec_subr64 ospec_subsr32+n bcond_nf_eq
+ospec_addi64 vspec_umov32 vspec_umov64 vspec_umov64 bl
+load64_fast load64_fast+n tb_nz+n
+stp64_pre ospec_addi64 stp64_fast vspec_umov32 vspec_umov64 mov_const ldp64_fast ldp64_post mov_const mov_const mov_const mov_const ret_cached
+ldp64_fast ldp64_fast ospec_addi64 mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+load8_rxl ospec_addi64 ospec_addr32 fused_cmpi64_ne
+ospec_addi64 ospec_ubfm64 cbz_x+n
+load32_fast ospec_subi32+n store32_fast+n cbnz_w
+ospec_ubfm64 ospec_andr32 ospec_andr32 ospec_orr_lsl32 ospec_ubfm64 ospec_andr32 ospec_andr32 ospec_andi32+n ospec_ubfm32 ospec_orr_lsl32+n ospec_ubfm32 ospec_orr_lsl32+n ospec_andr32+n ospec_andr32 ospec_ubfm32 ospec_orr_lsl32+n ospec_eor_lsr32+n ospec_ubfm64+n load16_rxl+m ospec_eor_lsl32+n ospec_andi32 ospec_ubfm64 ospec_orr_lsl32+n ospec_andr32+n ospec_andr32 ospec_ubfm32+n ospec_orr_lsl32+n ospec_andr32+n ospec_andr32 ospec_ubfm32+n ospec_orr_lsl32+n ospec_andr32+n
+ospec_subi64 ospec_addr64+m cbz_w
+load8_fast ospec_addi64 vspec_umov64 ospec_ubfm64 store32_rxl load64_rxs tb_nz+n
+load32_fast vspec_umov32+n vspec_umov64 vspec_umov64 mov_const ospec_addi32 bl
+ospec_addi64 ospec_subsi64 bcond_nf_hi
+ospec_addi64 ospec_andsi64+n bcond_nf_eq
+ldp64_fast ldp64_fast ospec_addi64 ret_cached
+load32_fast load32_fast ospec_subr64+n ospec_subr64+n store32_fast+n vspec_umov32 ospec_ubfm64 ospec_addi64 fused_cmpr64_ls+m
+vspec_umov64 load64_rxl+n mov_const load64_fast ospec_addr64+n load64_fast+n cbz_x+n
+vspec_umov64 ospec_subr32 ospec_bicr32+m store32_fast+n ospec_andsr32 bcond_nf_eq
+ldp64_fast ldp64_fast ldp64_fast ldp64_fast ldp64_fast ldp64_fast ldp64_fast ldp64_fast ldp64_fast ldp64_fast ldp64_fast ldp64_fast ldp64_fast ldp64_fast ldp64_fast b
+ospec_add_sxtw64 ospec_ubfm64 fused_cmpr64_ls
+load32_fast vspec_umov64 load32_fast fused_cmpr32_lt+n
+ldp64_post mov_const mov_const mov_const mov_const mov_const ret_cached
+ospec_addi64 ospec_sbfm64 ospec_add_sxtw64 load32_fast load64_fast b
+ospec_subi64 ospec_subr64+n ospec_andi64+n ospec_addr64+n cbnz_w_bk
+load8_fast ospec_addr32 ospec_andsi32 bcond_nf_eq
+ospec_subi64 stp64_fast+n ospec_addi64 stp64_fast vspec_umov64 vspec_umov64
+vspec_umov64 vspec_umov64 vspec_umov64 mov_const b
+store32_fast ospec_addi64 ospec_addi64 ospec_addi64 loads32_64_fast
+ospec_addi64 load32_fast vspec_umov64 ospec_addi64 ospec_addi32 store32_fast+n load64_fast vspec_umov64 ospec_addr64+m b
+load8_rxl store8_fast store8_rxl store8_fast
+ospec_addr32 fused_cmpr32_le+n
+load64_fast vspec_umov64 stp64_fast ospec_addi64 load32_fast load64_fast store64_fast+n mov_const load32_fast load32_fast ospec_subr32 fused_cmpr32_ls+m
+load64_fast stp64_fast ospec_addi64 stp64_fast vspec_umov64 vspec_umov64 store64_fast vspec_umov64 load64_fast load64_fast store64_fast+n mov_const blr_cached
+ospec_subsi32 bcond_nf_pl
+vspec_umov64 ospec_sbfm64
+load64_fast load64_fast ospec_subsr64+m mov_const bcond_nf_eq
+ospec_addi64 load64_fast load64_rxs ospec_addr64+m ospec_addi64+n load64_fast fused_cmpr64_eq+m
+ospec_addr32 ospec_addi32 ospec_ubfm64 load16_rxl+m ospec_subr32+n store16_rxl+n fused_cmpr32_cc
+ospec_ubfm64 ospec_addi32 load16_rxl ospec_addr32+m store16_rxl+n fused_cmpr32_ne
+ospec_addr32 ospec_subi32 fused_cmpr32_eq+m
+loads8_64_rxl tb_nz+n
+load64_fast ospec_andi64+n load64_fast+n ospec_add_sxtw64+n load64_fast+n load32_fast+n store64_fast ospec_addi32 store32_fast+n
+load64_fast ospec_ubfm32 store32_fast+n ospec_add_uxtw64 store64_fast+n b
+ospec_ror64 ospec_eor_ror64 ospec_addr64 ospec_eor_ror64+n ospec_ror64 ospec_addr64 ospec_addr64 ospec_eor_ror64 ospec_eor_ror64 ospec_addr64 ospec_eor_ror64+n ospec_ror64 ospec_eor_ror64+n
+vspec_umov64 mov_const mov_const fused_cmpr64_ne
+ldp64_fast vspec_umov64 ldp64_fast ldp64_post b
+load64_fast store64_fast+n mov_const store64_fast cbnz_x
+ospec_addr64 load64_fast+n store64_fast+n vspec_umov64 ldp64_post ret_cached
+load32_fast ospec_andr32+n fused_cmpi32_ne+n
+ospec_eor_lsr32 ospec_addi64 ospec_ubfm64 ospec_ubfm64 load16_rxl+m ospec_eor_lsl32+n ospec_andi32 ospec_ubfm64 ospec_orr_lsl32+n ospec_andr32+n ospec_andr32 ospec_ubfm32+n ospec_orr_lsl32+n ospec_andr32+n ospec_andr32 ospec_ubfm32+n ospec_orr_lsl32+n ospec_andr32+n ospec_andr32 ospec_ubfm32+n ospec_orr_lsl32+n ospec_andi32+n ospec_ubfm32 ospec_orr_lsl32+n ospec_andr32+n ospec_andr32 ospec_ubfm32+n ospec_orr_lsl32+n ospec_andr32+n ospec_andr32 ospec_ubfm32+n ospec_orr_lsl32+n
+ospec_ubfm64 load64_rxl+m fused_cmpr64_eq+m
+ldp64_fast vspec_umov64 ldp64_fast ldp64_fast ldp64_fast ospec_addi64 mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+stp64_fast ospec_addr64 ospec_ubfm32 ospec_orri32+n store8_fast+n store8_fast ldp64_fast vspec_umov64 ldp64_post ret_cached
+load64_fast load64_fast+n store64_fast+n mov_const load64_fast load64_fast+n tb_z+n
+ospec_add_uxtw64 load32_fast+n ospec_subr32+m bl
+vspec_umov64 mov_const bl
+ospec_addi64 ospec_addi64 load8_fast load8_fast fused_cmpr32_ne+m
+mov_const fused_cmpi32_eq
+stp64_fast load16_fast ospec_orri32+n store16_fast+n cbz_w
+ospec_addi64 cbz_w_bk
+ospec_subi64 vspec_umov64
+ospec_add_sxtw64 load8_rxs vspec_umov32 load8_fast
+ldp64_fast ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+load64_fast ldp64_fast ospec_addi64 ret_cached
+ospec_addi64 vspec_umov32 ldp64_fast ldp64_fast ldp64_fast ldp64_fast ldp64_fast ldp64_post ret_cached
+load16_fast ospec_andi32 vspec_umov64 ospec_ubfm32 ospec_addr32+n ospec_mvn32 ospec_addr_lsl32
+vspec_umov64 vspec_umov64 vspec_umov64 vspec_umov64 vspec_umov64 vspec_umov64 vspec_umov64 vspec_umov64 vspec_umov64 vspec_umov64 vspec_umov64 vspec_umov64 vspec_umov64
+ospec_subi64 ospec_subr64 ospec_andsr64+n bcond_nf_eq
+store8_fast ospec_addi32 store32_fast+n load64_fast ldp64_post ret_cached
+load64_fast vspec_umov64 load8_fast cbz_w+n
+vspec_umov64 vspec_umov64 vspec_umov64 bl
+load32_fast ospec_subr32+m ospec_subi32+n store32_fast+n store64_fast load64_fast load8_fast+n
+store32_fast ospec_addr32 store32_fast
+vspec_umov32 mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+load8_fast load8_fast fused_cmpr32_ne+m
+ospec_addi64 ospec_addi64 ospec_andi32 load64_rxl ospec_addr64+n store64_rxl+n mov_const store64_fast
+ospec_ubfm32 ospec_ubfm32 stp64_fast store32_fast load32_rxl fused_cmpi32_ne+n
+ospec_subi64 ospec_addr64 ospec_ubfm64 cbnz_x_bk+n
+ospec_addi64 load8_fast+n ospec_ubfm64+n ospec_addr64+m load16_rxl load16_fast bl
+ldp64_fast ldp64_fast ldp64_post mov_const mov_const mov_const mov_const mov_const ret_cached
+load64_fast vspec_umov64 bl
+ospec_ubfm64 ospec_addi64 store64_rxl load32_fast fused_cmpr32_gt+n
+load64_fast ldp64_fast ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+ospec_subr32 load32_rxl store32_rxl store32_rxl store32_rxl load32_fast
+load64_fast stp64_fast load64_fast load64_fast store64_fast+n mov_const cbz_x
+ospec_addi32 ospec_add_uxtw64 store64_fast+n ospec_addr_lsl32 store32_fast+n store64_rxu ldp64_post ret_cached
+ospec_subr64 ospec_subi64+n ospec_ubfm64+n
+ospec_addi64 ospec_addi64 load64_rxl+n
+ospec_orri32 ospec_subi32+n ospec_andi32+n fused_cmpi32_ls+n
+ospec_mul64 load64_fast ospec_eorr64+n ospec_eonr64 ospec_addr64 ospec_addr64 ospec_andr64 ospec_bicr64 ospec_orrr64+n ospec_andsi64+n bcond_nf_ne
+stp64_fast load64_fast ospec_subi64+n
+ospec_orrr32 fused_cmpi32_ls
+ldp64_fast ospec_addi64 mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+load64_fast stp64_fast ospec_addi64 stp64_fast vspec_umov64 vspec_umov64 stp64_fast vspec_umov64 vspec_umov64 load64_fast store64_fast+n mov_const load64_fast cbnz_x+n
+mov_const vspec_umov32+n mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+stp64_pre ospec_addi64 store64_fast vspec_umov64 bl
+mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+ospec_andi64 ospec_addi32 tb_nz
+load64_fast load64_fast+n tb_z+n
+stp64_fast vspec_umov64 stp64_fast ospec_sbfm64 load32_fast ospec_addi32+n store32_fast+n load64_fast vspec_umov64 load32_rxl+m b
+ospec_subr32 ospec_mvn32 ospec_subi64 ospec_subi64 ospec_add_sxtw64 ospec_subi64 store64_fast+m ospec_sbfm64 store64_fast+n ospec_addr64 store64_fast+n load64_rxl mov_const ospec_subr32+n store64_fast vspec_umov64 ospec_addi64 ospec_sbfm64 ospec_add_sxtw64 store64_fast+n fused_cmpi64_eq
+load32_fast vspec_umov64 tb_z
+load64_fast ospec_addi32 load64_fast loads8_32_fast+n ospec_andi32+n ospec_addr32+m ospec_andi32+n b
+stp64_fast ospec_subr64 ospec_addr64 cbz_x
+ospec_addi32 store64_rxl ospec_andi32 store8_fast+n fused_cmpi32_ne
+load64_rxs ospec_andi64+n load64_fast+n ospec_subi64+n ospec_andsi64
+load64_fast load64_fast load64_fast ospec_andi32 vspec_umov32+n tb_nz
+load32_fast ospec_orri32+n store32_fast+n vspec_umov64 bl
+vspec_umov64 load64_rxl+n load64_fast+n load64_fast+n ospec_addr64 fused_cmpi64_hi
+ospec_subr64 ospec_subr32+m fused_cmpr32_ge+m
+vspec_umov64 ldp64_fast vspec_umov64 ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+load64_fast load64_fast vspec_umov64 ospec_subi64 ospec_subi64 load64_fast store64_fast store64_fast store64_fast load64_fast cbnz_x+n
+load64_fast load32_fast load32_fast ospec_addi32 store32_fast+n store8_rxu load32_fast fused_cmpi32_ne+n
+load32_fast ospec_addi32+n store32_fast+n load64_fast vspec_umov64 ospec_addr_lsl64 ospec_addr64+n
+ospec_subi64 ospec_subi64 load64_fast load64_fast load64_fast ospec_addi64 load16_fast load64_fast ospec_ubfm32 ospec_andi32 ospec_subi64 load64_rxs ospec_subi64 load64_fast+n br_cached
+stp64_pre vspec_umov64 ospec_andi32 ospec_addi64 stp64_fast mov_const ldp64_fast ospec_andi64 ospec_ubfm64 ospec_andi32+n ospec_addi64 ospec_subi32
+load64_fast store64_fast+n load64_fast vspec_umov64 vspec_umov64 store64_fast bl
+load64_fast ospec_addi64 cbz_x
+load64_fast ospec_addr64+n ospec_bicr64+n ospec_andsi64+n bcond_nf_eq
+ospec_subsi32 bcond_nf_eq
+stp64_pre ospec_addi64 stp64_fast vspec_umov64 stp64_fast vspec_umov32 vspec_umov32 bl
+ospec_addi64 mov_const vspec_umov64 vspec_umov64 ospec_addr64+m load64_fast+n load32_fast+n load32_fast
+ldp64_fast ospec_addi64 ret_cached
+load32_fast ospec_addi32+n ospec_subi32 ospec_andi32+n fused_cmpi32_ls+n
+loads16_32_rxu ospec_mul32+n store32_rxu+n ospec_addi32 fused_cmpr32_ne+m
+load8_fast ospec_ubfm64+n cbz_w
+ldp64_fast mov_const load8_fast ospec_addi64 ospec_ubfm64
+ospec_addi64 mov_const vspec_umov64 mov_const stp64_fast bl
+vspec_umov64 load64_rxl+n load64_fast+n ospec_add_sxtw64+n load64_fast+n store64_fast+n store64_fast load64_fast vspec_umov64 ldp64_fast ldp64_fast ldp64_post ret_cached
+stp64_fast ospec_addr_lsr64 ospec_ubfm64+n vspec_umov64 load64_fast vspec_umov64 vspec_umov64+n store64_fast ospec_subi64 ospec_andsi64
+ospec_ubfm64 load8_rxl+m load8_rxs+m cbz_w_bk+n
+stp64_pre ospec_addi64 stp64_fast cbz_x
+store32_rxl ospec_addi64 fused_cmpi64_ne+n
+load16_fast ospec_andi64+n ospec_orrr64+m ospec_subi64
+store16_fast loads16_32_fast loads16_32_fast ospec_subr32+m ret_cached
+ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+ospec_eor_lsl32 ospec_andi32 ospec_ubfm64 ospec_orr_lsl32+n ospec_andr32+n ospec_andr32 ospec_ubfm32+n ospec_orr_lsl32+n ospec_andr32+n ospec_andr32 ospec_ubfm32+n ospec_orr_lsl32+n ospec_andr32+n ospec_andr32 ospec_ubfm32+n ospec_orr_lsl32+n ospec_andi32+n ospec_ubfm32 ospec_orr_lsl32+n ospec_andr32+n ospec_andr32 ospec_ubfm32+n b
+load32_fast fused_cmpr32_ls+n
+ospec_ubfm32 mov_const ospec_sub_sxtw64+n ospec_addr64+m load64_rxl load64_fast+n fused_cmpr64_eq+m
+ldp64_fast ldp64_fast ldp64_fast ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+ospec_add_sxtw64 load16_fast+n ospec_addi32+n store16_fast+n load8_fast ospec_ubfm32+n store8_fast+n load32_fast ospec_andsi64+n bcond_nf_ne
+stp64_pre vspec_umov64 ospec_addi64 stp64_fast vspec_umov64 vspec_umov32 store64_fast ospec_andi32 tb_nz
+load64_fast ospec_subr64+m fused_cmpr64_cc+n
+load64_fast ospec_addi32 ospec_andi32+n ospec_andsi32 load64_fast
+load64_fast load64_fast ospec_subi64 stp64_fast mov_const store64_fast+n
+load64_fast vspec_umov64 vspec_umov64 load32_fast ospec_mvn64+n ospec_addr64+m bl
+ospec_addr_lsl32 store32_fast ospec_addr64 store64_fast+n ospec_ubfm64 ospec_andi32 store32_fast+n ospec_addr64 store64_fast+n ospec_addi64 store64_fast+n ospec_ubfm32 ospec_addi64 fused_cmpi32_ls
+ldp64_fast ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+ospec_addi64 load16_rxs+n ospec_ubfm64+n ospec_addi64 vspec_umov32 ospec_ubfm32 ospec_madd64 ospec_subi64 ospec_addr64+m fused_cmpi32_ls
+vspec_umov32 vspec_umov64 bl
+load8_fast ospec_subi32+n fused_cmpi32_hi+n
+vspec_umov32 fused_cmpr64_cs
+load64_fast store64_fast+n mov_const load32_fast fused_cmpr32_ls+n
+vspec_umov64 vspec_umov64 ospec_sbfm64 store32_fast store64_fast bl
+load32_fast bl
+stp64_pre ospec_addi64 stp64_fast vspec_umov32 vspec_umov64 load64_fast tb_nz+n
+vspec_umov64 ospec_sbfm64 vspec_umov64 store64_fast store64_fast bl
+load32_fast ospec_orr_lsl32+n store32_fast+n vspec_umov64 bl
+ldp64_fast vspec_umov64 ldp64_fast ldp64_fast ldp64_fast ldp64_fast ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+ospec_subi64 stp64_fast+n ospec_addi64 stp64_fast vspec_umov64 vspec_umov32 stp64_fast mov_const stp64_fast vspec_umov64 vspec_umov64 stp64_fast ospec_addi64 ospec_subr64 stp64_fast vspec_umov64 stp64_fast b
+load64_fast vspec_umov32 ospec_subi32 ospec_sbfm64 ospec_addi64
+ospec_sbfm32 tb_nz+n
+ospec_andi64 mov_const ospec_andi64 fused_cmpr64_eq+n
+ospec_addi64 mov_const mov_const mov_const b
+stp64_pre ospec_addi64 ospec_andi64+n stp64_fast
+load64_fast load64_fast+n load64_fast+n store64_fast fused_cmpr64_cs
+ospec_orri32 ospec_sbfm64+n ospec_addi64+n ospec_addi64 load64_rxl load64_rxl cbz_x+n
+vspec_umov32 mov_const mov_const b
+ldp64_fast vspec_umov64 bl
+load64_fast load32_fast ospec_addi32+n store32_fast+n load64_fast load64_fast ospec_subsr64+m mov_const bcond_nf_ne
+load64_fast stp64_fast ospec_addi64 load64_fast store64_fast+n mov_const ospec_subr32 store32_rxu
+ospec_ubfm32 ospec_ubfm64 ospec_andr32 store32_rxl ospec_addr_lsr32 ospec_ubfm32 ospec_addr32 ospec_eonr32 ospec_andr32+m vspec_umov64 ospec_addr_lsl64 store64_rxl+n ospec_addi64 fused_cmpr32_ls
+ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+ospec_subi32 load32_fast load64_fast ospec_ubfm64 ospec_addr_lsl64 load32_rxl fused_cmpr32_eq+m
+stp64_pre vspec_umov64 ospec_addi64 stp64_fast mov_const vspec_umov64 stp64_fast
+stp64_pre ospec_addi64 ospec_addi64 stp64_fast ospec_addi64 vspec_umov64 stp64_fast ospec_addi64 mov_const store64_fast vspec_umov64 stp64_fast stp64_fast store64_fast
+load32_fast ospec_subi32 mov_const ospec_addi32 store32_fast+n ospec_andsr32 bcond_nf_ne
+load32_fast load32_fast store32_fast store32_fast ret_cached
+mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+ospec_addi64 store64_fast vspec_umov64 load16_rxs bl
+ospec_addi64 ospec_ubfm32+n ospec_orr_lsr32+n ospec_orr_lsr32+n ospec_orr_lsr32+n ospec_orr_lsr32+n
+ospec_addi64 store64_fast+n load64_fast mov_const load64_fast ospec_subr32+n load64_fast ospec_addr64 bl
+ospec_subi32 ospec_subi32 ospec_subr32 bl
+ospec_addi32 ospec_ubfm64+n ospec_addr64+m load64_fast+n ospec_andi64+n fused_cmpi64_eq+n
+stp64_pre ospec_addi64 stp64_fast vspec_umov64 ospec_ubfm64 stp64_fast vspec_umov64 ospec_addr64 stp64_fast ospec_addi64 ospec_add_uxtw64 store64_fast mov_const store64_rxl b
+ospec_ror32 ospec_addr32+n
+ospec_andr32 ospec_eorr32+n
+ospec_addr32 mov_const ospec_addr32 ospec_eorr32
+stp64_fast vspec_umov32 vspec_umov64 stp64_fast vspec_umov64 load64_fast store64_fast+n mov_const load32_fast store64_fast vspec_umov32
+ospec_ubfm64 ospec_addi32 ospec_andi32+n load64_rxl store8_fast ospec_addi64 store64_fast+n ospec_ubfm64 fused_cmpr32_cs
+load64_fast ospec_addi32 ospec_ubfm64 vspec_umov64 store64_rxl fused_cmpi64_ne
+ospec_addi64 ospec_add_sxtw64+n load64_fast+n load64_fast+n ospec_andi64+n
+ospec_ubfm64 load64_rxs+m cbz_x+n
+stp64_pre vspec_umov64 ospec_addi64
+ldp64_fast vspec_umov64 ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+load32_fast ospec_addi32+n store32_fast+n b
+load64_fast store64_fast+n store32_fast tb_z
+ospec_sbfm64 ospec_addi64 ospec_addi64 load64_rxl+m fused_cmpr64_eq
+ldp64_fast stp64_fast stp64_fast store64_fast ospec_addi64 load64_fast+n cbz_x+n
+ospec_ubfm32 ospec_addi32+n ospec_addr64+m b
+ospec_addr64 ospec_bicr64+n ospec_andsi64+n bcond_nf_ne
+load64_fast vspec_umov64 ospec_ubfm64 ospec_ubfm64 ospec_andi64 b
+load64_fast ospec_andsi64+n bcond_nf_ne
+load16_fast ospec_addi32+n ospec_andi32+n load8_fast cbnz_w_bk+n
+ospec_add_sxtw64 load8_fast+n
+ospec_addi64 ospec_addi32 load32_fast ospec_orri32+n fused_cmpr32_ne+m
+ospec_ubfm32 ospec_andi32 load64_rxs+m br_cached+n
+ldp64_post mov_const mov_const mov_const mov_const ret_cached
+load64_fast tb_z_bk+n
+stp64_pre load64_fast load64_fast+n load64_fast+n fused_cmpr64_cs+n
+mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+stp64_pre load64_fast load64_fast+n load64_fast+n ospec_subr64+m ospec_addr64+n bl
+ospec_add_sxtw64 mov_const load64_fast cbz_x
+ospec_subr32 ospec_addi64 ospec_add_sxtw64 load16_fast+n ospec_ubfm32+n ospec_andi32 load64_rxs+m br_cached+n
+ospec_addi64 vspec_umov64 vspec_umov64 stp64_fast ospec_addi64 stp64_fast vspec_umov64 load64_fast store64_fast+n mov_const cbz_x
+load64_fast ospec_andi64+n fused_cmpr64_eq+m
+store64_rxl load64_fast mov_const load32_fast ospec_ubfm64
+ospec_addi64 ospec_subi64 ospec_andsi64 bcond_nf_eq
+stp64_pre ospec_ubfm64 ospec_addi64 tb_nz
+load32_fast fused_cmpi32_gt+n
+ospec_addi64 ospec_addi64 ospec_addi64 mov_const b
+load64_fast vspec_umov64 ldp64_fast ldp64_fast ldp64_post ret_cached
+load32_fast ospec_addi64 ospec_ubfm32 fused_cmpr32_hi
+store64_fast ospec_addi64 load16_fast+n ldp64_fast fused_cmpi32_ls
+load64_fast vspec_umov64 stp64_fast ospec_addi64 load64_fast store64_fast+n mov_const load64_fast cbz_x+n
+mov_const ospec_andr32+m fused_cmpi32_ne+n
+stp64_fast stp64_fast mov_const store64_fast+n ospec_addi64 stp64_fast mov_const store32_fast+n ospec_addi64 bl
+mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+stp64_pre ospec_addi64 load64_fast load64_fast load64_fast store64_fast cbz_x
+stp64_fast vspec_umov64 vspec_umov64 load64_rxs fused_cmpr64_ne
+stp64_pre mov_const ospec_addi64 stp64_fast vspec_umov64 vspec_umov64 bl
+ospec_subi64 load64_fast+n load64_fast load64_fast load64_fast vspec_umov64 cbz_x
+ospec_addi64 vspec_umov64+n b
+load64_fast vspec_umov64 stp64_fast ospec_addi64 load64_fast store64_fast+n mov_const load64_fast load64_fast ospec_ubfm64 ospec_ubfm64 fused_cmpi64_ne
+ldp64_fast ldp64_fast ldp64_post ret_cached
+ldp64_fast ldp64_fast ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+load16_fast ospec_addi64 ospec_ubfm32 ospec_andi32 load64_rxs+m br_cached+n
+mov_const store32_fast ospec_ubfm32 ospec_addi64 ospec_add_uxtw64 store64_fast ospec_addr64 ospec_addi32 store32_fast ospec_ubfm64 ospec_addi64 store64_fast+n ospec_ubfm32 store32_fast ospec_addr64 ospec_addr_lsl32 store64_fast ospec_andi32 store32_fast+n ospec_addi64 ospec_addr_lsl64 store64_fast+n b
+ldp64_fast vspec_umov64 ldp64_fast ldp64_fast ldp64_fast ldp64_fast ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+ospec_addi64 ospec_subr32
+load32_fast ospec_ubfm64 ospec_addi64+n ospec_addr64+m
+ospec_msub32 load32_rxl+m cbz_w+n
+load64_fast vspec_umov64 vspec_umov32+n vspec_umov64 tb_z_bk
+load32_fast ospec_orri32+n fused_cmpr32_ne+m
+load64_fast vspec_umov64 load64_fast mov_const load64_fast load64_fast blr_cached+n
+ldp64_fast ldp64_fast ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+vspec_umov64 stp64_fast stp64_fast stp64_fast ospec_subsi64 stp64_fast ospec_addi64 bcond_ge
+ospec_addi64 load8_fast+n ospec_andsi32+n bcond_nf_ne
+stp64_pre vspec_umov64 ospec_addi64 load64_fast cbz_x+n
+load64_fast stp64_fast ospec_addi64 load64_fast store64_fast+n mov_const load32_fast tb_nz+n
+ospec_subi64 load64_fast+n load64_fast load64_fast load64_fast cbz_x_bk
+ospec_addi32 ospec_addi32 mov_const fused_cmpr32_hi
+ospec_addi32 ospec_addi32 mov_const fused_cmpr32_ne
+ospec_ubfm64 load64_fast vspec_umov32 cbnz_x_bk
+load64_fast load64_fast ospec_addr64+n fused_cmpi64_ne
+vspec_umov64 stp64_fast stp64_fast store64_fast bl
+store64_fast load64_fast ldp64_fast ldp64_fast cbnz_x
+ospec_addi64 ospec_addi64 vspec_umov64 vspec_umov64 bl
+vspec_umov64 store64_fast ospec_ubfm32 load64_rxl
+load64_fast ospec_subr64+m ospec_sbfm64+n
+load64_fast load64_fast ospec_addr64+m fused_cmpi32_eq
+ospec_andr64 ospec_subi64 fused_cmpr64_eq+m
+ospec_addr_lsl64 ospec_addr_lsl64 mov_const ospec_addr64+m mov_const store32_fast+n ospec_ubfm64 store64_fast ospec_addr_lsl64 fused_cmpi32_hi
+ospec_and_lsr64 ospec_ubfm32 ospec_mul64 ospec_add_uxtw64 ospec_eorr64 ospec_mul64+n ospec_ubfm64+n
+mov_const ospec_andsr64+m bcond_nf_ne
+stp64_pre vspec_umov64 vspec_umov64 ospec_addi64 tb_nz
+load64_fast load64_fast+n cbz_x+n
+ospec_andsi64 cbz_x+n
+load64_fast ospec_subr64 ospec_ubfm64+n vspec_umov32+n tb_nz
+load32_rxl ospec_mvn64+n ospec_addr64+m fused_cmpr64_cs
+ospec_andsi64 ospec_addi64 bcond_nf_ne
+load8_fast vspec_umov32 ospec_addi64
+load32_fast vspec_umov64 ospec_subr32
+ospec_subi32 fused_cmpr32_cs+n
+ospec_addi64 ret_cached
+mov_const store64_fast+n vspec_umov64 ldp64_post ret_cached
+load32_rxl load64_fast fused_cmpr64_eq+m
+load64_fast ospec_andi64 load32_fast ospec_addi32+n fused_cmpi32_ne
+load32_fast ospec_addi64 ospec_subi32 store32_fast+n ldp64_fast
+ospec_add_uxtw64 ospec_ubfm64 ospec_addr64+m fused_cmpr64_ne+n
+load64_fast load8_rxl+n tb_nz
+ospec_addi64 store64_fast store32_fast store64_fast bl
+stp64_pre vspec_umov64 ospec_addi64 stp64_fast vspec_umov64 vspec_umov64 mov_const bl
+ospec_andi64 ospec_subr_lsl64+m store64_fast+m fused_cmpi64_cc
+load32_fast load32_fast cbnz_w
+vspec_umov32 store8_rxl ospec_addi64 ospec_addi64 fused_cmpr64_ne+m
+ospec_andi32 ospec_eor_ror32+n store32_fast+n ospec_addi64 ldp64_fast+n ldp64_post mov_const mov_const mov_const mov_const mov_const ret_cached
+store32_fast ldp64_fast ldp64_post ret_cached
+ospec_subr64 ospec_addi64 ospec_subi64
+ospec_addr64 ospec_addr64 ospec_addi64+n fused_cmpr64_hi+m
+load8_rxl cbz_w
+load32_fast ospec_andsi32+n bcond_nf_ne
+ospec_addr32 fused_cmpr32_eq+n
+ldp64_fast vspec_umov32 ldp64_fast ldp64_fast ldp64_fast ospec_addi64 mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+load32_fast fused_cmpr32_hi+m
+ospec_subi32 vspec_umov64 vspec_umov64 load64_rxl load64_fast ospec_addr64+m blr_cached
+load64_fast mov_const bl
+load64_fast ospec_ubfm32 load64_fast ospec_andi32 load64_fast ospec_orri32 vspec_umov64 bl
+vspec_umov32 vspec_umov64 store32_fast stp64_fast bl
+stp64_fast ospec_addi64 stp64_fast vspec_umov64 vspec_umov64 stp64_fast stp64_fast vspec_umov64 load64_fast store64_fast+n mov_const store64_fast ospec_addi64 vspec_umov64 vspec_umov64 bl
+vspec_umov64 vspec_umov64 mov_const tb_z_bk
+load64_rxs vspec_umov64 load64_fast ospec_subr64 vspec_umov64+n blr_cached
+vspec_umov64 mov_const mov_const bl
+ospec_subi32 store64_rxl fused_cmpi32_le
+load64_fast store64_fast stp64_fast load32_fast load32_fast store32_fast bl
+vspec_umov32 load8_rxu ospec_subr64 load8_fast+n fused_cmpr32_eq+n
+load64_fast ospec_ubfm64 ospec_andi64 ospec_orrr64+n ospec_orri64+n store64_fast+n fused_cmpr64_ne
+load64_fast fused_cmpr64_hi+m
+ospec_subi64 store64_rxl ospec_addi64 fused_cmpi64_hi
+ldp64_fast ldp64_fast stp64_fast stp64_fast ret_cached
+ospec_andi64 ospec_subi32+n vspec_umov32+n ldp64_fast ldp64_fast ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+load64_fast load64_fast+n ospec_andi64+n tb_nz
+ospec_umulh ospec_ubfm64+n ospec_addr_lsl64+n ospec_subr_lsl64+m vspec_umov64 ospec_addi32
+load32_fast ospec_addi32 cbnz_w
+ospec_sbfm64 mov_const ospec_andi64 mov_const ospec_addr64 ospec_addr64 ospec_mul64
+load64_fast vspec_umov64 vspec_umov64 ospec_subr64 ospec_addr64+m blr_cached
+ospec_addi64 store64_fast+n load8_fast load32_fast ospec_addi32+n store32_fast+n fused_cmpi32_gt
+ospec_addi64 load64_rxl+n cbz_x+n
+load64_fast ospec_andi64 load64_fast+n store64_fast ospec_addi64 fused_cmpr64_ne
+stp64_pre ospec_addi64 stp64_fast vspec_umov64 load64_fast load32_fast tb_z+n
+ospec_addi64 stp64_fast vspec_umov64 ospec_addi64 load64_fast store32_fast stp64_fast stp64_fast stp64_fast store64_fast load64_fast store64_fast+n mov_const load64_fast load64_fast load64_fast load64_fast vspec_umov64 load32_fast store32_fast+n store32_fast load64_fast store64_fast+n
+ospec_orrr32 cbnz_w+n
+load64_fast stp64_fast ospec_addi64 stp64_fast vspec_umov64 load64_fast store64_fast+n mov_const cbz_x
+load64_fast vspec_umov64 load32_fast ospec_addr64 load8_rxl cbz_w_bk+n
+ospec_subi64 ospec_addi32 ospec_addr_lsl64 load32_rxl ospec_add_sxtw64 fused_cmpi32_ls
+load64_fast ospec_addr64+n store64_fast+n ldp64_fast mov_const ldp64_fast ldp64_fast ldp64_fast ldp64_fast ldp64_post ret_cached
+ospec_eorr64 load32_fast ospec_andi32 load32_fast ospec_subr32 ospec_andsi64 bcond_nf_ne
+ospec_subi32 ospec_andsi64 ospec_andr32 store8_fast+n
+ospec_addr64 store64_fast+n load64_fast ospec_subr64+m load32_fast ospec_subr32
+ospec_umull ospec_subi64 ospec_ubfm64 ospec_addr_lsl32+n ospec_subr_lsl32+m ospec_addi32+n store8_fast+n fused_cmpi32_ls
+load8_fast mov_const ospec_addr_lsl64
+load32_rxl cbz_w+n
+mov_const vspec_umov64 vspec_umov64 store32_fast bl
+ospec_addi64 store8_fast
+mov_const ospec_addr64+m mov_const fused_cmpr64_hi+m
+ospec_subi64 ospec_subi64 store64_fast store64_fast store64_fast store32_fast store64_fast store64_fast ospec_subi32 ospec_sbfm64 store64_fast store64_fast store32_fast ospec_subi64 bl
+load8_rxu load8_fast fused_cmpr32_ne+m
+load32_fast ospec_addi32+n store32_fast+n
+ospec_eorr64 ospec_addr64 ospec_eor_ror64+n ospec_addr64 ospec_eor_ror64+n ospec_ror64 ospec_addr64 ospec_addr64 ospec_eor_ror64 ospec_eor_ror64 ospec_ror64 ospec_eorr64 ospec_eori64 ospec_addr64 ospec_addr64 ospec_eor_ror64 ospec_eor_ror64 ospec_addr64 ospec_ror64 ospec_eor_ror64 ospec_addr64 ospec_eor_ror64+n ospec_ror64 ospec_addr64 ospec_addr64 ospec_eor_ror64 ospec_eor_ror64 ospec_addr64 ospec_ror64 ospec_eor_ror64 ospec_addr64 ospec_eor_ror64+n
+load64_fast load8_fast ospec_andi64 fused_cmpr64_ne+m
+ospec_subr32 ospec_addi32+n tb_nz
+mov_const stp64_fast mov_const mov_const fused_cmpi64_eq
+ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+ospec_ubfm64 load32_fast ospec_ubfm64
+load8_fast mov_const store32_fast ospec_subi32 store64_fast ospec_subi32 store32_fast ospec_addr64 fused_cmpi32_hi
+stp64_pre ospec_addi64 stp64_fast vspec_umov32 vspec_umov64 load32_fast cbnz_w+n
+load64_fast ospec_add_sxtw64+n b
+load64_fast mov_const ospec_addi64 load64_fast ospec_ubfm64+n
+ospec_subr32 mov_const fused_cmpr32_hi+m
+load64_fast store64_fast+n ospec_addi64 stp64_fast ldp64_post ret_cached
+vspec_umov64 mov_const ospec_subr32+n fused_cmpr32_lt+n
+ospec_subi64 ospec_addr_lsl64+n ospec_subr_lsl64+n tb_nz+n
+load64_fast mov_const load32_fast load32_fast b
+load64_fast ospec_addi64 store64_fast store32_fast store32_fast bl
+stp64_pre ospec_addi64 stp64_fast vspec_umov64 stp64_fast vspec_umov32 vspec_umov32 load64_fast
+ldp64_fast vspec_umov64 ldp64_fast ldp64_fast ldp64_fast ospec_addi64 mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+ospec_addr_lsl32 ospec_addi64 ospec_addr32 store32_fast ospec_sbfm64 ospec_addi64+n ospec_addr_lsl64 ospec_addr_lsl64 vspec_umov64+n load64_fast vspec_umov64 vspec_umov64 bl
+vspec_umov64 vspec_umov64 vspec_umov64 blr_cached
+ospec_ubfm64 load64_fast ospec_subr_asr64+m mov_const
+ldp64_fast ldp64_post mov_const mov_const mov_const mov_const mov_const ret_cached
+load64_fast vspec_umov64 vspec_umov64 mov_const store64_fast bl
+load64_fast ospec_addi64 ospec_andsi32 ospec_addi64
+load64_fast load32_fast load64_fast ospec_addi64 tb_nz
+load64_fast load64_fast+n ospec_andsi64+n bcond_nf_ne
+ospec_addr_lsl64 load64_fast+n ospec_subi64+n ospec_andsi64
+vspec_umov64 vspec_umov64 store8_rxl mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+load8_fast ospec_addr32 cbz_w
+vspec_umov32 vspec_umov32 vspec_umov64 bl
+stp64_fast store64_rxl b
+ospec_addi64 cbz_x
+ospec_addi64 store64_fast bl
+load32_fast store32_fast fused_cmpr32_ls
+ldp64_fast vspec_umov32 ldp64_fast store64_fast stp64_fast ldp64_fast store64_rxl ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+load64_fast stp64_fast vspec_umov64 load32_fast load64_fast store64_fast+n mov_const load32_fast vspec_umov64 cbz_w
+ospec_addi64 stp64_pre ospec_addi64 load32_fast cbz_w+n
+ospec_eor_lsr32 ospec_and_lsl32+m ospec_eorr32+m mov_const ospec_and_lsl32+n ospec_eorr32+m ospec_eor_lsr32+n ret_cached
+load64_fast store64_fast+m load64_fast store64_fast+n load64_fast fused_cmpr64_ne+m
+ospec_and_lsr64 ospec_addr_lsr64 ospec_eorr64 ospec_addr64 ospec_mul64 ospec_eorr64+n ospec_mul64+n ospec_ubfm64+n
+mov_const store64_rxl+n ospec_andsi64 bcond_nf_eq
+load32_fast mov_const fused_cmpr32_hi+m
+load64_fast load64_fast+n load32_fast+n ospec_subi32+n store32_fast+n cbnz_w
+ldp64_fast ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+store64_fast load64_fast store64_fast+n store64_fast load64_fast store64_fast+m ldp64_post ret_cached
+stp64_fast stp64_fast mov_const stp64_fast mov_const stp64_fast
+ospec_addi64 fused_cmpr64_le+m
+load32_fast vspec_umov32 mov_const ospec_subi32 ospec_subi32 ospec_addr_lsl64 load32_fast+n fused_cmpr32_hi
+vspec_umov64 load64_fast load32_fast ospec_subr64
+load64_fast mov_const b
+mov_const load8_rxl+m load8_rxl fused_cmpr32_eq+m
+ospec_ubfm64 ospec_sbfm64 fused_cmpi32_eq
+ospec_andi32 ospec_andsi64 bcond_nf_ne
+load64_fast ospec_eorr64 load64_fast load64_fast ospec_subsr64+m mov_const bcond_nf_ne
+load64_fast stp64_fast ospec_addi64 load64_fast store64_fast+n mov_const mov_const mov_const
+vspec_umov64 vspec_umov64 load64_fast load64_fast+n load64_fast+n store64_fast+n load64_fast store64_fast+n load64_fast store64_fast+n b
+ospec_addi32 ospec_subi32 store32_fast b
+ospec_addi32 store32_fast+n load64_fast load16_rxu+n fused_cmpi32_hi+n
+load32_fast load8_rxu+m cbz_w+n
+ospec_addi64 store64_fast+n store8_fast cbz_x_bk
+load64_fast bcond_eq
+load64_fast load64_fast+n load32_fast+n store64_fast ospec_addi32 store32_fast+n load64_fast load64_fast+n load64_fast load64_fast fused_cmpr64_ne+n
+ospec_subr32 vspec_umov32 ospec_subi32
+load32_fast ospec_subi32 ospec_andi32+n ospec_addi32 store32_fast+n fused_cmpi32_ls
+mov_const store64_fast+n store32_fast vspec_umov64 ldp64_post ret_cached
+ospec_addi64 ospec_addi64 load64_rxl+m cbz_x_bk+n
+vspec_umov32 stp64_fast store32_fast store64_fast bl
+ospec_ubfm64 ospec_addi64 vspec_umov32 fused_cmpi64_ls
+load8_fast vspec_umov64 cbnz_w
+ospec_ubfm64 mov_const store8_fast b
+ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+stp64_fast stp64_fast stp64_fast ospec_subi64 vspec_umov64 vspec_umov64 load64_fast load64_fast+n store64_fast+n mov_const bl
+load64_fast load64_fast+n tb_z_bk+n
+load64_fast stp64_fast ospec_addi64 load64_fast store64_fast+n mov_const load64_fast load64_fast+n tb_z+n
+ospec_andi32 stp64_fast vspec_umov64 load64_fast stp64_fast stp64_fast store64_fast load64_fast store64_fast+n mov_const load64_fast fused_cmpr64_ne+n
+load8_fast store64_fast ospec_andi32 bl
+stp64_pre ospec_addi64 load64_fast stp64_fast vspec_umov64 bl
+load8_fast ospec_subi32+n fused_cmpi32_ls+n
+ospec_madd64 ospec_addi64 b
+vspec_umov64 mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+ospec_sbfm32 ospec_addi32+n ospec_add_sxtw64+m b
+ospec_andsi64 ospec_andi64 load32_fast load64_fast
+ospec_addi64 ospec_addi64 vspec_umov32 mov_const mov_const bl
+ospec_andi32 ospec_addi32+n store32_fast+n ospec_add_uxtw64 ospec_andi32 ospec_addi32+n ospec_ubfm64 ospec_addr_lsl64 ospec_addr_lsl64 mov_const ospec_addr64+m ospec_ubfm64 mov_const store32_fast ospec_addr64 store64_fast ospec_addr_lsl32 store32_fast ospec_ubfm64 ospec_addr64 store64_fast+n ospec_addr_lsl32 ospec_ubfm64 store32_fast ospec_addr64 store64_fast+n ospec_addi64 ospec_ubfm64 ospec_ubfm64 store32_fast ospec_addr64 store64_fast+n
+ospec_eorr64 cbnz_x+n
+load64_fast ldp64_fast ldp64_post mov_const mov_const mov_const mov_const mov_const ret_cached
+ospec_andr32 ospec_andr32 ospec_orr_lsl32 ospec_ubfm64 ospec_ubfm32
+ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+load64_fast ospec_addi64 load64_fast mov_const ospec_ubfm32 ospec_andi64 ospec_ubfm64 fused_cmpi32_hi
+ospec_andsr64 bcond_nf_ne
+vspec_umov32 vspec_umov64 vspec_umov64 bl
+mov_const store64_fast+n ospec_andsi64 bcond_nf_eq
+ldp64_fast vspec_umov64 ldp64_fast ospec_addi64 ret_cached
+ldp64_fast vspec_umov64 ldp64_fast ldp64_fast ldp64_fast ospec_addi64 mov_const mov_const mov_const mov_const mov_const ret_cached
+load64_fast mov_const store64_fast+n cbnz_x
+vspec_umov32 cbz_x
+load32_fast vspec_umov32 ospec_addi32 store32_fast+n load64_fast vspec_umov64 ospec_addr64+m b
+load64_fast ospec_ubfm32+n ospec_subi32+n fused_cmpi32_hi+n
+vspec_umov32 store32_fast stp64_fast ospec_mul64 stp64_fast stp64_fast store64_fast bl
+ldp64_fast store64_fast load64_fast load64_fast+n load64_fast+n store64_fast+n load32_fast bl
+load64_fast store64_fast+m store64_fast load64_fast load64_fast load64_fast ospec_subsr64+m mov_const bcond_nf_eq
+load32_fast ospec_andi64+n vspec_umov32 ospec_subr64 ospec_orrr64+n ldp64_post ret_cached
+ospec_subi64 stp64_fast+n ospec_addi64 stp64_fast vspec_umov32 mov_const stp64_fast vspec_umov64 stp64_fast vspec_umov64 stp64_fast vspec_umov64 vspec_umov32 stp64_fast vspec_umov64 store64_fast ldp64_fast store64_fast ospec_subr64 store64_fast+n ospec_addi64 store64_fast+n b
+ospec_andsi32 vspec_umov64 bcond_nf_eq
+load64_fast store32_fast+m ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+ospec_subi64 ospec_subi64 store64_fast+n store64_fast store64_fast store64_fast store64_fast store64_fast ldp64_fast ospec_addr64 store64_fast+n bl
+ldp64_fast ospec_addi64 mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+mov_const mov_const mov_const mov_const mov_const ret_cached
+stp64_pre vspec_umov64 ospec_addi64 load64_fast cbnz_x+n
+stp64_pre ospec_addi64 stp64_fast vspec_umov64 vspec_umov64 store64_fast vspec_umov64 bl
+load16_fast ospec_addi64 ospec_andi64 ospec_orrr64+m load64_fast ospec_andsi32+n bcond_nf_ne
+ospec_addr64 stp64_fast+n ret_cached
+ldp64_fast ldp64_fast ldp64_fast ldp64_fast ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+vspec_umov32 ldp64_fast ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+mov_const store32_fast ospec_ubfm32 ospec_add_uxtw64 store64_fast ospec_addr64 ospec_addi32 store32_fast ospec_ubfm64 ospec_addi64 store64_fast+n ospec_ubfm32 store32_fast ospec_addr64 ospec_addr_lsl32 store64_fast ospec_andi32 store32_fast+n ospec_addi64 ospec_addr_lsl64 store64_fast+n tb_nz
+vspec_umov32 vspec_umov32 ospec_madd64 ospec_madd64 ospec_mul64 fused_cmpr64_cs
+vspec_umov64 vspec_umov64 mov_const bl
+load64_fast ospec_subi64 store64_fast load8_fast load8_fast ospec_subsi32 bcond_nf_ne
+load64_fast load64_fast ospec_ubfm64 ospec_subr_asr64+n mov_const
+load64_rxl fused_cmpr64_cc+n
+vspec_umov32 ospec_subi32 vspec_umov32 ospec_add_uxtw64 load32_fast+n ospec_addi32+n fused_cmpr32_eq+n
+ospec_orrr64 store64_fast+n load64_fast store64_rxl+n b
+ospec_addi64 ospec_addr64+m store64_fast+n ospec_andi32 store32_fast+n tb_z
+load64_fast ospec_addr64 load64_fast load64_fast ospec_subsr64+m mov_const bcond_nf_eq
+mov_const load32_fast vspec_umov64 load64_rxl vspec_umov64 store64_fast bl
+load64_fast ospec_andsi64+n
+load64_fast ldp64_fast ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+vspec_umov64 store8_rxl vspec_umov64 ldp64_fast ldp64_fast ldp64_fast ldp64_post ret_cached
+load16_fast ospec_addi64 load64_fast ospec_ubfm32 ospec_andi32 ospec_subi64 load64_rxs br_cached+n
+loads32_64_fast ospec_ubfm64+n store64_rxl loads32_64_fast ospec_addr_lsl64+m store64_fast+m load64_fast load64_fast fused_cmpr64_eq+m
+load64_fast mov_const cbz_x
+load32_fast ospec_addi32+n store32_fast+n load64_fast vspec_umov64 load8_rxl+m ospec_addr64 ospec_andsi32 bcond_nf_ne
+ldp64_fast vspec_umov64 load64_fast ldp64_post ret_cached
+ospec_addi64 ospec_umull ospec_addi64 stp64_fast vspec_umov64 ospec_addr64 stp64_fast vspec_umov64 vspec_umov64 load64_rxl blr_cached+n
+vspec_umov64 stp64_fast load64_rxl store64_fast ospec_addi64 load64_fast+n tb_nz+n
+ospec_subi64 vspec_umov64 stp64_fast ospec_addi64 stp64_fast vspec_umov64
+load64_fast vspec_umov32 ldp64_fast ldp64_fast ldp64_fast ldp64_fast ldp64_fast ospec_addi64 ret_cached
+ldp64_fast vspec_umov64 ospec_addi64 ret_cached
+vspec_umov64 ospec_eorr32 ospec_andi32+n load64_rxl load64_fast+n mov_const ospec_umull+m ospec_addr64+m ospec_addi64+n load32_fast+n fused_cmpr32_ne+m
+load32_fast vspec_umov64 load32_fast vspec_umov64 bl
+stp64_pre ospec_addi64 stp64_fast vspec_umov64 load32_fast store64_fast vspec_umov64 fused_cmpi32_ne
+ospec_ubfm32 store32_fast+n load64_fast store64_fast+n mov_const load64_fast ldp64_post ret_cached
+stp64_pre mov_const ospec_addi64 load64_fast store64_fast vspec_umov64 ospec_subr64 fused_cmpr64_lt+n
+load64_fast vspec_umov64+n ospec_subi64 store64_fast+n tb_z_bk
+stp64_fast mov_const mov_const stp64_fast stp64_fast load32_fast ldp64_fast ospec_addi64 fused_cmpi32_ne
+ospec_subi64 ospec_umull ospec_ubfm64+n ospec_addr_lsl32+n ospec_subr_lsl32+m ospec_addi32+n store8_fast+n
+ospec_ubfm32 ospec_umull+n ospec_ubfm64+n ospec_msub32+n store32_rxl+n mov_const
+ospec_addi64 ospec_addi64+n load8_rxs+n fused_cmpi32_eq+n
+ospec_msub32 ospec_mul32+n ospec_sbfm64+n ospec_addi64+n fused_cmpi64_hi+n
+ospec_umull ospec_ubfm64+n ospec_addr_lsl32+n ospec_subr_lsl32+m ospec_addi32+n store8_fast+n fused_cmpi32_ls
+ospec_addi64 ospec_addi64 load64_rxl+n fused_cmpr64_eq+n
+ldp64_fast vspec_umov64 ldp64_fast ldp64_fast ospec_addi64 ret_cached
+loads32_64_fast ospec_addi64+n load64_rxl+m ospec_addi64+n load64_fast+n fused_cmpr64_ne+m
+load32_fast fused_cmpr32_ne+m
+vspec_umov64 load64_fast load64_fast load64_fast blr_cached+n
+vspec_umov32 ospec_subr64+n ospec_addr64+m
+ospec_subr64 b
+ospec_addi64 ospec_addi64 store64_rxl b
+mov_const mov_const ospec_ubfm64+n ospec_addi32 load64_rxl ospec_andi64+n store64_rxl+n ospec_sbfm64 fused_cmpr64_lt+n
+load64_fast stp64_fast load64_fast store64_fast+n mov_const load64_fast cbz_x+n
+load32_fast ldp64_fast load32_fast load32_fast vspec_umov32 load32_fast load64_fast ospec_add_uxtw64 load64_fast ospec_addr_lsl64 load32_fast ospec_ubfm64 ospec_addi64+n ospec_addr64+m cbz_w
+stp64_pre ospec_sbfm64 ospec_addi64 stp64_fast vspec_umov64 vspec_umov64 store64_fast vspec_umov32 load64_fast bl
+load32_fast ospec_addi32+n store32_fast+n mov_const
+mov_const ospec_addr32+n vspec_umov32 vspec_umov32 mov_const ospec_ubfm64 loads16_32_rxu ospec_addr32 loads16_32_rxu ospec_addi32 ospec_mul32 ospec_ubfm64+n ospec_ubfm64 ospec_madd32+m fused_cmpr32_ne
+load64_fast vspec_umov64 ospec_andsi32 bcond_nf_ne
+load64_fast ldp64_fast load64_fast load64_fast ospec_addi64 br_cached
+stp64_pre ospec_addi64 stp64_fast vspec_umov64 fused_cmpi32_hi
+load64_fast ospec_addi64 load64_fast load64_fast blr_cached+n
+load64_fast load64_fast fused_cmpr64_ne+m
+ospec_addi64 ldp64_fast+n ldp64_fast ldp64_fast ldp64_fast ldp64_fast ldp64_post ret_cached
+ospec_subi64 ospec_addi64 load64_fast store64_fast loads32_64_fast store64_fast store64_fast store32_fast store64_fast store64_fast store64_fast vspec_umov64 blr_cached
+ospec_subi32 store32_fast+n cbnz_w
+load64_rxl store64_fast store64_rxl ospec_addi64 store64_fast ospec_andsi64 bcond_nf_eq
+ospec_subi32 ospec_andsr32+n bcond_nf_ne
+load64_fast mov_const load64_fast ospec_ubfm64+n ospec_andi32
+ospec_addi64 store64_fast ospec_addi64 load64_fast ospec_andsi32+n bcond_nf_ne
+stp64_pre ospec_addi64 stp64_fast vspec_umov64
+vspec_umov64 ospec_andsi64 bcond_nf_eq
+vspec_umov64 mov_const store64_fast bl
+mov_const tb_z
+mov_const mov_const ret_cached
+ospec_addi64 load8_fast ospec_addi64 store8_fast cbnz_w_bk
+load64_rxl vspec_umov64 load32_fast store64_fast store64_rxl vspec_umov64 bl
+mov_const load64_fast load32_fast load32_fast vspec_umov32 ospec_andr32 ospec_andr32 ospec_add_uxtw64
+load16_fast fused_cmpr32_eq+n
+ospec_addi64 fused_cmpi64_eq+n
+mov_const ospec_subr_lsl64+m stp64_fast+n ospec_addi64 stp64_fast vspec_umov32 stp64_fast vspec_umov64 vspec_umov32 stp64_fast stp64_fast mov_const stp64_fast store32_fast store32_fast store32_fast b
+ospec_addi64 load8_rxs+n b
+stp64_pre vspec_umov64 ospec_andi32 ospec_addi64 mov_const stp64_fast load64_fast load64_fast ospec_andi64 ospec_ubfm64 store64_fast ospec_andi32 ospec_addi64 ospec_subi32
+load64_fast ldp64_post mov_const mov_const mov_const mov_const mov_const ret_cached
+ldp64_fast vspec_umov32 ldp64_fast ldp64_fast ldp64_fast ldp64_fast ospec_addi64 ret_cached
+load64_fast stp64_fast stp64_fast load64_fast stp64_fast load32_fast cbz_w+n
+ospec_addi32 ospec_addi64 ospec_andi32
+load64_fast fused_cmpi64_le+n
+ospec_subr32 ospec_subi64 ospec_add_sxtw64 ospec_subi64 store64_fast+m ospec_mvn32 ospec_sbfm64+n ospec_addr64+m store64_fast+n vspec_umov64 load64_rxl vspec_umov64+n fused_cmpi64_ne
+ospec_addi64 vspec_umov64 vspec_umov64 vspec_umov64 bl
+vspec_umov32 ospec_subi64 ospec_subi64 load64_fast load64_fast load64_fast load64_fast load64_fast load64_fast ospec_subi64 store64_fast+n tb_z
+ldp64_fast ldp64_fast ospec_addi64 mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+ospec_sbc64_nf ospec_andr32+m vspec_umov64 load64_rxl blr_cached+n
+mov_const mov_const mov_const ret_cached
+ospec_addi64 load64_fast vspec_umov64 ospec_ubfm64 ospec_addi64+n ospec_addr_lsl64+m load64_rxl+n ospec_add_sxtw64+n store64_rxl+n load64_fast
+stp64_pre ospec_addi64 stp64_fast vspec_umov64 vspec_umov64 vspec_umov64+n ospec_addi64 stp64_fast vspec_umov32 vspec_umov32 vspec_umov64 store32_fast bl
+load64_fast load64_fast load64_fast+n load64_fast load64_fast ospec_subsr64+m mov_const bcond_nf_eq
+ospec_addi64 store64_fast+n ospec_ubfm32 ospec_addi32+n ospec_ubfm64+n ospec_andi64+n ospec_subr_lsl64+m
+ospec_ubfm64 ospec_addr_lsl32+n ospec_subr_lsl32+m vspec_umov32 ospec_addi32
+ldp64_fast vspec_umov32 ldp64_fast ldp64_fast ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+ldp64_fast vspec_umov32 ospec_addi64 ret_cached
+ospec_subr32 ospec_subr64
+ldp64_fast ldp64_post mov_const mov_const mov_const mov_const ret_cached
+ospec_andi64 fused_cmpi64_eq+n
+load32_fast vspec_umov64 ospec_addi32 store32_fast+n load32_fast load32_fast ospec_addi32 store32_fast+n load64_fast ospec_addi64 ospec_add_uxtw64+m vspec_umov64 ospec_addr64+m
+load64_fast cbnz_w_bk
+ospec_ubfm64 load8_fast load8_fast
+ospec_ubfm32 store32_fast+n b
+load64_fast ldp64_fast ldp64_fast ldp64_fast ospec_addi64 ret_cached
+load8_fast store8_fast+n load8_fast store8_fast+n b
+load64_fast ospec_subr64+m load64_fast ospec_ubfm64 bl
+ldp64_fast mov_const ldp64_fast ldp64_fast ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+ldp64_fast vspec_umov32 load64_fast ldp64_fast ldp64_fast ldp64_post ret_cached
+ospec_subi64 mov_const stp64_fast ospec_addi64 stp64_fast vspec_umov64
+load64_fast load32_fast ospec_andi32+n ospec_andi32 store32_fast+n cbnz_x
+load32_fast vspec_umov64 ospec_addi32 store32_fast+n mov_const
+load64_fast mov_const ospec_andsr64+m bcond_nf_ne
+load32_fast store32_fast ospec_andi32 store32_fast+n load32_fast tb_nz+n
+mov_const ldp64_fast vspec_umov32 ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+ospec_and_lsr64 store64_rxl+n ospec_addr_lsr64 ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+load64_fast tb_nz_bk+n
+ospec_ubfm32 ospec_add_uxtw64 load8_rxs+n fused_cmpr32_ne+n
+load64_fast ldp64_post ospec_addr64 ret_cached
+ospec_andi64 ospec_orri64+n fused_cmpi64_ne+n
+ospec_subi32 ospec_addi64 ospec_ubfm64 cbz_x
+vspec_umov64 load64_fast ospec_addr64+n load64_fast+n load64_fast fused_cmpr64_ne+n
+vspec_umov64 vspec_umov64 load64_fast ospec_ubfm32 vspec_umov64 ospec_andi64 ospec_ubfm64 fused_cmpi32_ls
+load64_fast store64_fast stp64_fast vspec_umov32 vspec_umov32 stp64_fast ospec_addi64 stp64_fast ospec_sbfm64 stp64_fast vspec_umov32 vspec_umov32 load64_fast store64_fast+n mov_const ospec_addi64 load64_fast vspec_umov32 ospec_addi64 bl
+ospec_eorr64 ospec_eor_ror64 ospec_eorr64 stp64_fast ospec_orn_ror64 ospec_and_ror64+n ospec_eor_ror64+n ospec_orn_ror64 ospec_and_ror64+n ospec_orn_ror64 ospec_eor_ror64 ospec_and_ror64 ospec_eor_ror64+n stp64_fast ospec_orn_ror64 ospec_and_ror64+n ospec_orn_ror64 ospec_eor_ror64 ospec_orn_ror64 ospec_and_ror64+n ospec_orn_ror64 ospec_and_ror64+n ospec_eor_ror64 ospec_eor_ror64 ospec_orn_ror64 ospec_and_ror64+n ospec_orn_ror64 ospec_eor_ror64 stp64_fast ospec_orn_ror64 ospec_and_ror64+n ospec_and_ror64
+ospec_ubfm64 ospec_addr64 ospec_ubfm64 load64_rxl+m ospec_bicr64+n store64_rxl+n ospec_andsr64 bcond_nf_ne
+ldp64_fast stp64_fast load32_fast store64_fast store32_fast mov_const
+mov_const ospec_orri64 ospec_ubfm64 ospec_addr64 mov_const mov_const mov_const ldp64_fast ospec_ubfm64 ospec_ubfm64 ospec_ubfm64 ospec_andi32+n cbz_w
+load32_fast load32_fast ospec_andsi32 bcond_nf_ne
+load32_fast mov_const ospec_andsr32+m bcond_nf_eq
+load32_fast mov_const ospec_eori32 ospec_andsr32+n bcond_nf_eq
+mov_const load64_fast vspec_umov64 ospec_addr64+m load64_fast+n load64_rxl load64_fast
+vspec_umov32 ospec_subi32 load64_fast ospec_subr32 b
+ospec_subi64 fused_cmpi32_ne
+load32_fast ospec_addi32+n store32_fast+n load32_fast ospec_subi32+n vspec_umov32 mov_const store32_fast b
+load64_fast vspec_umov64 fused_cmpr64_ne
+ospec_andsi32 bcond_nf_eq
+vspec_umov64 stp64_fast store64_fast bl
+ospec_addi64 bcond_nf_ne
+store8_rxl load64_fast vspec_umov64 ldp64_fast ldp64_post ret_cached
+ospec_orr_lsl64 store64_fast+n ldp64_fast vspec_umov64 ldp64_post ret_cached
+ldp64_fast ldp64_fast ldp64_fast ldp64_fast ldp64_fast load64_fast ospec_addi64 b
+ospec_subr_lsl64 ospec_subr_lsl64+m b
+stp64_fast vspec_umov32 load64_fast stp64_fast vspec_umov64 stp64_fast stp64_fast store64_fast load64_fast store64_fast+n mov_const load64_fast load64_fast+n load32_fast+n cbz_x
+stp64_fast stp64_fast stp64_fast stp64_fast stp64_fast stp64_fast ospec_addi64 store64_fast+n
+stp64_pre load64_fast stp64_fast ospec_subi64 load32_fast+n cbnz_w+n
+ospec_addi64 ospec_ubfm64 load64_rxs+m bl
+ospec_addi64 ospec_subr64+m fused_cmpr64_eq
+vspec_umov64 vspec_umov64 vspec_umov64 store64_fast b
+vspec_umov32 vspec_umov64 ospec_andi32 load64_fast ospec_ubfm64 ospec_addr64 ospec_andi32 mov_const ospec_andr32+m store64_fast ospec_ubfm64 bl
+vspec_umov64 ospec_subi64 load64_fast+n load64_fast load64_fast load64_fast load64_fast load64_fast load64_fast ospec_andsi64 bcond_nf_eq
+ospec_addr64 fused_cmpr64_eq+n
+load64_fast ospec_subi64+n ospec_andsi64
+ospec_msub32 load64_fast ospec_addi32 load64_fast ospec_addr_lsl64+n ret_cached
+stp64_pre vspec_umov64 vspec_umov64 ospec_addi64 vspec_umov64 load64_fast load64_fast load64_fast ldp64_fast ospec_subr64
+ospec_addr_lsl64 ospec_addi64+n store64_fast+n ldp64_fast ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+stp64_pre vspec_umov64 vspec_umov64 ospec_addi64 load64_fast ospec_ubfm32+n tb_z
+load64_fast load64_fast+n load64_fast load32_fast+n vspec_umov32+n ospec_addr64+m store64_fast+n load64_fast load8_fast+n ospec_sbfm32+n ospec_addi32+n ospec_sbfm32+n ospec_andi32+n load64_fast store8_fast+m load64_fast load32_fast+n load64_fast load32_fast+n ospec_addr32+m ospec_subi32+n load64_fast store32_fast+m load64_fast load32_fast+n load32_fast
+vspec_umov32 vspec_umov64 vspec_umov64 mov_const load8_fast ospec_subi32+n fused_cmpi32_ls+n
+stp64_fast ospec_addi64 mov_const load64_fast stp64_fast mov_const store64_fast stp64_fast vspec_umov64 bl
+ospec_addi64 load16_rxs+n ospec_mul32+m fused_cmpr32_ge+m
+ospec_addr_lsl64 load32_rxl load32_fast ospec_addr32+m store32_rxl+n ospec_addi64 fused_cmpi64_ne+n
+vspec_umov64 vspec_umov64 load8_rxl+n ospec_addr64 ospec_addi32 ospec_add_uxtb64 ospec_andi32 store8_rxl+n store64_fast fused_cmpi32_eq
+ospec_ubfm64 ospec_sbfm64 ospec_add_sxtw64 ospec_addi64 vspec_umov64 vspec_umov64 ospec_addr_lsl64 store32_fast ospec_addr_lsl64 load64_fast+n stp64_fast stp64_fast stp64_fast bl
+stp64_pre vspec_umov64 ospec_ubfm32 ospec_addi64 ospec_andi32 load64_fast ospec_eori32 load64_fast load64_fast ospec_ubfm32 ospec_ubfm64 ospec_eori32 tb_z
+ospec_ubfm64 ospec_ubfm32 ospec_add_uxtw64 vspec_umov32 ospec_addr_lsl64+n ospec_addr_lsl64+m load64_fast+n ospec_addr64+m store64_fast+n load64_fast ospec_andi32+n fused_cmpr32_eq+m
+ospec_orn_ror64 ospec_eorr64 ospec_eorr64 ospec_eorr64 ospec_eorr64 ospec_and_ror64 ospec_eorr64 ospec_orn_ror64 ospec_eorr64 ospec_and_ror64 ospec_eor_ror64+n stp64_fast ospec_orn_ror64 ospec_and_ror64+n ospec_eorr64 ospec_eor_ror64 ospec_bic_ror64 ospec_eor_ror64+n ospec_mvn64 ospec_and_ror64+n stp64_fast ospec_orn_ror64 ospec_eor_ror64 ospec_and_ror64 ospec_eor_ror64+n stp64_fast ospec_orn_ror64 ospec_and_ror64+n ospec_orn_ror64 ospec_eor_ror64 ospec_and_ror64 ospec_eorr64
+ospec_eor_ror64 ospec_eor_ror64 stp64_fast ospec_orn_ror64 ospec_and_ror64+n ospec_eor_ror64+n ospec_orn_ror64 ospec_and_ror64+n ospec_orn_ror64 ospec_eor_ror64 ospec_and_ror64 ospec_eor_ror64+n stp64_fast ospec_orn_ror64 ospec_and_ror64+n ospec_orn_ror64 ospec_eor_ror64 ospec_orn_ror64 ospec_and_ror64+n ospec_orn_ror64 ospec_and_ror64 ospec_and_ror64 ospec_and_ror64 ospec_eor_ror64 ospec_eor_ror64 ospec_eor_ror64 ospec_eor_ror64 stp64_fast stp64_fast stp64_fast stp64_fast store64_fast
+ospec_andi64 ospec_andi64 store64_fast store32_fast store8_fast
+mov_const mov_const fused_cmpr32_ne+m
+load64_fast load64_fast load64_fast ospec_subsr64+m b
+load64_fast load64_fast load64_fast ospec_subi64 store64_fast ospec_orri64 mov_const vspec_umov64 store64_fast store64_fast store64_fast store32_fast store64_fast store64_fast store64_fast vspec_umov64 bl
+mov_const mov_const bl
+load32_fast vspec_umov64 ospec_addi32 store32_fast+n
+ospec_andi64 load32_fast+n ospec_addi32+n ospec_ubfm32+n fused_cmpr64_hi+m
+load32_fast mov_const ospec_subr64+n load32_fast ospec_subr64 ospec_mul64+n ospec_madd64 ospec_addi64+n fused_cmpi64_hi+n
+ospec_addi64 mov_const b
+ospec_addi64 vspec_umov64 load64_rxl+m cbz_x+n
+vspec_umov64 load64_fast tb_z+n
+vspec_umov64 load64_fast store32_fast stp64_fast stp64_fast load64_fast store64_fast+n mov_const ospec_addi64 bl
+load64_fast ospec_addr64+n store64_fast+n mov_const ldp64_fast ldp64_post ret_cached
+stp64_pre ospec_addi64 stp64_fast vspec_umov64 store64_fast vspec_umov64 vspec_umov64 bl
+ospec_eorr64 mov_const ospec_eorr64
+mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+ospec_addi64 ospec_addi64 fused_cmpr32_le
+stp64_pre mov_const ospec_addi64 stp64_fast vspec_umov64 stp64_fast ospec_addi64 store64_fast vspec_umov32 load32_fast cbz_w+n
+load64_fast load64_fast ospec_andi64 load64_fast+n ospec_add_sxtw64+n load64_fast+n store64_fast load64_fast ospec_addi64 cbz_x
+ldp64_fast ospec_andi64 ospec_orrr64+m ospec_andi64+n store64_fast+n vspec_umov64 fused_cmpr64_eq
+ospec_addi32 store32_fast+n mov_const store64_fast
+load64_fast ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+load64_fast ospec_ubfm64 ospec_mul64+n cbz_x+n
+ospec_subi64 store64_fast+m store64_fast store64_fast store64_fast vspec_umov64 bl
+ldp64_fast stp64_fast ldp64_fast stp64_fast ldp64_fast stp64_fast ldp64_fast stp64_fast stp64_fast stp64_fast stp64_fast stp64_fast ret_cached
+load8_fast ospec_addi64 fused_cmpr32_gt+m
+load64_fast store64_fast store64_fast vspec_umov64 ospec_subi64 store64_fast+n tb_nz
+mov_const load64_fast store32_fast stp64_fast mov_const cbz_x
+store32_fast load64_fast store64_fast mov_const store8_fast+n load64_fast tb_nz+n
+stp64_fast stp64_fast vspec_umov64 stp64_fast load64_fast ospec_ubfm64+n fused_cmpi64_hi
+load64_fast mov_const ospec_addr64 ospec_addi64+n ospec_addr64+m fused_cmpi64_le
+load64_rxl load64_fast load64_fast ospec_subi64 ospec_addr_lsl64+n ospec_addr_lsl64+m ospec_addi64+n load64_fast+n
+load64_fast store64_fast+n load64_fast ospec_orri64 ospec_andi64 ospec_orrr64+m store64_fast stp64_fast store64_fast load64_fast fused_cmpr64_ne+m
+ldp64_fast ospec_andi64 ospec_andi64 ospec_subr64 ospec_addr64 ldp64_fast stp64_fast ldp64_fast ldp64_fast
+load64_fast ospec_sub_sxth32 ldp64_fast ldp64_post ret_cached
+ospec_addi64 stp64_fast ospec_add_sxtw64 stp64_fast vspec_umov64 vspec_umov32 store64_fast load64_fast store32_fast fused_cmpr64_eq
+ldp64_fast ldp64_fast ldp64_fast ldp64_fast ldp64_fast ldp64_fast ospec_addi64 ret_cached
+ospec_subi32 store32_fast+n cbz_w
+mov_const vspec_umov64+n ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+mov_const ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+load64_fast vspec_umov64 ospec_addr64 load64_rxl+n ospec_addi64+n store64_rxl+n load32_fast tb_nz_bk+n
+ospec_addi64 ospec_andi32 store32_fast+n ospec_ubfm64 load32_fast load64_rxs mov_const ospec_addr64+m mov_const
+load32_fast ospec_ubfm64 ospec_addi64+n vspec_umov64 ospec_addr64 vspec_umov32 vspec_umov32 vspec_umov64 store32_fast bl
+ospec_addi64 load64_rxl ospec_mul64+m load64_rxl ospec_ubfm64 ospec_mul64+n load64_fast ospec_addr_lsr64+n store64_fast+n ldp64_post mov_const mov_const mov_const mov_const mov_const mov_const mov_const ret_cached
+load32_fast mov_const fused_cmpr32_ge+m
+load64_fast ospec_andi64 ospec_ubfm64 ospec_subr64 ospec_orri64+n ospec_addr_lsl64+n store64_fast+n cbz_x
+ospec_ubfm64 load64_fast ospec_andi64 ospec_subr64+n ospec_orri64+n ospec_add_uxtw64+n store64_fast+n cbz_x
+stp64_pre vspec_umov64 ospec_addi64 stp64_fast vspec_umov32 stp64_fast vspec_umov64 vspec_umov64 stp64_fast load64_fast vspec_umov64+n
+mov_const ospec_addr_lsl32+n ospec_addi64 ospec_ubfm32 fused_cmpr32_ls+n
+load64_fast vspec_umov64 ldp64_fast ldp64_fast ldp64_fast ldp64_post ret_cached
+mov_const mov_const mov_const b
+ospec_addi64 ospec_addi64+n load8_rxu+n stp64_pre ospec_addi64 stp64_fast vspec_umov32 stp64_fast vspec_umov64 fused_cmpi32_eq
+vspec_umov64 vspec_umov64 vspec_umov64 b
+load64_fast vspec_umov32 cbz_x
+mov_const ospec_ubfm32
+load64_fast ospec_subi32 load64_fast ospec_addi64 fused_cmpr64_eq
+load16_fast cbnz_w_bk+n
+ospec_addr32 fused_cmpr32_eq
+mov_const ospec_addr32+n vspec_umov32 vspec_umov32 mov_const ospec_ubfm64 loads16_32_rxu ospec_addi32 loads16_32_rxu ospec_addr32 ospec_madd32 fused_cmpr32_ne
+ospec_madd32 fused_cmpr32_ne
+stp64_pre vspec_umov64 vspec_umov64 ospec_addi64 load64_fast
+load32_fast tb_nz_bk+n
+store32_fast load32_fast ospec_ubfm32+n ospec_ubfm32 ospec_andi32+n ospec_andi32 ospec_orr_lsl32 ospec_orrr32+n store64_fast+n ldp64_fast store64_fast load64_fast store64_fast+n load64_fast store64_fast+n store64_fast load64_fast store64_fast+n load64_fast store64_fast+n load64_fast store64_fast+n load64_fast store64_fast+n load32_fast store32_fast+n load32_fast tb_z+n
+ospec_addr64 store64_rxl+n b
+load8_fast vspec_umov64 vspec_umov64
+ospec_umull ospec_addr_lsr64 ospec_addr_lsl64 ospec_ubfm64 ospec_addr_lsr64 ospec_addr64+m ospec_umull ospec_umull
+stp64_pre vspec_umov64 ospec_addi64 load32_fast fused_cmpi32_eq+n
+vspec_umov64 load64_fast vspec_umov64 bcond_eq
+ldp64_fast ospec_ubfm64 ospec_ubfm64 ospec_addi64 ospec_ubfm64 ospec_orr_lsr64+n ospec_ubfm64 ospec_andsi64 bcond_nf_eq

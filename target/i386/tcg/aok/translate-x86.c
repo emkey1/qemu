@@ -437,10 +437,17 @@ static void x86_stitch_init(void)
         return;
     }
     x86_cand = g_new0(X86Cand, ARRAY_SIZE(x86_stl) + ARRAY_SIZE(x86_pair_list));
+    /* bisecting knobs: only entries [LO, HI) of the table, at most MAXLEN long */
+    const char *lo_s = getenv("QEMU_AOK_STITCH_LO"), *hi_s = getenv("QEMU_AOK_STITCH_HI");
+    const char *ml_s = getenv("QEMU_AOK_STITCH_MAXLEN");
+    unsigned lo = lo_s ? atoi(lo_s) : 0, hi = hi_s ? atoi(hi_s) : UINT_MAX;
+    /* 32: longer stitches made md5 17% slower on the M5 (bench/stitch in aok-vm) */
+    unsigned maxlen = ml_s ? atoi(ml_s) : 32, k = 0;
+
     for (unsigned i = 0; x86_stitch <= X86_ST_TABLES && i < ARRAY_SIZE(x86_stl); i++) {
         const X86Stitch *e = &x86_stl[i];
 
-        if (e->table + 1 == x86_stitch) {
+        if (e->table + 1 == x86_stitch && k++ >= lo && k <= hi && e->n <= maxlen) {
             x86_cand[n++] = (X86Cand){ (uintptr_t)x86_st_g[e->g], (uintptr_t)e->fused,
                                        &x86_st_g[e->g], &x86_st_w[e->w], e->n, 0 };
         }

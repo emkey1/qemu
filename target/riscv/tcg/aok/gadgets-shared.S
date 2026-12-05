@@ -347,3 +347,10 @@ pcrel_store sb, 8,  strb, _savw
 pcrel_store sh, 16, strh, _savw
 pcrel_store sw, 32, str,  _savw
 pcrel_store sd, 64, str,  _sav
+
+/*
+ * ---- Stitched gadgets ---------------------------------------------------------------
+ *
+ * Runs of the same bodies with one dispatch (genstitch.py, stitch-table.txt).
+ */
+#include "stitch.S.inc"

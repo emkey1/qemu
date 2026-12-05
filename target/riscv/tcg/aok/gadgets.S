@@ -38,6 +38,14 @@
     gret 3
 .endm
 
+/* [counter's address]: QEMU_AOK_TBCOUNT's first gadget (translate.c) */
+.gadget rv_tbcount
+    ldr x9, [_ip]
+    ldr x10, [x9]
+    add x10, x10, #1
+    str x10, [x9]
+    gret 1
+
 /* ---- Constants ---------------------------------------------------------- */
 
 /* [rd offset][delta]: rd = entry pc + delta (auipc, and the link of a jal) */

@@ -17,6 +17,7 @@
 #include "internals.h"
 #include "exec/target_page.h"
 #include "exec/translation-block.h"
+#include "tcg/tcg.h"
 #include "accel/tcg/aok.h"
 #include "accel/tcg/cpu-ldst-common.h"
 #include "exec/helper-proto.h"
@@ -120,14 +121,81 @@ static bool rv_pairs_on;
 /* Which folds (FOLD_*) are on: QEMU_AOK_FOLD_MASK, all by default. */
 static unsigned rv_fold_mask;
 
+/*
+ * Stitched gadgets (genstitch.py, from stitch-table.txt): QEMU_AOK_STITCH=0
+ * turns them off and leaves the pairs as they were, step by step. With them
+ * on, the pass at the TB's end (aok_gen_stitch) makes the pairs as well.
+ */
+DECL(tbcount)
+#include "stitch.h.inc"
+static AokStitchSet rv_stitch = {
+    rv_st, ARRAY_SIZE(rv_st), rv_st_g, rv_st_w, rv_st_f, rv_st_op
+};
+static bool rv_stitch_on;
+
+/*
+ * QEMU_AOK_TBCOUNT=FILE: each TB counts its entries (a tbcount gadget first)
+ * and keeps its steps' words; at exit FILE has "base LOOKUP REG_BASE", then a
+ * line per TB entered, "entries pc" and each step as ~0 and its words (the
+ * arm64 front end's format, translate-a64.c).
+ */
+typedef struct RvCount {
+    uint64_t n;
+    struct RvCount *next;
+    uint64_t pc;
+    unsigned nw;
+    uint64_t *w;
+} RvCount;
+static const char *rv_count_file;
+static RvCount *rv_count_list;
+static QemuMutex rv_count_lock;
+
+static void rv_count_dump(void)
+{
+    FILE *f = fopen(rv_count_file, "w");
+
+    if (!f) {
+        return;
+    }
+    fprintf(f, "base %" PRIxPTR " %zx\n", (uintptr_t)G(lookup),
+            offsetof(CPURISCVState, gpr[0]));
+    qemu_mutex_lock(&rv_count_lock);
+    for (RvCount *t = rv_count_list; t; t = t->next) {
+        if (!t->n) {
+            continue;
+        }
+        fprintf(f, "%" PRIu64 " %" PRIx64, t->n, t->pc);
+        for (unsigned i = 0; i < t->nw; i++) {
+            fprintf(f, " %" PRIx64, t->w[i]);
+        }
+        fputc('\n', f);
+    }
+    qemu_mutex_unlock(&rv_count_lock);
+    fclose(f);
+}
+
 static void __attribute__((constructor)) rv_pairs_init(void)
 {
+    const char *st = getenv("QEMU_AOK_STITCH");
+
     rv_pairs_on = !getenv("QEMU_AOK_NO_PAIRS");
     rv_fold_mask = getenv("QEMU_AOK_NO_FOLD") ? 0 :
                    getenv("QEMU_AOK_FOLD_MASK") ?
                    strtoul(getenv("QEMU_AOK_FOLD_MASK"), NULL, 0) : ~0u;
     rv_pairs.forward = !getenv("QEMU_AOK_NO_FWD");
     aok_pair_set_init(&rv_pairs);
+    if (!rv_pairs_on) {
+        rv_pairs.n = 0;         /* (the stitch pass makes no pairs either) */
+    }
+    rv_stitch_on = !st || atoi(st) > 0;
+    if (rv_stitch_on) {
+        aok_stitch_set_init(&rv_stitch, &rv_pairs);
+    }
+    rv_count_file = getenv("QEMU_AOK_TBCOUNT");
+    if (rv_count_file) {
+        qemu_mutex_init(&rv_count_lock);
+        atexit(rv_count_dump);
+    }
 }
 
 /* gadgets.S: the tag masks of the loads and stores, and rv_lookup's hash. */
@@ -423,6 +491,9 @@ typedef struct Ctx {
     uint32_t insn;
     bool has_m, has_mul, has_a, has_fd, has_zba, has_zbb, has_zbs, has_zicond;
     bool no_goto_ptr, no_csr, fp_native;
+    struct RvCount *cnt;    /* QEMU_AOK_TBCOUNT: this TB's */
+    uint64_t **steps;       /* where each step began (rv_step) */
+    unsigned nsteps;
 } Ctx;
 
 /* What translating one insn came to. */
@@ -1599,6 +1670,31 @@ static int fold_emit(Ctx *c, const RvFields *a, const RvFields *b,
  * emitted nothing, when they are not, or the second is not in the TB's page,
  * or the TB has room for one insn more and not two.
  */
+/*
+ * A step (an insn's gadgets, a fold's, or the closing jump) is down from
+ * START: kept for the profile and the stitch pass, or offered to the pairs.
+ */
+static void rv_step(Ctx *c, uint64_t *start)
+{
+    if (c->g.p == start || c->g.overflow) {
+        if (!rv_stitch_on && rv_pairs_on) {
+            aok_gen_pair(&c->g, start, &rv_pairs);      /* (ends a pair) */
+        }
+        return;
+    }
+    if (c->cnt && c->cnt->nw + (c->g.p - start) + 1 <= 4096) {
+        c->cnt->w[c->cnt->nw++] = ~0ull;
+        for (uint64_t *q = start; q < c->g.p; q++) {
+            c->cnt->w[c->cnt->nw++] = *q;
+        }
+    }
+    if (rv_stitch_on) {
+        c->steps[c->nsteps++] = start;
+    } else if (rv_pairs_on) {
+        aok_gen_pair(&c->g, start, &rv_pairs);
+    }
+}
+
 static int fold(Ctx *c, const uint8_t *code, unsigned left, uint64_t *start)
 {
     RvFields a, b;
@@ -1626,9 +1722,7 @@ static int fold(Ctx *c, const uint8_t *code, unsigned left, uint64_t *start)
     if (r == NO_FOLD) {
         return NO_FOLD;
     }
-    if (rv_pairs_on) {
-        aok_gen_pair(&c->g, start, &rv_pairs);
-    }
+    rv_step(c, start);
     aok_gen_insn_end(&c->g, c->page_off + c->off, c->insn);
     aok_gen_insn_end(&c->g, c->page_off + at, insn2);
     c->off = at + len2;
@@ -1646,6 +1740,7 @@ int riscv_aok_translate_code(CPUState *cs, TranslationBlock *tb,
     const uint8_t *code = host_pc;
     Ctx c = { .len = 4 };
     int r = NEXT;
+    uint64_t *steps[TCG_MAX_INSNS + 2];     /* where each step began, for the stitch pass */
 
     /*
      * The states this translator knows: RV64 with a little-endian guest,
@@ -1687,6 +1782,14 @@ int riscv_aok_translate_code(CPUState *cs, TranslationBlock *tb,
     c.no_goto_ptr = cflags & CF_NO_GOTO_PTR;
     aok_gen_begin(&c.g, cs, tb, *max_insns, FIELD_EX32(flags, TB_FLAGS, MEM_IDX));
     c.g.lookup = G(lookup);
+    c.steps = steps;
+    if (rv_count_file) {
+        c.cnt = g_new0(RvCount, 1);
+        c.cnt->pc = pc;
+        c.cnt->w = g_new(uint64_t, 4096);
+        aok_emit_gadget(&c.g, G(tbcount));
+        aok_emit(&c.g, (uintptr_t)&c.cnt->n);
+    }
 
     /* A TB stays in its page: an insn that would straddle the end is TCG's. */
     while (aok_gen_room(&c.g, 12)) {
@@ -1716,9 +1819,7 @@ int riscv_aok_translate_code(CPUState *cs, TranslationBlock *tb,
             c.g.p = start;
             break;
         }
-        if (rv_pairs_on) {
-            aok_gen_pair(&c.g, start, &rv_pairs);
-        }
+        rv_step(&c, start);
         aok_gen_insn_end(&c.g, c.page_off + c.off, c.insn);
         c.off += c.len;
         if (r == END) {
@@ -1739,9 +1840,17 @@ int riscv_aok_translate_code(CPUState *cs, TranslationBlock *tb,
         uint64_t *start = c.g.p;
 
         jump(&c, 0, c.off);
-        if (rv_pairs_on) {
-            aok_gen_pair(&c.g, start, &rv_pairs);
-        }
+        rv_step(&c, start);
+    }
+    if (c.cnt) {
+        c.cnt->w = g_renew(uint64_t, c.cnt->w, c.cnt->nw);
+        qemu_mutex_lock(&rv_count_lock);
+        c.cnt->next = rv_count_list;
+        rv_count_list = c.cnt;
+        qemu_mutex_unlock(&rv_count_lock);
+    }
+    if (rv_stitch_on) {
+        aok_gen_stitch(&c.g, c.steps, c.nsteps, &rv_stitch, &rv_pairs);
     }
     return aok_gen_finish(&c.g, c.off);
 }

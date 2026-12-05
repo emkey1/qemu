@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# genstitch.py TABLE... -- writes stitch.S.inc (gadgets) and stitch.h.inc (the lists) here. Each TABLE has a run of
+# genstitch.py TABLE... (stitch-table.txt) -- writes stitch.S.inc (gadgets) and stitch.h.inc (the lists) here. Each TABLE has a run of
 # gadget names per line (bench/stitch in aok-vm); table i is QEMU_AOK_STITCH=i+1. A stitched gadget is the run's
 # bodies one after another with one dispatch: every body but the last as a pair's first half (it steps _ip on to the
 # next body's operands, and its slow path has its word one nearer), the last as a pair's second half.

@@ -431,7 +431,8 @@ static void x86_stitch_init(void)
     const char *s = getenv("QEMU_AOK_STITCH");
     unsigned n = 0;
 
-    x86_stitch = s ? atoi(s) : 0;
+    /* on by default: 0 turns it off, 9 keeps only the pairs (through the pass) */
+    x86_stitch = s ? atoi(s) : 1;
     if (x86_stitch <= 0) {
         x86_stitch = 0;
         return;

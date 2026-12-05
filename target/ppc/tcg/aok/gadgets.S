@@ -3350,3 +3350,6 @@ ppc_vrev:
     dup v0.16b, w10
     add v0.16b, v1.16b, v0.16b
     vput 3
+
+/* Stitched gadgets (genstitch.py): every macro and gadget above is defined by here. */
+#include "stitch.S.inc"

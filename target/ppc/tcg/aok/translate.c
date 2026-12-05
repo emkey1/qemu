@@ -184,6 +184,17 @@ static const AokPair ppc_pair_list[] = {
 
 static AokPairSet ppc_pairs = { ppc_pair_list, ARRAY_SIZE(ppc_pair_list) };
 static bool ppc_pairs_on;
+
+/*
+ * Stitched gadgets (genstitch.py, from stitch-table.txt): QEMU_AOK_STITCH=0
+ * turns them off and leaves the pairs as they were, step by step. With them
+ * on, the pass at the TB's end (aok_gen_stitch) makes the pairs as well.
+ */
+#include "stitch.h.inc"
+static AokStitchSet ppc_stitch = {
+    ppc_st, ARRAY_SIZE(ppc_st), ppc_st_g, ppc_st_w, ppc_st_f, ppc_st_op
+};
+static bool ppc_stitch_on;
 /* QEMU_AOK_NO_ALTIVEC: AltiVec's own opcode and lvsl, lvsr and the element loads and stores are TCG's again */
 static bool ppc_altivec_on;
 /* QEMU_AOK_TLBIE_GLOBAL: tlbie flushes the whole TLB at the next sync, as before (aok_ppc_tlbie()) */
@@ -196,6 +207,17 @@ static void __attribute__((constructor)) ppc_pairs_init(void)
     ppc_tlbie_global = getenv("QEMU_AOK_TLBIE_GLOBAL");
     ppc_pairs.forward = !getenv("QEMU_AOK_NO_FWD");
     aok_pair_set_init(&ppc_pairs);
+    if (!ppc_pairs_on) {
+        ppc_pairs.n = 0;        /* (the stitch pass makes no pairs either) */
+    }
+    {
+        const char *st = getenv("QEMU_AOK_STITCH");
+
+        ppc_stitch_on = !st || atoi(st) > 0;
+        if (ppc_stitch_on) {
+            aok_stitch_set_init(&ppc_stitch, &ppc_pairs);
+        }
+    }
 }
 
 /* What gadgets.S knows of CPUPPCState (aok-ppc-asm.h). */
@@ -968,21 +990,24 @@ typedef struct Ctx {
     int ngs;
     bool no_goto_ptr;
     struct TBCount *tbc;    /* QEMU_AOK_TBCOUNT: this TB's */
+    uint64_t **steps;       /* each step's start, for the stitch pass */
+    unsigned nsteps, maxsteps;
 } Ctx;
 
 /*
  * QEMU_AOK_TBCOUNT=FILE: each TB counts its entries (a tbcount gadget first),
- * and keeps the gadgets its insns put down, before any were fused; at exit
- * FILE has a line per TB, "entries pc gadget...", the gadgets as addresses
- * (a first line gives ppc_lookup's, for nm). Which pairs to fuse is
- * then counted rather than guessed (aok-gadgets-ppc.rst, "Counting").
+ * and keeps the gadgets its insns put down with their operands, before any
+ * were fused; at exit FILE has "base LOOKUP 0" (ppc_lookup's address, for
+ * nm), then a line per TB, "entries pc", and each gadget as ~0, its address
+ * and its operands. Which pairs and stitches to make is then counted rather
+ * than guessed (aok-gadgets-ppc.rst, "Counting"; aok-vm's bench/stitch-ppc).
  */
 typedef struct TBCount {
     uint64_t n;
     struct TBCount *next;
     uint32_t pc;
     unsigned ng, max;
-    uintptr_t g[];
+    uint64_t g[];
 } TBCount;
 static const char *tbcount_file;
 static TBCount *tbcount_list;
@@ -996,7 +1021,7 @@ static void tbcount_dump(void)
         return;
     }
     /* the gadgets as addresses, named offline by nm: one known, for the slide */
-    fprintf(f, "base %" PRIxPTR "\n", (uintptr_t)G(lookup));
+    fprintf(f, "base %" PRIxPTR " 0\n", (uintptr_t)G(lookup));
     qemu_mutex_lock(&tbcount_lock);
     for (TBCount *t = tbcount_list; t; t = t->next) {
         if (!t->n) {
@@ -1004,7 +1029,7 @@ static void tbcount_dump(void)
         }
         fprintf(f, "%" PRIu64 " %08x", t->n, t->pc);
         for (unsigned i = 0; i < t->ng; i++) {
-            fprintf(f, " %" PRIxPTR, t->g[i]);
+            fprintf(f, " %" PRIx64, t->g[i]);
         }
         fputc('\n', f);
     }
@@ -1032,13 +1057,29 @@ static inline void emitg(Ctx *c, Gadget gadget)
     aok_emit_gadget(&c->g, gadget);
 }
 
-/* The insn's gadgets, in order, offered to the pair table */
+/*
+ * The insn's gadgets, in order: kept for the profile and for the stitch pass
+ * at the TB's end, or offered to the pair table as they come.
+ */
 static void pair_steps(Ctx *c)
 {
     for (int i = 0; c->tbc && i < c->ngs; i++) {
-        if (c->tbc->ng < c->tbc->max) {
-            c->tbc->g[c->tbc->ng++] = *c->gs[i];
+        uint64_t *end = i + 1 < c->ngs ? c->gs[i + 1] : c->g.p;
+
+        if (c->g.overflow || c->tbc->ng + (end - c->gs[i]) + 1 > c->tbc->max) {
+            break;
         }
+        c->tbc->g[c->tbc->ng++] = ~0ull;
+        for (uint64_t *q = c->gs[i]; q < end; q++) {
+            c->tbc->g[c->tbc->ng++] = *q;
+        }
+    }
+    if (ppc_stitch_on) {
+        for (int i = 0; i < c->ngs && c->nsteps < c->maxsteps; i++) {
+            c->steps[c->nsteps++] = c->gs[i];
+        }
+        c->ngs = 0;
+        return;
     }
     for (int i = 0; ppc_pairs_on && i < c->ngs; i++) {
         uint64_t *end = c->g.p;
@@ -2238,6 +2279,7 @@ int ppc_aok_translate_code(CPUState *cs, TranslationBlock *tb,
     const uint8_t *code = host_pc;
     Ctx c = { 0 };
     int r = NEXT;
+    uint64_t *steps[2048];      /* where each step began, for the stitch pass */
 
     /*
      * The states this translator knows: a big-endian guest, not
@@ -2260,12 +2302,14 @@ int ppc_aok_translate_code(CPUState *cs, TranslationBlock *tb,
     c.hv = flags & (1 << HFLAGS_HV);
     c.env = cpu_env(cs);
     c.no_goto_ptr = cflags & CF_NO_GOTO_PTR;
+    c.steps = steps;
+    c.maxsteps = ARRAY_SIZE(steps);
     aok_gen_begin(&c.g, cs, tb, *max_insns, (flags >> HFLAGS_DMMU_IDX) & 7);
     c.g.lookup = G(lookup);
     if (tbcount_file) {
-        unsigned max = 4 * c.g.max_insns + 32;
+        unsigned max = 24 * c.g.max_insns + 64;
 
-        c.tbc = g_malloc0(sizeof(TBCount) + max * sizeof(uintptr_t));
+        c.tbc = g_malloc0(sizeof(TBCount) + max * sizeof(uint64_t));
         c.tbc->pc = pc;
         c.tbc->max = max;
         aok_emit_gadget(&c.g, G(tbcount));
@@ -2315,6 +2359,9 @@ int ppc_aok_translate_code(CPUState *cs, TranslationBlock *tb,
         emitg(&c, G(b));
         way(&c, 0, cia(&c));
         pair_steps(&c);
+    }
+    if (ppc_stitch_on) {
+        aok_gen_stitch(&c.g, c.steps, c.nsteps, &ppc_stitch, &ppc_pairs);
     }
     return aok_gen_finish(&c.g, c.off);
 }

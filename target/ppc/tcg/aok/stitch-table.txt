@@ -1,0 +1,1024 @@
+lwzu_d rlwinm rlwinm xor+n rlwinm xor+m lwzu_d add+n and add andc xor+n and add rlwinm add rlwinm b
+xor rlwinm xor+m xor and+n xor+n add add mov add mov bdnz
+lwz_d lwz_d rlwinm rlwinm xor+n rlwinm xor+m lwz_d lwzu_d add+m rlwinm add rlwinm xor+n rlwinm xor+m add+m stw_d+n bdnz
+rlwinm stw_d lwz_d ori lwz_d rlwinm stw_d lfs_x
+lbz_x lbz_x rlwinm lwz_x+m cmp bc_f
+lwz_d lwz_d addi mov blr
+addi andi cr0+n rlwinm rlwinm li lfd_d
+stwu_d mov bl
+cmpl subf add+m add bc_f
+lha_d add lhau_d mullw+n rlwinm+n rlwinm mullw+m add+m bdnz
+mov lwz_d+n stw_d mov cmpi bc_f
+stw_d mov addi+n stw_d addi lwz_d+n lfd_d
+lwz_d lwz_d lwz_d lwz_d andi+n cr0+n bc_f
+mov mov mov mov mov mov b
+lwz_d lwz_d lwz_d lwz_d add lbz_x add lwz_d lbz_d lbz_d rlwinm lbz_d lwz_d lwz_x rlwinm lwz_x+m rlwinm xor xor+m rlwinm xor+n rlwinm and addi addi rlwinm addi rlwinm+n lwz_x+m stw_x stw_x stw_x
+lwz_d cmpi+n bc_t
+xor rlwinm rlwinm rlwinm neg and+n xor+n bdnz
+lwz_d andi+n cr0+n stw_d stw_d mov addi+n stw_d addi mov bc_f
+lha_d add lhau_d mullw+n add+m bdnz
+lwz_d lhz_d+n extsh+n cmp+n bc_f
+addi stw_d addi lwz_d+n lfd_d
+stw_d cmpi lfd_d
+cmpi bc_t
+lwz_d lbz_d+n cmp+n mov bc_f
+lwz_d rlwinm lwz_x+m add+n mov+n bctr
+mov lhau_d bclr_f
+lwz_d lwz_d lwz_d mov mov blr
+li lwz_d+n addi+n stw_d+n li addi+n lwz_d lwz_d+n rlwinm+n lwz_x+m mov+n bctr
+stw_d mov stw_d addi mov cr0+n stw_d addi bc_t
+lwz_d andi+n cr0+n ori stw_d+n li stw_d+n addi b
+cmpl bc_f
+xor rlwinm rlwinm rlwinm neg and+n xor+n mov+n bdnz
+lwz_d rlwinm+n add+m lwz_d+n cmpli+n bc_t
+lwz_d lfd_d
+lwz_d ori lwz_d mov addi addi addi stw_d addi stw_d+n addi stw_d+n lwz_d lwz_d lwz_d stw_d andi cr0+n stw_d bc_t
+lwz_d cmpi+n bc_f
+lwz_d stw_d stw_d lwz_d lhz_d lwz_d rlwinm lwz_d rlwinm mullw+m rlwinm subf+n lwz_d addc
+addi call
+cmpli bc_t
+addi b
+subf cmpi
+cr0 bc_f
+lwz_d addi stw_d+n cmpl bc_t
+rlwinm rlwinm lwz_d lwz_d add addi lwz_d stw_d lwz_d xor stw_d+n stw_d sth_x lwz_d lwz_d b
+stw_d mov stfd_d
+addi fsub
+add lfs_d
+stw_d fnmsub
+lwz_d fadd
+cr0 lfd_d
+li lwz_d+n addi+n stw_d+n li rlwinm addi stw_x+m blr
+lwz_d lwz_d lwz_d lwzu_d stw_d stw_d stw_d stwu_d lwz_d lwz_d lwz_d lwzu_d stw_d stw_d stw_d stwu_d bdnz
+lwz_d addi xor rlwinm+n rlwinm addi lwz_x rlwinm lwz_x add addi add rlwinm lwz_d lwz_d xor addi lwz_x add lwz_x add lwz_d xor xor lwz_d xor xor xor xor bdnz
+lwz_d rlwinm lbz_d add lwz_d+n cmpi addi stw_d+n bc_f
+mov addi lwzu_d srawi add rlwinm subfc
+lwz_d lwz_d lwz_d addi mov blr
+lwz_d lwz_d lwz_d lwz_d addi addi add xor cmpi
+lwz_d cmpl+n bc_t
+addi rlwinm+n cmpli+n bc_f
+lwz_d andi+n cr0+n bc_f
+stw_d mov addi+n stw_d addi stw_d lwz_d stw_d mov stw_d lbz_d cmpi+n bc_t
+lwz_d stw_d stw_d stw_d mov andi cr0+n lwz_d addi add addi lwz_d+n bc_f
+lbzu_d andi+n cr0+n bc_t
+cr0 addi bc_f
+xor stw_d+n sth_x stw_d lwz_d lwz_d lwz_d mov lwz_d lwz_d mtcrf
+cmpi bc_f
+stw_d stw_d stw_d stw_d stw_d stw_d stw_d mov mov addi mov addi mov li addic
+lwz_d lwz_d mov subf addi cmpli bc_f
+stw_d addi lwz_d+n cmpi+n bc_t
+lwz_d cmp+n bc_t
+lwz_d lwz_d stw_d addi addi stw_d lwz_d lwz_d stw_d stw_d lwz_d lwz_d stw_d stw_d lwz_d lwz_d stw_d stw_d lwz_d lwz_d stw_d stw_d lwz_d lwz_d stw_d addi addi stw_d+m bdnz
+lwz_d addi lwz_d stw_d+n stw_d addi lwz_d lwz_d stw_d stw_d lwz_d lwz_d stw_d stw_d lwz_d lwz_d stw_d stw_d lwz_d lwz_d stw_d stw_d addi lwz_d lwz_d stw_d stw_d addi bdnz
+addi mov lwz_d stw_d addi lwz_d stw_d addi lwz_d stw_d addi mov lwz_d stw_d addi lwz_d stw_d addi lwz_d stw_d addi lwz_d stw_d addi addic cr0+n lwz_d addi stw_d bc_f
+lwz_d andi+n cr0+n cmpli bc_f
+cmpli bc_f
+lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d mov mov blr
+rlwinm srw add rlwinm add stwu_d add stw_d bdnz
+addi bdnz
+lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d mov mov blr
+mov bl
+rlwinm lwz_d lhz_x rlwinm+n cmpl+n bc_f
+cmp bc_f
+rlwinm stw_d li addi+n lwz_x+n blr
+lwz_d lwz_d addi stw_d+m lwz_d lwz_d lwz_d lwz_d addi mov blr
+andi cr0+n bc_t
+stw_d stw_d lwz_d lwz_d lwz_d lwz_d add lwz_d add lbz_x lbz_d lbz_d lbz_d rlwinm rlwinm lwz_x lwz_x rlwinm xor rlwinm xor rlwinm xor rlwinm lwz_x and addi addi lwz_x subf addi rlwinm+n
+lwz_d lwz_d lhz_d rlwinm rlwinm mullw+m subfic
+xor rlwinm rlwinm rlwinm neg and+n xor+m mov+n bdnz
+lwz_d mov lbz_d andi+n cr0+n bc_t
+mov addi+n addi+n mov lwz_d lwz_d+n cmpli+n bc_t
+rlwinm cr0+n mov li li cmpli bc_f
+andi cr0+n cmpi bc_t
+addi dcbz
+stw_d and stw_d+n bclr_f
+addi lfd_d
+lwz_d lwz_d stw_d addi addi stw_d+m lwz_d lwz_d stw_d stw_d lwz_d lwz_d stw_d stw_d lwz_d lwz_d stw_d addi addi stw_d bdnz
+mov stw_d stw_d stw_d stw_d stw_d stw_d stw_d stwu_d lwz_d rlwinm cr0+n lwz_d rlwinm mov mov bc_f
+stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d
+stw_d stw_d mov addi+n stw_d addi mov bl
+stwu_d li rlwinm ori rlwinm mullw li ori+n rlwinm li lwz_d ori xor and and addi addi addi addi or or and+m ori+n ori+n nor+n slw+n cr0+n bc_f
+xori add+n bc_f
+mov mov li mov lha_d add lhau_d mullw+n rlwinm+n rlwinm mullw+m add+m bdnz
+addi srw srw rlwinm rlwinm addi addi stw_d stw_d addi bdnz
+lwz_d b
+stw_d stw_d stw_d mov addi+n stw_d addi mov bl
+mov cr0+n stw_d mov mov addi+n addi+n bc_f
+lwz_d mov lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d
+lwz_d stw_d addi lwz_d stw_d addi mov lwz_d stw_d addi lwz_d stw_d addi lwz_d stw_d addi lwz_d stw_d addi addic cr0+n lwz_d addi stw_d bc_f
+lwz_d addi addi stw_d+n lbz_d andi+n cr0+n bc_t
+cr0 lhau_d addc
+cmpi stw_d stw_d stw_d stw_d stw_d mov addi+n stw_d addi mov mov mov bc_f
+rlwinm add+n stw_d sth_d b
+andi cr0+n bc_f
+lwz_d li ori+n subf mov srawi mullw+n lwz_d cmpl+m bc_t
+andi cr0+n li cmp+m bc_f
+lwz_d lwz_d lwz_d lwz_d mov mov blr
+mov b
+cmpi li bc_t
+cmpli andi cr0+n mov bc_f
+lwz_d lwz_d addi li rlwinm cmpl bc_f
+stw_d stw_d stw_d sth_d b
+stwu_d cmpli mov stw_d stw_d stw_d stw_d mov mov mov bc_f
+mov stw_d stw_d stw_d stw_d stw_d stwu_d addi lwz_d lbz_d+n cmpli+n bc_t
+lwz_d lwz_d xor+m cr0+n li bc_f
+stwu_d bdnz
+rlwinm cmpli+n bc_t
+cr0 b
+lwz_d stw_d lwz_d lwz_d cmp+m bc_t
+mov mov li mov lha_d add lhau_d mullw+n add+m bdnz
+mov lhau_d stwu_d bclr_f
+rlwinm lhz_x+m rlwinm+n cmpi+n bc_t
+li b
+rlwinm neg+n cmpl+m bc_t
+addi lwz_d lwz_d stw_d stw_d addi lwz_d lwz_d stw_d stw_d lwz_d lwz_d stw_d stw_d addi lwz_d lwz_d stw_d stw_d addi bdnz
+lha_d mov lha_d rlwimi
+rlwinm add+m lwz_d+n andi+n cr0+n bc_f
+stwu_d addi cmpl+m bc_f
+lwz_d lwz_d li li rlwinm stb_d+n rlwinm rlwinm stw_d stw_d stw_d stw_d stw_d b
+stw_d stw_d stw_d stwu_d bclr_f
+rlwinm subf+m add+m b
+mov stw_d stw_d stw_d stw_d stwu_d cmpi mov bc_f
+mov mov bl
+rlwinm stw_d mov addi+n stw_d addi lwz_d+n lwz_x+n mov add lwz_d mov bctr
+li mov li mov xor rlwinm rlwinm rlwinm neg and+n xor+n bdnz
+addi mov b
+mov lhau_d addco
+lwz_d andi+n cr0+n stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d
+lwz_d lwz_d li lwz_d lwz_d mov lwz_d lwz_d mov mov lwz_d lwz_d mov mov lwz_d mov mov mov mov lwzu_d rlwinm rlwinm xor+n rlwinm xor+m lwzu_d add+n and add andc xor+n and
+stwu_d mov lwz_d bl
+lwz_d stw_d lwz_d lwz_d mov bctr
+addi lwz_d rlwinm cmpli+n addi bc_f
+mov mov lfd_d
+lwz_d bl
+lbz_d lwz_d add+n stb_x+n lwz_d lwz_d lwz_d lwz_d addic lwz_d addze
+rlwinm srw cmpi rlwinm add stwu_d add add stw_d bc_f
+li rlwinm li mov xor rlwinm rlwinm rlwinm neg and+n xor+n mov+n bdnz
+stw_d lwz_d stw_d mov lwz_d subf stw_d cmpl mov addi+n stw_d stw_d addi mov bc_f
+lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d mov mov blr
+lwz_d rlwinm+n stw_x bl
+lwz_x b
+lwz_d addi addi stw_d+n lbz_d andi+n cr0+n bc_f
+li addi lwz_d+n mov+n lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d blr
+lwz_d lwz_d+n lwz_d+n lwz_d+n li lwz_d lwz_d+n stw_d+m mov cr0+n bc_t
+mov addi bl
+lbz_d cmpi+n bc_t
+cr0 rlwimi
+stw_d stw_d lwz_d addi stw_d+n cmpl bc_t
+lwz_d stw_d+n stw_d stw_d stw_d lwz_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d andi cr0+n stw_d stw_d stw_d stw_d stw_d set_lr
+cmpli add bc_t
+lbz_x lbz_d cmp+m bc_f
+lbz_x add cmpi bc_t
+addi li bc_f
+subf lwz_d addze
+mov lha_d addi bclr_f
+lwz_d mov lwz_d lwz_d lwz_d addi mov blr
+lhau_d rlwimi
+addi or cr0+n stw_d stw_d stb_d stw_d stw_d stw_d bc_t
+stwu_d cmpi rlwinm subf stw_d stw_d lwz_d stw_x lwz_d bc_t
+mov lbz_d+n rlwinm cmpi srawi addi subf addi xor bc_t
+lwzu_d nor+n lhz_x+m add cmp bc_t
+lwz_d addi lwz_d stw_d+n stw_d addi lwz_d lwz_d stw_d stw_d lwz_d lwz_d stw_d stw_d addi lwz_d lwz_d stw_d stw_d addi bdnz
+li lwz_d ori and+m or+n cr0+n bc_t
+lbz_d addi cmpi bc_f
+neg stw_d rlwinm cmpi+n subf bc_t
+cmpi rlwinm bc_t
+lwz_d rlwinm cmpl+n bc_f
+lwz_d mov addi blr
+lwz_d lwz_d+n cmpl+m bc_f
+stw_d addi addi lwz_d rlwinm addi+n
+stw_d lhz_d stw_d mov addi+n andi cr0+n stw_d addi bc_t
+mov extsh lhau_d addco
+lbz_d addi andi cr0+n bc_t
+stwu_d mov stw_d mov stw_d mov stw_d mov stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d lwz_d lwz_d rlwinm rlwinm rlwinm+n addi+n
+cmp adde
+lwz_d cmpl+n bc_f
+lwz_d rlwinm lhz_d mulli lhz_d add addi
+mov li mov bl
+stwu_d lwz_d mov mov stw_d stw_d stw_d stw_d mov mov mov mov bctrl
+subf lwz_x stw_x stw_x stw_x lwz_d cmpl+n bc_f
+cmpli rlwinm cr0+n mtcrf
+xor xor mullw mullw mulhwu
+xor cmpli+n bc_t
+lwz_d addi mov lwz_d lwz_d lwz_d lwz_d blr
+rlwinm rlwinm stwu_d add rlwinm add stw_d bdnz
+lbzu_d cmpi+n bclr_t
+li addi lwz_d+n mov+n lwz_d lwz_d lwz_d blr
+mov stw_d stw_d stwu_d mov li bl
+mov mov mov bl
+addi lbz_d+n cmpi+n bc_f
+addi stw_d addi mov lwz_d lwz_d mov addi addi lwz_d lwz_d cmpi+n bc_f
+lwz_x lwz_x cmpl+m bc_f
+addi cmp+m bc_f
+mov stw_d+m mov stw_d+n lwz_d stw_d+m stw_d stw_d stw_d stw_d stw_d stw_d stw_d li mov mov mfcr
+stw_d li addi+n stw_d+n li stw_d+n stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d
+rlwinm li mulli addi add mov rlwimi
+lbz_d cmpi+n bc_f
+addi add stw_d lbz_d lwz_d rlwinm+n xor+n rlwinm stw_d rlwinm addi+n lhz_x+m sth_x+n sth_x stw_d bdnz
+lwz_d andi+n cr0+n bc_t
+andi cr0+n mov subf add bc_f
+lhau_d lhau_d mullw+m add+m bdnz
+li mov mov lfd_d
+mov li mov mov lfd_d
+mov mov blr
+li mov mov lwz_d lwz_d rlwinm rlwinm xor+n rlwinm xor+m lwz_d lwzu_d add+m rlwinm add rlwinm xor+n rlwinm xor+m add+m stw_d+n bdnz
+add rlwinm lbz_x cmp+n bc_f
+mov lhau_d rlwimi
+or rlwinm+n cr0+n li bc_f
+li lwz_d+n addi+n
+mov lbzu_d addi+n andi cr0+n rlwinm cmpi bc_t
+mov subfco
+lwz_d lwz_d srawi lwz_d mov lwz_d lwz_d lwz_d lwz_d mov addi blr
+lwz_d addi+n stw_d+n lbzu_d andi+n cr0+n bc_t
+andi cr0+n add subf cmpli bc_f
+subf lwz_x nor lwz_x add rlwinm+n cmpl bc_f
+mov addi+n stw_d stw_d addi bc_t
+rlwinm rlwinm lwz_d add add cmpi addi
+mov mov addi stwu_d+n lhau_x bcctr_t
+lwzu_d bc_f
+mov rlwimi
+lwbrx xor addi and stw_d xor lwz_d add+m add+m add+n addi lwbrx+m rlwinm add+n stw_d add lwz_d add+m xor and+n xor+n add+n addi lwbrx+m rlwinm add+n stw_d add lwz_d add+m xor and+n
+stwu_d li li li li addi+n stw_d mov stw_d mov lwz_d lwz_d stw_d+n li stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d lwz_d cmpi+n bc_t
+add nor and+m cr0+n cmp bc_t
+lwz_d mov ori stw_d+n stfd_d
+lwzu_d mov mov nor add+m bl
+rlwinm mtcrf
+addi rlwinm+n cmpli+n bc_t
+stw_d lbzu_d andi+n cr0+n bc_t
+addi addi cmpli bc_t
+add add+n lwz_d+n rlwinm+n cmpl+n bc_f
+lhau_d addco
+li addi+n lwz_d+n cmpi+n bc_t
+cr0 bclr_f
+mov li addi b
+stwu_d bc_f
+lwz_d lwz_d+n lbz_d+n cmpi+n bc_f
+lwz_d lwz_d mov lwz_d lwz_d lwz_d addi blr
+lwz_d lwz_d+n lwz_d+n cmpli+n bc_f
+lwz_d lwz_d+n lwz_d+n cmpli bc_t
+lwz_d lwz_d+n lwz_d+n cmpl+m bc_f
+lwz_d lwz_d+n lwz_d+n addi cmpl+m bc_f
+lwz_d mov lwz_d li lwz_d li bl
+stw_d stw_d stw_d mov stw_d+n li stw_d addi stw_d li stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d addi stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d
+lwz_d addi lwz_d lha_d+n rlwinm+n add+n mov+n b
+lwz_d mov addi mov cmpl bc_f
+mov lhau_d addi bcctr_t
+mov lwz_d lwz_d lwz_d lwz_d lwz_d stw_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d andi cr0+n mov set_lr
+lwzu_d add nor and+m cr0+n cmp bc_t
+lwz_x lwz_x cmpl+m bc_t
+stw_d lwz_d lwz_d lwz_d mov lwz_d addi+n stw_d+n lwz_d addi blr
+rlwinm rlwinm cr0+n lbz_x stbu_d+n
+stw_d stw_d stw_d stw_d mov addi+n stw_d addi lwz_d+n lwz_d+n lwz_d+n cmpi+n bc_f
+li rlwinm addi lwz_x+n add+n mov+n bctr
+lwz_d lwz_d mov mov blr
+stwu_d mov stw_d+n bl
+lbz_d addi xor rlwinm rlwinm lwz_x+m xor+n b
+addi lwz_d addi addi rlwinm mov cmpl cmpl addi bc_t
+lwz_d orc addi xor addi add lbz_d rlwinm+n lwz_x+m add+m lwz_d add rlwinm+n add lbz_d add orc+n rlwinm xor add+n lbz_d rlwinm+n lwz_x+m add+m lwz_d rlwinm add lwz_x add lbz_d
+xor lwz_d addi and addi xor add+n lbz_d rlwinm+n lwz_x+m add+m lwz_d add rlwinm+n add lbz_d add xor+n rlwinm and xor+n add+n lbz_d rlwinm+n lwz_x+m add+m lwz_d rlwinm add lwz_x add lbz_d
+cmpi stw_d mov addi+n stw_d lwz_d stw_d stw_d stw_d stw_d stw_d addi mov mov mov mov bc_t
+lwz_d lwz_d lwz_d mov lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d addi blr
+lwz_d rlwinm lwz_d addi li li add li lbz_d li li li li rlwinm li add li lwz_d li li li li mov bctr
+addi andi+n cr0+n bc_t
+lha_d mov mov lha_d addi addi mullw addi mullw stw_d stw_d bdnz
+lhz_d mov addi addi add sth_d+n lhz_d add+n sth_d+n bdnz
+lbzu_d lbzu_d cmpi cmp bc_f
+mov lhau_d bcctr_t
+stw_d blr
+addi cmpli+n bc_f
+li addi stw_d+m mov lwz_d stw_d+n lwz_d stw_d+n lwz_d stw_d+n addi stw_d+n li stw_d+n li addi mov mov lwz_d addi lwz_d stw_d+n stw_d addi lwz_d lwz_d stw_d stw_d lwz_d lwz_d stw_d stw_d
+add li addi rlwinm rlwinm li mov add rlwinm rlwinm stwu_d add rlwinm add stw_d bdnz
+rlwinm rlwinm addi
+lwz_d lwz_d lwz_d lwz_d lwz_d mov mov blr
+lwz_d lwz_d lwz_d stw_d andi cr0+n stw_d bc_t
+ori b
+stw_d mov stw_d addi mov stw_d lwz_d stw_d addi stw_d stw_d add stw_d stw_d stw_d stw_d stw_d stw_d mov mov addi mov li mov lwz_d stw_d+n li addi lwz_d+n stw_d stw_d stw_d
+lbz_d xor lwz_d addi xor addi rlwinm add lwz_x add+m add+n lwz_d rlwinm add lbz_d add xor+m rlwinm add lbz_d lwz_x rlwinm add lwz_d rlwinm add lwz_x add lbz_d
+lbz_x addi stb_x addi stb_d addi rlwinm rlwinm bdnz
+srw slw lwz_d or slw stw_d srw addi or addic cr0+n addi lwz_d stw_d bc_t
+stw_d stw_d mov stw_d+m stw_d stw_d mov mov stw_d stw_d mov stw_d+n mov addi+n lwz_d+n stw_d+n lwz_d stw_d+n lwz_d lwz_d li call_leave_lookup
+lha_d bc_t
+cmpli li bc_f
+cmpli mov bc_t
+add add add add add add add add stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d addi b
+li lwz_d stw_d addi mov blr
+lwz_d rlwinm+n stw_d+n b
+stwu_d mov stw_d li lwz_d+n stw_d bl
+addi lwz_d mov addi cmpl bc_t
+lwz_d lwz_d li addi addi b
+lwz_d rlwinm lwz_d lwz_d rlwinm addi mov blr
+stw_d addi stw_d stw_d li stw_d+n li stw_d+n andi cr0+n addi stw_d stw_d addi mov stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d li lbz_d addi+n rlwinm+n cmpli+n bc_f
+li mov li li cmpli lwzu_d nor+n lhz_x+m add cmp bc_t
+lwz_d addi andi+n cr0+n addi stw_d+n addi bc_t
+addi bl
+rlwinm lhz_x+m cmpl+m bc_f
+cmpli rlwimi
+lwz_d lwz_d cmp+m bc_f
+lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d call_lookup
+lwz_d lwz_d lwz_d rlwinm addc
+lhz_d mov addi subf sth_d+n lhz_d subf+m sth_d+n bdnz
+andi cr0+n subfic
+stw_d stw_d stw_d stw_d stw_d stw_d stw_d mov stw_d+n mov stw_d+n mov mov mov mov rlwinm ori+n bl
+cmpi mov bc_t
+mov mov lbz_d+n andi+n cr0+n bc_f
+addi lbz_d cmpi+n bc_t
+lbz_d cmpli+n bc_t
+subf lbz_x lbz_x cmp+n bc_t
+rlwinm lwz_d addi lwz_x+m add cmp bc_t
+lwz_d cmpl+m bc_f
+cmpi addi
+mov lwz_d addi b
+andi cr0+n mov mov rlwinm bc_t
+mov lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d
+lwzu_d stwu_d+n bdnz
+add xor and+n rlwinm xor add+n lwz_d rlwinm add lwz_x add add xor and+n xor+n add+n rlwinm+n add+n bdnz
+lwzu_d and cr0+n add nor bc_f
+lwz_d lwzu_d add nor and+m cr0+n add nor bc_f
+stwu_d lwz_d mov bl
+stw_d lwz_d lwz_d addi mov blr
+xor addi+n addi+n andc+n and+n cr0+n bc_t
+stw_d mov stw_d bl
+cmpl cmpi bc_t
+addi rlwinm+n cmpl+m bc_f
+lwz_d lwz_d lwz_d nor lwz_d andc nor andc or+n cr0+n bc_f
+addi lwz_d rlwinm cmpli+n addi stw_d+n bc_f
+mov stw_d addi stw_d+n lwz_d lwz_d lwz_d lwz_d addi stw_d lwz_d stw_d stw_d stw_d stw_d b
+rlwinm rlwinm stwu_d rlwinm and add+n rlwinm add cmpl rlwinm eqv add addi stw_d and bc_t
+stwu_d mov stw_d li stw_d addi mov stw_d mov stw_d mov stw_d stw_d stw_d stw_d lwz_d cmpi+n bc_t
+mov rlwinm add+n mov+n lhau_d blrl
+mov li bl
+addi stw_d bl
+stw_d lwz_d stw_d addi
+mov addi bcctr_t
+stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stb_d li set_lr
+lwz_d addi mov blr
+lwz_d rlwinm addi
+cmpi stw_d mov addi+n stw_d addi bc_t
+mov cr0+n bc_t
+li li bl
+li rlwinm li mov xor rlwinm rlwinm rlwinm neg and+n xor+m mov+n bdnz
+add orc xor+n rlwinm add lwz_d rlwinm add lwz_x add add orc xor+n add+n rlwinm+n add+m bdnz
+add xor xor+n rlwinm add lwz_d rlwinm add lwz_x add add xor xor+n add+n rlwinm+n add+m bdnz
+lwz_d lwz_d mov mov bctrl
+cmpi mov bc_f
+mov mov add lhau_d bclr_f
+addi lwz_d+n mov+n lwz_d blr
+stwu_d mov mfcr
+extsh addi
+lwz_d mov lwz_d lwz_d mov lwz_d lwz_d lwz_d lwz_d lwz_d addi blr
+lhz_d cmpi+n bc_t
+sth_d lha_d lhz_d rlwimi
+sth_d lha_d subf+n blr
+lbz_d lbz_x addi subf cr0+n bc_f
+rlwinm li li stw_d rlwinm stw_d sth_d lwz_d rlwinm+n cmpl+m bc_t
+lhau_d rlwinm rlwimi
+lwz_d stw_d mov cmpi bc_f
+subf lbz_x addi lbz_x li cmp bc_t
+lbz_d cmp+m bc_f
+lha_x b
+cmpl bc_t
+lwz_d mov mov mov mov rlwinm cr0+n bc_t
+lbz_d rlwinm cr0+n lwz_d cmpi bc_f
+lbzu_d cmpi+n stb_x bc_f
+rlwinm cmpi+n bc_f
+rlwinm b
+lbzu_d rlwinm rlwinm rlwinm addc
+cmpli mov bc_f
+cmpi addi bc_t
+mov cmpi lwz_d bc_t
+add cmpli rlwinm lbz_d add rlwinm stb_d+n addi rlwinm+n lwz_d add+n stw_d+n addi add lwz_d stw_d+m stw_d stw_d stw_x lwz_d lwz_d lhz_d add stw_d+n stw_d extsh lbz_d bc_t
+lbz_d lbz_x addi subf cr0+n bc_t
+stw_d lwz_d lwz_d rlwinm stw_d stw_d stw_d stw_d lwz_d stw_d stw_d lwz_d lwz_d b
+add lwz_d+n lwz_d addi stw_d+n mov mov rlwimi
+li andi cr0+n bc_t
+cmpli li bc_t
+addi rlwinm li mov subfc
+lwz_d lwz_d lwz_d mov lwz_d lwz_d addi blr
+rlwinm li li mov mov xor rlwinm rlwinm rlwinm neg and+n xor+n bdnz
+li rlwinm li mov xor rlwinm rlwinm rlwinm neg and+n xor+n bdnz
+lbzu_d lbzu_d cmp+m bdnz
+lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d mov lwz_d addi blr
+stw_d stw_d stw_d stw_d mov addi+n addi+n mov mullw subf+n lwz_d rlwinm lwz_x+m cmpi+n bc_f
+addi addi rlwinm rlwinm lwz_x+m lwz_x xor+n lwz_x xor+m addi rlwinm+n lwz_x+m xor+m addi rlwinm rlwinm stw_x stw_x b
+rlwinm rlwinm stw_d add mov stw_d rlwinm li stw_d stw_d addi li stw_d add li stw_d addi li stw_d addi mov stw_d addi stw_d+n addi stw_d+n li stb_d+n li stw_d stw_d stw_d
+lwz_d lwz_d lwz_d lwz_d lwz_d stw_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d andi cr0+n mov set_lr
+lwz_d lwz_d addi li addi addi stw_d stw_d stw_d blr
+lwz_d lwz_d lbz_d+n lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d cmpi lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d bc_f
+stwu_d mov stw_d mov mov stw_d stw_d stw_d mov bl
+lwz_d lwz_d lwz_d subf mov lwz_d addi blr
+li lwz_d+n cmpi+n bc_t
+addi addi addi addi call
+addi addi addi call
+stwu_d lwz_d lwz_d cmpl+m bc_f
+rlwinm add+n rlwinm+n addic+n
+mullw add add+n bdnz
+stw_d stw_d lwz_d lwz_d lwz_d bl
+mov lhau_d mov bclr_f
+rlwinm cmpi mov mov mov cmpi mov bc_f
+add subf cmpli mov bc_f
+stw_d stw_d addi bc_f
+li lwz_d addi li li rlwinm addi li rlwinm mov add addi
+lbz_d rlwinm xor addi rlwinm lwz_x+n xor+n bdnz
+lwz_d lwz_d mov mov mov bl
+rlwinm cmpli+n mov bc_t
+li lwz_d+n addi subf rlwinm+n addi+n blr
+lwz_d lwz_d+n stw_d+n addi b
+xor add+n addi lwbrx+m rlwinm addi add stw_d add lwz_d add+m xor and+n xor+n add+n rlwinm+n add+n bdnz
+rlwinm addi+n rlwinm+n mov+n bdz
+lwz_d stb_d cmpli stb_d stw_d stw_d stw_d stw_d stw_d bc_t
+lwz_d addi+n stw_d+n lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d xor+m cr0+n li bc_f
+mov stw_d stw_d mov stw_d stw_d stw_d stw_d stw_d stw_d stw_d lwz_d andi+n cr0+n bc_f
+lwz_d mov mov+n mov mov mov stw_d+n mov stw_d+n mov stw_d+n mov stw_d+n mfcr
+rlwinm addi stb_d+m lbz_x stb_d+n
+lwz_x rlwinm addi rlwinm+n add rlwinm add mov add add+m mov bdnz
+stwu_d addi cmpli+n mov stw_d lwz_d mov mov bc_f
+cmpli rlwinm addi add rlwinm stw_d stw_d add stw_d addi bc_t
+lwzu_d lwz_d lwz_d lwz_d subf rlwinm rlwinm stw_d add srawi rlwinm add+m lwz_d+n cmpl lwz_d rlwinm subf+n rlwinm+n rlwinm lwz_x srw+n rlwinm+n mov+n bc_t
+stwu_d andi cr0+n li rlwinm stw_d mov stw_d mov stw_d mov stw_d mov stw_d lwz_d stw_d+n li stw_d bc_f
+lwz_d lwz_d stwu_d addi stw_d bdnz
+ori call
+and cr0+n xor add+m nor bc_t
+lwz_d rlwinm rlwinm lwz_d lwz_d lwz_d subf add cr0+n rlwinm stw_d add stw_d stw_d stw_d stw_d bc_t
+rlwinm srw add rlwinm stwu_d+n add stw_d bdnz
+cmpi stw_d stw_d stw_d stw_d stw_d stw_d stw_d mov addi+n mov addi mov mov mov lwz_d stw_d+n li bc_f
+lbz_d addi addi addi addic cr0+n stb_x addi lbz_d+n stb_x+n lbz_d stb_x+n lbz_d
+lwz_d lwz_d cmpl bc_t
+stwu_d stw_d mov stw_d mov lwz_d cmpli+n bc_t
+mulli lwz_d addi add stw_d+m lwz_x ori+n stw_x+n mov b
+cmpli cmpli bc_t
+lwz_d cmpl+m stw_d mov addi+n stw_d addi bc_f
+lwz_d li li lwz_d stw_d stw_d mov rlwinm addi blr
+lha_d add lhau_d cmpi rlwimi
+stw_d stw_d stw_d li li li li lwz_d cmpl+n bc_t
+lwz_d lwz_d lwz_d lwz_d and lwz_d lwz_d rlwinm cmpi
+stw_d cmpli lwz_d stw_d stw_d add mov addi
+rlwinm mov b
+rlwinm rlwimi
+lwz_d lwz_d lwz_d mov addi blr
+lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d b
+mov mov mov+n mov lwz_d+n mov+n blrl
+stwu_d mov rlwinm add+n li stw_d mov stw_d mov stw_d mov stw_d rlwinm addi stw_d addi stw_d li stw_d addi li stw_d mov stw_d mov stw_d mov stw_d stw_d stw_d stw_d stw_d
+li bl
+stwu_d li mov stw_d li stw_d li stw_d li stw_d li stw_d li stw_d addi li stw_d stw_d stw_d stb_d lwz_d lwz_d+n rlwinm+n cmpli+n bc_t
+li li stw_d stw_d stb_d lwz_d lwz_d+n rlwinm+n cmpli+n bc_t
+lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d mov mov blr
+lhz_d li li stwu_d li addi andi cr0+n stw_d li stw_d addi stw_d mov stw_d rlwinm stw_d rlwinm stw_d sth_d stw_d stw_d stw_d stw_d call
+mov lhau_d mfxer
+stwu_d mov stw_d li lwz_d+n stw_d addi stw_d+n bl
+andi cr0+n mov bc_t
+mov bc_t
+ori cmpi+n lhau_d bc_t
+mov rlwinm rlwinm rlwinm cmpi addi add+n cr0+n bc_f
+mov stw_d li cmpl+n bc_f
+lwz_d xor+n cr0+n subf bclr_f
+lwz_d lwz_d lwz_d lwz_d li stw_d+n lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d mtcrf
+rlwinm rlwinm andc+n andc+m andc+m cr0+n rlwinm ori+n bclr_f
+mov addi addi lwz_d lwz_d stwu_d li addi mov stw_d lwz_d lwz_d stw_d addi addi stw_d+m lwz_d lwz_d stw_d stw_d lwz_d lwz_d stw_d stw_d lwz_d lwz_d stw_d addi addi stw_d bdnz
+lwz_d ori lwz_d stw_d+n addi addi lwz_d lwz_d stw_d stw_d li addi mov addi lwz_d lwz_d stw_d stw_d addi lwz_d lwz_d stw_d stw_d lwz_d lwz_d stw_d stw_d addi lwz_d lwz_d stw_d stw_d
+addi addi mov bl
+lwz_d li li lwz_d addi rlwinm lwz_d rlwinm cmpli lwz_d bc_t
+lhau_d b
+lwz_d addi li li li lwz_d addi addi lwz_d stw_d+n li stw_d stw_d stb_d stb_d bl
+lha_d rlwimi
+andi cr0+n cmpli stw_d stw_d mov addi+n stw_d addi mov bc_f
+lwz_d cmp+n bc_f
+mov lwz_d+n mov+n lwz_d mov+n lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d b
+stwu_d mov li stw_d addi mov stw_d mov stw_d lwz_d stw_d+n li stw_d bl
+mov stw_d stw_d stw_d stw_d mov addi+n stw_d addi lwz_d+n lwz_d+n lwz_d+n lwz_d add slw cmpli or bc_f
+cntlzw addi srawi add+m blr
+lha_d lhau_d rlwimi
+addi add cmpl bc_t
+lwz_d lwz_d addi blr
+mov addi mov mov srw slw lwz_d or slw stw_d srw addi or lwz_d stw_d addi b
+stw_d stw_d stw_d stw_d lwz_d cmpli+n bc_t
+rlwinm mov lwz_x cmpi+n bc_f
+mov mov li li ori+n mov mov mov mov lwz_d addi addi call_lookup
+lwz_d li li lwz_d lwz_d xori lwz_d rlwinm rlwinm add+n stw_d rlwinm addi stw_d addi addi stw_d stw_d lwz_d li lwz_d andi cr0+n rlwinm bc_t
+stw_d mov addi+n stw_d stw_d stw_d addi mov mov b
+addi lwzu_d mov mov nor add+m bl
+lwz_d mov bl
+rlwinm adde
+lwz_d lwz_d+n lwz_d and and or+n cr0+n bc_f
+li mov addi addi mov lwz_d lwz_d stw_d addi addi stw_d lwz_d lwz_d stw_d stw_d lwz_d lwz_d stw_d stw_d lwz_d lwz_d stw_d stw_d lwz_d lwz_d stw_d stw_d lwz_d lwz_d stw_d addi addi
+stw_d li addi addi mov lwz_d addi lwz_d stw_d+n stw_d addi lwz_d lwz_d stw_d stw_d lwz_d lwz_d stw_d stw_d lwz_d lwz_d stw_d stw_d lwz_d lwz_d stw_d stw_d addi lwz_d lwz_d stw_d stw_d
+cmpi stw_d mov bc_t
+lwzu_d stwu_d add nor and+m cr0+n bc_f
+lwz_d mov subf add li mov bctrl
+subf mov nor mov srawi li and li mov cmp bc_t
+lwz_d rlwinm+n addi+n addi addi call
+rlwinm call
+extsh addi cmp mov mov bc_t
+lwz_d xori+n andi+n cr0+n bc_t
+andi cr0+n lwz_d lwz_d stw_d lwz_d lwz_d mtxer
+add b
+lwzu_d stwu_d add nor and+m cr0+n bc_t
+addi blr
+mov ori+n call_leave_lookup
+addi li mov addi bl
+mov cmpli stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d lwz_d stw_d+n li bc_t
+stwu_d mov lwz_d rlwinm+n cmpli+n bc_t
+li lwz_d addi lwz_d+n cmpi+n bc_t
+extsb add+n b
+mov addi mov b
+lwz_d lwz_d subf stw_d+n or cr0+n bc_t
+stw_d stw_d stw_d stw_d stw_d stw_d stw_d mov addi+n stw_d addi li lwz_d li ori li li lwz_d li ori+n stw_d+n lwz_d cmpli+n bc_t
+mov rlwinm+n rlwinm+n call_leave_lookup
+stw_d addze
+lwz_d mov andi cr0+n bc_f
+lwz_d subf cr0+n add add stw_d+n b
+lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d addi mov blr
+lwz_d cmpl rlwinm add+m lwz_d+n bc_f
+lwz_d mov mov cmpl bc_f
+lbzu_d cmpi bc_t
+lwz_d rlwinm+n or+m stw_d+n lwz_d lwz_d lwz_d lwz_d xor+m xor+m xor+m stw_d+n lwz_d rlwinm+n lwz_d rlwinm+n or+m stw_d+n lwz_d lwz_d lwz_d lwz_d xor+m xor+m xor+m stw_d+n lwz_d rlwinm+n lwz_d rlwinm+n or+m stw_d+n
+mov li addi
+stwu_d mov stw_d+n lwz_d stw_d+n li stw_d lwz_d cmpi+n bc_t
+lwz_d rlwinm+n or+m ori+n stw_d+n li addi blr
+li lwz_d lwz_d lwz_d rlwinm cmpi lwz_d lwz_d bc_f
+addi cmpl+m bc_t
+subf mov bl
+lwz_d lwz_d mov lwz_d lwz_d cmpi lwz_d mov mov bc_f
+stwu_d li mov cmpl stw_d mov stw_d stw_d lwz_d rlwinm+n bc_t
+stwu_d mov stw_d li stw_d mov stw_d mov stw_d lwz_d cmpi+n bc_t
+li stw_d stw_d b
+mov lwz_d cmp+n bc_t
+mov lhau_d stw_d bclr_f
+lwz_d subf li li ori addi ori stw_d li li ori ori li lwz_d lwz_d rlwinm+n rlwinm rlwimi
+stwu_d mov li stw_d mov stw_d mov stw_d mov stw_d addi stw_d mov cr0+n stw_d lwz_d stw_d+n li stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d bc_t
+addi stw_d+n lbz_d addi blr
+rlwinm lwz_d mov xori stw_d cntlzw mov stw_d mov rlwinm bl
+lwz_d addi blr
+lbz_d andi+n cr0+n bc_t
+addi addi neg andi+n cr0+n bc_t
+lwz_d stwu_x stw_d lwz_d lwz_d stw_d stw_d lwz_d lwz_d stw_d stw_d lwz_d lwz_d stw_d stw_d bdnzf
+rlwinm mov+n lha_d mov mov lha_d addi addi mullw addi mullw stw_d stw_d bdnz
+rlwinm mov+n lhz_d mov addi addi add sth_d+n lhz_d add+n sth_d+n bdnz
+lwz_d subf lwz_d addi mov b
+lwz_d addi mtcrf
+lwz_d lwz_d addi lwz_d lwz_d add lbz_x rlwinm xor+n rlwinm stw_d rlwinm addi+n lhz_x+m sth_x+n andi cr0+n sth_x stw_d bc_t
+lwz_d cmpi+n mov bc_f
+mov li stw_d mov stw_d mov stw_d mov stw_d stw_d stw_d lwz_d lwz_d stw_d+n li stw_d lwz_d stw_d cmpi stw_d stw_d stw_d stw_d stw_d bc_t
+mov stw_d addi stw_d rlwinm li stw_d li li addi stw_d stw_d lwz_d stw_d addi stw_d stw_d stw_d stw_d stw_d stw_d stw_d lwz_d bl
+rlwinm li rlwinm lwz_d li addi srw and or add nor+m and+n cr0+n mtcrf
+addi cmpl+n bc_t
+mov li stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d
+mov addi+n mov addi addi stw_d addi bl
+mov mov mov lwz_d bl
+stw_d addi cmpl+m stw_d mov stw_d addi stw_d addi stw_d stw_d mov bc_t
+li li lwz_d addi rlwinm lwz_x+m b
+mov blr
+lwz_d lwz_d addi subf+m cmpli+n bc_f
+li stwu_d mov cmpl stw_d mov stw_d mov stw_d bc_t
+xori rlwinm+n cr0+n bc_t
+stwu_d mov stw_d+n stw_d bl
+stwu_d lwz_d li lwz_d li li stw_d cmpl stw_d stw_d stw_d bc_t
+stw_d mov addi+n stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d addi mov bc_f
+lwz_d li li li li lwz_d addi slw lwz_d stw_d+m stw_d stw_d stw_d lwz_d subf+m stw_d+n lwz_d cmpi+n bc_t
+stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d li stw_d addi mov stw_d li stw_d mov lbz_d cmpi+n bc_t
+lwz_d cmpl+m bc_t
+cr0 addi stb_x bc_t
+lwzu_d cmpl bc_t
+mov cmpli mov bc_t
+extsh b
+stwu_d mov stfd_d
+lwz_d lwz_d+n cmpi+n bc_f
+cmpli stw_d stw_d addi stw_d li bc_t
+lwz_d lwz_d lwz_d lwz_d addi mov blr
+lwz_d lwzu_d stw_d stwu_d bdnz
+extsh li addi
+li mov subfc
+lwz_d lwz_d lwz_d lwz_d add lwz_d stw_d b
+mov mov mov mov bctrl
+li blr
+rlwinm cmpi+n bc_t
+andi cr0+n lwz_d stwu_d add cmpli stw_d bc_t
+lwz_d mov stw_d stw_d stw_d stw_d lwz_d li lwz_d lwz_d lwz_d stw_d stw_d stw_d stw_d lwz_d lwz_d lwz_d lwz_d stw_d stw_d stw_d stw_d lwz_d b
+li addi mov lwz_d lwz_d stw_d addi addi stw_d+m lwz_d lwz_d stw_d stw_d lwz_d lwz_d stw_d stw_d lwz_d lwz_d stw_d addi addi stw_d bdnz
+lwz_d stw_d+n stw_d stw_d stw_d lwz_d lwz_d lwz_d lwz_d stw_d stw_d stw_d stw_d lwz_d lwz_d lwz_d lwz_d stw_d stw_d stw_d stw_d lwz_d andi+n cr0+n bc_f
+stw_d cmpli rlwinm cr0+n mtcrf
+stw_d stw_d stw_d stwu_d bc_f
+addi addi andi cr0+n add rlwinm mov bc_t
+mov mov mov b
+andi cr0+n bclr_t
+mov bdnz
+cmpi cmpi bc_f
+rlwinm addi+n lwz_x+m addi+n cmpli stw_d bc_t
+mov mov mov mov bl
+or and and or+n addi addi rlwinm rlwinm lwz_x+m lwz_x xor+n lwz_x xor+m addi rlwinm+n lwz_x+m xor+m addi rlwinm rlwinm stw_x stw_x b
+stw_d bclr_t
+mov lha_d addi blr
+mov lwz_d lwz_d lwz_d lwz_d lwz_d addi blr
+cmpi stb_x addi bc_t
+lwz_d rlwinm rlwinm addi subf rlwinm rlwinm cmpi lwz_x lwz_x cntlzw cntlzw rlwinm rlwinm or+m mov+n bc_t
+cmpi stw_d bc_t
+rlwinm mov+n lhz_d mov addi subf sth_d+n lhz_d subf+m sth_d+n bdnz
+lwz_d cmp+m bc_t
+addi lwz_x+n lwz_d rlwinm+n cmpl+m bc_t
+cmpl lbz_d mov li bc_t
+addi li addi rlwinm rlwinm stw_d stw_d addi add li li addi+n
+lha_d b
+rlwinm cr0+n bc_t
+mov mov mov mov li mov lha_d add lhau_d mullw+n rlwinm+n rlwinm mullw+m add+m bdnz
+li mov+n li ori+n mov+n mov call_lookup
+rlwinm cmpli cmpli bc_f
+and xor+n add+n addi lwbrx+m rlwinm add+n stw_d add lwz_d add+m xor and+n xor+n add+n addi lwbrx+m rlwinm addi add stw_d add lwz_d add+m xor and+n xor+n add+n rlwinm+n add+n bdnz
+addi rlwinm cmpli add li addi stw_d stw_d stw_d bc_t
+stwu_d stw_d stw_d mov stw_d lwz_d lwz_d lwz_d lbz_d cmpl lbz_d lbz_d addi subf add+m addi+n
+cmpi stw_d mov addi+n stw_d stw_d stw_d stw_d stw_d stw_d addi mov mov bc_t
+rlwinm li add lbz_d+n li rlwinm add+m lwz_d+n mov+n bctr
+mov lhau_d addi mov bclr_f
+stw_d mov bc_t
+rlwinm mov+n bdz
+add mov mov add bl
+rlwinm addi+n lwz_x+m addi+n lwz_d rlwinm+n cmpl+m bc_t
+xor xor+m xor+m stw_d+n lwz_d rlwinm+n lwz_d rlwinm+n or+m stw_d+n lwz_d lwz_d lwz_d lwz_d xor+m xor+m xor+m stw_d+n lwz_d rlwinm+n lwz_d rlwinm+n or+m stw_d+n lwz_d lwz_d lwz_d lwz_d xor+m xor+m xor+m stw_d+n
+lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d mov mtxer
+stw_d lbz_d mov lwz_d mov bl
+mov stw_d cmpi stw_d addi li addi stw_d rlwinm stw_d mov ori rlwinm mov li add call
+stwu_d mov stw_d mov stw_d mov stw_d mov stw_d mov stw_d mov stw_d stw_d lwz_d lwz_d+n li rlwinm mov bl
+stw_d mov lbz_d lwz_d rlwinm stb_d+n lwz_d lwz_d or lwz_d stw_d andi cr0+n lwz_d or+n stw_d+n bc_f
+lwz_d lwz_d addi subf lwz_d rlwinm lwz_d add lwz_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d bl
+stwu_d mov stw_d+n stw_d mov addi stw_d mov li stw_d mov stw_d mov stw_d mov stw_d mov li lwz_d stw_d+n li bl
+mov li stw_d stw_d mov li stw_d mov stw_d mov addi stw_d mov li stw_d stw_d stw_d lwz_d stw_d+n li lwz_d stw_d bl
+add rlwinm rlwinm add add lwz_d rlwinm lwz_d srw xori rlwinm cntlzw rlwinm+n or+n cr0+n bc_f
+stwu_d mov li mov mov mov mov stw_d li addi lwz_d stw_d+n li stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d bl
+lbz_d rlwinm+n cmpi+n bc_t
+addi lwz_x+m lwz_x cmpl+m bc_f
+li rlwinm addi mov lwz_x mov+n bctrl
+extsh mov cmp bc_t
+li lwz_d lwz_d mov lwz_d orc addi xor addi add lbz_d rlwinm+n lwz_x+m add+m lwz_d add rlwinm+n add lbz_d add orc+n rlwinm xor add+n lbz_d rlwinm+n lwz_x+m add+m lwz_d rlwinm add lwz_x
+li lwz_d lwz_d lwz_d lwz_d mov mov stw_d stw_d mov addi+n addi+n lwz_d+n lwbrx xor addi and stw_d xor lwz_d add+m add+m add+n addi lwbrx+m rlwinm add+n stw_d add lwz_d add+m xor
+lwz_d lwz_d xori rlwinm rlwinm add+n rlwinm+n addi addi addi lwz_d li lwz_d andi cr0+n rlwinm bc_t
+mov mov lwz_d lwz_d blr
+mov mov lha_d stwu_d addi bcctr_t
+rlwinm andi cr0+n mov bc_t
+addi lwz_d rlwinm+n cmpl+m bc_t
+stw_d mov addi+n stw_d addi stw_d lwz_d stw_d mov stw_d stw_d lbz_d stw_d mov cmpi bc_t
+lwz_d lwz_d mov lwz_d lwz_d mtcrf
+lwz_d lwz_d cmpi stw_d lwz_d bc_t
+stw_d lwz_d stw_d xori rlwimi
+stw_d stw_d stw_d mov stw_d stw_d bc_f
+lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d call_lookup
+stwu_d mfcr
+mov cr0+n stw_d addi mov cr0+n addi cmpl+n bc_t
+lwz_d stb_d cmpli stb_d stw_d stw_d stw_d stw_d stw_d lwz_d lwz_d lwz_d lwz_d bc_t
+lwz_d lwz_d lwz_d b
+rlwinm blr
+lwz_d mov lwz_d lwz_d lwz_d lwz_d lwz_d addi blr
+stwu_d lwz_d rlwinm+n cr0+n addi bc_f
+rlwinm mov+n b
+rlwinm and+m cmpli+n bc_t
+lbz_d lbz_d cmp+m bc_t
+mov rlwinm+n call_leave_lookup
+li lwz_d lwz_d mov lbz_d xor lwz_d addi xor addi rlwinm add lwz_x add+m add+n lwz_d rlwinm add lbz_d add xor+m rlwinm add lbz_d lwz_x rlwinm add lwz_d rlwinm add lwz_x add
+lwz_d lwz_d lwz_d addic addze
+lwz_d subf+n cmpl+n bc_f
+lwz_d add addi addi rlwinm+n add+m bc_t
+xor stw_d+n lwz_d rlwinm+n lwz_d rlwinm+n or+m stw_d+n lwz_d lwz_d lwz_d lwz_d xor+m xor+m xor+m stw_d+n lwz_d rlwinm+n lwz_d rlwinm+n or+m stw_d+n lwz_d lwz_d lwz_d lwz_d xor+m xor+m xor+m stw_d+n lwz_d rlwinm+n
+addi add cmpl add bc_f
+stwu_d stw_d mov stw_d mov stw_d li stw_d mov stw_d stw_d lwz_d cmpi+n bc_t
+lbz_d rlwinm+n xor cmpi bc_t
+lwz_d addi li addi stw_d+n stw_d blr
+andi cr0+n add subf rlwinm+n add+n rlwinm+n addic+n
+lwz_d stw_d li cmpli rlwinm addi
+add rlwinm lwz_d mov add bc_t
+stw_d stw_d stw_d mov lwz_d mov b
+lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d addi blr
+lhzu_d andi+n cr0+n bc_f
+mov stwu_d bdnz
+lwz_d cmpli+n bc_t
+lwz_d lwz_d cmpi+n bc_f
+lwz_d lwz_d lwz_d lwz_d xor+m xor+m xor+m stw_d+n lwz_d rlwinm+n lwz_d rlwinm+n or+m stw_d+n lwz_d lwz_d lwz_d lwz_d xor+m xor+m xor+m stw_d+n lwz_d rlwinm+n lwz_d rlwinm+n or+m stw_d+n lwz_d lwz_d lwz_d lwz_d
+lwz_d lwz_d lwz_d mov lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d b
+lha_d mov mov lwz_d mov mov srawi add sth_d addi rlwinm+n add+m bl
+andi cr0+n li stw_d mov stw_d mov stw_d stw_d lwz_d stw_d+n li stw_d stw_d stw_d stw_d stw_d stw_d bc_t
+mov lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d addi blr
+stw_d rlwinm rlwinm stw_d add mov stw_d mov stw_d stw_d stw_d lwz_d lwz_d srw andi+n cr0+n bc_f
+stw_d mov mov stw_d andi cr0+n rlwinm stw_d mov mov stw_d mov stw_d mov stw_d mov stw_d stw_d lwz_d bc_f
+lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d b
+stwu_d mov li addi+n li ori+n stw_d stw_d stw_d stw_d stw_d lwz_d lwz_d+n addi addi cmpl+n bc_t
+lwz_d lwz_d lwz_d mtcrf
+addic cr0+n b
+lbz_d li lbz_x cmpi+n bc_f
+lwz_d rlwinm+n lwz_d rlwinm+n or+m stw_d+n lwz_d lwz_d lwz_d lwz_d xor+m xor+m xor+m stw_d+n lwz_d rlwinm+n lwz_d rlwinm+n or+m stw_d+n lwz_d lwz_d lwz_d lwz_d xor+m xor+m xor+m stw_d+n lwz_d rlwinm+n lwz_d rlwinm+n
+stb_d add cmpl+m bc_t
+li lwz_d lwz_d mov xor lwz_d addi and addi xor add+n lbz_d rlwinm+n lwz_x+m add+m lwz_d add rlwinm+n add lbz_d add xor+n rlwinm and xor+n add+n lbz_d rlwinm+n lwz_x+m add+m lwz_d rlwinm
+rlwinm cr0+n mov bc_t
+lwz_d addi+n addi addi call
+rlwinm li add lbz_d+n rlwinm+n add+m lwz_d+n mov+n bctr
+lbz_d addi addi rlwinm+n cmpli+n bc_t
+mov lhau_d rlwinm mtxer
+mov lhau_d stw_d addi bclr_f
+rlwinm addi+n lwz_x+m addi+n stw_d+n stb_d stb_d lwz_d lwz_d cmpli lwz_d lwz_d lwz_d bc_t
+stw_d stw_d mov addi+n mov addi stw_d bl
+xor xori+n stw_d+n li stw_d+n lfd_d
+stwu_d stw_d mov lwz_d andi+n cr0+n bc_t
+addi lbz_x+m lbz_x cmp+m bc_t
+cmp bc_t
+mov cmpi
+subf bc_f
+stwu_d stw_d mov lwz_d andi+n cr0+n bc_f
+lwz_d lwz_d+n andi+n cr0+n bc_t
+andi cr0+n subf addi
+rlwinm cr0+n rlwinm li bc_t
+li lwz_d+n lwz_d+n andi+n cr0+n bc_t
+lwz_d lwz_d lwz_d mov lwz_d lwz_d lwz_d addi blr
+lwz_d addi cmpi bc_t
+rlwinm lwz_d addi add+m b
+lhau_d addc
+addi rlwinm lwz_x+m lwz_d rlwinm+n cmpl+m bc_f
+lhau_d stw_x rlwimi
+li rlwinm cmpl rlwinm rlwinm and+m bc_f
+rlwinm xor+n li mov+n addi lwzu_d+n cmp+n bdnzf
+mov stw_d+m lwz_d stw_d stw_d stw_d mov rlwinm+n cmpi+n bc_t
+cmpi mov lwz_d addi
+cr0 mov rlwinm or+n stw_d+n bc_t
+lwz_d li addi cmpl bc_f
+addi lwz_d rlwinm stb_d add cmpi lwz_d lwz_d bc_t
+li li ori ori mulli subf cmp+n bc_t
+rlwinm rlwinm lbz_x addi
+lwz_d li add mov+n li li b
+lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d mov mov blr
+addi addi stw_d+m cmpi bc_t
+mov mov mov mov li mov lha_d add lhau_d mullw+n add+m bdnz
+lwzu_d xor+n addi addi addi addi andc andc or+m and+n cr0+n bc_t
+cmpli addi stw_d+n mov bc_f
+addi addic cr0+n stw_d stw_d bc_t
+ori slw+n subf+n bc_f
+rlwinm rlwinm add slw lwz_d or+m stw_d+n lwz_d rlwinm+n addi rlwinm stw_d+n bl
+lwz_d lwz_d xor lwz_d xor cntlzw cntlzw rlwinm rlwinm lwz_d andi+n cr0+n bc_t
+stwu_d mov stw_d mov stw_d stw_d stw_d stw_d stw_d stw_d stw_d lwz_d lwz_d cmpi lwz_d lwz_d bc_t
+stw_d stw_d stw_d stw_d mov mov addi+n mov addi lbz_d lwz_d stw_d+n li cmpi bc_t
+lwz_d mov mov lwz_d li lwz_d mov addi b
+stw_d mov extsh andi cr0+n lhz_d rlwinm stw_d mulli stw_d mov mov bc_t
+stwu_d cmpi stw_d mov stw_d mov stw_d mov stw_d stw_d lwz_d bc_t
+cr0 addi addi stw_d+m bc_f
+lwz_d mov lwz_d lwz_d mov lwz_d addi blr
+mov addi+n mov addi mov stw_d mov bl
+stwu_d mov stw_d+n stw_d mov lwz_d+n andi+n cr0+n bc_f
+mov andi cr0+n li cmp+m bc_f
+lwz_d li lwz_d slw lwz_d rlwinm cmpi addi lwz_x+m add+n stw_x+n bc_f
+mov rlwinm add+n mov+n lhau_d bctr
+stw_d stw_d stw_d stw_d stw_d stw_d mov mov addi mov addi mov lwz_d lbz_d+n cmpl+m bc_t
+stwu_d stw_d mov lwz_d cmpl+n bc_f
+lwz_d lwz_d xor+m cr0+n li rlwinm bc_f
+lwz_d mov lwz_d lwz_d lwz_d lwz_d lwz_d mov lwz_d addi blr
+lbz_d lwz_d cmpi+n rlwinm bc_t
+andi cr0+n cmpli cmpi rlwinm bc_f
+or stw_d+n lwz_d lwz_d lwz_d lwz_d xor+m xor+m xor+m stw_d+n lwz_d rlwinm+n lwz_d rlwinm+n or+m stw_d+n lwz_d lwz_d lwz_d lwz_d xor+m xor+m xor+m stw_d+n lwz_d rlwinm+n lwz_d rlwinm+n or+m stw_d+n lwz_d lwz_d
+stw_d stw_d stw_d stw_d stw_d stw_d stw_d bl
+lbz_x lbz_x cmp+m bc_t
+lwz_d addi lwz_d+n lwz_d mov lwz_d mov blr
+lbz_d rlwinm lwz_d subf lwz_d xori lwz_d cntlzw lwz_d rlwinm addi+n b
+stb_d addi mov lbz_d cmpi+n bc_f
+li addi+n add+m call
+rlwinm addi lwz_x add stw_d stw_d stw_d stw_x li addi+n lwz_d+n cmpi+n bc_t
+lwz_d mtcrf
+lwz_d cmpi andi cr0+n bc_f
+stw_d mov li stw_d addi li stw_d li stw_d lwz_d rlwinm+n cmpi+n stw_d bc_t
+stw_d stw_d mov mov stw_d addi mfxer
+lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d mov mov blr
+addi stw_d addi andi cr0+n bc_f
+li lwz_d+n lwz_d+n lwz_d+n b
+lwz_d lwz_d xor+m xor+m xor+m stw_d+n lwz_d rlwinm+n lwz_d rlwinm+n or+m stw_d+n lwz_d lwz_d lwz_d lwz_d xor+m xor+m xor+m stw_d+n lwz_d rlwinm+n lwz_d rlwinm+n or+m stw_d+n lwz_d lwz_d lwz_d lwz_d xor+m xor+m
+rlwinm rlwinm sth_d lwz_d rlwinm+n or+m sth_d+n rlwinm lwz_d rlwinm+n rlwinm+n addic+n
+lbz_x stb_x+n addi b
+li stw_d+n stw_d stw_d stw_d li lwz_d stw_d call
+stb_x mov addi bdnz
+lbz_x rlwinm+n bc_t
+lwzu_d cmpl+n bdnz
+lwz_d mov mov bl
+lwz_d lwz_d lbz_d cmp lbz_d lbz_d addi subf add+m mov+n bc_f
+stw_d lwz_d addi+n stw_d+n lbz_d blr
+stwu_d mov li stw_d mov addi stw_d mov li stw_d stw_d stw_d stw_d lwz_d stw_d+n li bl
+stwu_d mov stw_d mov li stw_d mov li stw_d mov addi stw_d lwz_d stw_d+n li bl
+lwz_d addi lwzu_d rlwinm cmpl bc_t
+mov stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d
+stw_d stw_d stw_d stw_d stw_d stw_d stw_d mov mov addi mov addi mov mov li lwz_d cmpl+n bc_t
+stw_d b
+stwu_d mov stw_d stw_d mov addi stw_d stw_d stw_d lwz_d lwz_d stw_d+n li lwz_d mov b
+cmpi stw_d bc_f
+lwz_d addi stwu_d cmpl bdnz
+lwz_d lwz_d rlwinm cr0+n stw_d ori stw_d+n bc_t
+subf srawi+n rlwinm+n subf+n neg+n stwu_x lwz_d addi+n ori+n stw_d+n rlwinm addi lwz_x+m mov+n bctr
+stw_d lwz_d lwz_d cmpi+n bc_t
+mov lwz_d addi blr
+cntlzw cntlzw addi+n cmp+n subf bclr_f
+addi stw_d lwz_d lwz_d mov bctr
+lwz_d rlwinm lha_d bl
+or subf or subf cmpi bc_f
+lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d addi blr
+rlwinm addi add li rlwinm rlwinm stw_d stw_d add addi li li addi+n
+stwu_d stw_d mov rlwinm+n call_leave_lookup
+li cmpl+m mov lwz_d+n bc_t
+addi sth_d+n bdnz
+lbz_d lbz_d b
+andi cr0+n addi mov li bc_t
+stwu_d mov mov stw_d mov rlwinm+n call_leave_lookup
+mov bc_f
+stwu_d mov stw_d mov mov stw_d mov mov stw_d mov stw_d mov stw_d stw_d stw_d bl
+li li ori addi li addi li li li li mov rlwinm+n call_leave_lookup
+stw_d mov li stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d lwz_d cmpi+n bc_t
+lwz_d lwz_d lwz_d mov lwz_d lwz_d lwz_d lwz_d lwz_d li lwz_d lwz_d lwz_d lwz_d addi blr
+li stw_d li li stw_d rlwinm andi cr0+n cmpi mov addi lwz_d rlwinm addi+n
+li mov addi stw_d stw_d lwz_d stw_d addi stw_d stw_d li stw_d stw_d stw_d stw_d stw_d bl
+mullw neg li and li add add+n stw_d+n stw_d stw_d bl
+lwz_d stw_d mov addi+n stw_d addi stw_d lwz_d stw_d stw_d stw_d lwz_d stw_d cmpl bc_t
+stwu_d mov li stw_d stw_d mov mov stw_d mov stw_d mov stw_d stw_d lwz_d li bl
+lwz_d andi+n cr0+n cmpli bc_t
+rlwinm addi lwz_x stb_d addi stw_d+n rlwinm rlwinm cmpl bc_f
+cmpi li bc_f
+lwz_d addi andi cr0+n bc_t
+lwz_d cmpi andi cr0+n bc_t
+mov lwz_d cmpi+n bc_t
+lwz_d mov addi cmpl bc_t
+lwz_x lbz_d andi cr0+n rlwinm addi+n add+n stw_d+m bc_f
+xor and xor and xor and addc
+mov stw_d li stw_d addi stw_d lwz_d andi+n cr0+n lwz_d and+m bc_f
+stwu_d mov mov li li addi slw stw_d rlwinm mov stw_d add addi
+mov lhau_d stb_d addi addco
+addic call
+lbzu_d stbu_d+n bdnz
+lwz_d mov rlwinm+n call_leave_lookup
+lwz_d lwz_d lwz_d subf lwz_d addi rlwinm add+n xor+n cntlzw+n rlwinm+n rlwinm+n blr
+mov mov mov mov mov mov mov mov mov mov mov mov b
+lbz_d lbz_d addi rlwinm addi addi cmpli+n bc_t
+addi li rlwinm li addi+n lwz_d+n cmpi+n bc_t
+lwz_d lwz_d+n lwz_d+n andi+n cr0+n rlwinm lwz_d lwz_x+m mov+n bctr
+add lbz_d+n addi cmpi bc_f
+addi mov mov rlwinm rlwinm cr0+n lbz_x stbu_d+n
+lwz_d mov lwz_d lwz_d mov lwz_d mtcrf
+lbz_x addi lwz_d addi
+subf srawi+n and+m addi add add bdnz
+li lbz_d+n addi addi rlwinm rlwinm add stb_d cmpi stw_d bc_t
+addi stw_d+n lwz_d lwz_d rlwinm cr0+n lwz_d subf rlwinm+n add+m stw_d+n bc_f
+lwz_d lwz_d mov lwz_d addi blr
+andi cr0+n mov li bc_t
+rlwinm add+m lwz_d+n addi+n bc_f
+rlwinm rlwinm neg rlwinm rlwinm rlwinm+n nor+n srawi+n lwz_d lwz_d and and cmpl bc_t
+lwz_d addi lha_d rlwimi
+stwu_d rlwimi
+ori ori andc+m rlwinm+n rlwinm rlwimi
+andi cr0+n mov rlwinm mov bc_f
+rlwinm cmpl+n bc_f
+addi cmpli+n bc_t
+lwz_d lbz_d rlwinm+n lwz_x+m stw_d+n lbz_d lbz_d rlwinm cmpl+m bc_f
+addi srw+m cmpi rlwinm addi+n stwu_d+n bc_t
+stwu_d li lwz_d+n stw_d lwz_d andi+n cr0+n bc_f
+lhz_d rlwimi
+subf cmpl+n bc_f
+lwz_d bc_t
+lwz_d lwz_d lwz_d lwz_d addi blr
+mulli rlwinm mulli+n add+m rlwinm+n rlwimi
+mulli rlwinm mulli+n add+m bl
+lwz_d rlwinm lwz_d lwz_x+n cmpi+n bc_t
+lwzu_d cmpi+n bc_t
+lwz_d lwz_d li lwz_d lwz_d subf addc
+lwz_d stw_d lwz_d cmpi+n stw_d bc_f
+stw_d stw_d stw_d stw_d stw_d mov addi+n addi addi rlwinm lwz_d stw_d lwz_d lwz_d+n cmpl+n bc_f
+rlwinm cr0+n b
+lwz_d lwz_d lwz_d xor+m cr0+n li bc_f
+addi cmpl+m bc_f
+lbz_d li ori stb_d+n lwz_d lwz_d xor+m cr0+n li bc_f
+mov lwz_d cmpli+n bclr_t
+stwu_d mov li li stw_d stw_d li stw_d mov addi addi lwz_d stw_d+n li bl
+lbz_d lbz_d addi addi rlwinm subf cr0+n cmpi bc_t
+lwz_d lwz_d xori andi+n cr0+n bc_t
+rlwinm xori+n addi b
+lwz_d stw_d addi lwz_d stw_d addi addic cr0+n lwz_d addi stw_d bc_f
+mov extsh b
+rlwinm lwz_d lwz_x+m mov+n bctr
+lwz_d lwz_d mov set_lr
+mov lwz_d+n stw_d stw_d bc_f
+xor bc_f
+lwz_d rlwinm mov neg and+n lwz_d li ori stw_d+n lwz_d lwz_d andi cr0+n lwz_d subf rlwinm+n or+n bc_t
+addi lwz_d cmpli addi stw_d+n mov rlwimi
+stb_x addi bdnz
+lwz_d lwz_d lwz_d lwz_d subf srawi+n addc
+mov lhau_d bc_t
+lwz_d mov lwz_d lwz_d mtcrf
+andi cr0+n stb_d stw_d bc_t
+mov lbz_d addi blr
+mov subfe
+stw_d lwz_d lwz_d lwz_d lwz_d addi mov blr
+stwu_d mov stw_d mov stw_d mov stw_d mov stw_d stw_d lwz_d cmpi+n bc_t
+lwz_d lwz_d mov mov bl
+rlwinm xori+n rlwinm lfs_d
+li li lwz_d addi rlwinm lwz_x+m cmpi+n bclr_t
+li cmpl+m bc_t
+cmpi lwzu_d bc_f
+stwu_d mov li li addi stw_d addi mov stw_d addi lwz_d stw_d+n li stw_d bl
+li addi stw_d ori li cmpl li stw_d stw_d bc_t
+stwu_d stw_d mov stw_d subf stw_d mov stw_d lwz_d cmpl+n bc_t
+li stw_d mov stw_d stw_d lwz_d lwz_d stw_d+n li stw_d lwz_d stw_d andi cr0+n bc_t
+rlwinm cmpli add li lwz_d slw or+m stw_d+n bc_f
+stw_d stw_d stw_d stw_d lwz_d lwz_d lwz_d mov lwz_d lwz_d lwz_d lwz_d addi blr
+lwz_d lwz_d lwz_d mov lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d b
+stwu_d mov stw_d+n stw_d addi stw_d rlwinm mov stw_d mov add+n call
+stwu_d stw_d mov stw_d stw_d stw_d lwz_d stw_d+n li lwz_d addi lwz_d call
+lwz_d mov addi stwu_d li mov+n lwz_d lwz_d stwu_d addi stw_d bdnz
+li addi addi add+m call
+li stwu_d lwz_d xor+n addi cntlzw rlwinm+n blr
+stwu_d mov li mov li stw_d addi lwz_d stw_d+n li stw_d stw_d stw_d bl
+lwz_d stw_d+n lwz_d stw_d stw_d lwz_d mov stw_d addi stw_d mov mov stw_d bl
+li stwu_d ori cmpl+m li lwz_d stw_d+n li stw_d stw_d bc_t
+li xor ori xor ori mullw+m mullw mulhwu
+stwu_d mov stw_d mov stw_d mov mov mov stw_d mov stw_d mov stw_d bl
+ori sth_d lwz_d sth_d rlwinm lwz_d lwz_d mov addi blr
+li lwz_d lwz_d rlwinm addi blr
+stw_d lhz_d cmpli+n bc_f
+lwz_d addi mov b
+lwz_d addi addi rlwinm mov cmpl cmpl addi bc_t
+stw_d stw_d mov mov bl
+addi cmpi addi bl
+li lbzu_d cmpi+n bclr_t
+lwz_d mov lwz_d lwz_d mov addi b
+mov lhz_d stw_d ori sth_d+n lwz_d andi+n cr0+n bc_f
+mov mov mov mov addi lwzu_d srawi add rlwinm subfc
+mov mov li mov lhau_d lhau_d mullw+m add+m bdnz
+mov lhau_d addi bclr_f
+lbzu_d bc_f
+stw_d stw_d stw_d lwz_d srawi+n xor+n subf+m cmpi+n bc_t
+rlwinm addc
+stwu_d mov stw_d+n stw_d stw_d bl
+rlwinm lbz_x+m addi+n b
+cmpli stw_d bc_f
+addic cr0+n lwz_x stw_x+n bc_f
+add cmpl+n bc_t
+mov lbz_d+n addi cmpi bc_f
+lwz_d cmp+m bc_f
+stw_d stw_d stw_d stw_d lwz_d stw_d+n li stw_d lwz_d cmpl+m bc_t
+stw_d stw_d stw_d stw_d lwz_d lwz_d stw_d+n li lwz_d cmpi+n bc_t
+mov lwz_d rlwinm lwz_d li lwz_d+n cmpi+n cmpi bc_f
+extsh mov+n b
+rlwinm add+m b
+lwz_d lbz_d rlwinm+n cmpi+n bc_t
+stw_d mov lwz_d cmpli+n bc_t
+stw_d li rlwinm lwz_d lwz_x+n add andi cr0+n bc_f
+addic cr0+n stw_x bc_t
+stwu_d mov stw_d stw_d mov bl
+li and+n cmpi+n crand
+mov stw_d+n li stw_d+n addi stw_d+m stw_d stw_d stw_d stw_d stw_d stw_d stw_d
+lwz_d mov+n lwz_d lwz_d xor+m cr0+n li bc_f
+addi add rlwinm stb_d cmpi stw_d bc_f
+stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d mov stw_d addi mov addi li li mov cmpi mov bl
+or or ori add stw_d stw_d lwz_d ori+n stw_d+n lwz_d rlwinm+n neg+n cmpl+m bc_t
+mov lwz_d lwz_d addi blr
+xor xor xor rlwinm and rlwimi
+lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d lwz_d mov mov blr
+mulli lwz_d addi add+m b
+mulli lwz_d addi add bl
+lwz_d rlwinm cmpl lwz_d mov bc_f
+stw_d stw_d stw_d addi
+mov stw_d+n bc_f
+lha_d mov cr0+n addi addi mullw stw_d+n bc_t
+lhz_d mov cr0+n addi add sth_d+n bc_t
+cmpi lhz_d addi subf sth_d+n bc_t
+li cmpl+m bc_f
+li ori+n cmpl+m bc_f
+cmpi rlwinm lwz_x+m stw_d+n bc_t
+add sth_d+n lwz_d lwz_d lwz_d cmp+n mov bc_f
+stw_d lwz_d stw_d rlwinm mullw+n cmpli stw_d mov addi+n stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d stw_d addi mov mov mov subf add bc_t
+rlwinm addi+n mov+n lbz_x addi stb_x addi stb_d addi rlwinm rlwinm bdnz
+li lwz_d stw_d call
+lwz_d mov mov mov bctrl
+stwu_d stw_d mov stw_d mov lwz_d stw_d+n li andi cr0+n bc_f
+lwz_d addi lwz_d stw_x mov rlwinm+n call_leave_lookup
+rlwinm xor lwz_d xor lwz_d lwzu_d lwz_d addc
+stwu_d li lwz_d cmpi+n bc_t
+add rlwinm add rlwinm b
+rlwinm cmp+m bc_f
+mov stfd_d
+cmpi rlwinm addi+n bc_t
+mov rlwinm stw_d mov addi+n stw_d addi lwz_d+n lwz_d+n lwz_d+n lwz_d cmpl+m bc_f
+lwz_d lwz_d lwz_d stw_d lwz_d lwz_d lwz_d mov lwz_d lwz_d addi blr
+stwu_d mov stw_d mov stw_d stw_d stw_d stw_d lwz_d andi+n cr0+n bc_f
+mov mov subf mov bl
+stwu_d stw_d lwz_d lwz_d stw_d+n li lwz_d andi+n cr0+n cmpli bc_f
+rlwinm add+m lbz_d+n rlwinm+n add+m lwz_d+n mov+n bctr
+mov li dcbz
+add lbz_d+n rlwinm+n add+m lwz_d+n mov+n bctr
+li lbz_d addi addi rlwinm+n cmpli+n bc_t
+li li addi bl
+stw_x lwz_d cntlzw rlwinm rlwimi
+stwu_d andi cr0+n rlwinm rlwinm stw_d mov lwz_d bc_f
+cmpi lbz_d li rlwinm bc_f
+lbz_d add addi rlwinm addi+n cmpli+n bc_t
+li mov mov rlwinm rlwinm lbz_x addi
+lwz_d bc_f
+li stw_d stw_d stw_d stw_d stw_d stw_d mov addi+n mov cr0+n stw_d addi stw_d bc_t
+lhau_x b
+cr0 lhau_d stw_x rlwimi
+lwzu_d cmpl+m bc_t
+lbzu_d addi extsb cr0+n stbu_d addic bc_t
+rlwinm rlwinm cmpli addi
+and cr0+n bc_t
+lwz_d addi lwz_d+n mov+n blr
+addi lbz_d+n rlwinm+n cmpi+n bc_t
+rlwinm cmpl+n bc_t
+lwz_d lwz_d stw_d stw_d lwz_d addi b
+rlwinm rlwinm add mov lwz_d rlwinm srw andi+n cr0+n bc_f
+mov rlwinm li add lwz_d+n srw+n andi+n cr0+n bc_t
+lwz_d lwz_d lwz_d stw_d stw_d stw_d stw_d lwz_d stw_d+n lwz_d cmpi+n bc_f
+mullw add add+n stw_d+n stw_d lwz_d lwz_d lwz_d cmpi+n bc_f
+addi lwz_d lwz_d stw_d stw_d addi bdnz

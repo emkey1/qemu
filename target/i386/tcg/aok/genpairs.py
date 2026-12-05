@@ -45,6 +45,12 @@ def simple(g):                  # (body, operand words) of a gadget that touches
         return ([f'ldp x8, {"x9" if m[3] == "rr" else "x11"}, [_ip]', ld(b, 10, '[_cpu, x8]')] +
                 ([ld(b, 11, '[_cpu, x9]')] if m[3] == 'rr' else []) + [f'alu_core {op}, {b}'] +
                 ([f'streg {b}, 12, [_cpu, x8]'] if st else []) + [f'alu_setcc {op}, {b}']), 2
+    m = re.fullmatch(r'(add|or|and|sub|xor)nf(32|64)_(rr|ri)', g)
+    if m:
+        b = m[2]
+        return ([f'ldp x8, {"x9" if m[3] == "rr" else "x11"}, [_ip]', ld(b, 10, '[_cpu, x8]')] +
+                ([ld(b, 11, '[_cpu, x9]')] if m[3] == 'rr' else []) +
+                [f'alu_nf {m[1]}, {b}', f'streg {b}, 12, [_cpu, x8]']), 2
     m = re.fullmatch(r'ror(32|64)', g)
     if m:
         r = 'w' if m[1] == '32' else 'x'
@@ -96,6 +102,12 @@ def memory(g, id, first):       # (body, operand words, slow path)
         return (['ldr x8, [_ip]', beg(m[3]), f'x86_probe {b}, {id}, AOK_TLBE_READ', ld(b, 11, '[_addr]'), 'ld_barrier',
                  ld(b, 10, '[_cpu, x8]'), f'alu_core {op}, {b}'] + ([f'streg {b}, 12, [_cpu, x8]'] if st else []) +
                 [f'alu_setcc {op}, {b}']), 2 + FORMOPS[m[3]], f'x86_slow_ld {b}, {id}{w}'
+    m = re.fullmatch(r'(add|or|and|sub|xor)nf(32|64)_rm_(bd|b3|ea)', n)
+    if m:
+        b = m[2]
+        return (['ldr x8, [_ip]', beg(m[3]), f'x86_probe {b}, {id}, AOK_TLBE_READ', ld(b, 11, '[_addr]'), 'ld_barrier',
+                 ld(b, 10, '[_cpu, x8]'), f'alu_nf {m[1]}, {b}', f'streg {b}, 12, [_cpu, x8]']), \
+               2 + FORMOPS[m[3]], f'x86_slow_ld {b}, {id}{w}'
     m = re.fullmatch(r'(cmp|test)(8|16|32|64)_(mr|mi)_(bd|b3|ea)', n)
     if m:
         op, st = ALU[m[1]]; b = m[2]
@@ -142,6 +154,67 @@ def branch(g, id):              # a second half only, with a slow path: call and
             f'x86_probe {b}, {id}, AOK_TLBE_READ', f'ldr {r}10, [_addr]', 'ld_barrier'] + chk + \
            [f'add {r}5, {r}5, #{by}', f'add {r}5, {r}5, {r}8', 'str x5, [_cpu, #AOK_X86_ENV_RSP]', 'str x10, [_pcp]',
             'sub _ip, _ip, #8', 'b SYM(aok_x86_lookup_pc)'], [f'x86_slow_ld {b}, {id}'] + nc
+
+# ---- Forwarding: a body takes one operand from the body before it, in the register that body left its result
+# in, instead of loading it from env. A token "g+k" is g with its operand word k so taken. The value goes through
+# x15 (no body here uses it), moved there first, so nothing the body does before its load can overwrite it.
+FETCH = {'': 0, '#8': 1, '#16': 2, '#24': 3, '#32': 4}
+def words_of(body):             # register -> the operand word it was fetched from
+    out = {}
+    for l in body:
+        m = re.fullmatch(r'ldp x(\d+), x(\d+), \[_ip(?:, (#\d+))?\]', l)
+        if m: k = FETCH[m[3] or '']; out[m[1]] = k; out[m[2]] = k + 1; continue
+        m = re.fullmatch(r'ldr x(\d+), \[_ip(?:, (#\d+))?\]', l)
+        if m: out[m[1]] = FETCH[m[2] or '']; continue
+        m = re.match(r'\w+ [wx](\d+)', l)    # anything else that writes a register ends its fetch meaning
+        if m and not l.startswith(('str', 'stp', 'cmp')): out.pop(m[1], None)
+    return out
+def split(t):
+    g, _, k = t.partition('+'); return g, (int(k) if k else None)
+def body_of(g):
+    try: return simple(g)[0]
+    except No: return memory(g, 'x', True)[0]
+def out_info(g):                # (operand word, register) of the result a body leaves, or None
+    try: b = body_of(g)
+    except No: return None
+    W = words_of(b)
+    for i in range(len(b) - 1, -1, -1):
+        l = b[i]
+        m = re.fullmatch(r'streg (32|64), (\d+), \[_cpu, x(\d+)\]', l) or re.fullmatch(r'str x(\d+), \[_cpu, x(\d+)\]', l)
+        if not m: continue
+        r, a = (m[2], m[3]) if l.startswith('streg') else (m[1], m[2])
+        if a not in W or any(re.match(rf'\w+ [wx]{r}\b', x) and not x.startswith(('str', 'stp', 'cmp'))
+                                 for x in b[i + 1:]): return None
+        return W[a], r
+    return None
+def fw_lines(body, k):          # the body with operand word k taken from x15, or No
+    W = {}; out = []
+    for i, l in enumerate(body):
+        m = re.fullmatch(r'(ldsz (32|64), (\d+)|ldr ([wx])(\d+)|ldrsw x(\d+)), \[_cpu, x(\d+)\]', l)
+        if m and words_of(body[:i]).get(m[7]) == k:
+            if m[2]: r, w = m[3], 'w' if m[2] == '32' else 'x'
+            elif m[4]: r, w = m[5], m[4]
+            else: r, w = m[6], 's'
+            rep = f'sxtw x{r}, w15' if w == 's' else f'mov {w}{r}, {w}15'
+            return body[:i] + [rep] + body[i + 1:]
+    raise No(f'{k}')
+def fw_in(g):                   # the operand words g can take forwarded
+    try: b = simple(g)[0]
+    except No: return []
+    ks = []
+    for k in range(5):
+        try: fw_lines(b, k); ks.append(k)
+        except No: pass
+    return ks
+def fw_simple(prev, t):         # (body, words) of token t after token prev: the move to x15, then the body
+    g, k = split(t); b, n = simple(g)
+    if k is None: return b, n
+    o = out_info(split(prev)[0])
+    if o is None: raise No(t)
+    return [f'mov x15, x{o[1]}'] + fw_lines(b, k), n
+def fw_choice(prev, t):         # the pass's check byte: (k + 1) | (the previous one's result word << 4)
+    g, k = split(t)
+    return 0 if k is None else (k + 1) | (out_info(split(prev)[0])[0] << 4)
 
 def ok(g, first):
     for f in ([simple, lambda g: memory(g, 'x', first)] + ([] if first else [last, lambda g: branch(g, 'x')])):

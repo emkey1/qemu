@@ -125,6 +125,23 @@ typedef struct AluG {
     MEMT(n##_mi) },
 SIZES(ALUD, add) SIZES(ALUD, or) SIZES(ALUD, and) SIZES(ALUD, sub)
 SIZES(ALUD, xor) SIZES(ALUD, cmp) SIZES(ALUD, test)
+/* Flag-free add, or, and, sub and xor at 32 and 64 bits: [ALU_ op][sz - 2]. */
+typedef struct AluNfG {
+    Gadget rr, ri;
+    MemTab rm;
+} AluNfG;
+#define ALUNFD(n) DECL(n##_rr) DECL(n##_ri) MEMD(n##_rm)
+#define ALUNFT(n) { G(n##_rr), G(n##_ri), MEMT(n##_rm) },
+ALUNFD(addnf32) ALUNFD(addnf64) ALUNFD(ornf32) ALUNFD(ornf64)
+ALUNFD(andnf32) ALUNFD(andnf64) ALUNFD(subnf32) ALUNFD(subnf64)
+ALUNFD(xornf32) ALUNFD(xornf64)
+static const AluNfG alu_nf_g[7][2] = {
+    [ALU_ADD] = { ALUNFT(addnf32) ALUNFT(addnf64) },
+    [ALU_OR] = { ALUNFT(ornf32) ALUNFT(ornf64) },
+    [ALU_AND] = { ALUNFT(andnf32) ALUNFT(andnf64) },
+    [ALU_SUB] = { ALUNFT(subnf32) ALUNFT(subnf64) },
+    [ALU_XOR] = { ALUNFT(xornf32) ALUNFT(xornf64) },
+};
 static const AluG alu_g[9][4] = {
     [ALU_ADD] = { SIZES(ALUT, add) },
     [ALU_OR] = { SIZES(ALUT, or) },
@@ -332,7 +349,10 @@ typedef struct TBCount {
     uint64_t pc;
     unsigned ng;
     uintptr_t *g;
+    unsigned nw;            /* QEMU_AOK_TBCOUNT_WORDS: the whole stream, */
+    uint64_t *w;            /* each gadget's word after a ~0 */
 } TBCount;
+static bool tbcount_words;
 static const char *tbcount_file;
 static TBCount *tbcount_list;
 static QemuMutex tbcount_lock;
@@ -351,8 +371,14 @@ static void tbcount_dump(void)
             continue;
         }
         fprintf(f, "%" PRIu64 " %" PRIx64, t->n, t->pc);
-        for (unsigned i = 0; i < t->ng; i++) {
-            fprintf(f, " %" PRIxPTR, t->g[i]);
+        if (t->w) {
+            for (unsigned i = 0; i < t->nw; i++) {
+                fprintf(f, " %" PRIx64, t->w[i]);
+            }
+        } else {
+            for (unsigned i = 0; i < t->ng; i++) {
+                fprintf(f, " %" PRIxPTR, t->g[i]);
+            }
         }
         fputc('\n', f);
     }
@@ -363,6 +389,7 @@ static void tbcount_dump(void)
 static void __attribute__((constructor)) tbcount_init(void)
 {
     tbcount_file = getenv("QEMU_AOK_TBCOUNT");
+    tbcount_words = getenv("QEMU_AOK_TBCOUNT_WORDS");
     if (tbcount_file) {
         qemu_mutex_init(&tbcount_lock);
         atexit(tbcount_dump);
@@ -407,11 +434,13 @@ typedef struct X86Cand {
     uintptr_t first, fused;
     const Gadget *g;
     const uint8_t *w;       /* words of each but the last; NULL: a pair */
-    unsigned n, a_words;
+    const uint8_t *c;       /* each's forwarding check (x86_st_c), or NULL */
+    unsigned n, a_words, nfw;
 } X86Cand;
 static X86Cand *x86_cand;
 static unsigned x86_ncand;
 static int x86_stitch;
+static bool x86_nofw;           /* QEMU_AOK_X86_NOFW: no stitched forwarding bodies */
 static uint64_t x86_st_count[3];
 
 static int x86_cand_cmp(const void *a, const void *b)
@@ -421,7 +450,10 @@ static int x86_cand_cmp(const void *a, const void *b)
     if (x->first != y->first) {
         return x->first < y->first ? -1 : 1;
     }
-    return (int)y->n - (int)x->n;
+    if (x->n != y->n) {
+        return (int)y->n - (int)x->n;
+    }
+    return (int)y->nfw - (int)x->nfw;   /* the forwarding forms first */
 }
 
 static void x86_stitch_stats(void);
@@ -433,6 +465,7 @@ static void x86_stitch_init(void)
 
     /* on by default: 0 turns it off, 9 keeps only the pairs (through the pass) */
     x86_stitch = s ? atoi(s) : 1;
+    x86_nofw = getenv("QEMU_AOK_X86_NOFW");
     if (x86_stitch <= 0) {
         x86_stitch = 0;
         return;
@@ -449,14 +482,24 @@ static void x86_stitch_init(void)
         const X86Stitch *e = &x86_stl[i];
 
         if (e->table + 1 == x86_stitch && k++ >= lo && k <= hi && e->n <= maxlen) {
+            unsigned nfw = 0;
+
+            for (unsigned j = 0; j < e->n; j++) {
+                nfw += x86_st_c[e->g + j] != 0;
+            }
+            if (nfw && x86_nofw) {
+                continue;
+            }
             x86_cand[n++] = (X86Cand){ (uintptr_t)x86_st_g[e->g], (uintptr_t)e->fused,
-                                       &x86_st_g[e->g], &x86_st_w[e->w], e->n, 0 };
+                                       &x86_st_g[e->g], &x86_st_w[e->w], &x86_st_c[e->g],
+                                       e->n, 0, nfw };
         }
     }
     for (unsigned i = 0; x86_pairs_on && i < ARRAY_SIZE(x86_pair_list); i++) {
         const AokPair *p = &x86_pair_list[i];
 
-        x86_cand[n] = (X86Cand){ (uintptr_t)p->a, (uintptr_t)p->fused, NULL, NULL, 2, p->a_words };
+        x86_cand[n] = (X86Cand){ (uintptr_t)p->a, (uintptr_t)p->fused, NULL, NULL, NULL, 2,
+                                 p->a_words, 0 };
         x86_cand[n].g = (const Gadget *)&x86_pair_list[i].a;  /* a, b are adjacent */
         n++;
     }
@@ -506,6 +549,11 @@ static void x86_stitch_pass(Ctx *c)
                 unsigned w = e->w ? e->w[j - 1] : e->a_words;
                 if (st[i + j - 1] + w != st[i + j] ||
                     st[i + j][0] != (uintptr_t)e->g[j]) {
+                    break;
+                }
+                /* A forwarding body: its operand word names the register the one before wrote. */
+                if (e->c && e->c[j] &&
+                    st[i + j][e->c[j] & 15] != st[i + j - 1][1 + (e->c[j] >> 4)]) {
                     break;
                 }
             }
@@ -580,6 +628,16 @@ static void pair_steps(Ctx *c)
     for (unsigned i = 0; c->tbc && i < c->ngs; i++) {
         if (c->tbc->ng < TBC_MAX) {
             c->tbc->g[c->tbc->ng++] = *c->gs[i];
+        }
+        if (c->tbc->w) {
+            uint64_t *e = i + 1 < c->ngs ? c->gs[i + 1] : c->g.p;
+
+            if (e > c->gs[i] && c->tbc->nw + (e - c->gs[i]) + 1 < TBC_MAX * 4) {
+                c->tbc->w[c->tbc->nw++] = ~0ull;
+                for (uint64_t *q = c->gs[i]; q < e; q++) {
+                    c->tbc->w[c->tbc->nw++] = *q;
+                }
+            }
         }
     }
     if (x86_stitch) {
@@ -968,6 +1026,12 @@ static unsigned x86_nohf;
 static bool x86_nomb;
 /* QEMU_AOK_X86_NOLIVE: every flag is computed (see "Liveness"). */
 static bool x86_nolive;
+/*
+ * QEMU_AOK_X86_NF=1: the flag-free ALU gadgets where flags_dead. Off: on the
+ * M5 they gave nothing once the pairs and stitches were chosen with them
+ * (aok-vm bench/flagfree).
+ */
+static bool x86_nf;
 /* QEMU_AOK_X86_NOFP: every floating-point insn is softfloat's. */
 static bool x86_nofp;
 /* QEMU_AOK_X86_NOVEC: no VEX insns (gadgets-vec.S), for bisecting */
@@ -2585,6 +2649,13 @@ static int adx(Ctx *c, const Insn *d, bool ox)
 }
 
 /* E op= G, or G op= E (@to_reg). */
+/* An ALU op that may leave the flags alone: one with a register to write. */
+static bool alu_nf_ok(Ctx *c, const Insn *d, int op, int sz, bool reg_dst)
+{
+    return x86_nf && !d->lock && sz >= 2 && reg_dst && op <= ALU_XOR &&
+           op != ALU_ADC && op != ALU_SBB && flags_dead(c);
+}
+
 static int alu_modrm(Ctx *c, const Insn *d, int op, int sz, bool to_reg)
 {
     const AluG *a = &alu_g[op][sz];
@@ -2601,6 +2672,19 @@ static int alu_modrm(Ctx *c, const Insn *d, int op, int sz, bool to_reg)
     }
     if (op == ALU_ADC || op == ALU_SBB) {
         return adc(c, d, op, sz, to_reg, false, 0);
+    }
+    if (alu_nf_ok(c, d, op, sz, to_reg || d->mod == 3)) {
+        const AluNfG *n = &alu_nf_g[op][sz - 2];
+
+        if (d->mod != 3) {
+            mem(c, d, n->rm, g, sz);
+        } else if (to_reg) {
+            E2(n->rr, g, rn(d, d->rm, sz));
+        } else {
+            E2(n->rr, rn(d, d->rm, sz), g);
+        }
+        set_flags(c, HF_NONE, -1);
+        return NEXT;
     }
     if (d->mod == 3) {
         uint64_t e = rn(d, d->rm, sz);
@@ -2635,6 +2719,11 @@ static int alu_imm(Ctx *c, const Insn *d, int op, int sz, int64_t imm)
     }
     if (op == ALU_ADC || op == ALU_SBB) {
         return adc(c, d, op, sz, false, true, imm);
+    }
+    if (d->mod == 3 && alu_nf_ok(c, d, op, sz, true)) {
+        E2(alu_nf_g[op][sz - 2].ri, rn(d, d->rm, sz), imm);
+        set_flags(c, HF_NONE, -1);
+        return NEXT;
     }
     if (d->mod == 3) {
         E2(a->ri, rn(d, d->rm, sz), imm);
@@ -2992,6 +3081,7 @@ static void __attribute__((constructor)) x86_aok_init(void)
     aok_pair_set_init(&x86_pairs);
     x86_stitch_init();
     x86_nolive = getenv("QEMU_AOK_X86_NOLIVE");
+    x86_nf = getenv("QEMU_AOK_X86_NF");
     x86_nomb = getenv("QEMU_AOK_X86_NOMB");
     x86_nofp = getenv("QEMU_AOK_X86_NOFP");
     x86_novec = getenv("QEMU_AOK_X86_NOVEC");
@@ -4980,8 +5070,10 @@ static bool translate(Ctx *c, CPUState *cs, TranslationBlock *tb,
         if (!c->tbc) {
             c->tbc = g_new0(TBCount, 1);
             c->tbc->g = g_new(uintptr_t, TBC_MAX);
+            c->tbc->w = tbcount_words ? g_new(uint64_t, TBC_MAX * 4) : NULL;
         }
         c->tbc->ng = 0;
+        c->tbc->nw = 0;
         c->tbc->pc = pc;
         aok_emit_gadget(&c->g, G(tbcount));
         aok_emit(&c->g, (uintptr_t)&c->tbc->n);
@@ -5223,6 +5315,7 @@ int x86_aok_translate_code(CPUState *cs, TranslationBlock *tb,
     if (c->g.n_insns == 0) {
         if (c->tbc) {
             g_free(c->tbc->g);
+            g_free(c->tbc->w);
             g_free(c->tbc);
         }
         aok_stats.declined_first++;
@@ -5242,6 +5335,9 @@ int x86_aok_translate_code(CPUState *cs, TranslationBlock *tb,
         TBCount *t = c->tbc;
 
         t->g = g_renew(uintptr_t, t->g, t->ng);
+        if (t->w) {
+            t->w = g_renew(uint64_t, t->w, t->nw);
+        }
         qemu_mutex_lock(&tbcount_lock);
         t->next = tbcount_list;
         tbcount_list = t;

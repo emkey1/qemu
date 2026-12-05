@@ -717,6 +717,87 @@ loads_stores1 ea, \sfx
     .endif
 .endm
 
+/*
+ * The flag-free ones, for where the translator knows nothing reads the flags
+ * before something sets them again (flags_dead): addnf, ornf, andnf, subnf and
+ * xornf at 32 and 64 bits, rr, ri and rm. They leave the lazy flags and the
+ * host's as they were.
+ */
+.macro alu_nf op, bits
+    .if \bits == 32
+    alu_nf1 \op, w12, w10, w11
+    .else
+    alu_nf1 \op, x12, x10, x11
+    .endif
+.endm
+.macro alu_nf1 op, r, a, b
+    .ifc \op, add
+    add \r, \a, \b
+    .endif
+    .ifc \op, sub
+    sub \r, \a, \b
+    .endif
+    .ifc \op, and
+    and \r, \a, \b
+    .endif
+    .ifc \op, or
+    orr \r, \a, \b
+    .endif
+    .ifc \op, xor
+    eor \r, \a, \b
+    .endif
+.endm
+.macro g_alu_rr_nf name, op, bits
+.gadget \name
+    ldp x8, x9, [_ip]
+    ldsz \bits, 10, [_cpu, x8]
+    ldsz \bits, 11, [_cpu, x9]
+    alu_nf \op, \bits
+    streg \bits, 12, [_cpu, x8]
+    gret 2
+.endm
+.macro g_alu_ri_nf name, op, bits
+.gadget \name
+    ldp x8, x11, [_ip]
+    ldsz \bits, 10, [_cpu, x8]
+    alu_nf \op, \bits
+    streg \bits, 12, [_cpu, x8]
+    gret 2
+.endm
+.macro g_alu_rm_nf name, op, bits, form
+.gadget \name
+    ldr x8, [_ip]
+    mem_begin \form, 1
+    x86_probe \bits, \name, AOK_TLBE_READ
+    ldsz \bits, 11, [_addr]
+    ld_barrier
+    ldsz \bits, 10, [_cpu, x8]
+    alu_nf \op, \bits
+    streg \bits, 12, [_cpu, x8]
+    gret_ahead
+    x86_slow_ld \bits, \name
+.endm
+.macro alu_nf_reg_forms op
+g_alu_rr_nf \op\()nf32_rr, \op, 32
+g_alu_ri_nf \op\()nf32_ri, \op, 32
+g_alu_rr_nf \op\()nf64_rr, \op, 64
+g_alu_ri_nf \op\()nf64_ri, \op, 64
+.endm
+alu_nf_reg_forms add
+alu_nf_reg_forms or
+alu_nf_reg_forms and
+alu_nf_reg_forms sub
+alu_nf_reg_forms xor
+.macro alu_nf_mem_forms1 op, form, sfx
+g_alu_rm_nf \op\()nf32_rm_\form\sfx, \op, 32, \form
+g_alu_rm_nf \op\()nf64_rm_\form\sfx, \op, 64, \form
+.endm
+.macro alu_nf_mem_forms op, sfx
+alu_nf_mem_forms1 \op, bd, \sfx
+alu_nf_mem_forms1 \op, b3, \sfx
+alu_nf_mem_forms1 \op, ea, \sfx
+.endm
+
 .macro alu_reg_forms1 op, store, name, bits
 g_alu_rr \name\bits\()_rr, \op, \bits, \store
 g_alu_ri \name\bits\()_ri, \op, \bits, \store
@@ -830,6 +911,11 @@ alu_mem_forms sub, 1, sub, \sfx
 alu_mem_forms xor, 1, xor, \sfx
 alu_mem_forms sub, 0, cmp, \sfx
 alu_mem_forms and, 0, test, \sfx
+alu_nf_mem_forms add, \sfx
+alu_nf_mem_forms or, \sfx
+alu_nf_mem_forms and, \sfx
+alu_nf_mem_forms sub, \sfx
+alu_nf_mem_forms xor, \sfx
 .endm
 all_mem
 .set X86_MP, 1

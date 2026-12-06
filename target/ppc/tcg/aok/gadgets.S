@@ -3353,3 +3353,6 @@ ppc_vrev:
 
 /* Stitched gadgets (genstitch.py): every macro and gadget above is defined by here. */
 #include "stitch.S.inc"
+
+/* Whole-block gadgets (genblock.py). */
+#include "block.S.inc"

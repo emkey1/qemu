@@ -208,7 +208,34 @@ typedef struct AokStitchSet {
     unsigned *order;
     unsigned norder;
     uint64_t count[3];          /* stitches made, the gadgets in them, pairs */
+    /* Whole-block gadgets, tried at each step before the stitches. */
+    struct AokWholeSet *whole;
 } AokStitchSet;
+
+/*
+ * Whole-block gadgets: a run of gadgets from a guest's hot code compiled
+ * offline, operands and all, into one routine that ends by going into the
+ * run's last gadget with _ip at that gadget's operands (a front end's
+ * genblock.py). A run of steps matches a block when each middle is the
+ * block's gadget with exactly its operand words, and the last step is the
+ * block's last gadget; all but the last gadget's operands leave the stream.
+ */
+#define AOK_WHOLE_LAST 0xff
+typedef struct AokWholeSet {
+    unsigned n;                         /* blocks */
+    void (*const *fused)(void);         /* per block, its routine */
+    const uint32_t *first;              /* per block its first element; [n]: the end */
+    void (*const *elem)(void);          /* per element, its gadget */
+    const uint8_t *nops;                /* its operand words; AOK_WHOLE_LAST: the last */
+    const uint32_t *opi;                /* where they start in ops */
+    const uint64_t *ops;
+    /* aok_whole_set_init: blocks by their first step, longest first */
+    uint32_t *head, *next;
+    unsigned mask;
+    uint64_t count[2];                  /* blocks made, the steps in them */
+} AokWholeSet;
+/* QEMU_AOK_WHOLE=0: none. The stitch set's whole is set to it, or NULL. */
+void aok_whole_set_init(AokWholeSet *w, AokStitchSet *s);
 /* Only entries [LO, HI) at most MAXLEN long; QEMU_AOK_STITCH_STATS counts. */
 void aok_stitch_set_init(AokStitchSet *s, const AokPairSet *pairs);
 void aok_gen_stitch(AokGen *g, uint64_t **steps, unsigned nsteps,

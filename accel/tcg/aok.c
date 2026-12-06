@@ -374,6 +374,119 @@ void aok_stitch_set_init(AokStitchSet *s, const AokPairSet *pairs)
     }
 }
 
+static AokWholeSet *aok_whole_stats_set;
+
+static void aok_whole_stats(void)
+{
+    fprintf(stderr, "aok whole: %" PRIu64 " blocks (%" PRIu64 " steps)\n",
+            aok_whole_stats_set->count[0], aok_whole_stats_set->count[1]);
+}
+
+static unsigned aok_whole_hash(uintptr_t g, uint64_t op, unsigned mask)
+{
+    uint64_t h = (g ^ (op * 0x9e3779b97f4a7c15ull)) * 0xff51afd7ed558ccdull;
+
+    return (h >> 32) & mask;
+}
+
+static uint64_t aok_whole_key(const AokWholeSet *w, unsigned b)
+{
+    unsigned e = w->first[b];
+
+    return w->nops[e] && w->nops[e] != AOK_WHOLE_LAST ? w->ops[w->opi[e]] : 0;
+}
+
+void aok_whole_set_init(AokWholeSet *w, AokStitchSet *s)
+{
+    const char *on = getenv("QEMU_AOK_WHOLE");
+    unsigned size = 1;
+    unsigned *order;
+
+    s->whole = NULL;
+    if ((on && atoi(on) <= 0) || !w->n) {
+        return;
+    }
+    while (size < 2 * w->n) {
+        size *= 2;
+    }
+    w->mask = size - 1;
+    w->head = g_new(uint32_t, size);
+    w->next = g_new(uint32_t, w->n);
+    memset(w->head, 0xff, size * sizeof(uint32_t));
+    /* shortest first into the chains' heads, so that each chain is longest first */
+    order = g_new(unsigned, w->n);
+    for (unsigned b = 0; b < w->n; b++) {
+        order[b] = b;
+    }
+    for (unsigned i = 1; i < w->n; i++) {
+        for (unsigned j = i; j > 0; j--) {
+            unsigned x = order[j - 1], y = order[j];
+
+            if (w->first[x + 1] - w->first[x] <= w->first[y + 1] - w->first[y]) {
+                break;
+            }
+            order[j - 1] = y;
+            order[j] = x;
+        }
+    }
+    for (unsigned i = 0; i < w->n; i++) {
+        unsigned b = order[i];
+        unsigned h = aok_whole_hash((uintptr_t)w->elem[w->first[b]],
+                                    aok_whole_key(w, b), w->mask);
+
+        w->next[b] = w->head[h];
+        w->head[h] = b;
+    }
+    g_free(order);
+    s->whole = w;
+    if (getenv("QEMU_AOK_STITCH_STATS")) {
+        aok_whole_stats_set = w;
+        atexit(aok_whole_stats);
+    }
+}
+
+/* The block whose steps start at I, or -1. */
+static int aok_whole_match(const AokWholeSet *w, uint64_t **st, unsigned i,
+                           unsigned n, uint64_t *end)
+{
+    uint64_t op = st[i] + 1 < end ? st[i][1] : 0;
+    unsigned h;
+
+    for (int pass = 0; pass < 2; pass++) {
+        /* the key is the first operand, or 0 for a first gadget without one */
+        h = aok_whole_hash(st[i][0], pass ? 0 : op, w->mask);
+        for (uint32_t b = w->head[h]; b != UINT32_MAX; b = w->next[b]) {
+            unsigned e0 = w->first[b], len = w->first[b + 1] - e0, j;
+
+            if (i + len > n) {
+                continue;
+            }
+            for (j = 0; j < len; j++) {
+                unsigned e = e0 + j, no = w->nops[e];
+                uint64_t *s = st[i + j];
+
+                if (s[0] != (uintptr_t)w->elem[e]) {
+                    break;
+                }
+                if (no == AOK_WHOLE_LAST) {
+                    continue;
+                }
+                if (s + 1 + no != st[i + j + 1] ||
+                    memcmp(s + 1, w->ops + w->opi[e], no * sizeof(uint64_t))) {
+                    break;
+                }
+            }
+            if (j == len) {
+                return b;
+            }
+        }
+        if (!op) {
+            break;
+        }
+    }
+    return -1;
+}
+
 /* Does the entry match the steps from I? */
 static bool aok_stitch_fits(const AokStitchSet *s, const AokStitch *e,
                             uint64_t **st, unsigned i, unsigned n,
@@ -406,7 +519,7 @@ static bool aok_stitch_fits(const AokStitchSet *s, const AokStitch *e,
 void aok_gen_stitch(AokGen *g, uint64_t **st, unsigned n, AokStitchSet *s,
                     const AokPairSet *pairs)
 {
-    uint64_t *del[512];
+    uint64_t *del[4096];
     unsigned ndel = 0, i = 0;
 
     if (g->overflow) {
@@ -420,6 +533,27 @@ void aok_gen_stitch(AokGen *g, uint64_t **st, unsigned n, AokStitchSet *s,
         unsigned lo = 0, hi = s->norder, len = 0;
         void (*fused)(void) = NULL;
 
+        if (s->whole) {
+            AokWholeSet *w = s->whole;
+            int b = aok_whole_match(w, st, i, n, g->p);
+
+            if (b >= 0) {
+                unsigned len = w->first[b + 1] - w->first[b];
+                uint64_t *from = st[i] + 1, *to = st[i + len - 1];
+
+                if (ndel + (to - from) + 1 <= ARRAY_SIZE(del)) {
+                    /* the block's routine, then the last gadget's operands */
+                    st[i][0] = (uintptr_t)w->fused[b];
+                    for (uint64_t *q = from; q <= to; q++) {
+                        del[ndel++] = q;
+                    }
+                    w->count[0]++;
+                    w->count[1] += len;
+                    i += len;
+                    continue;
+                }
+            }
+        }
         while (lo < hi) {           /* the first entry for this gadget */
             unsigned m = (lo + hi) / 2;
 

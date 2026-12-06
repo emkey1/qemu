@@ -195,6 +195,16 @@ static AokStitchSet ppc_stitch = {
     ppc_st, ARRAY_SIZE(ppc_st), ppc_st_g, ppc_st_w, ppc_st_f, ppc_st_op
 };
 static bool ppc_stitch_on;
+/*
+ * Whole-block gadgets (genblock.py, from block-table.txt): hot runs of Mac OS
+ * 9's and Mac OS X 10.4's code, each one routine. Made by the stitch pass, so
+ * QEMU_AOK_STITCH=0 turns them off too; QEMU_AOK_WHOLE=0 alone.
+ */
+#include "block.h.inc"
+static AokWholeSet ppc_whole = {
+    ARRAY_SIZE(ppc_wh_fused), ppc_wh_fused, ppc_wh_first, ppc_wh_elem,
+    ppc_wh_nops, ppc_wh_opi, ppc_wh_ops
+};
 /* QEMU_AOK_NO_ALTIVEC: AltiVec's own opcode and lvsl, lvsr and the element loads and stores are TCG's again */
 static bool ppc_altivec_on;
 /* QEMU_AOK_TLBIE_GLOBAL: tlbie flushes the whole TLB at the next sync, as before (aok_ppc_tlbie()) */
@@ -216,6 +226,7 @@ static void __attribute__((constructor)) ppc_pairs_init(void)
         ppc_stitch_on = !st || atoi(st) > 0;
         if (ppc_stitch_on) {
             aok_stitch_set_init(&ppc_stitch, &ppc_pairs);
+            aok_whole_set_init(&ppc_whole, &ppc_stitch);
         }
     }
 }
@@ -908,6 +919,30 @@ static void aok_ppc_sc(CPUPPCState *env, uint64_t pc, uint64_t insn)
     raise_exception_err_ra(env, POWERPC_EXCP_SYSCALL, (insn >> 5) & 1, 0);
 }
 
+/*
+ * tw and twi: a program interrupt, as helper_TW raises it, if TO's
+ * comparison of rA with rB or SIMM holds. TO 31 is every comparison: Mac OS
+ * 9's 68k emulator calls its nanokernel with twi 31 (aok_ppc_trap).
+ */
+static void aok_ppc_trap(CPUPPCState *env, uint64_t pc, uint64_t insn)
+{
+    env->nip = pc;
+    raise_exception_err_ra(env, POWERPC_EXCP_PROGRAM, POWERPC_EXCP_TRAP, 0);
+}
+
+static void aok_ppc_tw(CPUPPCState *env, uint64_t pc, uint64_t insn)
+{
+    unsigned to = (insn >> 21) & 31;
+    int32_t a = env->gpr[(insn >> 16) & 31];
+    int32_t b = insn >> 26 == 3 ? (int16_t)insn : (int32_t)env->gpr[(insn >> 11) & 31];
+
+    if ((a < b && (to & 0x10)) || (a > b && (to & 0x08)) ||
+        (a == b && (to & 0x04)) || ((uint32_t)a < (uint32_t)b && (to & 0x02)) ||
+        ((uint32_t)a > (uint32_t)b && (to & 0x01))) {
+        aok_ppc_trap(env, pc, insn);
+    }
+}
+
 /* mfspr and mtspr of the decrementer: QEMU's helpers, as spr_read_decr and spr_write_decr call them */
 static void aok_ppc_mfdec(CPUPPCState *env, uint64_t pc, uint64_t insn)
 {
@@ -1266,6 +1301,18 @@ static int call_as(Ctx *c, Gadget gadget, void *fn, int r)
     aok_emit(&c->g, c->off);
     aok_emit(&c->g, c->insn);
     return r;
+}
+
+/* tw, twi: TO 0 is nothing, TO 31 always traps, anything else asks C */
+static int trap(Ctx *c, unsigned to)
+{
+    if (to == 0) {
+        return NEXT;
+    }
+    if (to == 31) {
+        return call_as(c, G(call_exit), aok_ppc_trap, END);
+    }
+    return call_as(c, G(call), aok_ppc_tw, NEXT);
 }
 
 /*
@@ -2117,7 +2164,10 @@ static int op31(Ctx *c)
         }
         return call(c, aok_ppc_mftb);
     case 4:     /* tw: with TO 0, nothing */
-        return d ? UNKNOWN : NEXT;
+        if (insn & 1) {
+            return UNKNOWN;
+        }
+        return trap(c, d);
     case 1014:  /* dcbz (bit 21, dcbzl's, is ignored on a G4) */
         if (insn & 0x03c00001) {
             return UNKNOWN;
@@ -2154,7 +2204,7 @@ static int insn32(Ctx *c)
 
     switch (op) {
     case 3:     /* twi: with TO 0, nothing */
-        return d ? UNKNOWN : NEXT;
+        return trap(c, d);
     case 4: return altivec(c);
     case 7: return ri(c, G(mulli), d, a, simm);
     case 8: return ri(c, G(subfic), d, a, simm);

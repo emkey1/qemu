@@ -51,6 +51,7 @@ DECL(b) DECL(bl) DECL(set_lr) DECL(bc_t) DECL(bc_f) DECL(bdnz) DECL(bdz)
 DECL(blr) DECL(blrl) DECL(bctr) DECL(bctrl)
 DECL(blr_exit) DECL(blrl_exit) DECL(bctr_exit) DECL(bctrl_exit)
 DECL(lookup) DECL(tbcount) DECL(call) DECL(call_sync) DECL(call_leave) DECL(call_exit)
+DECL(lwarx) DECL(stwcx)
 DECL(call_lookup) DECL(call_leave_lookup)
 DECL(mfocrf) DECL(lvx) DECL(stvx) DECL(dcbz)
 #define LDST(n) DECL(n##_d) DECL(n##_x)
@@ -240,6 +241,8 @@ QEMU_BUILD_BUG_ON(offsetof(CPUPPCState, lr) != AOK_PPC_ENV_LR);
 QEMU_BUILD_BUG_ON(offsetof(CPUPPCState, ctr) != AOK_PPC_ENV_CTR);
 QEMU_BUILD_BUG_ON(offsetof(CPUPPCState, crf) != AOK_PPC_ENV_CRF);
 QEMU_BUILD_BUG_ON(offsetof(CPUPPCState, reserve_addr) != AOK_PPC_ENV_RESERVE);
+QEMU_BUILD_BUG_ON(offsetof(CPUPPCState, reserve_length) != AOK_PPC_ENV_RESERVE_LEN);
+QEMU_BUILD_BUG_ON(offsetof(CPUPPCState, reserve_val) != AOK_PPC_ENV_RESERVE_VAL);
 QEMU_BUILD_BUG_ON(sizeof(target_ulong) != 4);
 QEMU_BUILD_BUG_ON(offsetof(CPUPPCState, xer) != AOK_PPC_ENV_XER);
 QEMU_BUILD_BUG_ON(offsetof(CPUPPCState, so) != AOK_PPC_ENV_SO);
@@ -1293,6 +1296,24 @@ static int call(Ctx *c, void (*fn)(CPUPPCState *, uint64_t, uint64_t))
     return NEXT;
 }
 
+/*
+ * lwarx and stwcx.: a call's operands, then rD (rS), rA|0 and rB, for the
+ * gadget's own access (gadgets.S); the call is its slow path.
+ */
+static int call_atomic(Ctx *c, Gadget gadget,
+                       void (*fn)(CPUPPCState *, uint64_t, uint64_t),
+                       unsigned d, unsigned a, unsigned b)
+{
+    emitg(c, gadget);
+    aok_emit(&c->g, (uintptr_t)fn);
+    aok_emit(&c->g, c->off);
+    aok_emit(&c->g, c->insn);
+    aok_emit(&c->g, gpr(d));
+    aok_emit(&c->g, base(a));
+    aok_emit(&c->g, gpr(b));
+    return NEXT;
+}
+
 /* A call to C that may leave the stream, or always does: the same operands */
 static int call_as(Ctx *c, Gadget gadget, void *fn, int r)
 {
@@ -2176,9 +2197,9 @@ static int op31(Ctx *c)
         return c->env->dcache_line_size == 32
                ? ldst(c, G(dcbz), 0, a, gpr(b)) : call(c, aok_ppc_dcbz);
     case 20:    /* lwarx (EH ignored) */
-        return call(c, aok_ppc_lwarx);
+        return call_atomic(c, G(lwarx), aok_ppc_lwarx, d, a, b);
     case 150:   /* stwcx. (with Rc 0 too) */
-        return call(c, aok_ppc_stwcx);
+        return call_atomic(c, G(stwcx), aok_ppc_stwcx, d, a, b);
 
     /* FP X-form loads and stores */
     case 535: return fldst(c, G(lfs_x), false, d, a, gpr(b));

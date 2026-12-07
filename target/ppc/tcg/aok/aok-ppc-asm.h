@@ -29,8 +29,13 @@
 #define AOK_PPC_ENV_CA       312
 #define AOK_PPC_ENV_OV32     316
 #define AOK_PPC_ENV_CA32     320
-/* reserve_addr, a target_ulong: dcbz's gadget gives up a lwarx's reservation on its line */
+/*
+ * reserve_addr, reserve_length and reserve_val, target_ulongs: lwarx's and
+ * stwcx.'s gadgets keep the reservation, and dcbz's gives up one on its line.
+ */
 #define AOK_PPC_ENV_RESERVE  324
+#define AOK_PPC_ENV_RESERVE_LEN 328
+#define AOK_PPC_ENV_RESERVE_VAL 332
 
 /*
  * FPSCR (a target_ulong) and the bits of it a gadget reads or writes. It is

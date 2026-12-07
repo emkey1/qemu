@@ -2070,6 +2070,73 @@ SYM(aok_ppc_lookup_pc):
     next_pc
     lookup_after_call
 
+/*
+ * lwarx and stwcx.: [function][pc delta][insn][rD/rS offset][rA offset]
+ * [rB offset] -- the access in the stream, as a load's and a store's are, and
+ * the C function of the call (aok_ppc_lwarx, aok_ppc_stwcx) for anything
+ * else: a TLB miss, a page with flags, a misaligned lwarx (its alignment
+ * interrupt). Mac OS 9 takes and releases locks millions of times a second
+ * (its AppleScript loop: 3% of the vCPU thread in the two calls).
+ *
+ * stwcx. stores only to the reservation's address, and only if the word there
+ * is still the one lwarx read: a compare-and-swap, as the C one and TCG's code
+ * for a parallel TB are, here a load-exclusive loop (ARMv8.0 hosts have no
+ * CAS). Either way the reservation is given up, and CR0 is SO, with EQ if it
+ * stored.
+ */
+.gadget ppc_lwarx
+    ldp x9, x10, [_ip, #32]
+    ldr w9, [_cpu, x9]
+    ldr w10, [_cpu, x10]
+    add w7, w9, w10
+    tst w7, #3
+    b.ne 8f
+    mov w8, w7
+    tlb_probe 32, AOK_TLBE_READ, 8f
+    ldr w10, [_addr]
+    rev w10, w10
+    ldr x9, [_ip, #24]
+    mov w11, #4
+    str w10, [_cpu, x9]
+    str w8, [_cpu, #AOK_PPC_ENV_RESERVE]
+    str w11, [_cpu, #AOK_PPC_ENV_RESERVE_LEN]
+    str w10, [_cpu, #AOK_PPC_ENV_RESERVE_VAL]
+    gret 6
+8:  call_c
+    gret 6
+
+.gadget ppc_stwcx
+    ldp x9, x10, [_ip, #32]
+    ldr w9, [_cpu, x9]
+    ldr w10, [_cpu, x10]
+    add w7, w9, w10
+    ldr w11, [_cpu, #AOK_PPC_ENV_RESERVE]
+    ldr w12, [_cpu, #AOK_PPC_ENV_RESERVE_LEN]
+    ldr w13, [_cpu, #AOK_PPC_ENV_SO]
+    cmp w7, w11
+    ccmp w12, #4, #0, eq
+    b.ne 5f                     /* not the reservation's: no store */
+    tlb_probe 32, AOK_TLBE_WRITE, 8f
+    ldr x9, [_ip, #24]
+    ldr w14, [_cpu, x9]
+    ldr w15, [_cpu, #AOK_PPC_ENV_RESERVE_VAL]
+    rev w14, w14
+    rev w15, w15
+1:  ldaxr w16, [_addr]
+    cmp w16, w15
+    b.ne 2f
+    stlxr w17, w14, [_addr]
+    cbnz w17, 1b
+    orr w13, w13, #AOK_PPC_CR_EQ
+    b 5f
+2:  clrex
+5:  mov w11, #-1
+    str w13, [_cpu, #AOK_PPC_ENV_CRF]
+    str w11, [_cpu, #AOK_PPC_ENV_RESERVE]
+    gret 6
+8:  call_c
+    gret 6
+
 /* ---- Fused pairs -----------------------------------------------------------
  *
  * Two gadgets that follow one another as one: [f2_A__B][A's operands]

@@ -59,6 +59,8 @@ void ppc_set_irq(PowerPCCPU *cpu, int irq, int level)
     }
 
     if (old_pending != env->pending_interrupts) {
+        /* before the MSR is read: see ppc_maybe_interrupt() */
+        smp_mb();
         ppc_maybe_interrupt(env);
         if (kvm_enabled()) {
             kvmppc_set_interrupt(cpu, irq, level);

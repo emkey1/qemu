@@ -2300,6 +2300,28 @@ static int ppc_next_unmasked_interrupt(CPUPPCState *env)
 void ppc_maybe_interrupt(CPUPPCState *env)
 {
     CPUState *cs = env_cpu(env);
+
+    /*
+     * AOK: the vCPU itself, after a change to what masks interrupts (an rfi,
+     * an exception's entry, an mtmsr), with nothing pending and nothing
+     * asked for: nothing to set or clear, and no need of the BQL, which
+     * this took for every rfi (Mac OS 9 returns from a trap hundreds of
+     * thousands of times a second, and waited on the lock behind the I/O
+     * thread). pending_interrupts changes only in ppc_set_irq(), under the
+     * BQL: the barrier here (after the caller's change to the MSR) pairs
+     * with the one there (after its change to pending_interrupts, before
+     * this reads the MSR again under the lock). So either this sees the
+     * interrupt pending, or ppc_set_irq() sees the new MSR and asks for
+     * the interrupt itself.
+     */
+    if (!bql_locked() && env->excp_model != POWERPC_EXCP_PPE42) {
+        smp_mb();
+        if (qatomic_read(&env->pending_interrupts) == 0 &&
+            !(qatomic_read(&cs->interrupt_request) & CPU_INTERRUPT_HARD)) {
+            return;
+        }
+    }
+
     BQL_LOCK_GUARD();
 
     if (ppc_next_unmasked_interrupt(env)) {

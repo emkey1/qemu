@@ -297,6 +297,66 @@ static void tlb_mmu_flush_locked(CPUTLBDesc *desc, CPUTLBDescFast *fast)
 static uint64_t tlb_flush_stats[3];
 
 /*
+ * QEMU_AOK_TLBPROF=SECONDS: every SECONDS (checked at TLB misses and
+ * flushes), a line on stderr of what the softmmu TLB did since the last:
+ * slow-path lookups, those that missed the table, how many of those the
+ * victim TLB answered, page walks (tlb_fill) and the time they took, by
+ * access type, slow-path lookups that hit (I/O, not-dirty, watchpoints),
+ * flushes of a whole table, and TLB-context switches that kept or lost their
+ * entries. For finding what the TLB costs a guest, not for timing it.
+ */
+static int64_t tlb_prof_ns;             /* the interval; 0: off */
+static int64_t tlb_prof_start, tlb_prof_last;
+/* lookups, misses, victim hits, fills[3], fill ns[3], hits with flags, mmio, unaligned */
+static uint64_t tlb_prof[12], tlb_prof_prev[12];
+static uint64_t tlb_context_stats[4];
+static uint64_t tlb_prof_flush_prev, tlb_prof_ctx_prev[2];
+
+static void __attribute__((constructor)) tlb_prof_init(void)
+{
+    const char *s = getenv("QEMU_AOK_TLBPROF");
+
+    if (s) {
+        tlb_prof_ns = (int64_t)(atof(s) * 1e9);    /* the clock: at first use */
+    }
+}
+
+static void tlb_prof_tick(void)
+{
+    int64_t now = get_clock();
+    uint64_t d[12];
+
+    /* not in the constructor: get_clock()'s own (init_get_clock) may run later */
+    if (unlikely(!tlb_prof_start)) {
+        tlb_prof_start = tlb_prof_last = now;
+    }
+    if (now - tlb_prof_last < tlb_prof_ns) {
+        return;
+    }
+    for (int i = 0; i < 12; i++) {
+        d[i] = tlb_prof[i] - tlb_prof_prev[i];
+        tlb_prof_prev[i] = tlb_prof[i];
+    }
+    fprintf(stderr, "aok tlbprof %.1f s: %.3f s; lookups %" PRIu64
+            " missed %" PRIu64 " victim %" PRIu64 "; fills load %" PRIu64
+            " store %" PRIu64 " code %" PRIu64 ", %.1f ms (%.0f ns each)"
+            "; flagged %" PRIu64 " mmio %" PRIu64 " unaligned %" PRIu64 "; flushes %" PRIu64
+            "; ctx kept %" PRIu64 " lost %" PRIu64 "\n",
+            (now - tlb_prof_start) / 1e9, (now - tlb_prof_last) / 1e9,
+            d[0], d[1], d[2], d[3], d[4], d[5],
+            (d[6] + d[7] + d[8]) / 1e6,
+            d[3] + d[4] + d[5] ? (double)(d[6] + d[7] + d[8]) /
+                                 (d[3] + d[4] + d[5]) : 0.0,
+            d[9], d[10], d[11], tlb_flush_stats[0] - tlb_prof_flush_prev,
+            tlb_context_stats[0] - tlb_prof_ctx_prev[0],
+            tlb_context_stats[1] - tlb_prof_ctx_prev[1]);
+    tlb_prof_flush_prev = tlb_flush_stats[0];
+    tlb_prof_ctx_prev[0] = tlb_context_stats[0];
+    tlb_prof_ctx_prev[1] = tlb_context_stats[1];
+    tlb_prof_last = now;
+}
+
+/*
  * How large a table may grow. A CPU that keeps TLB contexts
  * (tlb_context_switch()) has several of each, and they are flushed, which
  * is when a table is resized, far less often than a single TLB would be:
@@ -344,6 +404,9 @@ static void tlb_flush_one_mmuidx_locked(CPUState *cpu, int mmu_idx,
     tlb_flush_stats[0]++;
     tlb_flush_stats[1] += tlb_n_entries(fast);
     tlb_flush_stats[2] = MAX(tlb_flush_stats[2], tlb_n_entries(fast));
+    if (unlikely(tlb_prof_ns)) {
+        tlb_prof_tick();
+    }
 }
 
 static void tlb_mmu_init(CPUTLBDesc *desc, CPUTLBDescFast *fast, int64_t now)
@@ -432,8 +495,7 @@ typedef struct CPUTLBContexts {
     CPUTLBContext c[TLB_CONTEXTS];
 } CPUTLBContexts;
 
-/* QEMU_AOK_STATS: switches that found their contents, that did not; drops; tables grown */
-static uint64_t tlb_context_stats[4];
+/* QEMU_AOK_STATS: switches that found their contents, that did not; drops; tables grown (above) */
 
 static void __attribute__((destructor)) tlb_context_stats_print(void)
 {
@@ -1822,9 +1884,9 @@ static inline bool tlb_hit(uint64_t tlb_addr, vaddr addr)
  * (e.g. CPUTLBEntry pointers) must be discarded and looked up again
  * (e.g. via tlb_entry()).
  */
-static bool tlb_fill_align(CPUState *cpu, vaddr addr, MMUAccessType type,
-                           int mmu_idx, MemOp memop, int size,
-                           bool probe, uintptr_t ra)
+static bool tlb_fill_align_1(CPUState *cpu, vaddr addr, MMUAccessType type,
+                             int mmu_idx, MemOp memop, int size,
+                             bool probe, uintptr_t ra)
 {
     const TCGCPUOps *ops = cpu->cc->tcg_ops;
     CPUTLBEntryFull full;
@@ -1846,6 +1908,26 @@ static bool tlb_fill_align(CPUState *cpu, vaddr addr, MMUAccessType type,
     }
     assert(probe);
     return false;
+}
+
+/* QEMU_AOK_TLBPROF: a walk that faults leaves by longjmp and is not counted */
+static bool tlb_fill_align(CPUState *cpu, vaddr addr, MMUAccessType type,
+                           int mmu_idx, MemOp memop, int size,
+                           bool probe, uintptr_t ra)
+{
+    int64_t t0;
+    bool ok;
+
+    if (likely(!tlb_prof_ns)) {
+        return tlb_fill_align_1(cpu, addr, type, mmu_idx, memop, size,
+                                probe, ra);
+    }
+    t0 = get_clock();
+    ok = tlb_fill_align_1(cpu, addr, type, mmu_idx, memop, size, probe, ra);
+    tlb_prof[3 + type]++;
+    tlb_prof[6 + type] += get_clock() - t0;
+    tlb_prof_tick();
+    return ok;
 }
 
 static inline void cpu_unaligned_access(CPUState *cpu, vaddr addr,
@@ -1895,6 +1977,8 @@ static bool victim_tlb_hit(CPUState *cpu, size_t mmu_idx, size_t index,
 {
     size_t vidx;
 
+    tlb_prof[1] += tlb_prof_ns != 0;
+
     assert_cpu_is_self(cpu);
     for (vidx = 0; vidx < CPU_VTLB_SIZE; ++vidx) {
         CPUTLBEntry *vtlb = &cpu->neg.tlb.d[mmu_idx].vtable[vidx];
@@ -1914,6 +1998,7 @@ static bool victim_tlb_hit(CPUState *cpu, size_t mmu_idx, size_t index,
             CPUTLBEntryFull *f2 = &cpu->neg.tlb.d[mmu_idx].vfulltlb[vidx];
             CPUTLBEntryFull tmpf;
             tmpf = *f1; *f1 = *f2; *f2 = tmpf;
+            tlb_prof[2] += tlb_prof_ns != 0;
             return true;
         }
     }
@@ -2352,6 +2437,12 @@ static bool mmu_lookup1(CPUState *cpu, MMULookupPageData *data, MemOp memop,
     full = &cpu->neg.tlb.d[mmu_idx].fulltlb[index];
     flags = tlb_addr & (TLB_FLAGS_MASK & ~TLB_FORCE_SLOW);
     flags |= full->slow_flags[access_type];
+    if (unlikely(tlb_prof_ns)) {
+        tlb_prof[0]++;
+        tlb_prof[9] += flags != 0;
+        tlb_prof[10] += (flags & TLB_MMIO) != 0;
+        tlb_prof[11] += (addr & (memop_size(memop) - 1)) != 0;
+    }
 
     if (likely(!maybe_resized)) {
         /* Alignment has not been checked by tlb_fill_align. */

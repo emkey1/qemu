@@ -707,7 +707,16 @@ _addr   .req x7
     add w7, w9, w10
 .endm
 
-/* _addr from the guest address to the host one, or to \miss */
+/*
+ * _addr from the guest address to the host one, or to \miss. An access need
+ * not be aligned (the slow paths' MemOps have no MO_ALIGN, as TCG's have
+ * not), only inside its page: the page of its last byte is compared, as
+ * TCG's backends do, and one that crosses into the next (or past 4 GB) does
+ * not match the entry of its first. Mac OS 9 does many unaligned accesses (its
+ * 68k emulator's code and data are at halfword addresses): with alignment
+ * asked for, 5.1M a second went to C while it booted and 4.0M in a Finder copy
+ * (QEMU_AOK_TLBPROF), and boot and copy were 6-10% slower.
+ */
 .macro tlb_probe size, tag, miss
     ldp x9, x10, [_tlb]         /* mask, table */
     and x9, x9, _addr, lsr #AOK_TLB_SHIFT
@@ -717,7 +726,8 @@ _addr   .req x7
     .if \size == 8
     and x9, _addr, #0xfffffffffffff000
     .else
-    and x9, _addr, #(0xfffffffffffff000 | (\size / 8 - 1))
+    add x9, _addr, #(\size / 8 - 1)
+    and x9, x9, #0xfffffffffffff000
     .endif
     cmp x11, x9
     b.ne \miss

@@ -193,7 +193,8 @@ static bool ppc_pairs_on;
  */
 #include "stitch.h.inc"
 static AokStitchSet ppc_stitch = {
-    ppc_st, ARRAY_SIZE(ppc_st), ppc_st_g, ppc_st_w, ppc_st_f, ppc_st_op
+    .st = ppc_st, .n = ARRAY_SIZE(ppc_st), .elem = ppc_st_g, .words = ppc_st_w,
+    .shape = ppc_st_sh, .ops = ppc_st_ops, .wr = ppc_st_wr,
 };
 static bool ppc_stitch_on;
 /*

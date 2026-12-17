@@ -129,7 +129,8 @@ static unsigned rv_fold_mask;
 DECL(tbcount)
 #include "stitch.h.inc"
 static AokStitchSet rv_stitch = {
-    rv_st, ARRAY_SIZE(rv_st), rv_st_g, rv_st_w, rv_st_f, rv_st_op
+    .st = rv_st, .n = ARRAY_SIZE(rv_st), .elem = rv_st_g, .words = rv_st_w,
+    .shape = rv_st_sh, .ops = rv_st_ops, .wr = rv_st_wr,
 };
 static bool rv_stitch_on;
 

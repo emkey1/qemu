@@ -199,7 +199,8 @@ typedef struct AokStitchSet {
     unsigned n;
     /* Per element: its gadget; the words its step takes, its gadget and
      * operands (0: a gadget that ends the TB, only ever last); which operand
-     * it takes from the body before (0 none, 1 or 2) and that operand's word. */
+     * it takes from the body before (0 none, 1 or 2) and that operand's word
+     * (fw and op: NULL when shape below is given). */
     void (*const *elem)(void);
     const uint8_t *words;
     const uint8_t *fw;
@@ -210,7 +211,32 @@ typedef struct AokStitchSet {
     uint64_t count[3];          /* stitches made, the gadgets in them, pairs */
     /* Whole-block gadgets, tried at each step before the stitches. */
     struct AokWholeSet *whole;
+    /*
+     * Forwarding from further back (AOK-Workstation's "Forwarding from further
+     * back"), for a front end that gives these; without them fw and op above
+     * say what forwards, from the body before only. Per element: its shape,
+     * how many bodies back the result its first forwardable operand takes is
+     * (low four bits, 1 to 15) and its second's (high four), 0 none; the two
+     * operands' words; and what its body writes in the CPU state
+     * (AOK_STITCH_WR_*), so that the translator can check that the body a
+     * result comes from is the last to write that slot.
+     */
+    const uint8_t *shape;
+    const AokStitchOp (*ops)[2];
+    const uint8_t *wr;
+    uint64_t deep;              /* stitches made that forward from further back */
 } AokStitchSet;
+
+/* What a stitched body writes, besides the flags; slots as aok_op_slot's. */
+enum {
+    AOK_STITCH_WR_NONE,         /* no slot (a store) */
+    AOK_STITCH_WR_P1,           /* the slot its first operand word is */
+    AOK_STITCH_WR_LDP,          /* the two in its first word's low 16-bit halves */
+    AOK_STITCH_WR_LDP_WB,       /* those two and the slot its second word is */
+    AOK_STITCH_WR_P2,           /* the slot its second word is */
+    AOK_STITCH_WR_ANY,          /* anything: only ever a run's last body */
+    AOK_STITCH_WR_P12,          /* the slots its first and second words are */
+};
 
 /*
  * Whole-block gadgets: a run of gadgets from a guest's hot code compiled

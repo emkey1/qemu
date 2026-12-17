@@ -8,37 +8,54 @@
 .endm
 .gadget stitch_0
     st_body st0_0, 0, F_ospec_addi32, _, _
+    mov x2, x12
     st_body st0_1, 0, F_ospec_addi64, _, _
-    st_body st0_2, 1, F_fused_cmpi32_ne, _, _
+    st_body st0_2, 1, F_fused_cmpi32_ne, 2, _
     st_stub st0_0, 0, F_ospec_addi32
     st_stub st0_1, 0, F_ospec_addi64
     st_stub st0_2, 1, F_fused_cmpi32_ne
 .gadget stitch_1
     st_body st1_0, 0, F_load64_rxl, _, _
+    mov x2, x17
     st_body st1_1, 0, F_ospec_ror32, _, _
     st_body st1_2, 0, F_ospec_eor_ror32, 12, _
+    mov x3, x12
     st_body st1_3, 0, F_ospec_andr32, _, _
-    st_body st1_4, 0, F_ospec_eor_ror32, _, _
-    st_body st1_5, 0, F_ospec_ubfm64, _, _
-    st_body st1_6, 0, F_ospec_addr32, _, 12
+    mov x4, x12
+    st_body st1_4, 0, F_ospec_eor_ror32, 3, _
+    mov x3, x12
+    st_body st1_5, 0, F_ospec_ubfm64, 2, _
+    st_body st1_6, 0, F_ospec_addr32, 3, 12
+    mov x2, x12
     st_body st1_7, 0, F_ospec_bicr32, _, _
-    st_body st1_8, 0, F_ospec_eorr32, 12, _
+    st_body st1_8, 0, F_ospec_eorr32, 12, 4
+    mov x3, x12
     st_body st1_9, 0, F_load32_rxl, _, _
+    mov x4, x17
     st_body st1_10, 0, F_ospec_addi64, _, _
-    st_body st1_11, 0, F_ospec_addr32, _, _
+    st_body st1_11, 0, F_ospec_addr32, 3, 4
+    mov x3, x12
     st_body st1_12, 0, F_ospec_andr32, _, _
-    st_body st1_13, 0, F_ospec_addr32, _, _
+    mov x4, x12
+    st_body st1_13, 0, F_ospec_addr32, 2, 3
+    mov x2, x12
     st_body st1_14, 0, F_ospec_ror32, _, _
-    st_body st1_15, 0, F_ospec_addr32, _, _
+    mov x3, x12
+    st_body st1_15, 0, F_ospec_addr32, 2, _
+    mov x2, x12
     st_body st1_16, 0, F_ospec_eorr32, _, _
-    st_body st1_17, 0, F_ospec_eor_ror32, _, _
-    st_body st1_18, 0, F_ospec_andr32, _, _
-    st_body st1_19, 0, F_ospec_eorr32, 12, _
-    st_body st1_20, 0, F_ospec_eor_ror32, _, _
-    st_body st1_21, 0, F_ospec_addr32, 12, _
-    st_body st1_22, 0, F_ospec_addr32, _, _
+    mov x5, x12
+    st_body st1_17, 0, F_ospec_eor_ror32, 3, _
+    mov x3, x12
+    st_body st1_18, 0, F_ospec_andr32, 5, _
+    st_body st1_19, 0, F_ospec_eorr32, 12, 4
+    mov x4, x12
+    st_body st1_20, 0, F_ospec_eor_ror32, 3, _
+    st_body st1_21, 0, F_ospec_addr32, 12, 4
+    mov x3, x12
+    st_body st1_22, 0, F_ospec_addr32, 2, _
     st_body st1_23, 0, F_vspec_umov32, _, _
-    st_body st1_24, 0, F_ospec_addr32, _, _
+    st_body st1_24, 0, F_ospec_addr32, 2, 3
     st_body st1_25, 0, F_vspec_umov32, _, _
     st_body st1_26, 1, F_fused_cmpi64_ne, _, _
     st_stub st1_0, 0, F_load64_rxl
@@ -90,10 +107,12 @@
 .gadget stitch_3
     st_body st3_0, 0, F_ospec_addr32, _, _
     st_body st3_1, 0, F_ospec_addr32, 12, _
+    mov x2, x12
     st_body st3_2, 0, F_ospec_eorr32, _, _
-    st_body st3_3, 0, F_ospec_ror32, _, _
+    mov x3, x12
+    st_body st3_3, 0, F_ospec_ror32, 2, _
     st_body st3_4, 0, F_ospec_addr32, _, 12
-    st_body st3_5, 0, F_ospec_eorr32, _, 12
+    st_body st3_5, 0, F_ospec_eorr32, 3, 12
     st_body st3_6, 0, F_ospec_addr32, 12, _
     st_body st3_7, 1, F_mov_const, _, _
     st_stub st3_0, 0, F_ospec_addr32
@@ -117,22 +136,29 @@
     st_stub st4_4, 1, F_b
 .gadget stitch_5
     st_body st5_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st5_1, 0, F_ospec_subi32, _, _
-    st_body st5_2, 0, F_ospec_addi32, _, _
-    st_body st5_3, 0, F_ospec_addi32, _, _
+    mov x3, x12
+    st_body st5_2, 0, F_ospec_addi32, 2, _
+    mov x4, x12
+    st_body st5_3, 0, F_ospec_addi32, 2, _
+    mov x2, x12
     st_body st5_4, 0, F_store32_fast, 12, _
-    st_body st5_5, 0, F_load8_rxl, _, _
+    st_body st5_5, 0, F_load8_rxl, _, 4
+    mov x4, x17
     st_body st5_6, 0, F_load32_fast, _, _
-    st_body st5_7, 0, F_ospec_eor_lsl32, _, 17
-    st_body st5_8, 0, F_ospec_ubfm64, _, _
-    st_body st5_9, 0, F_ospec_andi32, _, _
+    st_body st5_7, 0, F_ospec_eor_lsl32, 4, 17
+    mov x4, x12
+    st_body st5_8, 0, F_ospec_ubfm64, 2, _
+    st_body st5_9, 0, F_ospec_andi32, 4, _
+    mov x4, x12
     st_body st5_10, 0, F_store32_fast, 12, _
-    st_body st5_11, 0, F_ospec_addi32, _, _
+    st_body st5_11, 0, F_ospec_addi32, 4, _
     st_body st5_12, 0, F_ospec_ubfm64, 12, _
     st_body st5_13, 0, F_load16_rxl, _, 12
     st_body st5_14, 0, F_store16_rxl, 17, _
-    st_body st5_15, 0, F_store16_rxl, _, _
-    st_body st5_16, 0, F_store32_fast, _, _
+    st_body st5_15, 0, F_store16_rxl, 2, _
+    st_body st5_16, 0, F_store32_fast, 3, _
     st_body st5_17, 1, F_cbnz_w_bk, _, _
     st_stub st5_0, 0, F_load32_fast
     st_stub st5_1, 0, F_ospec_subi32
@@ -154,14 +180,19 @@
     st_stub st5_17, 1, F_cbnz_w_bk
 .gadget stitch_6
     st_body st6_0, 0, F_loads16_32_rxu, _, _
+    mov x2, x17
     st_body st6_1, 0, F_ospec_addr32, _, _
     st_body st6_2, 0, F_loads16_32_rxu, _, _
+    mov x3, x17
     st_body st6_3, 0, F_ospec_addi32, _, _
-    st_body st6_4, 0, F_ospec_mul32, _, _
+    mov x4, x12
+    st_body st6_4, 0, F_ospec_mul32, 3, 2
+    mov x2, x12
     st_body st6_5, 0, F_ospec_ubfm64, 12, _
-    st_body st6_6, 0, F_ospec_ubfm64, _, _
-    st_body st6_7, 0, F_ospec_madd32, _, 12
-    st_body st6_8, 1, F_fused_cmpr32_ne, _, _
+    mov x3, x12
+    st_body st6_6, 0, F_ospec_ubfm64, 2, _
+    st_body st6_7, 0, F_ospec_madd32, 3, 12
+    st_body st6_8, 1, F_fused_cmpr32_ne, 4, _
     st_stub st6_0, 0, F_loads16_32_rxu
     st_stub st6_1, 0, F_ospec_addr32
     st_stub st6_2, 0, F_loads16_32_rxu
@@ -190,14 +221,16 @@
     st_stub st7_7, 1, F_mov_const
 .gadget stitch_8
     st_body st8_0, 0, F_ospec_addi64, _, _
+    mov x2, x12
     st_body st8_1, 0, F_ospec_ror32, _, _
     st_body st8_2, 0, F_ospec_eor_ror32, 12, _
     st_body st8_3, 0, F_ospec_eor_lsr32, 12, _
     st_body st8_4, 0, F_ospec_addr32, _, 12
-    st_body st8_5, 0, F_load32_fast, _, _
+    mov x3, x12
+    st_body st8_5, 0, F_load32_fast, 2, _
     st_body st8_6, 0, F_ospec_addr32, 17, _
-    st_body st8_7, 0, F_ospec_addr32, _, 12
-    st_body st8_8, 0, F_store32_fast, 12, _
+    st_body st8_7, 0, F_ospec_addr32, 3, 12
+    st_body st8_8, 0, F_store32_fast, 12, 2
     st_body st8_9, 1, F_fused_cmpi32_ne, _, _
     st_stub st8_0, 0, F_ospec_addi64
     st_stub st8_1, 0, F_ospec_ror32
@@ -211,9 +244,11 @@
     st_stub st8_9, 1, F_fused_cmpi32_ne
 .gadget stitch_9
     st_body st9_0, 0, F_load8_rxl, _, _
+    mov x2, x17
     st_body st9_1, 0, F_load8_rxl, _, _
+    mov x3, x17
     st_body st9_2, 0, F_ospec_addi64, _, _
-    st_body st9_3, 1, F_fused_cmpr32_ne, _, _
+    st_body st9_3, 1, F_fused_cmpr32_ne, 2, 3
     st_stub st9_0, 0, F_load8_rxl
     st_stub st9_1, 0, F_load8_rxl
     st_stub st9_2, 0, F_ospec_addi64
@@ -223,13 +258,14 @@
     st_body st10_1, 0, F_vspec_umov64, _, _
     st_body st10_2, 0, F_stp64_fast, _, _
     st_body st10_3, 0, F_vspec_umov64, _, _
+    mov x2, x12
     st_body st10_4, 0, F_vspec_umov32, _, _
     st_body st10_5, 0, F_stp64_fast, _, _
     st_body st10_6, 0, F_mov_const, _, _
     st_body st10_7, 0, F_mov_const, _, _
     st_body st10_8, 0, F_store64_fast, _, _
     st_body st10_9, 0, F_mov_const, _, _
-    st_body st10_10, 0, F_load32_fast, _, _
+    st_body st10_10, 0, F_load32_fast, 2, _
     st_body st10_11, 1, F_fused_cmpr32_cc, 17, _
     st_stub st10_0, 0, F_stp64_pre
     st_stub st10_1, 0, F_vspec_umov64
@@ -245,32 +281,49 @@
     st_stub st10_11, 1, F_fused_cmpr32_cc
 .gadget stitch_11
     st_body st11_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st11_1, 0, F_load32_fast, _, _
+    mov x3, x17
     st_body st11_2, 0, F_load32_fast, _, _
-    st_body st11_3, 0, F_ospec_add_uxtw64, _, _
-    st_body st11_4, 0, F_load8_rxu, _, _
-    st_body st11_5, 0, F_ospec_addr32, _, _
-    st_body st11_6, 0, F_load8_fast, _, _
-    st_body st11_7, 0, F_load8_fast, _, _
-    st_body st11_8, 0, F_load32_rxs, _, _
-    st_body st11_9, 0, F_load8_fast, _, _
-    st_body st11_10, 0, F_load32_rxs, _, _
-    st_body st11_11, 0, F_ospec_eorr32, _, _
+    mov x4, x17
+    st_body st11_3, 0, F_ospec_add_uxtw64, 2, _
+    mov x5, x12
+    st_body st11_4, 0, F_load8_rxu, 2, _
+    mov x2, x17
+    st_body st11_5, 0, F_ospec_addr32, _, 3
+    st_body st11_6, 0, F_load8_fast, 5, _
+    mov x3, x17
+    st_body st11_7, 0, F_load8_fast, 5, _
+    mov x1, x17
+    st_body st11_8, 0, F_load32_rxs, _, 2
+    mov x2, x17
+    st_body st11_9, 0, F_load8_fast, 5, _
+    mov x5, x17
+    st_body st11_10, 0, F_load32_rxs, _, 3
+    mov x3, x17
+    st_body st11_11, 0, F_ospec_eorr32, 1, 2
+    mov x2, x12
     st_body st11_12, 0, F_ldp64_fast, _, _
-    st_body st11_13, 0, F_ospec_eor_lsl32, _, _
-    st_body st11_14, 0, F_ospec_eor_lsl32, 12, _
-    st_body st11_15, 0, F_ospec_ubfm64, _, _
-    st_body st11_16, 0, F_ospec_andr32, _, _
-    st_body st11_17, 0, F_ospec_ubfm64, _, _
-    st_body st11_18, 0, F_ospec_addr32, _, _
-    st_body st11_19, 0, F_ospec_addi64, _, _
-    st_body st11_20, 0, F_ospec_ubfm64, _, _
+    st_body st11_13, 0, F_ospec_eor_lsl32, 2, 5
+    mov x5, x12
+    st_body st11_14, 0, F_ospec_eor_lsl32, 12, 3
+    mov x3, x12
+    st_body st11_15, 0, F_ospec_ubfm64, 2, _
+    st_body st11_16, 0, F_ospec_andr32, 3, 4
+    mov x2, x12
+    st_body st11_17, 0, F_ospec_ubfm64, 5, _
+    mov x3, x12
+    st_body st11_18, 0, F_ospec_addr32, 2, _
+    mov x2, x12
+    st_body st11_19, 0, F_ospec_addi64, 3, _
+    st_body st11_20, 0, F_ospec_ubfm64, 2, _
     st_body st11_21, 0, F_load32_rxl, _, 12
+    mov x2, x17
     st_body st11_22, 0, F_store32_rxl, _, _
     st_body st11_23, 0, F_store32_rxl, _, _
     st_body st11_24, 0, F_store32_rxl, _, _
     st_body st11_25, 0, F_load32_fast, _, _
-    st_body st11_26, 1, F_store32_rxl, _, _
+    st_body st11_26, 1, F_store32_rxl, 2, _
     st_stub st11_0, 0, F_load64_fast
     st_stub st11_1, 0, F_load32_fast
     st_stub st11_2, 0, F_load32_fast
@@ -301,12 +354,16 @@
 .gadget stitch_12
     st_body st12_0, 0, F_ospec_addr32, _, _
     st_body st12_1, 0, F_ospec_addr32, 12, _
+    mov x2, x12
     st_body st12_2, 0, F_ospec_eorr32, _, _
-    st_body st12_3, 0, F_ospec_ror32, _, _
+    mov x3, x12
+    st_body st12_3, 0, F_ospec_ror32, 2, _
     st_body st12_4, 0, F_ospec_addr32, _, 12
-    st_body st12_5, 0, F_ospec_andr32, _, 12
-    st_body st12_6, 0, F_ospec_eorr32, _, _
-    st_body st12_7, 0, F_ospec_eorr32, _, _
+    mov x2, x12
+    st_body st12_5, 0, F_ospec_andr32, 3, 12
+    mov x3, x12
+    st_body st12_6, 0, F_ospec_eorr32, _, 2
+    st_body st12_7, 0, F_ospec_eorr32, 3, _
     st_body st12_8, 0, F_ospec_addr32, 12, _
     st_body st12_9, 1, F_mov_const, _, _
     st_stub st12_0, 0, F_ospec_addr32
@@ -322,10 +379,12 @@
 .gadget stitch_13
     st_body st13_0, 0, F_ospec_addr32, _, _
     st_body st13_1, 0, F_ospec_addr32, 12, _
+    mov x2, x12
     st_body st13_2, 0, F_ospec_eorr32, _, _
-    st_body st13_3, 0, F_ospec_ror32, _, _
+    mov x3, x12
+    st_body st13_3, 0, F_ospec_ror32, 2, _
     st_body st13_4, 0, F_ospec_addr32, _, 12
-    st_body st13_5, 0, F_ospec_andr32, _, 12
+    st_body st13_5, 0, F_ospec_andr32, 3, 12
     st_body st13_6, 0, F_ospec_eorr32, 12, _
     st_body st13_7, 0, F_ospec_addr32, 12, _
     st_body st13_8, 1, F_mov_const, _, _
@@ -340,18 +399,22 @@
     st_stub st13_8, 1, F_mov_const
 .gadget stitch_14
     st_body st14_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st14_1, 0, F_ospec_addi64, _, _
-    st_body st14_2, 1, F_br_cached, _, _
+    st_body st14_2, 1, F_br_cached, 2, _
     st_stub st14_0, 0, F_load64_fast
     st_stub st14_1, 0, F_ospec_addi64
     st_stub st14_2, 1, F_br_cached
 .gadget stitch_15
     st_body st15_0, 0, F_loads16_32_rxu, _, _
+    mov x2, x17
     st_body st15_1, 0, F_ospec_addi32, _, _
+    mov x3, x12
     st_body st15_2, 0, F_loads16_32_rxu, _, _
+    mov x4, x17
     st_body st15_3, 0, F_ospec_addr32, _, _
-    st_body st15_4, 0, F_ospec_madd32, _, _
-    st_body st15_5, 1, F_fused_cmpr32_ne, _, _
+    st_body st15_4, 0, F_ospec_madd32, 2, 4
+    st_body st15_5, 1, F_fused_cmpr32_ne, 3, _
     st_stub st15_0, 0, F_loads16_32_rxu
     st_stub st15_1, 0, F_ospec_addi32
     st_stub st15_2, 0, F_loads16_32_rxu
@@ -360,10 +423,12 @@
     st_stub st15_5, 1, F_fused_cmpr32_ne
 .gadget stitch_16
     st_body st16_0, 0, F_vspec_umov64, _, _
+    mov x2, x12
     st_body st16_1, 0, F_load64_fast, 12, _
-    st_body st16_2, 0, F_store64_fast, _, _
-    st_body st16_3, 0, F_vspec_umov64, _, _
-    st_body st16_4, 1, F_cbnz_x_bk, _, _
+    mov x3, x17
+    st_body st16_2, 0, F_store64_fast, _, 2
+    st_body st16_3, 0, F_vspec_umov64, 2, _
+    st_body st16_4, 1, F_cbnz_x_bk, 3, _
     st_stub st16_0, 0, F_vspec_umov64
     st_stub st16_1, 0, F_load64_fast
     st_stub st16_2, 0, F_store64_fast
@@ -371,13 +436,15 @@
     st_stub st16_4, 1, F_cbnz_x_bk
 .gadget stitch_17
     st_body st17_0, 0, F_loads32_64_fast, _, _
+    mov x2, x17
     st_body st17_1, 0, F_ospec_addi64, _, _
+    mov x3, x12
     st_body st17_2, 0, F_ospec_addi64, _, _
-    st_body st17_3, 0, F_ospec_ubfm64, _, _
+    st_body st17_3, 0, F_ospec_ubfm64, 2, _
     st_body st17_4, 0, F_store64_rxl, _, _
     st_body st17_5, 0, F_loads32_64_fast, _, _
     st_body st17_6, 0, F_ospec_addr_lsl64, _, 17
-    st_body st17_7, 0, F_store64_fast, _, 12
+    st_body st17_7, 0, F_store64_fast, 3, 12
     st_body st17_8, 0, F_ospec_addi64, _, _
     st_body st17_9, 0, F_load64_fast, 12, _
     st_body st17_10, 1, F_cbz_x, 17, _
@@ -416,9 +483,11 @@
     st_stub st19_6, 1, F_b
 .gadget stitch_20
     st_body st20_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st20_1, 0, F_load64_fast, _, _
-    st_body st20_2, 0, F_load64_fast, _, _
-    st_body st20_3, 0, F_ospec_subsr64, _, 17
+    mov x3, x17
+    st_body st20_2, 0, F_load64_fast, 2, _
+    st_body st20_3, 0, F_ospec_subsr64, 3, 17
     st_body st20_4, 0, F_mov_const, _, _
     st_body st20_5, 1, F_bcond_nf_ne, _, _
     st_stub st20_0, 0, F_load64_fast
@@ -441,8 +510,9 @@
 .gadget stitch_22
     st_body st22_0, 0, F_ospec_addr32, _, _
     st_body st22_1, 0, F_ospec_addr32, 12, _
+    mov x2, x12
     st_body st22_2, 0, F_ldp64_fast, _, _
-    st_body st22_3, 0, F_ospec_ror32, _, _
+    st_body st22_3, 0, F_ospec_ror32, 2, _
     st_body st22_4, 0, F_ospec_addr32, _, 12
     st_body st22_5, 0, F_ospec_ornr32, 12, _
     st_body st22_6, 0, F_ospec_eorr32, 12, _
@@ -459,20 +529,23 @@
     st_stub st22_8, 1, F_mov_const
 .gadget stitch_23
     st_body st23_0, 0, F_ospec_ornr32, _, _
+    mov x2, x12
     st_body st23_1, 0, F_ospec_addr32, _, _
-    st_body st23_2, 0, F_ospec_eorr32, _, _
+    mov x3, x12
+    st_body st23_2, 0, F_ospec_eorr32, 2, _
     st_body st23_3, 0, F_ospec_addr32, 12, _
     st_body st23_4, 0, F_ospec_addr32, _, 12
     st_body st23_5, 0, F_ospec_ror32, 12, _
     st_body st23_6, 0, F_ospec_addr32, _, 12
+    mov x2, x12
     st_body st23_7, 0, F_ospec_ornr32, 12, _
     st_body st23_8, 0, F_ospec_eorr32, 12, _
     st_body st23_9, 0, F_ospec_addr32, 12, _
-    st_body st23_10, 0, F_ospec_addr32, _, 12
+    st_body st23_10, 0, F_ospec_addr32, 3, 12
     st_body st23_11, 0, F_ospec_ror32, 12, _
-    st_body st23_12, 0, F_ospec_addr32, _, 12
+    st_body st23_12, 0, F_ospec_addr32, 2, 12
     st_body st23_13, 0, F_ospec_ornr32, 12, _
-    st_body st23_14, 0, F_ospec_eorr32, 12, _
+    st_body st23_14, 0, F_ospec_eorr32, 12, 2
     st_body st23_15, 0, F_ospec_addr32, 12, _
     st_body st23_16, 1, F_mov_const, _, _
     st_stub st23_0, 0, F_ospec_ornr32
@@ -497,8 +570,9 @@
     st_body st24_1, 0, F_vspec_umov64, _, _
     st_body st24_2, 0, F_stp64_fast, _, _
     st_body st24_3, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st24_4, 0, F_store64_fast, _, _
-    st_body st24_5, 1, F_fused_cmpi32_ne, _, _
+    st_body st24_5, 1, F_fused_cmpi32_ne, 2, _
     st_stub st24_0, 0, F_stp64_pre
     st_stub st24_1, 0, F_vspec_umov64
     st_stub st24_2, 0, F_stp64_fast
@@ -514,9 +588,11 @@
     st_stub st25_2, 1, F_bcond_nf_ne
 .gadget stitch_26
     st_body st26_0, 0, F_ospec_addr_lsl32, _, _
+    mov x2, x12
     st_body st26_1, 0, F_ospec_addi64, _, _
-    st_body st26_2, 0, F_ospec_addr32, _, _
-    st_body st26_3, 0, F_load8_fast, _, _
+    mov x3, x12
+    st_body st26_2, 0, F_ospec_addr32, _, 2
+    st_body st26_3, 0, F_load8_fast, 3, _
     st_body st26_4, 1, F_cbnz_w_bk, 17, _
     st_stub st26_0, 0, F_ospec_addr_lsl32
     st_stub st26_1, 0, F_ospec_addi64
@@ -532,16 +608,24 @@
     st_stub st27_2, 1, F_bcond_nf_ge
 .gadget stitch_28
     st_body st28_0, 0, F_ospec_addi64, _, _
+    mov x2, x12
     st_body st28_1, 0, F_ospec_ubfm32, _, _
+    mov x3, x12
     st_body st28_2, 0, F_mov_const, _, _
-    st_body st28_3, 0, F_load64_rxl, _, _
+    mov x4, x12
+    st_body st28_3, 0, F_load64_rxl, 2, _
+    mov x2, x17
     st_body st28_4, 0, F_load16_fast, 17, _
-    st_body st28_5, 0, F_ospec_subr32, _, 17
-    st_body st28_6, 0, F_ospec_mul32, _, _
-    st_body st28_7, 0, F_ospec_ubfm64, _, _
-    st_body st28_8, 0, F_store32_fast, _, _
-    st_body st28_9, 0, F_ospec_addr32, _, _
-    st_body st28_10, 0, F_store16_fast, 12, _
+    mov x5, x17
+    st_body st28_5, 0, F_ospec_subr32, 4, 17
+    mov x4, x12
+    st_body st28_6, 0, F_ospec_mul32, 3, 5
+    mov x3, x12
+    st_body st28_7, 0, F_ospec_ubfm64, 4, _
+    mov x4, x12
+    st_body st28_8, 0, F_store32_fast, 3, _
+    st_body st28_9, 0, F_ospec_addr32, 5, 4
+    st_body st28_10, 0, F_store16_fast, 12, 2
     st_body st28_11, 1, F_b, _, _
     st_stub st28_0, 0, F_ospec_addi64
     st_stub st28_1, 0, F_ospec_ubfm32
@@ -560,14 +644,15 @@
     st_body st29_1, 0, F_ospec_addr32, 12, _
     st_body st29_2, 0, F_ospec_ror32, 12, _
     st_body st29_3, 0, F_ospec_addr32, _, 12
+    mov x2, x12
     st_body st29_4, 0, F_ospec_ornr32, 12, _
     st_body st29_5, 0, F_ospec_eorr32, 12, _
     st_body st29_6, 0, F_ospec_addr32, 12, _
     st_body st29_7, 0, F_ospec_addr32, _, 12
     st_body st29_8, 0, F_ospec_ror32, 12, _
-    st_body st29_9, 0, F_ospec_addr32, _, 12
+    st_body st29_9, 0, F_ospec_addr32, 2, 12
     st_body st29_10, 0, F_ospec_ornr32, 12, _
-    st_body st29_11, 0, F_ospec_eorr32, 12, _
+    st_body st29_11, 0, F_ospec_eorr32, 12, 2
     st_body st29_12, 0, F_ospec_addr32, 12, _
     st_body st29_13, 1, F_mov_const, _, _
     st_stub st29_0, 0, F_ospec_addr32
@@ -586,18 +671,22 @@
     st_stub st29_13, 1, F_mov_const
 .gadget stitch_30
     st_body st30_0, 0, F_ospec_addr32, _, _
+    mov x2, x12
     st_body st30_1, 0, F_ospec_ror32, _, _
     st_body st30_2, 0, F_ospec_addr32, _, 12
+    mov x3, x12
     st_body st30_3, 0, F_ospec_ornr32, 12, _
-    st_body st30_4, 0, F_ospec_addr32, _, _
-    st_body st30_5, 0, F_ospec_eorr32, _, _
+    mov x4, x12
+    st_body st30_4, 0, F_ospec_addr32, _, 3
+    st_body st30_5, 0, F_ospec_eorr32, 4, _
     st_body st30_6, 0, F_ospec_addr32, 12, _
-    st_body st30_7, 0, F_ospec_addr32, _, 12
+    st_body st30_7, 0, F_ospec_addr32, 2, 12
     st_body st30_8, 0, F_ospec_ror32, 12, _
-    st_body st30_9, 0, F_ospec_addr32, _, 12
+    st_body st30_9, 0, F_ospec_addr32, 3, 12
     st_body st30_10, 0, F_ospec_ornr32, 12, _
+    mov x2, x12
     st_body st30_11, 0, F_mov_const, _, _
-    st_body st30_12, 1, F_ospec_eorr32, _, _
+    st_body st30_12, 1, F_ospec_eorr32, 2, 3
     st_stub st30_0, 0, F_ospec_addr32
     st_stub st30_1, 0, F_ospec_ror32
     st_stub st30_2, 0, F_ospec_addr32
@@ -613,9 +702,11 @@
     st_stub st30_12, 1, F_ospec_eorr32
 .gadget stitch_31
     st_body st31_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st31_1, 0, F_mov_const, _, _
+    mov x3, x12
     st_body st31_2, 0, F_store64_fast, _, _
-    st_body st31_3, 0, F_ospec_andr32, _, _
+    st_body st31_3, 0, F_ospec_andr32, 2, 3
     st_body st31_4, 0, F_ospec_orri32, 12, _
     st_body st31_5, 0, F_store32_fast, 12, _
     st_body st31_6, 0, F_ldp64_post, _, _
@@ -630,10 +721,11 @@
     st_stub st31_7, 1, F_ret_cached
 .gadget stitch_32
     st_body st32_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st32_1, 0, F_ospec_addi32, _, _
-    st_body st32_2, 0, F_ospec_ror32, _, _
-    st_body st32_3, 0, F_ospec_eor_ror32, 12, _
-    st_body st32_4, 1, F_ospec_eor_lsr32, 12, _
+    st_body st32_2, 0, F_ospec_ror32, 2, _
+    st_body st32_3, 0, F_ospec_eor_ror32, 12, 2
+    st_body st32_4, 1, F_ospec_eor_lsr32, 12, 2
     st_stub st32_0, 0, F_load32_fast
     st_stub st32_1, 0, F_ospec_addi32
     st_stub st32_2, 0, F_ospec_ror32
@@ -641,33 +733,43 @@
     st_stub st32_4, 1, F_ospec_eor_lsr32
 .gadget stitch_33
     st_body st33_0, 0, F_ospec_addr32, _, _
+    mov x2, x12
     st_body st33_1, 0, F_ospec_sub_uxtw64, _, _
-    st_body st33_2, 1, F_ospec_addr32, _, _
+    st_body st33_2, 1, F_ospec_addr32, 2, _
     st_stub st33_0, 0, F_ospec_addr32
     st_stub st33_1, 0, F_ospec_sub_uxtw64
     st_stub st33_2, 1, F_ospec_addr32
 .gadget stitch_34
     st_body st34_0, 0, F_load8_rxu, _, _
+    mov x2, x17
     st_body st34_1, 0, F_load8_rxu, _, _
+    mov x3, x17
     st_body st34_2, 0, F_load32_rxl, _, _
-    st_body st34_3, 1, F_fused_cmpr32_ne, _, _
+    st_body st34_3, 1, F_fused_cmpr32_ne, 3, 2
     st_stub st34_0, 0, F_load8_rxu
     st_stub st34_1, 0, F_load8_rxu
     st_stub st34_2, 0, F_load32_rxl
     st_stub st34_3, 1, F_fused_cmpr32_ne
 .gadget stitch_35
     st_body st35_0, 0, F_ospec_addi64, _, _
+    mov x2, x12
     st_body st35_1, 0, F_ospec_ubfm32, _, _
+    mov x3, x12
     st_body st35_2, 0, F_load64_fast, _, _
-    st_body st35_3, 0, F_load64_rxl, _, _
+    mov x4, x17
+    st_body st35_3, 0, F_load64_rxl, 2, _
+    mov x2, x17
     st_body st35_4, 0, F_load16_fast, 17, _
-    st_body st35_5, 0, F_ospec_subr_lsr32, 17, _
-    st_body st35_6, 0, F_ospec_mul32, _, _
+    mov x5, x17
+    st_body st35_5, 0, F_ospec_subr_lsr32, 17, 17
+    mov x1, x12
+    st_body st35_6, 0, F_ospec_mul32, 3, 5
+    mov x3, x12
     st_body st35_7, 0, F_ospec_subr32, _, 12
     st_body st35_8, 0, F_store32_fast, 12, _
-    st_body st35_9, 0, F_ospec_add_uxtw64, _, _
+    st_body st35_9, 0, F_ospec_add_uxtw64, 4, 3
     st_body st35_10, 0, F_store64_fast, 12, _
-    st_body st35_11, 0, F_store16_fast, _, _
+    st_body st35_11, 0, F_store16_fast, 1, 2
     st_body st35_12, 0, F_store64_fast, _, _
     st_body st35_13, 1, F_fused_cmpr64_eq, _, _
     st_stub st35_0, 0, F_ospec_addi64
@@ -689,15 +791,19 @@
     st_body st36_1, 0, F_ospec_addr32, 12, _
     st_body st36_2, 0, F_ospec_ror32, 12, _
     st_body st36_3, 0, F_ospec_addr32, _, 12
+    mov x2, x12
     st_body st36_4, 0, F_ospec_eorr32, _, 12
     st_body st36_5, 0, F_ospec_addr32, 12, _
+    mov x3, x12
     st_body st36_6, 0, F_ospec_subi32, _, _
     st_body st36_7, 0, F_ospec_subi32, 12, _
-    st_body st36_8, 0, F_ospec_addr32, 12, _
-    st_body st36_9, 0, F_ospec_eorr32, _, _
-    st_body st36_10, 0, F_ospec_ror32, _, _
-    st_body st36_11, 0, F_ospec_addr32, _, 12
-    st_body st36_12, 0, F_ospec_eorr32, _, 12
+    st_body st36_8, 0, F_ospec_addr32, 12, 3
+    mov x3, x12
+    st_body st36_9, 0, F_ospec_eorr32, _, 2
+    mov x4, x12
+    st_body st36_10, 0, F_ospec_ror32, 3, _
+    st_body st36_11, 0, F_ospec_addr32, 2, 12
+    st_body st36_12, 0, F_ospec_eorr32, 4, 12
     st_body st36_13, 0, F_ospec_addr32, 12, _
     st_body st36_14, 1, F_mov_const, _, _
     st_stub st36_0, 0, F_ospec_addr32
@@ -718,20 +824,24 @@
 .gadget stitch_37
     st_body st37_0, 0, F_ldp64_fast, _, _
     st_body st37_1, 0, F_ospec_addi32, _, _
+    mov x2, x12
     st_body st37_2, 0, F_ospec_ubfm64, _, _
-    st_body st37_3, 0, F_load8_rxl, _, _
+    st_body st37_3, 0, F_load8_rxl, _, 2
+    mov x2, x17
     st_body st37_4, 0, F_load32_fast, _, _
-    st_body st37_5, 0, F_ospec_eor_lsl32, _, 17
+    st_body st37_5, 0, F_ospec_eor_lsl32, 2, 17
     st_body st37_6, 0, F_ospec_andi32, 12, _
+    mov x2, x12
     st_body st37_7, 0, F_store32_fast, 12, _
-    st_body st37_8, 0, F_ospec_addi32, _, _
+    st_body st37_8, 0, F_ospec_addi32, 2, _
     st_body st37_9, 0, F_ospec_ubfm64, 12, _
     st_body st37_10, 0, F_load16_rxl, _, 12
+    mov x2, x17
     st_body st37_11, 0, F_store16_rxl, 17, _
     st_body st37_12, 0, F_store16_rxl, _, _
     st_body st37_13, 0, F_store32_fast, _, _
     st_body st37_14, 0, F_load32_fast, _, _
-    st_body st37_15, 1, F_cbz_w, _, _
+    st_body st37_15, 1, F_cbz_w, 2, _
     st_stub st37_0, 0, F_ldp64_fast
     st_stub st37_1, 0, F_ospec_addi32
     st_stub st37_2, 0, F_ospec_ubfm64
@@ -768,16 +878,19 @@
     st_stub st39_2, 1, F_cbnz_w_bk
 .gadget stitch_40
     st_body st40_0, 0, F_ospec_addr32, _, _
+    mov x2, x12
     st_body st40_1, 0, F_ospec_ror32, _, _
     st_body st40_2, 0, F_ospec_addr32, _, 12
+    mov x3, x12
     st_body st40_3, 0, F_ospec_ornr32, 12, _
     st_body st40_4, 0, F_ospec_eorr32, 12, _
     st_body st40_5, 0, F_ospec_addr32, 12, _
-    st_body st40_6, 0, F_ospec_addr32, _, 12
+    st_body st40_6, 0, F_ospec_addr32, 2, 12
     st_body st40_7, 0, F_ospec_ror32, 12, _
-    st_body st40_8, 0, F_ospec_addr32, _, 12
+    st_body st40_8, 0, F_ospec_addr32, 3, 12
+    mov x2, x12
     st_body st40_9, 0, F_mov_const, _, _
-    st_body st40_10, 1, F_ospec_ornr32, _, _
+    st_body st40_10, 1, F_ospec_ornr32, 2, _
     st_stub st40_0, 0, F_ospec_addr32
     st_stub st40_1, 0, F_ospec_ror32
     st_stub st40_2, 0, F_ospec_addr32
@@ -826,12 +939,16 @@
     st_stub st43_3, 1, F_ret_cached
 .gadget stitch_44
     st_body st44_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st44_1, 0, F_load64_fast, _, _
-    st_body st44_2, 0, F_ospec_andr32, _, _
+    mov x3, x17
+    st_body st44_2, 0, F_ospec_andr32, _, 2
+    mov x2, x12
     st_body st44_3, 0, F_store32_fast, _, _
-    st_body st44_4, 0, F_ospec_ubfm64, _, _
-    st_body st44_5, 0, F_ospec_addr_lsl64, _, _
-    st_body st44_6, 0, F_load8_rxl, _, _
+    st_body st44_4, 0, F_ospec_ubfm64, 2, _
+    mov x4, x12
+    st_body st44_5, 0, F_ospec_addr_lsl64, 3, 2
+    st_body st44_6, 0, F_load8_rxl, 3, 4
     st_body st44_7, 1, F_fused_cmpi32_ls, 17, _
     st_stub st44_0, 0, F_load32_fast
     st_stub st44_1, 0, F_load64_fast
@@ -843,8 +960,9 @@
     st_stub st44_7, 1, F_fused_cmpi32_ls
 .gadget stitch_45
     st_body st45_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st45_1, 0, F_ospec_addi64, _, _
-    st_body st45_2, 1, F_blr_cached, _, _
+    st_body st45_2, 1, F_blr_cached, 2, _
     st_stub st45_0, 0, F_load64_fast
     st_stub st45_1, 0, F_ospec_addi64
     st_stub st45_2, 1, F_blr_cached
@@ -864,12 +982,15 @@
     st_stub st47_2, 1, F_fused_cmpr32_cs
 .gadget stitch_48
     st_body st48_0, 0, F_ospec_ubfm32, _, _
+    mov x2, x12
     st_body st48_1, 0, F_mov_const, _, _
-    st_body st48_2, 0, F_ospec_sub_sxtw64, 12, _
+    st_body st48_2, 0, F_ospec_sub_sxtw64, 12, 2
+    mov x2, x12
     st_body st48_3, 0, F_ospec_addr64, _, 12
-    st_body st48_4, 0, F_load64_rxl, _, _
+    mov x3, x12
+    st_body st48_4, 0, F_load64_rxl, _, 2
     st_body st48_5, 0, F_load64_fast, 17, _
-    st_body st48_6, 1, F_fused_cmpr64_eq, 17, _
+    st_body st48_6, 1, F_fused_cmpr64_eq, 17, 3
     st_stub st48_0, 0, F_ospec_ubfm32
     st_stub st48_1, 0, F_mov_const
     st_stub st48_2, 0, F_ospec_sub_sxtw64
@@ -881,10 +1002,12 @@
     st_body st49_0, 0, F_ospec_addi64, _, _
     st_body st49_1, 0, F_load16_rxs, 12, _
     st_body st49_2, 0, F_ospec_ubfm64, 17, _
+    mov x2, x12
     st_body st49_3, 0, F_load64_fast, _, _
+    mov x3, x17
     st_body st49_4, 0, F_ospec_andi32, _, _
-    st_body st49_5, 0, F_ospec_addi64, _, _
-    st_body st49_6, 0, F_ospec_madd64, _, _
+    st_body st49_5, 0, F_ospec_addi64, 3, _
+    st_body st49_6, 0, F_ospec_madd64, 2, _
     st_body st49_7, 0, F_load8_fast, 12, _
     st_body st49_8, 1, F_cbz_w, 17, _
     st_stub st49_0, 0, F_ospec_addi64
@@ -928,14 +1051,17 @@
 .gadget stitch_53
     st_body st53_0, 0, F_ospec_ror32, _, _
     st_body st53_1, 0, F_ospec_addr32, _, 12
+    mov x2, x12
     st_body st53_2, 0, F_stp64_fast, _, _
-    st_body st53_3, 0, F_ospec_andr32, _, _
+    st_body st53_3, 0, F_ospec_andr32, _, 2
     st_body st53_4, 0, F_ospec_eorr32, 12, _
+    mov x3, x12
     st_body st53_5, 0, F_mov_const, _, _
-    st_body st53_6, 0, F_ospec_addr32, _, _
+    st_body st53_6, 0, F_ospec_addr32, 3, _
+    mov x3, x12
     st_body st53_7, 0, F_mov_const, _, _
-    st_body st53_8, 0, F_ospec_addr32, _, _
-    st_body st53_9, 1, F_ospec_eorr32, _, _
+    st_body st53_8, 0, F_ospec_addr32, 3, _
+    st_body st53_9, 1, F_ospec_eorr32, _, 2
     st_stub st53_0, 0, F_ospec_ror32
     st_stub st53_1, 0, F_ospec_addr32
     st_stub st53_2, 0, F_stp64_fast
@@ -948,14 +1074,18 @@
     st_stub st53_9, 1, F_ospec_eorr32
 .gadget stitch_54
     st_body st54_0, 0, F_ospec_addr32, _, _
+    mov x2, x12
     st_body st54_1, 0, F_ospec_ror32, _, _
     st_body st54_2, 0, F_ospec_addr32, _, 12
+    mov x3, x12
     st_body st54_3, 0, F_ospec_andr32, _, 12
-    st_body st54_4, 0, F_ospec_eorr32, _, _
-    st_body st54_5, 0, F_ospec_eorr32, _, _
+    mov x4, x12
+    st_body st54_4, 0, F_ospec_eorr32, _, 3
+    st_body st54_5, 0, F_ospec_eorr32, 4, _
     st_body st54_6, 0, F_ospec_addr32, 12, _
+    mov x3, x12
     st_body st54_7, 0, F_mov_const, _, _
-    st_body st54_8, 1, F_ospec_addr32, _, _
+    st_body st54_8, 1, F_ospec_addr32, 2, 3
     st_stub st54_0, 0, F_ospec_addr32
     st_stub st54_1, 0, F_ospec_ror32
     st_stub st54_2, 0, F_ospec_addr32
@@ -967,10 +1097,13 @@
     st_stub st54_8, 1, F_ospec_addr32
 .gadget stitch_55
     st_body st55_0, 0, F_mov_const, _, _
+    mov x2, x12
     st_body st55_1, 0, F_load8_rxl, _, 12
-    st_body st55_2, 0, F_load8_rxl, _, _
-    st_body st55_3, 0, F_ospec_addi64, _, _
-    st_body st55_4, 1, F_fused_cmpr32_ne, _, _
+    mov x3, x17
+    st_body st55_2, 0, F_load8_rxl, _, 2
+    mov x4, x17
+    st_body st55_3, 0, F_ospec_addi64, 2, _
+    st_body st55_4, 1, F_fused_cmpr32_ne, 3, 4
     st_stub st55_0, 0, F_mov_const
     st_stub st55_1, 0, F_load8_rxl
     st_stub st55_2, 0, F_load8_rxl
@@ -978,8 +1111,9 @@
     st_stub st55_4, 1, F_fused_cmpr32_ne
 .gadget stitch_56
     st_body st56_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st56_1, 0, F_load64_fast, _, _
-    st_body st56_2, 0, F_ospec_subsr64, _, 17
+    st_body st56_2, 0, F_ospec_subsr64, 2, 17
     st_body st56_3, 0, F_mov_const, _, _
     st_body st56_4, 1, F_bcond_nf_ne, _, _
     st_stub st56_0, 0, F_load64_fast
@@ -989,11 +1123,13 @@
     st_stub st56_4, 1, F_bcond_nf_ne
 .gadget stitch_57
     st_body st57_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st57_1, 0, F_vspec_umov32, _, _
-    st_body st57_2, 0, F_ospec_subi32, _, _
+    st_body st57_2, 0, F_ospec_subi32, 2, _
     st_body st57_3, 0, F_ospec_andr32, 12, _
+    mov x2, x12
     st_body st57_4, 0, F_mov_const, _, _
-    st_body st57_5, 0, F_ospec_add_uxtw64, 12, _
+    st_body st57_5, 0, F_ospec_add_uxtw64, 12, 2
     st_body st57_6, 0, F_load64_rxl, _, 12
     st_body st57_7, 0, F_ospec_andsr64, 17, _
     st_body st57_8, 1, F_bcond_nf_eq, _, _
@@ -1021,8 +1157,9 @@
     st_stub st58_5, 1, F_tb_nz_bk
 .gadget stitch_59
     st_body st59_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st59_1, 0, F_ldp64_fast, _, _
-    st_body st59_2, 0, F_ospec_andi32, _, _
+    st_body st59_2, 0, F_ospec_andi32, 2, _
     st_body st59_3, 0, F_store32_fast, 12, _
     st_body st59_4, 1, F_b, _, _
     st_stub st59_0, 0, F_load32_fast
@@ -1032,9 +1169,10 @@
     st_stub st59_4, 1, F_b
 .gadget stitch_60
     st_body st60_0, 0, F_ospec_subr64, _, _
+    mov x2, x12
     st_body st60_1, 0, F_store8_fast, _, _
     st_body st60_2, 0, F_vspec_umov32, _, _
-    st_body st60_3, 0, F_ospec_ubfm64, _, _
+    st_body st60_3, 0, F_ospec_ubfm64, 2, _
     st_body st60_4, 0, F_store16_fast, 12, _
     st_body st60_5, 0, F_ospec_subr64, _, _
     st_body st60_6, 0, F_ospec_subsr32, 12, _
@@ -1057,9 +1195,11 @@
 .gadget stitch_62
     st_body st62_0, 0, F_load64_fast, _, _
     st_body st62_1, 0, F_load64_fast, 17, _
+    mov x2, x17
     st_body st62_2, 0, F_load64_fast, _, _
-    st_body st62_3, 0, F_load64_fast, _, _
-    st_body st62_4, 0, F_ospec_subsr64, _, 17
+    mov x3, x17
+    st_body st62_3, 0, F_load64_fast, 2, _
+    st_body st62_4, 0, F_ospec_subsr64, 3, 17
     st_body st62_5, 0, F_mov_const, _, _
     st_body st62_6, 1, F_bcond_nf_eq, _, _
     st_stub st62_0, 0, F_load64_fast
@@ -1072,8 +1212,9 @@
 .gadget stitch_63
     st_body st63_0, 0, F_ospec_sbfm64, _, _
     st_body st63_1, 0, F_ospec_madd64, _, _
+    mov x2, x12
     st_body st63_2, 0, F_store32_fast, 12, _
-    st_body st63_3, 0, F_ospec_ubfm64, _, _
+    st_body st63_3, 0, F_ospec_ubfm64, 2, _
     st_body st63_4, 1, F_fused_cmpi32_le, _, _
     st_stub st63_0, 0, F_ospec_sbfm64
     st_stub st63_1, 0, F_ospec_madd64
@@ -1083,29 +1224,40 @@
 .gadget stitch_64
     st_body st64_0, 0, F_ldp64_fast, _, _
     st_body st64_1, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st64_2, 0, F_load32_fast, _, _
-    st_body st64_3, 0, F_ospec_addi32, _, _
-    st_body st64_4, 0, F_ospec_subr32, 12, _
-    st_body st64_5, 0, F_ospec_subi32, _, _
+    mov x3, x17
+    st_body st64_3, 0, F_ospec_addi32, 2, _
+    st_body st64_4, 0, F_ospec_subr32, 12, 3
+    mov x2, x12
+    st_body st64_5, 0, F_ospec_subi32, 3, _
+    mov x3, x12
     st_body st64_6, 0, F_store32_fast, 12, _
-    st_body st64_7, 0, F_store32_fast, _, _
+    st_body st64_7, 0, F_store32_fast, 2, _
     st_body st64_8, 0, F_load32_fast, _, _
-    st_body st64_9, 0, F_ospec_subi32, _, _
-    st_body st64_10, 0, F_ospec_addi32, _, _
-    st_body st64_11, 0, F_ospec_addi32, _, _
+    mov x2, x17
+    st_body st64_9, 0, F_ospec_subi32, 3, _
+    mov x3, x12
+    st_body st64_10, 0, F_ospec_addi32, 2, _
+    mov x4, x12
+    st_body st64_11, 0, F_ospec_addi32, 2, _
+    mov x2, x12
     st_body st64_12, 0, F_store32_fast, 12, _
-    st_body st64_13, 0, F_load8_rxl, _, _
+    st_body st64_13, 0, F_load8_rxl, _, 4
+    mov x4, x17
     st_body st64_14, 0, F_load32_fast, _, _
-    st_body st64_15, 0, F_ospec_eor_lsl32, _, 17
-    st_body st64_16, 0, F_ospec_ubfm64, _, _
-    st_body st64_17, 0, F_ospec_andi32, _, _
+    st_body st64_15, 0, F_ospec_eor_lsl32, 4, 17
+    mov x4, x12
+    st_body st64_16, 0, F_ospec_ubfm64, 2, _
+    st_body st64_17, 0, F_ospec_andi32, 4, _
+    mov x4, x12
     st_body st64_18, 0, F_store32_fast, 12, _
-    st_body st64_19, 0, F_ospec_addi32, _, _
+    st_body st64_19, 0, F_ospec_addi32, 4, _
     st_body st64_20, 0, F_ospec_ubfm64, 12, _
     st_body st64_21, 0, F_load16_rxl, _, 12
     st_body st64_22, 0, F_store16_rxl, 17, _
-    st_body st64_23, 0, F_store16_rxl, _, _
-    st_body st64_24, 0, F_store32_fast, _, _
+    st_body st64_23, 0, F_store16_rxl, 2, _
+    st_body st64_24, 0, F_store32_fast, 3, _
     st_body st64_25, 1, F_cbnz_w_bk, _, _
     st_stub st64_0, 0, F_ldp64_fast
     st_stub st64_1, 0, F_load32_fast
@@ -1136,12 +1288,14 @@
 .gadget stitch_65
     st_body st65_0, 0, F_ospec_addr32, _, _
     st_body st65_1, 0, F_ospec_addr32, 12, _
+    mov x2, x12
     st_body st65_2, 0, F_ospec_eorr32, _, _
+    mov x3, x12
     st_body st65_3, 0, F_ospec_subi32, _, _
     st_body st65_4, 0, F_ospec_subi32, 12, _
-    st_body st65_5, 0, F_ospec_ror32, _, _
+    st_body st65_5, 0, F_ospec_ror32, 2, _
     st_body st65_6, 0, F_ospec_addr32, _, 12
-    st_body st65_7, 0, F_ospec_eorr32, _, 12
+    st_body st65_7, 0, F_ospec_eorr32, 3, 12
     st_body st65_8, 0, F_ospec_addr32, 12, _
     st_body st65_9, 1, F_mov_const, _, _
     st_stub st65_0, 0, F_ospec_addr32
@@ -1160,10 +1314,13 @@
     st_body st66_2, 0, F_stp64_pre, _, _
     st_body st66_3, 0, F_ospec_andr32, _, _
     st_body st66_4, 0, F_ospec_eorr32, 12, _
+    mov x2, x12
     st_body st66_5, 0, F_ospec_addr32, _, _
-    st_body st66_6, 0, F_ospec_addr32, _, _
+    mov x3, x12
+    st_body st66_6, 0, F_ospec_addr32, 2, _
+    mov x2, x12
     st_body st66_7, 0, F_ospec_addr32, _, _
-    st_body st66_8, 0, F_ospec_addr32, _, _
+    st_body st66_8, 0, F_ospec_addr32, 2, 3
     st_body st66_9, 1, F_ospec_eorr32, _, _
     st_stub st66_0, 0, F_ospec_ror32
     st_stub st66_1, 0, F_ospec_addr32
@@ -1203,23 +1360,29 @@
     st_stub st68_6, 1, F_store64_fast
 .gadget stitch_69
     st_body st69_0, 0, F_ospec_addi32, _, _
+    mov x2, x12
     st_body st69_1, 0, F_store8_fast, _, _
     st_body st69_2, 0, F_ospec_addr64, _, _
-    st_body st69_3, 1, F_fused_cmpr32_ge, _, _
+    st_body st69_3, 1, F_fused_cmpr32_ge, _, 2
     st_stub st69_0, 0, F_ospec_addi32
     st_stub st69_1, 0, F_store8_fast
     st_stub st69_2, 0, F_ospec_addr64
     st_stub st69_3, 1, F_fused_cmpr32_ge
 .gadget stitch_70
     st_body st70_0, 0, F_ospec_sbfm64, _, _
+    mov x2, x12
     st_body st70_1, 0, F_ospec_addi64, _, _
-    st_body st70_2, 0, F_ospec_subi64, _, _
+    mov x3, x12
+    st_body st70_2, 0, F_ospec_subi64, 2, _
+    mov x2, x12
     st_body st70_3, 0, F_ospec_addi64, _, _
-    st_body st70_4, 0, F_ospec_addr64, _, _
-    st_body st70_5, 0, F_ospec_addr64, _, _
-    st_body st70_6, 0, F_load32_rxl, _, _
-    st_body st70_7, 0, F_load32_rxl, _, _
-    st_body st70_8, 1, F_fused_cmpr32_eq, _, 17
+    mov x4, x12
+    st_body st70_4, 0, F_ospec_addr64, 3, 2
+    st_body st70_5, 0, F_ospec_addr64, 4, 2
+    st_body st70_6, 0, F_load32_rxl, 3, 2
+    mov x3, x17
+    st_body st70_7, 0, F_load32_rxl, 4, 2
+    st_body st70_8, 1, F_fused_cmpr32_eq, 3, 17
     st_stub st70_0, 0, F_ospec_sbfm64
     st_stub st70_1, 0, F_ospec_addi64
     st_stub st70_2, 0, F_ospec_subi64
@@ -1231,11 +1394,13 @@
     st_stub st70_8, 1, F_fused_cmpr32_eq
 .gadget stitch_71
     st_body st71_0, 0, F_load8_fast, _, _
+    mov x2, x17
     st_body st71_1, 0, F_ospec_subi64, _, _
     st_body st71_2, 0, F_load8_fast, _, _
+    mov x3, x17
     st_body st71_3, 0, F_ospec_addi64, _, _
     st_body st71_4, 0, F_ospec_addi64, _, _
-    st_body st71_5, 1, F_fused_cmpr32_eq, _, _
+    st_body st71_5, 1, F_fused_cmpr32_eq, 2, 3
     st_stub st71_0, 0, F_load8_fast
     st_stub st71_1, 0, F_ospec_subi64
     st_stub st71_2, 0, F_load8_fast
@@ -1245,8 +1410,9 @@
 .gadget stitch_72
     st_body st72_0, 0, F_load64_fast, _, _
     st_body st72_1, 0, F_ospec_subi64, 17, _
+    mov x2, x12
     st_body st72_2, 0, F_store32_fast, 12, _
-    st_body st72_3, 1, F_cbz_x, _, _
+    st_body st72_3, 1, F_cbz_x, 2, _
     st_stub st72_0, 0, F_load64_fast
     st_stub st72_1, 0, F_ospec_subi64
     st_stub st72_2, 0, F_store32_fast
@@ -1308,8 +1474,9 @@
     st_body st76_0, 0, F_stp64_fast, _, _
     st_body st76_1, 0, F_ospec_ror32, _, _
     st_body st76_2, 0, F_ospec_addr32, _, 12
+    mov x2, x12
     st_body st76_3, 0, F_stp64_fast, _, _
-    st_body st76_4, 0, F_ospec_andr32, _, _
+    st_body st76_4, 0, F_ospec_andr32, _, 2
     st_body st76_5, 0, F_ospec_eorr32, 12, _
     st_body st76_6, 1, F_ospec_addr32, 12, _
     st_stub st76_0, 0, F_stp64_fast
@@ -1342,12 +1509,15 @@
     st_stub st77_9, 1, F_ret_cached
 .gadget stitch_78
     st_body st78_0, 0, F_vspec_umov32, _, _
+    mov x2, x12
     st_body st78_1, 0, F_ospec_add_uxtw64, _, _
-    st_body st78_2, 0, F_ospec_addi64, _, _
+    mov x3, x12
+    st_body st78_2, 0, F_ospec_addi64, 2, _
+    mov x2, x12
     st_body st78_3, 0, F_ospec_subsr32, _, _
-    st_body st78_4, 0, F_ospec_addr64, _, _
-    st_body st78_5, 0, F_ospec_add_sxtw64, _, _
-    st_body st78_6, 0, F_load8_rxs, _, _
+    st_body st78_4, 0, F_ospec_addr64, _, 2
+    st_body st78_5, 0, F_ospec_add_sxtw64, 3, _
+    st_body st78_6, 0, F_load8_rxs, 3, _
     st_body st78_7, 0, F_vspec_umov32, _, _
     st_body st78_8, 1, F_load32_fast, _, _
     st_stub st78_0, 0, F_vspec_umov32
@@ -1362,8 +1532,9 @@
 .gadget stitch_79
     st_body st79_0, 0, F_ospec_addi64, _, _
     st_body st79_1, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st79_2, 0, F_load32_fast, _, _
-    st_body st79_3, 0, F_ospec_orrr32, _, 17
+    st_body st79_3, 0, F_ospec_orrr32, 2, 17
     st_body st79_4, 0, F_ospec_andsr32, _, 12
     st_body st79_5, 1, F_bcond_nf_eq, _, _
     st_stub st79_0, 0, F_ospec_addi64
@@ -1419,30 +1590,47 @@
     st_stub st84_3, 1, F_fused_cmpr32_gt
 .gadget stitch_85
     st_body st85_0, 0, F_ospec_addi64, _, _
+    mov x2, x12
     st_body st85_1, 0, F_load32_fast, _, _
+    mov x3, x17
     st_body st85_2, 0, F_load64_fast, _, _
     st_body st85_3, 0, F_ospec_add_uxtw64, _, _
+    mov x4, x12
     st_body st85_4, 0, F_load8_rxu, _, _
+    mov x5, x17
     st_body st85_5, 0, F_load32_fast, _, _
-    st_body st85_6, 0, F_load8_fast, _, _
-    st_body st85_7, 0, F_load8_fast, _, _
-    st_body st85_8, 0, F_ospec_addr32, _, _
-    st_body st85_9, 0, F_load32_rxs, _, _
-    st_body st85_10, 0, F_load8_fast, _, _
-    st_body st85_11, 0, F_load32_rxs, _, _
-    st_body st85_12, 0, F_ospec_eorr32, _, _
-    st_body st85_13, 0, F_ospec_eor_lsl32, 12, _
-    st_body st85_14, 0, F_ospec_ubfm64, _, _
-    st_body st85_15, 0, F_ospec_eor_lsl32, _, _
-    st_body st85_16, 0, F_ospec_andr32, 12, _
-    st_body st85_17, 0, F_ospec_ubfm64, _, _
-    st_body st85_18, 0, F_ospec_addi32, _, _
-    st_body st85_19, 0, F_ospec_addi64, _, _
-    st_body st85_20, 0, F_ospec_addi32, _, _
-    st_body st85_21, 0, F_load32_rxl, _, _
-    st_body st85_22, 0, F_ospec_ubfm64, _, _
-    st_body st85_23, 0, F_load32_rxl, _, _
-    st_body st85_24, 1, F_ospec_subr32, _, _
+    mov x1, x17
+    st_body st85_6, 0, F_load8_fast, 4, _
+    st_body st85_7, 0, F_load8_fast, 4, _
+    st_body st85_8, 0, F_ospec_addr32, _, 1
+    st_body st85_9, 0, F_load32_rxs, 2, 5
+    mov x5, x17
+    st_body st85_10, 0, F_load8_fast, 4, _
+    mov x4, x17
+    st_body st85_11, 0, F_load32_rxs, 2, _
+    mov x2, x17
+    st_body st85_12, 0, F_ospec_eorr32, _, 5
+    mov x5, x12
+    st_body st85_13, 0, F_ospec_eor_lsl32, 12, 4
+    mov x4, x12
+    st_body st85_14, 0, F_ospec_ubfm64, 5, _
+    mov x5, x12
+    st_body st85_15, 0, F_ospec_eor_lsl32, 4, 2
+    st_body st85_16, 0, F_ospec_andr32, 12, 3
+    mov x2, x12
+    st_body st85_17, 0, F_ospec_ubfm64, 4, _
+    mov x3, x12
+    st_body st85_18, 0, F_ospec_addi32, 2, _
+    mov x2, x12
+    st_body st85_19, 0, F_ospec_addi64, 3, _
+    mov x3, x12
+    st_body st85_20, 0, F_ospec_addi32, 2, _
+    mov x2, x12
+    st_body st85_21, 0, F_load32_rxl, _, 5
+    mov x4, x17
+    st_body st85_22, 0, F_ospec_ubfm64, 2, _
+    st_body st85_23, 0, F_load32_rxl, _, 3
+    st_body st85_24, 1, F_ospec_subr32, _, 4
     st_stub st85_0, 0, F_ospec_addi64
     st_stub st85_1, 0, F_load32_fast
     st_stub st85_2, 0, F_load64_fast
@@ -1485,37 +1673,59 @@
     st_stub st86_6, 1, F_stp64_pre
 .gadget stitch_87
     st_body st87_0, 0, F_ospec_andi32, _, _
+    mov x2, x12
     st_body st87_1, 0, F_ospec_ubfm64, _, _
+    mov x3, x12
     st_body st87_2, 0, F_mov_const, _, _
+    mov x4, x12
     st_body st87_3, 0, F_mov_const, _, _
-    st_body st87_4, 0, F_ospec_orr_lsl32, _, _
+    mov x5, x12
+    st_body st87_4, 0, F_ospec_orr_lsl32, 3, 2
+    mov x2, x12
     st_body st87_5, 0, F_mov_const, _, _
-    st_body st87_6, 0, F_ospec_andr32, _, _
-    st_body st87_7, 0, F_ospec_andr32, _, _
+    mov x3, x12
+    st_body st87_6, 0, F_ospec_andr32, 2, 5
+    mov x5, x12
+    st_body st87_7, 0, F_ospec_andr32, 2, 4
+    mov x2, x12
     st_body st87_8, 0, F_ospec_andi32, _, _
+    mov x4, x12
     st_body st87_9, 0, F_mov_const, _, _
-    st_body st87_10, 0, F_ospec_ubfm32, _, _
+    st_body st87_10, 0, F_ospec_ubfm32, 2, _
+    mov x2, x12
     st_body st87_11, 0, F_mov_const, _, _
-    st_body st87_12, 0, F_ospec_orr_lsl32, _, _
+    mov x1, x12
+    st_body st87_12, 0, F_ospec_orr_lsl32, 2, 5
+    mov x2, x12
     st_body st87_13, 0, F_mov_const, _, _
-    st_body st87_14, 0, F_ospec_andr32, _, 12
-    st_body st87_15, 0, F_ospec_andr32, _, _
+    st_body st87_14, 0, F_ospec_andr32, 2, 12
+    mov x5, x12
+    st_body st87_15, 0, F_ospec_andr32, 2, 3
+    mov x2, x12
     st_body st87_16, 0, F_mov_const, _, _
+    mov x3, x12
     st_body st87_17, 0, F_mov_const, _, _
-    st_body st87_18, 0, F_ospec_ubfm32, _, _
+    st_body st87_18, 0, F_ospec_ubfm32, 2, _
+    mov x2, x12
     st_body st87_19, 0, F_mov_const, _, _
-    st_body st87_20, 0, F_ospec_orr_lsl32, _, _
+    st_body st87_20, 0, F_ospec_orr_lsl32, 2, 5
+    mov x2, x12
     st_body st87_21, 0, F_ospec_ubfm64, _, _
-    st_body st87_22, 0, F_ospec_orr_lsl32, 12, _
+    st_body st87_22, 0, F_ospec_orr_lsl32, 12, 4
+    mov x4, x12
     st_body st87_23, 0, F_mov_const, _, _
-    st_body st87_24, 0, F_ospec_andr32, _, 12
-    st_body st87_25, 0, F_ospec_andr32, _, _
-    st_body st87_26, 0, F_ospec_andr32, _, _
-    st_body st87_27, 0, F_ospec_andr32, _, _
-    st_body st87_28, 0, F_ospec_ubfm32, _, _
+    st_body st87_24, 0, F_ospec_andr32, 4, 12
+    mov x5, x12
+    st_body st87_25, 0, F_ospec_andr32, 4, _
+    mov x4, x12
+    st_body st87_26, 0, F_ospec_andr32, 2, 1
+    st_body st87_27, 0, F_ospec_andr32, 2, 3
+    mov x2, x12
+    st_body st87_28, 0, F_ospec_ubfm32, 4, _
+    mov x3, x12
     st_body st87_29, 0, F_ospec_ubfm32, _, _
-    st_body st87_30, 0, F_ospec_orr_lsl32, _, _
-    st_body st87_31, 1, F_ospec_ubfm32, _, _
+    st_body st87_30, 0, F_ospec_orr_lsl32, 3, 5
+    st_body st87_31, 1, F_ospec_ubfm32, 2, _
     st_stub st87_0, 0, F_ospec_andi32
     st_stub st87_1, 0, F_ospec_ubfm64
     st_stub st87_2, 0, F_mov_const
@@ -1550,8 +1760,9 @@
     st_stub st87_31, 1, F_ospec_ubfm32
 .gadget stitch_88
     st_body st88_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st88_1, 0, F_load32_fast, _, _
-    st_body st88_2, 0, F_load8_rxu, _, _
+    st_body st88_2, 0, F_load8_rxu, 2, _
     st_body st88_3, 0, F_ospec_addi32, _, _
     st_body st88_4, 1, F_store32_fast, 12, _
     st_stub st88_0, 0, F_load64_fast
@@ -1572,8 +1783,9 @@
     st_stub st89_4, 1, F_b
 .gadget stitch_90
     st_body st90_0, 0, F_load8_fast, _, _
+    mov x2, x17
     st_body st90_1, 0, F_ospec_sbfm32, 17, _
-    st_body st90_2, 1, F_tb_z, _, _
+    st_body st90_2, 1, F_tb_z, 2, _
     st_stub st90_0, 0, F_load8_fast
     st_stub st90_1, 0, F_ospec_sbfm32
     st_stub st90_2, 1, F_tb_z
@@ -1600,9 +1812,9 @@
 .gadget stitch_93
     st_body st93_0, 0, F_vspec_umov64, _, _
     st_body st93_1, 0, F_ospec_andi32, _, _
-    st_body st93_2, 0, F_ospec_orr_lsl32, 12, _
-    st_body st93_3, 0, F_ospec_orr_lsl32, 12, _
-    st_body st93_4, 0, F_ospec_orr_lsl64, 12, _
+    st_body st93_2, 0, F_ospec_orr_lsl32, 12, 12
+    st_body st93_3, 0, F_ospec_orr_lsl32, 12, 12
+    st_body st93_4, 0, F_ospec_orr_lsl64, 12, 12
     st_body st93_5, 1, F_fused_cmpi64_hi, _, _
     st_stub st93_0, 0, F_vspec_umov64
     st_stub st93_1, 0, F_ospec_andi32
@@ -1613,8 +1825,9 @@
 .gadget stitch_94
     st_body st94_0, 0, F_load32_fast, _, _
     st_body st94_1, 0, F_ospec_madd64, 17, _
+    mov x2, x12
     st_body st94_2, 0, F_store32_fast, 12, _
-    st_body st94_3, 0, F_ospec_ubfm64, _, _
+    st_body st94_3, 0, F_ospec_ubfm64, 2, _
     st_body st94_4, 1, F_fused_cmpi32_eq, _, _
     st_stub st94_0, 0, F_load32_fast
     st_stub st94_1, 0, F_ospec_madd64
@@ -1623,23 +1836,38 @@
     st_stub st94_4, 1, F_fused_cmpi32_eq
 .gadget stitch_95
     st_body st95_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st95_1, 0, F_vspec_umov64, _, _
-    st_body st95_2, 0, F_ospec_eorr32, _, _
+    st_body st95_2, 0, F_ospec_eorr32, 2, _
+    mov x2, x12
     st_body st95_3, 0, F_ospec_andi64, 12, _
-    st_body st95_4, 0, F_ospec_ubfm32, _, _
-    st_body st95_5, 0, F_ospec_ubfm64, _, _
-    st_body st95_6, 0, F_ospec_addi64, _, _
-    st_body st95_7, 0, F_ospec_ubfm64, _, _
-    st_body st95_8, 0, F_ospec_addi64, _, _
-    st_body st95_9, 0, F_ospec_addi64, _, _
-    st_body st95_10, 0, F_load64_rxl, _, _
-    st_body st95_11, 0, F_load64_rxl, _, _
-    st_body st95_12, 0, F_load64_rxl, _, _
-    st_body st95_13, 0, F_ospec_eorr64, _, _
-    st_body st95_14, 0, F_load64_rxl, _, _
-    st_body st95_15, 0, F_ospec_eor_lsr64, _, _
-    st_body st95_16, 0, F_ospec_eorr64, _, _
-    st_body st95_17, 0, F_ospec_eorr64, 12, _
+    mov x3, x12
+    st_body st95_4, 0, F_ospec_ubfm32, 2, _
+    mov x4, x12
+    st_body st95_5, 0, F_ospec_ubfm64, 2, _
+    mov x5, x12
+    st_body st95_6, 0, F_ospec_addi64, 3, _
+    mov x3, x12
+    st_body st95_7, 0, F_ospec_ubfm64, 2, _
+    mov x2, x12
+    st_body st95_8, 0, F_ospec_addi64, 5, _
+    mov x5, x12
+    st_body st95_9, 0, F_ospec_addi64, 2, _
+    mov x2, x12
+    st_body st95_10, 0, F_load64_rxl, _, 4
+    mov x4, x17
+    st_body st95_11, 0, F_load64_rxl, _, 3
+    mov x3, x17
+    st_body st95_12, 0, F_load64_rxl, _, 5
+    mov x5, x17
+    st_body st95_13, 0, F_ospec_eorr64, 3, 4
+    mov x3, x12
+    st_body st95_14, 0, F_load64_rxl, _, 2
+    mov x2, x17
+    st_body st95_15, 0, F_ospec_eor_lsr64, 3, _
+    mov x3, x12
+    st_body st95_16, 0, F_ospec_eorr64, 5, 2
+    st_body st95_17, 0, F_ospec_eorr64, 12, 3
     st_body st95_18, 1, F_fused_cmpr64_hi, _, _
     st_stub st95_0, 0, F_load32_fast
     st_stub st95_1, 0, F_vspec_umov64
@@ -1667,8 +1895,9 @@
     st_stub st96_1, 1, F_bcond_nf_ne
 .gadget stitch_97
     st_body st97_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st97_1, 0, F_ospec_addr64, _, _
-    st_body st97_2, 0, F_ospec_addr64, _, _
+    st_body st97_2, 0, F_ospec_addr64, 2, _
     st_body st97_3, 0, F_store64_fast, 12, _
     st_body st97_4, 0, F_load32_fast, _, _
     st_body st97_5, 1, F_cbz_w, 17, _
@@ -1680,15 +1909,16 @@
     st_stub st97_5, 1, F_cbz_w
 .gadget stitch_98
     st_body st98_0, 0, F_ospec_sbfm64, _, _
+    mov x2, x12
     st_body st98_1, 0, F_store64_fast, 12, _
-    st_body st98_2, 1, F_fused_cmpi64_le, _, _
+    st_body st98_2, 1, F_fused_cmpi64_le, 2, _
     st_stub st98_0, 0, F_ospec_sbfm64
     st_stub st98_1, 0, F_store64_fast
     st_stub st98_2, 1, F_fused_cmpi64_le
 .gadget stitch_99
     st_body st99_0, 0, F_ospec_orr_lsr64, _, _
-    st_body st99_1, 0, F_ospec_orr_lsr64, 12, _
-    st_body st99_2, 0, F_ospec_orr_lsr64, 12, _
+    st_body st99_1, 0, F_ospec_orr_lsr64, 12, 12
+    st_body st99_2, 0, F_ospec_orr_lsr64, 12, 12
     st_body st99_3, 1, F_ospec_andr32, _, 12
     st_stub st99_0, 0, F_ospec_orr_lsr64
     st_stub st99_1, 0, F_ospec_orr_lsr64
@@ -1696,19 +1926,27 @@
     st_stub st99_3, 1, F_ospec_andr32
 .gadget stitch_100
     st_body st100_0, 0, F_ospec_addr32, _, _
+    mov x2, x12
     st_body st100_1, 0, F_vspec_umov32, _, _
+    mov x3, x12
     st_body st100_2, 0, F_vspec_umov32, _, _
+    mov x4, x12
     st_body st100_3, 0, F_mov_const, _, _
-    st_body st100_4, 0, F_ospec_ubfm64, _, _
-    st_body st100_5, 0, F_loads16_32_rxu, _, _
-    st_body st100_6, 0, F_ospec_addr32, _, _
-    st_body st100_7, 0, F_loads16_32_rxu, _, _
-    st_body st100_8, 0, F_ospec_addi32, _, _
-    st_body st100_9, 0, F_ospec_mul32, _, _
+    st_body st100_4, 0, F_ospec_ubfm64, 2, _
+    st_body st100_5, 0, F_loads16_32_rxu, _, 3
+    mov x2, x17
+    st_body st100_6, 0, F_ospec_addr32, 3, _
+    st_body st100_7, 0, F_loads16_32_rxu, _, 4
+    mov x3, x17
+    st_body st100_8, 0, F_ospec_addi32, 4, _
+    mov x4, x12
+    st_body st100_9, 0, F_ospec_mul32, 3, 2
+    mov x2, x12
     st_body st100_10, 0, F_ospec_ubfm64, 12, _
-    st_body st100_11, 0, F_ospec_ubfm64, _, _
-    st_body st100_12, 0, F_ospec_madd32, _, 12
-    st_body st100_13, 1, F_fused_cmpr32_ne, _, _
+    mov x3, x12
+    st_body st100_11, 0, F_ospec_ubfm64, 2, _
+    st_body st100_12, 0, F_ospec_madd32, 3, 12
+    st_body st100_13, 1, F_fused_cmpr32_ne, 4, _
     st_stub st100_0, 0, F_ospec_addr32
     st_stub st100_1, 0, F_vspec_umov32
     st_stub st100_2, 0, F_vspec_umov32
@@ -1725,37 +1963,54 @@
     st_stub st100_13, 1, F_fused_cmpr32_ne
 .gadget stitch_101
     st_body st101_0, 0, F_ospec_orr_lsl32, _, _
+    mov x2, x12
     st_body st101_1, 0, F_ospec_addi64, _, _
-    st_body st101_2, 0, F_ospec_eor_lsr32, _, _
+    mov x3, x12
+    st_body st101_2, 0, F_ospec_eor_lsr32, 2, _
+    mov x2, x12
     st_body st101_3, 0, F_ospec_ubfm64, _, _
     st_body st101_4, 0, F_ospec_orr_lsl32, 12, _
-    st_body st101_5, 0, F_ospec_ubfm64, _, _
-    st_body st101_6, 0, F_load16_rxl, _, 12
+    st_body st101_5, 0, F_ospec_ubfm64, 2, _
+    st_body st101_6, 0, F_load16_rxl, 3, 12
+    mov x2, x17
     st_body st101_7, 0, F_ospec_eor_lsl32, 17, _
-    st_body st101_8, 0, F_ospec_andi32, _, _
-    st_body st101_9, 0, F_ospec_ubfm64, _, _
-    st_body st101_10, 0, F_ospec_orr_lsl32, 12, _
+    mov x3, x12
+    st_body st101_8, 0, F_ospec_andi32, 2, _
+    mov x2, x12
+    st_body st101_9, 0, F_ospec_ubfm64, 3, _
+    st_body st101_10, 0, F_ospec_orr_lsl32, 12, 2
+    mov x2, x12
     st_body st101_11, 0, F_ospec_andr32, 12, _
-    st_body st101_12, 0, F_ospec_andr32, _, _
+    mov x3, x12
+    st_body st101_12, 0, F_ospec_andr32, 2, _
     st_body st101_13, 0, F_ospec_ubfm32, 12, _
-    st_body st101_14, 0, F_ospec_orr_lsl32, 12, _
+    st_body st101_14, 0, F_ospec_orr_lsl32, 12, 3
+    mov x2, x12
     st_body st101_15, 0, F_ospec_andr32, 12, _
-    st_body st101_16, 0, F_ospec_andr32, _, _
+    mov x3, x12
+    st_body st101_16, 0, F_ospec_andr32, 2, _
     st_body st101_17, 0, F_ospec_ubfm32, 12, _
-    st_body st101_18, 0, F_ospec_orr_lsl32, 12, _
+    st_body st101_18, 0, F_ospec_orr_lsl32, 12, 3
+    mov x2, x12
     st_body st101_19, 0, F_ospec_andr32, 12, _
-    st_body st101_20, 0, F_ospec_andr32, _, _
+    mov x3, x12
+    st_body st101_20, 0, F_ospec_andr32, 2, _
     st_body st101_21, 0, F_ospec_ubfm32, 12, _
-    st_body st101_22, 0, F_ospec_orr_lsl32, 12, _
+    st_body st101_22, 0, F_ospec_orr_lsl32, 12, 3
+    mov x2, x12
     st_body st101_23, 0, F_ospec_andi32, 12, _
-    st_body st101_24, 0, F_ospec_ubfm32, _, _
-    st_body st101_25, 0, F_ospec_orr_lsl32, 12, _
+    mov x3, x12
+    st_body st101_24, 0, F_ospec_ubfm32, 2, _
+    st_body st101_25, 0, F_ospec_orr_lsl32, 12, 3
+    mov x2, x12
     st_body st101_26, 0, F_ospec_andr32, 12, _
-    st_body st101_27, 0, F_ospec_andr32, _, _
+    mov x3, x12
+    st_body st101_27, 0, F_ospec_andr32, 2, _
     st_body st101_28, 0, F_ospec_ubfm32, 12, _
-    st_body st101_29, 0, F_ospec_orr_lsl32, 12, _
+    st_body st101_29, 0, F_ospec_orr_lsl32, 12, 3
+    mov x2, x12
     st_body st101_30, 0, F_ospec_andr32, 12, _
-    st_body st101_31, 1, F_ospec_andr32, _, _
+    st_body st101_31, 1, F_ospec_andr32, 2, _
     st_stub st101_0, 0, F_ospec_orr_lsl32
     st_stub st101_1, 0, F_ospec_addi64
     st_stub st101_2, 0, F_ospec_eor_lsr32
@@ -1791,36 +2046,56 @@
 .gadget stitch_102
     st_body st102_0, 0, F_ospec_ubfm32, _, _
     st_body st102_1, 0, F_ospec_orr_lsl32, 12, _
+    mov x2, x12
     st_body st102_2, 0, F_ospec_andr32, _, _
+    mov x3, x12
     st_body st102_3, 0, F_ospec_andr32, _, _
-    st_body st102_4, 0, F_ospec_andr32, _, _
-    st_body st102_5, 0, F_ospec_andi32, _, _
-    st_body st102_6, 0, F_ospec_andr32, _, _
-    st_body st102_7, 0, F_ospec_ubfm32, _, _
-    st_body st102_8, 0, F_ospec_ubfm32, _, _
-    st_body st102_9, 0, F_ospec_orr_lsl32, _, _
-    st_body st102_10, 0, F_ospec_orr_lsl32, _, _
-    st_body st102_11, 0, F_ospec_andr32, _, _
-    st_body st102_12, 0, F_ospec_andr32, _, _
-    st_body st102_13, 0, F_ospec_ubfm32, _, _
-    st_body st102_14, 0, F_ospec_orr_lsl32, 12, _
-    st_body st102_15, 0, F_ospec_eor_lsr32, 12, _
+    mov x4, x12
+    st_body st102_4, 0, F_ospec_andr32, 2, _
+    mov x5, x12
+    st_body st102_5, 0, F_ospec_andi32, 4, _
+    mov x4, x12
+    st_body st102_6, 0, F_ospec_andr32, 2, _
+    mov x2, x12
+    st_body st102_7, 0, F_ospec_ubfm32, 4, _
+    mov x4, x12
+    st_body st102_8, 0, F_ospec_ubfm32, 2, _
+    mov x2, x12
+    st_body st102_9, 0, F_ospec_orr_lsl32, 4, 3
+    mov x3, x12
+    st_body st102_10, 0, F_ospec_orr_lsl32, 2, 5
+    mov x2, x12
+    st_body st102_11, 0, F_ospec_andr32, 3, _
+    mov x4, x12
+    st_body st102_12, 0, F_ospec_andr32, 3, _
+    mov x3, x12
+    st_body st102_13, 0, F_ospec_ubfm32, 4, _
+    st_body st102_14, 0, F_ospec_orr_lsl32, 12, 3
+    st_body st102_15, 0, F_ospec_eor_lsr32, 12, 2
     st_body st102_16, 0, F_ospec_ubfm64, 12, _
     st_body st102_17, 0, F_load16_rxl, _, 12
-    st_body st102_18, 0, F_ospec_eor_lsl32, 17, _
-    st_body st102_19, 0, F_ospec_andi32, _, _
-    st_body st102_20, 0, F_ospec_ubfm64, _, _
-    st_body st102_21, 0, F_ospec_orr_lsl32, 12, _
+    mov x3, x17
+    st_body st102_18, 0, F_ospec_eor_lsl32, 17, 2
+    mov x2, x12
+    st_body st102_19, 0, F_ospec_andi32, 3, _
+    mov x3, x12
+    st_body st102_20, 0, F_ospec_ubfm64, 2, _
+    st_body st102_21, 0, F_ospec_orr_lsl32, 12, 3
+    mov x2, x12
     st_body st102_22, 0, F_ospec_andr32, 12, _
-    st_body st102_23, 0, F_ospec_andr32, _, _
+    mov x3, x12
+    st_body st102_23, 0, F_ospec_andr32, 2, _
     st_body st102_24, 0, F_ospec_ubfm32, 12, _
-    st_body st102_25, 0, F_ospec_orr_lsl32, 12, _
+    st_body st102_25, 0, F_ospec_orr_lsl32, 12, 3
+    mov x2, x12
     st_body st102_26, 0, F_ospec_andr32, 12, _
-    st_body st102_27, 0, F_ospec_andr32, _, _
+    mov x3, x12
+    st_body st102_27, 0, F_ospec_andr32, 2, _
     st_body st102_28, 0, F_ospec_ubfm32, 12, _
-    st_body st102_29, 0, F_ospec_orr_lsl32, 12, _
+    st_body st102_29, 0, F_ospec_orr_lsl32, 12, 3
+    mov x2, x12
     st_body st102_30, 0, F_ospec_andr32, 12, _
-    st_body st102_31, 1, F_ospec_andr32, _, _
+    st_body st102_31, 1, F_ospec_andr32, 2, _
     st_stub st102_0, 0, F_ospec_ubfm32
     st_stub st102_1, 0, F_ospec_orr_lsl32
     st_stub st102_2, 0, F_ospec_andr32
@@ -1855,8 +2130,9 @@
     st_stub st102_31, 1, F_ospec_andr32
 .gadget stitch_103
     st_body st103_0, 0, F_load8_fast, _, _
+    mov x2, x17
     st_body st103_1, 0, F_ospec_addi64, _, _
-    st_body st103_2, 1, F_ospec_ubfm64, _, _
+    st_body st103_2, 1, F_ospec_ubfm64, 2, _
     st_stub st103_0, 0, F_load8_fast
     st_stub st103_1, 0, F_ospec_addi64
     st_stub st103_2, 1, F_ospec_ubfm64
@@ -1907,8 +2183,9 @@
     st_body st108_1, 0, F_load64_rxl, 12, _
     st_body st108_2, 0, F_load64_fast, 17, _
     st_body st108_3, 0, F_load64_fast, 17, _
+    mov x2, x17
     st_body st108_4, 0, F_ospec_ubfm64, _, _
-    st_body st108_5, 0, F_ospec_addr_lsl64, _, 12
+    st_body st108_5, 0, F_ospec_addr_lsl64, 2, 12
     st_body st108_6, 0, F_load64_fast, 12, _
     st_body st108_7, 1, F_cbz_x, 17, _
     st_stub st108_0, 0, F_vspec_umov64
@@ -1922,12 +2199,14 @@
 .gadget stitch_109
     st_body st109_0, 0, F_stp64_pre, _, _
     st_body st109_1, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st109_2, 0, F_stp64_fast, _, _
     st_body st109_3, 0, F_mov_const, _, _
-    st_body st109_4, 0, F_ospec_subi64, _, _
+    st_body st109_4, 0, F_ospec_subi64, 2, _
+    mov x2, x12
     st_body st109_5, 0, F_store64_fast, _, _
     st_body st109_6, 0, F_mov_const, _, _
-    st_body st109_7, 0, F_load32_fast, _, _
+    st_body st109_7, 0, F_load32_fast, 2, _
     st_body st109_8, 1, F_fused_cmpi32_hi, 17, _
     st_stub st109_0, 0, F_stp64_pre
     st_stub st109_1, 0, F_load64_fast
@@ -1951,10 +2230,11 @@
     st_stub st110_4, 1, F_bl
 .gadget stitch_111
     st_body st111_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st111_1, 0, F_load64_fast, _, _
-    st_body st111_2, 0, F_vspec_umov32, _, _
+    st_body st111_2, 0, F_vspec_umov32, 2, _
     st_body st111_3, 0, F_vspec_umov64, _, _
-    st_body st111_4, 0, F_vspec_umov32, _, _
+    st_body st111_4, 0, F_vspec_umov32, 2, _
     st_body st111_5, 1, F_bl, _, _
     st_stub st111_0, 0, F_load32_fast
     st_stub st111_1, 0, F_load64_fast
@@ -1967,10 +2247,12 @@
     st_body st112_1, 0, F_ospec_addi64, _, _
     st_body st112_2, 0, F_stp64_fast, _, _
     st_body st112_3, 0, F_vspec_umov64, _, _
+    mov x2, x12
     st_body st112_4, 0, F_vspec_umov64, _, _
     st_body st112_5, 0, F_load32_fast, _, _
-    st_body st112_6, 0, F_load32_fast, _, _
-    st_body st112_7, 0, F_ospec_subr32, _, 17
+    mov x3, x17
+    st_body st112_6, 0, F_load32_fast, 2, _
+    st_body st112_7, 0, F_ospec_subr32, 3, 17
     st_body st112_8, 1, F_cbnz_w, 12, _
     st_stub st112_0, 0, F_stp64_pre
     st_stub st112_1, 0, F_ospec_addi64
@@ -1983,14 +2265,19 @@
     st_stub st112_8, 1, F_cbnz_w
 .gadget stitch_113
     st_body st113_0, 0, F_ospec_subi32, _, _
+    mov x2, x12
     st_body st113_1, 0, F_ospec_addi64, _, _
+    mov x3, x12
     st_body st113_2, 0, F_ospec_addi64, _, _
-    st_body st113_3, 0, F_ospec_sbfm64, _, _
-    st_body st113_4, 0, F_ospec_addr64, _, 12
-    st_body st113_5, 0, F_ospec_addr64, _, _
-    st_body st113_6, 0, F_load32_rxl, _, _
-    st_body st113_7, 0, F_load32_rxl, _, _
-    st_body st113_8, 1, F_ospec_addi32, _, _
+    mov x4, x12
+    st_body st113_3, 0, F_ospec_sbfm64, 2, _
+    mov x2, x12
+    st_body st113_4, 0, F_ospec_addr64, 3, 12
+    st_body st113_5, 0, F_ospec_addr64, 4, 2
+    st_body st113_6, 0, F_load32_rxl, 3, 2
+    mov x3, x17
+    st_body st113_7, 0, F_load32_rxl, 4, 2
+    st_body st113_8, 1, F_ospec_addi32, 3, _
     st_stub st113_0, 0, F_ospec_subi32
     st_stub st113_1, 0, F_ospec_addi64
     st_stub st113_2, 0, F_ospec_addi64
@@ -2002,8 +2289,9 @@
     st_stub st113_8, 1, F_ospec_addi32
 .gadget stitch_114
     st_body st114_0, 0, F_ospec_ubfm64, _, _
+    mov x2, x12
     st_body st114_1, 0, F_vspec_umov64, _, _
-    st_body st114_2, 0, F_ospec_madd64, _, _
+    st_body st114_2, 0, F_ospec_madd64, _, 2
     st_body st114_3, 0, F_vspec_umov64, 12, _
     st_body st114_4, 1, F_blr_cached, _, _
     st_stub st114_0, 0, F_ospec_ubfm64
@@ -2013,14 +2301,17 @@
     st_stub st114_4, 1, F_blr_cached
 .gadget stitch_115
     st_body st115_0, 0, F_ospec_subi32, _, _
+    mov x2, x12
     st_body st115_1, 0, F_ospec_addr64, _, _
     st_body st115_2, 0, F_load64_fast, _, _
+    mov x3, x17
     st_body st115_3, 0, F_vspec_umov64, _, _
-    st_body st115_4, 0, F_load64_rxl, _, _
+    st_body st115_4, 0, F_load64_rxl, _, 2
     st_body st115_5, 0, F_ospec_subr64, _, 17
     st_body st115_6, 0, F_ospec_addr64, _, 12
-    st_body st115_7, 0, F_vspec_umov64, _, _
-    st_body st115_8, 0, F_vspec_umov64, _, _
+    mov x2, x12
+    st_body st115_7, 0, F_vspec_umov64, 3, _
+    st_body st115_8, 0, F_vspec_umov64, 2, _
     st_body st115_9, 1, F_blr_cached, _, _
     st_stub st115_0, 0, F_ospec_subi32
     st_stub st115_1, 0, F_ospec_addr64
@@ -2046,21 +2337,26 @@
     st_stub st117_2, 1, F_fused_cmpr64_eq
 .gadget stitch_118
     st_body st118_0, 0, F_ospec_subi64, _, _
+    mov x2, x12
     st_body st118_1, 0, F_store64_fast, _, _
     st_body st118_2, 0, F_ospec_addi64, _, _
+    mov x3, x12
     st_body st118_3, 0, F_ospec_subi64, _, _
+    mov x4, x12
     st_body st118_4, 0, F_vspec_umov64, _, _
-    st_body st118_5, 0, F_store64_fast, _, _
-    st_body st118_6, 0, F_store64_fast, _, _
+    st_body st118_5, 0, F_store64_fast, _, 2
+    st_body st118_6, 0, F_store64_fast, 3, 2
     st_body st118_7, 0, F_load64_fast, _, _
-    st_body st118_8, 0, F_store64_fast, _, _
-    st_body st118_9, 0, F_ospec_andi64, _, _
+    mov x2, x17
+    st_body st118_8, 0, F_store64_fast, _, 4
+    st_body st118_9, 0, F_ospec_andi64, 2, _
     st_body st118_10, 0, F_load64_fast, 12, _
     st_body st118_11, 0, F_ospec_add_sxtw64, 17, _
     st_body st118_12, 0, F_load64_fast, 12, _
     st_body st118_13, 0, F_ospec_subi64, _, _
+    mov x2, x12
     st_body st118_14, 0, F_store64_fast, _, _
-    st_body st118_15, 0, F_store64_fast, _, _
+    st_body st118_15, 0, F_store64_fast, _, 2
     st_body st118_16, 0, F_vspec_umov64, _, _
     st_body st118_17, 1, F_bl, _, _
     st_stub st118_0, 0, F_ospec_subi64
@@ -2083,11 +2379,14 @@
     st_stub st118_17, 1, F_bl
 .gadget stitch_119
     st_body st119_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st119_1, 0, F_load32_fast, _, _
+    mov x3, x17
     st_body st119_2, 0, F_load32_fast, _, _
-    st_body st119_3, 0, F_ospec_ubfm64, _, _
-    st_body st119_4, 0, F_ospec_ubfm32, _, _
-    st_body st119_5, 0, F_ospec_orrr32, _, _
+    mov x4, x17
+    st_body st119_3, 0, F_ospec_ubfm64, 2, _
+    st_body st119_4, 0, F_ospec_ubfm32, 2, _
+    st_body st119_5, 0, F_ospec_orrr32, 3, 4
     st_body st119_6, 1, F_mov_const, _, _
     st_stub st119_0, 0, F_load64_fast
     st_stub st119_1, 0, F_load32_fast
@@ -2109,9 +2408,10 @@
     st_body st121_2, 0, F_stp64_fast, _, _
     st_body st121_3, 0, F_vspec_umov64, _, _
     st_body st121_4, 0, F_vspec_umov32, _, _
+    mov x2, x12
     st_body st121_5, 0, F_stp64_fast, _, _
     st_body st121_6, 0, F_mov_const, _, _
-    st_body st121_7, 0, F_ospec_subsi32, _, _
+    st_body st121_7, 0, F_ospec_subsi32, 2, _
     st_body st121_8, 1, F_bcond_nf_pl, _, _
     st_stub st121_0, 0, F_stp64_pre
     st_stub st121_1, 0, F_vspec_umov64
@@ -2124,10 +2424,12 @@
     st_stub st121_8, 1, F_bcond_nf_pl
 .gadget stitch_122
     st_body st122_0, 0, F_vspec_umov64, _, _
+    mov x2, x12
     st_body st122_1, 0, F_load8_fast, _, _
+    mov x3, x17
     st_body st122_2, 0, F_mov_const, _, _
-    st_body st122_3, 0, F_ospec_andi32, _, _
-    st_body st122_4, 0, F_load64_fast, _, _
+    st_body st122_3, 0, F_ospec_andi32, 3, _
+    st_body st122_4, 0, F_load64_fast, 2, _
     st_body st122_5, 1, F_store16_fast, _, _
     st_stub st122_0, 0, F_vspec_umov64
     st_stub st122_1, 0, F_load8_fast
@@ -2151,17 +2453,20 @@
     st_body st125_0, 0, F_ospec_addi64, _, _
     st_body st125_1, 0, F_load8_fast, 12, _
     st_body st125_2, 0, F_ospec_add_uxtb64, _, 17
+    mov x2, x12
     st_body st125_3, 0, F_load16_fast, 12, _
     st_body st125_4, 0, F_ospec_addi32, 17, _
-    st_body st125_5, 0, F_store16_fast, 12, _
+    st_body st125_5, 0, F_store16_fast, 12, 2
     st_body st125_6, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st125_7, 0, F_load32_fast, _, _
     st_body st125_8, 0, F_ospec_addi32, 17, _
     st_body st125_9, 0, F_store32_fast, 12, _
-    st_body st125_10, 0, F_store16_rxu, _, _
+    st_body st125_10, 0, F_store16_rxu, _, 2
     st_body st125_11, 0, F_load8_fast, _, _
+    mov x2, x17
     st_body st125_12, 0, F_load8_fast, _, _
-    st_body st125_13, 0, F_ospec_orrr32, _, 17
+    st_body st125_13, 0, F_ospec_orrr32, 2, 17
     st_body st125_14, 0, F_store8_fast, 12, _
     st_body st125_15, 1, F_b, _, _
     st_stub st125_0, 0, F_ospec_addi64
@@ -2182,12 +2487,15 @@
     st_stub st125_15, 1, F_b
 .gadget stitch_126
     st_body st126_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st126_1, 0, F_ospec_addi64, _, _
+    mov x3, x12
     st_body st126_2, 0, F_load32_fast, _, _
-    st_body st126_3, 0, F_ospec_umull, _, _
-    st_body st126_4, 0, F_ospec_sub_uxtw64, _, 12
+    mov x4, x17
+    st_body st126_3, 0, F_ospec_umull, 2, _
+    st_body st126_4, 0, F_ospec_sub_uxtw64, 4, 12
     st_body st126_5, 0, F_store32_fast, 12, _
-    st_body st126_6, 1, F_fused_cmpr64_cc, _, _
+    st_body st126_6, 1, F_fused_cmpr64_cc, _, 3
     st_stub st126_0, 0, F_load32_fast
     st_stub st126_1, 0, F_ospec_addi64
     st_stub st126_2, 0, F_load32_fast
@@ -2208,10 +2516,12 @@
     st_stub st127_4, 1, F_cbz_w
 .gadget stitch_128
     st_body st128_0, 0, F_vspec_umov32, _, _
+    mov x2, x12
     st_body st128_1, 0, F_ospec_ubfm64, _, _
-    st_body st128_2, 0, F_ospec_subr64, 12, _
+    st_body st128_2, 0, F_ospec_subr64, 12, 2
+    mov x3, x12
     st_body st128_3, 0, F_ospec_addi64, _, _
-    st_body st128_4, 0, F_ospec_addr_lsl64, _, _
+    st_body st128_4, 0, F_ospec_addr_lsl64, 2, 3
     st_body st128_5, 0, F_ospec_addr_lsl64, _, 12
     st_body st128_6, 0, F_load8_rxs, 12, _
     st_body st128_7, 0, F_ospec_subi32, 17, _
@@ -2230,34 +2540,61 @@
     st_body st129_1, 0, F_store32_fast, 17, _
     st_body st129_2, 0, F_load64_fast, _, _
     st_body st129_3, 0, F_ospec_orrr64, _, 17
+    mov x2, x12
     st_body st129_4, 0, F_ospec_eorr64, 12, _
+    mov x3, x12
     st_body st129_5, 0, F_ospec_addr64, _, _
+    mov x4, x12
     st_body st129_6, 0, F_ospec_eor_ror64, 12, _
-    st_body st129_7, 0, F_ospec_addr64, _, _
-    st_body st129_8, 0, F_ospec_eor_ror64, 12, _
-    st_body st129_9, 0, F_ospec_ror64, _, _
-    st_body st129_10, 0, F_ospec_addr64, _, _
-    st_body st129_11, 0, F_ospec_addr64, _, _
-    st_body st129_12, 0, F_ospec_eor_ror64, _, _
-    st_body st129_13, 0, F_ospec_eor_ror64, _, _
-    st_body st129_14, 0, F_ospec_ror64, _, _
-    st_body st129_15, 0, F_ospec_eorr64, _, _
-    st_body st129_16, 0, F_ospec_eori64, _, _
-    st_body st129_17, 0, F_ospec_addr64, _, _
-    st_body st129_18, 0, F_ospec_addr64, _, _
-    st_body st129_19, 0, F_ospec_eor_ror64, _, _
-    st_body st129_20, 0, F_ospec_eor_ror64, _, _
-    st_body st129_21, 0, F_ospec_addr64, _, _
-    st_body st129_22, 0, F_ospec_ror64, _, _
-    st_body st129_23, 0, F_ospec_eor_ror64, _, _
-    st_body st129_24, 0, F_ospec_addr64, _, _
-    st_body st129_25, 0, F_ospec_eor_ror64, 12, _
-    st_body st129_26, 0, F_ospec_ror64, _, _
-    st_body st129_27, 0, F_ospec_addr64, _, _
-    st_body st129_28, 0, F_ospec_addr64, _, _
-    st_body st129_29, 0, F_ospec_eor_ror64, _, _
-    st_body st129_30, 0, F_ospec_eor_ror64, _, _
-    st_body st129_31, 1, F_ospec_addr64, _, _
+    mov x5, x12
+    st_body st129_7, 0, F_ospec_addr64, 3, _
+    mov x1, x12
+    st_body st129_8, 0, F_ospec_eor_ror64, 12, 3
+    mov x3, x12
+    st_body st129_9, 0, F_ospec_ror64, 4, _
+    mov x4, x12
+    st_body st129_10, 0, F_ospec_addr64, 1, 5
+    mov x1, x12
+    st_body st129_11, 0, F_ospec_addr64, 3, 4
+    mov x4, x12
+    st_body st129_12, 0, F_ospec_eor_ror64, 1, 5
+    mov x5, x12
+    st_body st129_13, 0, F_ospec_eor_ror64, 4, 3
+    mov x3, x12
+    st_body st129_14, 0, F_ospec_ror64, 1, _
+    mov x1, x12
+    st_body st129_15, 0, F_ospec_eorr64, 4, 2
+    mov x2, x12
+    st_body st129_16, 0, F_ospec_eori64, 1, _
+    mov x4, x12
+    st_body st129_17, 0, F_ospec_addr64, 5, 2
+    mov x2, x12
+    st_body st129_18, 0, F_ospec_addr64, 3, 4
+    mov x4, x12
+    st_body st129_19, 0, F_ospec_eor_ror64, 2, 5
+    mov x5, x12
+    st_body st129_20, 0, F_ospec_eor_ror64, 4, 3
+    mov x3, x12
+    st_body st129_21, 0, F_ospec_addr64, 4, 5
+    mov x4, x12
+    st_body st129_22, 0, F_ospec_ror64, 2, _
+    mov x2, x12
+    st_body st129_23, 0, F_ospec_eor_ror64, 4, 5
+    mov x5, x12
+    st_body st129_24, 0, F_ospec_addr64, 3, 2
+    mov x2, x12
+    st_body st129_25, 0, F_ospec_eor_ror64, 12, 3
+    mov x3, x12
+    st_body st129_26, 0, F_ospec_ror64, 4, _
+    mov x4, x12
+    st_body st129_27, 0, F_ospec_addr64, 2, 5
+    mov x2, x12
+    st_body st129_28, 0, F_ospec_addr64, 3, 4
+    mov x4, x12
+    st_body st129_29, 0, F_ospec_eor_ror64, 2, 5
+    mov x2, x12
+    st_body st129_30, 0, F_ospec_eor_ror64, 4, 3
+    st_body st129_31, 1, F_ospec_addr64, 4, 2
     st_stub st129_0, 0, F_load32_fast
     st_stub st129_1, 0, F_store32_fast
     st_stub st129_2, 0, F_load64_fast
@@ -2292,11 +2629,13 @@
     st_stub st129_31, 1, F_ospec_addr64
 .gadget stitch_130
     st_body st130_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st130_1, 0, F_ospec_sbfm64, _, _
+    mov x3, x12
     st_body st130_2, 0, F_ospec_addi64, _, _
     st_body st130_3, 0, F_store64_fast, _, _
-    st_body st130_4, 0, F_store32_fast, _, _
-    st_body st130_5, 0, F_store64_fast, _, _
+    st_body st130_4, 0, F_store32_fast, 2, _
+    st_body st130_5, 0, F_store64_fast, 3, _
     st_body st130_6, 1, F_bl, _, _
     st_stub st130_0, 0, F_load32_fast
     st_stub st130_1, 0, F_ospec_sbfm64
@@ -2320,16 +2659,19 @@
     st_stub st131_5, 1, F_b
 .gadget stitch_132
     st_body st132_0, 0, F_load8_rxl, _, _
+    mov x2, x17
     st_body st132_1, 0, F_load8_rxl, _, _
-    st_body st132_2, 1, F_fused_cmpr32_ne, _, 17
+    st_body st132_2, 1, F_fused_cmpr32_ne, 2, 17
     st_stub st132_0, 0, F_load8_rxl
     st_stub st132_1, 0, F_load8_rxl
     st_stub st132_2, 1, F_fused_cmpr32_ne
 .gadget stitch_133
     st_body st133_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st133_1, 0, F_load64_fast, _, _
-    st_body st133_2, 0, F_store64_fast, _, _
-    st_body st133_3, 0, F_store64_fast, _, _
+    mov x3, x17
+    st_body st133_2, 0, F_store64_fast, 2, _
+    st_body st133_3, 0, F_store64_fast, 3, _
     st_body st133_4, 1, F_ret_cached, _, _
     st_stub st133_0, 0, F_load64_fast
     st_stub st133_1, 0, F_load64_fast
@@ -2453,12 +2795,16 @@
     st_stub st138_31, 1, F_vspec_umov64
 .gadget stitch_139
     st_body st139_0, 0, F_ospec_ubfm64, _, _
+    mov x2, x12
     st_body st139_1, 0, F_load64_fast, _, _
-    st_body st139_2, 0, F_load32_rxl, _, _
-    st_body st139_3, 0, F_load8_fast, _, _
-    st_body st139_4, 0, F_ospec_addi32, _, _
+    mov x3, x17
+    st_body st139_2, 0, F_load32_rxl, _, 2
+    mov x2, x17
+    st_body st139_3, 0, F_load8_fast, 3, _
+    mov x3, x17
+    st_body st139_4, 0, F_ospec_addi32, 2, _
     st_body st139_5, 0, F_store32_rxl, 12, _
-    st_body st139_6, 1, F_cbnz_w_bk, _, _
+    st_body st139_6, 1, F_cbnz_w_bk, 3, _
     st_stub st139_0, 0, F_ospec_ubfm64
     st_stub st139_1, 0, F_load64_fast
     st_stub st139_2, 0, F_load32_rxl
@@ -2468,9 +2814,10 @@
     st_stub st139_6, 1, F_cbnz_w_bk
 .gadget stitch_140
     st_body st140_0, 0, F_ospec_subi64, _, _
+    mov x2, x12
     st_body st140_1, 0, F_stp64_fast, 12, _
-    st_body st140_2, 0, F_ospec_addi64, _, _
-    st_body st140_3, 0, F_stp64_fast, _, _
+    st_body st140_2, 0, F_ospec_addi64, 2, _
+    st_body st140_3, 0, F_stp64_fast, 2, _
     st_body st140_4, 1, F_vspec_umov64, _, _
     st_stub st140_0, 0, F_ospec_subi64
     st_stub st140_1, 0, F_stp64_fast
@@ -2479,13 +2826,15 @@
     st_stub st140_4, 1, F_vspec_umov64
 .gadget stitch_141
     st_body st141_0, 0, F_ospec_andi64, _, _
+    mov x2, x12
     st_body st141_1, 0, F_load64_fast, 12, _
+    mov x3, x17
     st_body st141_2, 0, F_store64_fast, 17, _
-    st_body st141_3, 0, F_store64_fast, _, _
-    st_body st141_4, 0, F_load32_fast, _, _
+    st_body st141_3, 0, F_store64_fast, _, 2
+    st_body st141_4, 0, F_load32_fast, 2, _
     st_body st141_5, 0, F_ospec_subi32, 17, _
-    st_body st141_6, 0, F_store32_fast, 12, _
-    st_body st141_7, 1, F_cbz_x, _, _
+    st_body st141_6, 0, F_store32_fast, 12, 2
+    st_body st141_7, 1, F_cbz_x, 3, _
     st_stub st141_0, 0, F_ospec_andi64
     st_stub st141_1, 0, F_load64_fast
     st_stub st141_2, 0, F_store64_fast
@@ -2502,8 +2851,9 @@
     st_body st142_4, 0, F_ospec_addr32, 17, _
     st_body st142_5, 0, F_store32_fast, 12, _
     st_body st142_6, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st142_7, 0, F_load32_fast, _, _
-    st_body st142_8, 1, F_fused_cmpi32_ne, _, _
+    st_body st142_8, 1, F_fused_cmpi32_ne, 2, _
     st_stub st142_0, 0, F_load32_fast
     st_stub st142_1, 0, F_ospec_addr32
     st_stub st142_2, 0, F_store32_fast
@@ -2515,10 +2865,13 @@
     st_stub st142_8, 1, F_fused_cmpi32_ne
 .gadget stitch_143
     st_body st143_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st143_1, 0, F_ospec_add_uxtw64, 17, _
-    st_body st143_2, 0, F_ospec_add_uxtw64, _, _
+    mov x3, x12
+    st_body st143_2, 0, F_ospec_add_uxtw64, 2, _
+    mov x2, x12
     st_body st143_3, 0, F_vspec_umov32, _, _
-    st_body st143_4, 1, F_fused_cmpr64_cs, _, _
+    st_body st143_4, 1, F_fused_cmpr64_cs, 3, 2
     st_stub st143_0, 0, F_load64_fast
     st_stub st143_1, 0, F_ospec_add_uxtw64
     st_stub st143_2, 0, F_ospec_add_uxtw64
@@ -2536,13 +2889,15 @@
 .gadget stitch_145
     st_body st145_0, 0, F_stp64_fast, _, _
     st_body st145_1, 0, F_vspec_umov64, _, _
+    mov x2, x12
     st_body st145_2, 0, F_load64_fast, _, _
     st_body st145_3, 0, F_load64_fast, 17, _
     st_body st145_4, 0, F_store64_fast, 17, _
     st_body st145_5, 0, F_mov_const, _, _
     st_body st145_6, 0, F_mov_const, _, _
-    st_body st145_7, 0, F_load32_fast, _, _
-    st_body st145_8, 0, F_ospec_andsr32, 17, _
+    mov x3, x12
+    st_body st145_7, 0, F_load32_fast, 2, _
+    st_body st145_8, 0, F_ospec_andsr32, 17, 3
     st_body st145_9, 1, F_bcond_nf_ne, _, _
     st_stub st145_0, 0, F_stp64_fast
     st_stub st145_1, 0, F_vspec_umov64
@@ -2573,8 +2928,9 @@
     st_stub st146_7, 1, F_cbz_x
 .gadget stitch_147
     st_body st147_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st147_1, 0, F_load64_fast, _, _
-    st_body st147_2, 0, F_ospec_addr64, 17, _
+    st_body st147_2, 0, F_ospec_addr64, 17, 2
     st_body st147_3, 0, F_store64_fast, 12, _
     st_body st147_4, 0, F_vspec_umov64, _, _
     st_body st147_5, 0, F_ldp64_fast, _, _
@@ -2603,11 +2959,12 @@
     st_stub st148_5, 1, F_ret_cached
 .gadget stitch_149
     st_body st149_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st149_1, 0, F_ospec_subr64, _, _
     st_body st149_2, 0, F_ospec_addr64, _, _
     st_body st149_3, 0, F_vspec_umov64, _, _
     st_body st149_4, 0, F_mov_const, _, _
-    st_body st149_5, 1, F_blr_cached, _, _
+    st_body st149_5, 1, F_blr_cached, 2, _
     st_stub st149_0, 0, F_load64_fast
     st_stub st149_1, 0, F_ospec_subr64
     st_stub st149_2, 0, F_ospec_addr64
@@ -2645,14 +3002,17 @@
     st_body st151_0, 0, F_stp64_pre, _, _
     st_body st151_1, 0, F_load64_fast, _, _
     st_body st151_2, 0, F_ospec_subi64, 17, _
+    mov x2, x12
     st_body st151_3, 0, F_load64_fast, 12, _
-    st_body st151_4, 0, F_load32_fast, _, _
+    mov x3, x17
+    st_body st151_4, 0, F_load32_fast, 2, _
+    mov x2, x17
     st_body st151_5, 0, F_store64_fast, _, _
     st_body st151_6, 0, F_ospec_ubfm32, _, _
-    st_body st151_7, 0, F_ospec_add_uxtw64, _, _
-    st_body st151_8, 0, F_store8_rxu, _, _
+    st_body st151_7, 0, F_ospec_add_uxtw64, 3, 2
+    st_body st151_8, 0, F_store8_rxu, _, 3
     st_body st151_9, 0, F_mov_const, _, _
-    st_body st151_10, 1, F_fused_cmpr32_hi, _, 12
+    st_body st151_10, 1, F_fused_cmpr32_hi, 2, 12
     st_stub st151_0, 0, F_stp64_pre
     st_stub st151_1, 0, F_load64_fast
     st_stub st151_2, 0, F_ospec_subi64
@@ -2667,10 +3027,12 @@
 .gadget stitch_152
     st_body st152_0, 0, F_ospec_addr_lsl64, _, _
     st_body st152_1, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st152_2, 0, F_vspec_umov32, _, _
-    st_body st152_3, 0, F_ospec_subr32, _, _
+    mov x3, x12
+    st_body st152_3, 0, F_ospec_subr32, _, 2
     st_body st152_4, 0, F_store32_fast, 12, _
-    st_body st152_5, 0, F_ospec_sub_uxtw64, _, _
+    st_body st152_5, 0, F_ospec_sub_uxtw64, 3, 2
     st_body st152_6, 0, F_ospec_addi64, _, _
     st_body st152_7, 1, F_b, _, _
     st_stub st152_0, 0, F_ospec_addr_lsl64
@@ -2684,11 +3046,13 @@
 .gadget stitch_153
     st_body st153_0, 0, F_ospec_sbfm64, _, _
     st_body st153_1, 0, F_ospec_subi64, 12, _
+    mov x2, x12
     st_body st153_2, 0, F_ospec_addr64, _, 12
-    st_body st153_3, 0, F_ospec_addr64, _, _
-    st_body st153_4, 0, F_load32_rxl, _, _
-    st_body st153_5, 0, F_load32_rxl, _, _
-    st_body st153_6, 1, F_fused_cmpr32_eq, 17, _
+    st_body st153_3, 0, F_ospec_addr64, _, 2
+    st_body st153_4, 0, F_load32_rxl, _, 2
+    mov x3, x17
+    st_body st153_5, 0, F_load32_rxl, _, 2
+    st_body st153_6, 1, F_fused_cmpr32_eq, 17, 3
     st_stub st153_0, 0, F_ospec_sbfm64
     st_stub st153_1, 0, F_ospec_subi64
     st_stub st153_2, 0, F_ospec_addr64
@@ -2718,8 +3082,9 @@
     st_stub st155_5, 1, F_cbz_x
 .gadget stitch_156
     st_body st156_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st156_1, 0, F_ospec_subr32, _, 17
-    st_body st156_2, 0, F_ospec_andsr32, 12, _
+    st_body st156_2, 0, F_ospec_andsr32, 12, 2
     st_body st156_3, 1, F_bcond_nf_eq, _, _
     st_stub st156_0, 0, F_load32_fast
     st_stub st156_1, 0, F_ospec_subr32
@@ -2727,37 +3092,57 @@
     st_stub st156_3, 1, F_bcond_nf_eq
 .gadget stitch_157
     st_body st157_0, 0, F_ospec_addr_lsl64, _, _
+    mov x2, x12
     st_body st157_1, 0, F_ospec_subi32, _, _
+    mov x3, x12
     st_body st157_2, 0, F_ospec_addr_lsl64, _, _
+    mov x4, x12
     st_body st157_3, 0, F_ospec_ubfm64, _, _
+    mov x5, x12
     st_body st157_4, 0, F_mov_const, _, _
-    st_body st157_5, 0, F_ospec_ubfm64, _, _
-    st_body st157_6, 0, F_ospec_addi32, _, _
-    st_body st157_7, 0, F_ospec_addr64, _, _
-    st_body st157_8, 0, F_store32_fast, _, _
-    st_body st157_9, 0, F_ospec_addr64, _, _
+    mov x1, x12
+    st_body st157_5, 0, F_ospec_ubfm64, 3, _
+    mov x3, x12
+    st_body st157_6, 0, F_ospec_addi32, 5, _
+    st_body st157_7, 0, F_ospec_addr64, 3, 1
+    mov x3, x12
+    st_body st157_8, 0, F_store32_fast, 5, 2
+    st_body st157_9, 0, F_ospec_addr64, _, 3
+    mov x3, x12
     st_body st157_10, 0, F_ospec_ubfm64, _, _
-    st_body st157_11, 0, F_ospec_addi64, _, _
-    st_body st157_12, 0, F_store64_fast, 12, _
+    mov x5, x12
+    st_body st157_11, 0, F_ospec_addi64, 3, _
+    st_body st157_12, 0, F_store64_fast, 12, 4
     st_body st157_13, 0, F_ospec_ubfm64, _, _
-    st_body st157_14, 0, F_ospec_addr_lsl32, _, _
-    st_body st157_15, 0, F_store32_fast, _, _
-    st_body st157_16, 0, F_ospec_addr64, _, _
+    mov x4, x12
+    st_body st157_14, 0, F_ospec_addr_lsl32, 5, _
+    mov x1, x12
+    st_body st157_15, 0, F_store32_fast, 5, 2
+    st_body st157_16, 0, F_ospec_addr64, 3, 4
+    mov x2, x12
     st_body st157_17, 0, F_ospec_ubfm64, _, _
-    st_body st157_18, 0, F_store64_fast, _, _
-    st_body st157_19, 0, F_ospec_ubfm64, _, _
-    st_body st157_20, 0, F_ospec_addr_lsl32, _, _
-    st_body st157_21, 0, F_store32_fast, _, _
-    st_body st157_22, 0, F_ospec_addr64, _, _
+    mov x4, x12
+    st_body st157_18, 0, F_store64_fast, 2, _
+    st_body st157_19, 0, F_ospec_ubfm64, 1, _
+    mov x2, x12
+    st_body st157_20, 0, F_ospec_addr_lsl32, 4, 1
+    mov x5, x12
+    st_body st157_21, 0, F_store32_fast, 4, _
+    st_body st157_22, 0, F_ospec_addr64, 3, 2
+    mov x2, x12
     st_body st157_23, 0, F_ospec_ubfm64, _, _
-    st_body st157_24, 0, F_store64_fast, _, _
-    st_body st157_25, 0, F_ospec_ubfm64, _, _
-    st_body st157_26, 0, F_ospec_addr_lsl32, _, _
-    st_body st157_27, 0, F_store32_fast, _, _
-    st_body st157_28, 0, F_ospec_addr64, _, _
+    mov x3, x12
+    st_body st157_24, 0, F_store64_fast, 2, _
+    st_body st157_25, 0, F_ospec_ubfm64, 5, _
+    mov x2, x12
+    st_body st157_26, 0, F_ospec_addr_lsl32, 3, 5
+    mov x4, x12
+    st_body st157_27, 0, F_store32_fast, 3, _
+    st_body st157_28, 0, F_ospec_addr64, _, 2
+    mov x2, x12
     st_body st157_29, 0, F_ospec_ubfm64, _, _
-    st_body st157_30, 0, F_store64_fast, _, _
-    st_body st157_31, 1, F_ospec_ubfm64, _, _
+    st_body st157_30, 0, F_store64_fast, 2, _
+    st_body st157_31, 1, F_ospec_ubfm64, 4, _
     st_stub st157_0, 0, F_ospec_addr_lsl64
     st_stub st157_1, 0, F_ospec_subi32
     st_stub st157_2, 0, F_ospec_addr_lsl64
@@ -2797,8 +3182,9 @@
     st_stub st158_1, 1, F_fused_cmpr64_cc
 .gadget stitch_159
     st_body st159_0, 0, F_ospec_ubfm32, _, _
+    mov x2, x12
     st_body st159_1, 0, F_ospec_addi64, _, _
-    st_body st159_2, 0, F_ospec_subr32, _, _
+    st_body st159_2, 0, F_ospec_subr32, 2, _
     st_body st159_3, 0, F_ospec_addr32, _, 12
     st_body st159_4, 1, F_b, _, _
     st_stub st159_0, 0, F_ospec_ubfm32
@@ -2809,11 +3195,14 @@
 .gadget stitch_160
     st_body st160_0, 0, F_store8_fast, _, _
     st_body st160_1, 0, F_ospec_andi32, _, _
+    mov x2, x12
     st_body st160_2, 0, F_load16_fast, _, _
-    st_body st160_3, 0, F_ospec_orri32, _, _
+    mov x3, x17
+    st_body st160_3, 0, F_ospec_orri32, 2, _
     st_body st160_4, 0, F_ospec_orr_lsl32, 12, _
-    st_body st160_5, 0, F_ospec_andi32, _, _
-    st_body st160_6, 0, F_ospec_orrr32, _, 12
+    mov x2, x12
+    st_body st160_5, 0, F_ospec_andi32, 3, _
+    st_body st160_6, 0, F_ospec_orrr32, 2, 12
     st_body st160_7, 0, F_store16_fast, 12, _
     st_body st160_8, 0, F_load32_fast, _, _
     st_body st160_9, 0, F_ospec_subi32, 17, _
@@ -2835,10 +3224,13 @@
     st_stub st160_12, 1, F_cbz_x
 .gadget stitch_161
     st_body st161_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st161_1, 0, F_load8_fast, _, _
-    st_body st161_2, 0, F_ospec_andi32, _, _
-    st_body st161_3, 0, F_ospec_andi32, _, _
-    st_body st161_4, 1, F_fused_cmpr32_lt, _, 12
+    mov x3, x17
+    st_body st161_2, 0, F_ospec_andi32, 2, _
+    mov x2, x12
+    st_body st161_3, 0, F_ospec_andi32, 3, _
+    st_body st161_4, 1, F_fused_cmpr32_lt, 2, 12
     st_stub st161_0, 0, F_load64_fast
     st_stub st161_1, 0, F_load8_fast
     st_stub st161_2, 0, F_ospec_andi32
@@ -2851,16 +3243,22 @@
     st_stub st162_1, 1, F_fused_cmpr32_hi
 .gadget stitch_163
     st_body st163_0, 0, F_ospec_addr32, _, _
+    mov x2, x12
     st_body st163_1, 0, F_vspec_umov32, _, _
+    mov x3, x12
     st_body st163_2, 0, F_vspec_umov32, _, _
+    mov x4, x12
     st_body st163_3, 0, F_mov_const, _, _
-    st_body st163_4, 0, F_ospec_ubfm64, _, _
-    st_body st163_5, 0, F_loads16_32_rxu, _, _
-    st_body st163_6, 0, F_ospec_addi32, _, _
-    st_body st163_7, 0, F_loads16_32_rxu, _, _
-    st_body st163_8, 0, F_ospec_addr32, _, _
-    st_body st163_9, 0, F_ospec_madd32, _, _
-    st_body st163_10, 1, F_fused_cmpr32_ne, _, _
+    st_body st163_4, 0, F_ospec_ubfm64, 2, _
+    st_body st163_5, 0, F_loads16_32_rxu, _, 4
+    mov x2, x17
+    st_body st163_6, 0, F_ospec_addi32, 4, _
+    mov x4, x12
+    st_body st163_7, 0, F_loads16_32_rxu, _, 3
+    mov x5, x17
+    st_body st163_8, 0, F_ospec_addr32, 3, _
+    st_body st163_9, 0, F_ospec_madd32, 2, 5
+    st_body st163_10, 1, F_fused_cmpr32_ne, 4, _
     st_stub st163_0, 0, F_ospec_addr32
     st_stub st163_1, 0, F_vspec_umov32
     st_stub st163_2, 0, F_vspec_umov32
@@ -2881,8 +3279,9 @@
     st_stub st164_2, 1, F_ret_cached
 .gadget stitch_165
     st_body st165_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st165_1, 0, F_load32_fast, _, _
-    st_body st165_2, 0, F_ospec_subsr32, 17, _
+    st_body st165_2, 0, F_ospec_subsr32, 17, 2
     st_body st165_3, 1, F_bcond_nf_ne, _, _
     st_stub st165_0, 0, F_load32_fast
     st_stub st165_1, 0, F_load32_fast
@@ -2897,8 +3296,9 @@
     st_stub st166_2, 1, F_mov_const
 .gadget stitch_167
     st_body st167_0, 0, F_ospec_addr32, _, _
+    mov x2, x12
     st_body st167_1, 0, F_ospec_addr32, _, _
-    st_body st167_2, 0, F_ospec_addr32, 12, _
+    st_body st167_2, 0, F_ospec_addr32, 12, 2
     st_body st167_3, 0, F_ospec_eorr32, _, _
     st_body st167_4, 0, F_mov_const, _, _
     st_body st167_5, 1, F_ospec_addr32, _, _
@@ -2910,10 +3310,12 @@
     st_stub st167_5, 1, F_ospec_addr32
 .gadget stitch_168
     st_body st168_0, 0, F_ospec_eorr32, _, _
+    mov x2, x12
     st_body st168_1, 0, F_mov_const, _, _
-    st_body st168_2, 0, F_ospec_addr32, _, _
+    st_body st168_2, 0, F_ospec_addr32, 2, _
+    mov x2, x12
     st_body st168_3, 0, F_ospec_eorr32, _, _
-    st_body st168_4, 1, F_ospec_addr32, _, _
+    st_body st168_4, 1, F_ospec_addr32, 2, _
     st_stub st168_0, 0, F_ospec_eorr32
     st_stub st168_1, 0, F_mov_const
     st_stub st168_2, 0, F_ospec_addr32
@@ -2921,11 +3323,13 @@
     st_stub st168_4, 1, F_ospec_addr32
 .gadget stitch_169
     st_body st169_0, 0, F_ospec_ubfm64, _, _
+    mov x2, x12
     st_body st169_1, 0, F_ospec_andi32, _, _
-    st_body st169_2, 0, F_ospec_ubfm64, _, _
-    st_body st169_3, 0, F_ospec_addr_lsl64, _, _
+    mov x3, x12
+    st_body st169_2, 0, F_ospec_ubfm64, 2, _
+    st_body st169_3, 0, F_ospec_addr_lsl64, _, 2
     st_body st169_4, 0, F_load32_fast, 12, _
-    st_body st169_5, 1, F_fused_cmpr32_le, 17, _
+    st_body st169_5, 1, F_fused_cmpr32_le, 17, 3
     st_stub st169_0, 0, F_ospec_ubfm64
     st_stub st169_1, 0, F_ospec_andi32
     st_stub st169_2, 0, F_ospec_ubfm64
@@ -2947,8 +3351,9 @@
 .gadget stitch_172
     st_body st172_0, 0, F_ospec_addi64, _, _
     st_body st172_1, 0, F_load8_fast, 12, _
+    mov x2, x17
     st_body st172_2, 0, F_ospec_ubfm64, 17, _
-    st_body st172_3, 1, F_cbz_w, _, _
+    st_body st172_3, 1, F_cbz_w, 2, _
     st_stub st172_0, 0, F_ospec_addi64
     st_stub st172_1, 0, F_load8_fast
     st_stub st172_2, 0, F_ospec_ubfm64
@@ -2962,9 +3367,11 @@
     st_body st174_0, 0, F_load32_fast, _, _
     st_body st174_1, 0, F_ospec_sub_uxtw64, 17, _
     st_body st174_2, 0, F_ospec_subr64, 12, _
+    mov x2, x12
     st_body st174_3, 0, F_ospec_addi64, _, _
-    st_body st174_4, 0, F_store32_fast, _, _
-    st_body st174_5, 1, F_fused_cmpr64_cc, _, _
+    mov x3, x12
+    st_body st174_4, 0, F_store32_fast, 2, _
+    st_body st174_5, 1, F_fused_cmpr64_cc, _, 3
     st_stub st174_0, 0, F_load32_fast
     st_stub st174_1, 0, F_ospec_sub_uxtw64
     st_stub st174_2, 0, F_ospec_subr64
@@ -3011,8 +3418,9 @@
     st_stub st178_1, 1, F_bcond_nf_ne
 .gadget stitch_179
     st_body st179_0, 0, F_load8_rxl, _, _
+    mov x2, x17
     st_body st179_1, 0, F_load8_rxl, _, _
-    st_body st179_2, 1, F_fused_cmpr32_eq, 17, _
+    st_body st179_2, 1, F_fused_cmpr32_eq, 17, 2
     st_stub st179_0, 0, F_load8_rxl
     st_stub st179_1, 0, F_load8_rxl
     st_stub st179_2, 1, F_fused_cmpr32_eq
@@ -3048,16 +3456,18 @@
     st_stub st181_8, 1, F_ret_cached
 .gadget stitch_182
     st_body st182_0, 0, F_load8_fast, _, _
+    mov x2, x17
     st_body st182_1, 0, F_load8_fast, _, _
-    st_body st182_2, 1, F_fused_cmpr32_eq, _, 17
+    st_body st182_2, 1, F_fused_cmpr32_eq, 2, 17
     st_stub st182_0, 0, F_load8_fast
     st_stub st182_1, 0, F_load8_fast
     st_stub st182_2, 1, F_fused_cmpr32_eq
 .gadget stitch_183
     st_body st183_0, 0, F_load32_fast, _, _
     st_body st183_1, 0, F_ospec_subi32, 17, _
+    mov x2, x12
     st_body st183_2, 0, F_store32_fast, 12, _
-    st_body st183_3, 1, F_cbnz_w_bk, _, _
+    st_body st183_3, 1, F_cbnz_w_bk, 2, _
     st_stub st183_0, 0, F_load32_fast
     st_stub st183_1, 0, F_ospec_subi32
     st_stub st183_2, 0, F_store32_fast
@@ -3076,8 +3486,9 @@
     st_stub st185_1, 1, F_fused_cmpr64_eq
 .gadget stitch_186
     st_body st186_0, 0, F_load64_fast, _, _
+    mov x4, x17
     st_body st186_1, 0, F_ldp64_post, _, _
-    st_body st186_2, 0, F_ospec_subr_asr64, _, _
+    st_body st186_2, 0, F_ospec_subr_asr64, _, 4
     st_body st186_3, 0, F_ospec_addr_lsl64, _, 12
     st_body st186_4, 0, F_mov_const, _, _
     st_body st186_5, 0, F_mov_const, _, _
@@ -3150,13 +3561,18 @@
     st_stub st189_10, 1, F_ret_cached
 .gadget stitch_190
     st_body st190_0, 0, F_ospec_andi32, _, _
+    mov x2, x12
     st_body st190_1, 0, F_ospec_sbfm64, _, _
+    mov x3, x12
     st_body st190_2, 0, F_ospec_addi64, _, _
-    st_body st190_3, 0, F_ospec_addi64, _, _
-    st_body st190_4, 0, F_ospec_addi32, _, _
-    st_body st190_5, 0, F_load64_rxl, _, _
-    st_body st190_6, 0, F_ospec_sub_sxtw64, 17, _
-    st_body st190_7, 0, F_store64_rxl, 12, _
+    mov x4, x12
+    st_body st190_3, 0, F_ospec_addi64, 3, _
+    mov x3, x12
+    st_body st190_4, 0, F_ospec_addi32, 2, _
+    mov x2, x12
+    st_body st190_5, 0, F_load64_rxl, 4, 3
+    st_body st190_6, 0, F_ospec_sub_sxtw64, 17, 2
+    st_body st190_7, 0, F_store64_rxl, 12, 4
     st_body st190_8, 0, F_load64_fast, _, _
     st_body st190_9, 1, F_fused_cmpi64_ls, 17, _
     st_stub st190_0, 0, F_ospec_andi32
@@ -3172,20 +3588,25 @@
 .gadget stitch_191
     st_body st191_0, 0, F_store64_fast, _, _
     st_body st191_1, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st191_2, 0, F_load64_fast, _, _
-    st_body st191_3, 0, F_ospec_addi32, _, _
+    mov x3, x17
+    st_body st191_3, 0, F_ospec_addi32, 2, _
     st_body st191_4, 0, F_store32_fast, 12, _
     st_body st191_5, 0, F_load32_fast, _, _
     st_body st191_6, 0, F_vspec_umov32, 17, _
     st_body st191_7, 0, F_load32_fast, _, _
     st_body st191_8, 0, F_ospec_addi32, 17, _
     st_body st191_9, 0, F_store32_fast, 12, _
-    st_body st191_10, 0, F_load64_fast, _, _
+    st_body st191_10, 0, F_load64_fast, 3, _
+    mov x2, x17
     st_body st191_11, 0, F_ospec_addi64, _, _
+    mov x3, x12
     st_body st191_12, 0, F_vspec_umov64, _, _
+    mov x4, x12
     st_body st191_13, 0, F_ospec_sbfm64, _, _
-    st_body st191_14, 0, F_ospec_addr_lsl64, _, _
-    st_body st191_15, 1, F_ospec_addr64, 12, _
+    st_body st191_14, 0, F_ospec_addr_lsl64, 2, 3
+    st_body st191_15, 1, F_ospec_addr64, 12, 4
     st_stub st191_0, 0, F_store64_fast
     st_stub st191_1, 0, F_load32_fast
     st_stub st191_2, 0, F_load64_fast
@@ -3212,8 +3633,9 @@
 .gadget stitch_193
     st_body st193_0, 0, F_load64_fast, _, _
     st_body st193_1, 0, F_ospec_eorr64, _, 17
+    mov x2, x12
     st_body st193_2, 0, F_ospec_addr64, 12, _
-    st_body st193_3, 0, F_ospec_bicr64, 12, _
+    st_body st193_3, 0, F_ospec_bicr64, 12, 2
     st_body st193_4, 0, F_ospec_andsi64, 12, _
     st_body st193_5, 1, F_bcond_nf_eq, _, _
     st_stub st193_0, 0, F_load64_fast
@@ -3248,8 +3670,9 @@
     st_body st196_2, 0, F_ospec_addi64, _, _
     st_body st196_3, 0, F_stp64_fast, _, _
     st_body st196_4, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st196_5, 0, F_load64_fast, 17, _
-    st_body st196_6, 1, F_load64_fast, _, _
+    st_body st196_6, 1, F_load64_fast, 2, _
     st_stub st196_0, 0, F_stp64_pre
     st_stub st196_1, 0, F_vspec_umov64
     st_stub st196_2, 0, F_ospec_addi64
@@ -3259,15 +3682,21 @@
     st_stub st196_6, 1, F_load64_fast
 .gadget stitch_197
     st_body st197_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st197_1, 0, F_ospec_umull, _, _
+    mov x3, x12
     st_body st197_2, 0, F_load64_fast, _, _
-    st_body st197_3, 0, F_ospec_addr64, _, _
-    st_body st197_4, 0, F_load32_rxl, _, _
-    st_body st197_5, 0, F_ospec_addr64, _, 17
+    mov x4, x17
+    st_body st197_3, 0, F_ospec_addr64, 2, 3
+    st_body st197_4, 0, F_load32_rxl, 2, 3
+    st_body st197_5, 0, F_ospec_addr64, 4, 17
+    mov x2, x12
     st_body st197_6, 0, F_mov_const, _, _
+    mov x3, x12
     st_body st197_7, 0, F_load8_rxl, _, 12
-    st_body st197_8, 0, F_load8_rxl, _, _
-    st_body st197_9, 1, F_fused_cmpr32_ne, _, 17
+    mov x4, x17
+    st_body st197_8, 0, F_load8_rxl, 2, 3
+    st_body st197_9, 1, F_fused_cmpr32_ne, 4, 17
     st_stub st197_0, 0, F_load64_fast
     st_stub st197_1, 0, F_ospec_umull
     st_stub st197_2, 0, F_load64_fast
@@ -3280,17 +3709,20 @@
     st_stub st197_9, 1, F_fused_cmpr32_ne
 .gadget stitch_198
     st_body st198_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st198_1, 0, F_load64_fast, _, _
-    st_body st198_2, 1, F_fused_cmpr64_eq, _, 17
+    st_body st198_2, 1, F_fused_cmpr64_eq, 2, 17
     st_stub st198_0, 0, F_load64_fast
     st_stub st198_1, 0, F_load64_fast
     st_stub st198_2, 1, F_fused_cmpr64_eq
 .gadget stitch_199
     st_body st199_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st199_1, 0, F_load64_fast, _, _
-    st_body st199_2, 0, F_load64_fast, _, _
+    st_body st199_2, 0, F_load64_fast, 2, _
+    mov x2, x17
     st_body st199_3, 0, F_load32_fast, _, _
-    st_body st199_4, 1, F_ospec_andi64, _, _
+    st_body st199_4, 1, F_ospec_andi64, 2, _
     st_stub st199_0, 0, F_load64_fast
     st_stub st199_1, 0, F_load64_fast
     st_stub st199_2, 0, F_load64_fast
@@ -3298,9 +3730,10 @@
     st_stub st199_4, 1, F_ospec_andi64
 .gadget stitch_200
     st_body st200_0, 0, F_ospec_addi64, _, _
+    mov x2, x12
     st_body st200_1, 0, F_ospec_ubfm64, 12, _
     st_body st200_2, 0, F_vspec_umov32, 12, _
-    st_body st200_3, 1, F_fused_cmpi64_ls, _, _
+    st_body st200_3, 1, F_fused_cmpi64_ls, 2, _
     st_stub st200_0, 0, F_ospec_addi64
     st_stub st200_1, 0, F_ospec_ubfm64
     st_stub st200_2, 0, F_vspec_umov32
@@ -3323,15 +3756,22 @@
     st_body st203_0, 0, F_store64_fast, _, _
     st_body st203_1, 0, F_mov_const, _, _
     st_body st203_2, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st203_3, 0, F_ospec_eorr64, 17, _
-    st_body st203_4, 0, F_ospec_eorr64, _, _
-    st_body st203_5, 0, F_ospec_addr64, _, _
+    mov x3, x12
+    st_body st203_4, 0, F_ospec_eorr64, 2, _
+    mov x4, x12
+    st_body st203_5, 0, F_ospec_addr64, 3, _
+    mov x3, x12
     st_body st203_6, 0, F_load64_fast, _, _
-    st_body st203_7, 0, F_ospec_andr64, _, _
-    st_body st203_8, 0, F_ospec_addr64, _, _
-    st_body st203_9, 0, F_ospec_bicr64, 12, _
-    st_body st203_10, 0, F_vspec_umov64, _, _
-    st_body st203_11, 0, F_ospec_orrr64, _, _
+    mov x5, x17
+    st_body st203_7, 0, F_ospec_andr64, 3, 4
+    mov x3, x12
+    st_body st203_8, 0, F_ospec_addr64, 2, _
+    st_body st203_9, 0, F_ospec_bicr64, 12, 2
+    mov x2, x12
+    st_body st203_10, 0, F_vspec_umov64, 5, _
+    st_body st203_11, 0, F_ospec_orrr64, 3, 2
     st_body st203_12, 0, F_ospec_andsi64, 12, _
     st_body st203_13, 1, F_bcond_nf_ne, _, _
     st_stub st203_0, 0, F_store64_fast
@@ -3373,8 +3813,9 @@
     st_body st206_1, 0, F_ospec_ubfm32, 12, _
     st_body st206_2, 0, F_ospec_ubfm64, 12, _
     st_body st206_3, 0, F_load64_rxl, _, 12
+    mov x2, x17
     st_body st206_4, 0, F_load64_fast, 17, _
-    st_body st206_5, 1, F_fused_cmpr64_eq, _, 17
+    st_body st206_5, 1, F_fused_cmpr64_eq, 2, 17
     st_stub st206_0, 0, F_ospec_subi32
     st_stub st206_1, 0, F_ospec_ubfm32
     st_stub st206_2, 0, F_ospec_ubfm64
@@ -3404,8 +3845,9 @@
     st_body st208_2, 0, F_store32_fast, 12, _
     st_body st208_3, 0, F_load64_fast, _, _
     st_body st208_4, 0, F_load64_fast, 17, _
+    mov x2, x17
     st_body st208_5, 0, F_store64_fast, 17, _
-    st_body st208_6, 1, F_cbz_x, _, _
+    st_body st208_6, 1, F_cbz_x, 2, _
     st_stub st208_0, 0, F_load32_fast
     st_stub st208_1, 0, F_ospec_addi32
     st_stub st208_2, 0, F_store32_fast
@@ -3415,9 +3857,10 @@
     st_stub st208_6, 1, F_cbz_x
 .gadget stitch_209
     st_body st209_0, 0, F_ospec_addi64, _, _
+    mov x2, x12
     st_body st209_1, 0, F_ospec_addi64, _, _
     st_body st209_2, 0, F_load32_fast, _, _
-    st_body st209_3, 0, F_vspec_umov64, _, _
+    st_body st209_3, 0, F_vspec_umov64, 2, _
     st_body st209_4, 0, F_load32_fast, _, _
     st_body st209_5, 0, F_vspec_umov64, _, _
     st_body st209_6, 1, F_bl, _, _
@@ -3430,8 +3873,9 @@
     st_stub st209_6, 1, F_bl
 .gadget stitch_210
     st_body st210_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st210_1, 0, F_ospec_subr32, _, _
-    st_body st210_2, 0, F_ospec_subr32, _, _
+    st_body st210_2, 0, F_ospec_subr32, _, 2
     st_body st210_3, 0, F_load16_rxu, _, _
     st_body st210_4, 1, F_ospec_andr32, 17, _
     st_stub st210_0, 0, F_load32_fast
@@ -3441,10 +3885,13 @@
     st_stub st210_4, 1, F_ospec_andr32
 .gadget stitch_211
     st_body st211_0, 0, F_load16_rxu, _, _
+    mov x2, x17
     st_body st211_1, 0, F_load32_fast, _, _
-    st_body st211_2, 0, F_ospec_andr32, _, _
+    mov x3, x17
+    st_body st211_2, 0, F_ospec_andr32, 2, _
+    mov x2, x12
     st_body st211_3, 0, F_load32_fast, _, _
-    st_body st211_4, 0, F_ospec_addr32, _, _
+    st_body st211_4, 0, F_ospec_addr32, 2, 3
     st_body st211_5, 1, F_store32_fast, 12, _
     st_stub st211_0, 0, F_load16_rxu
     st_stub st211_1, 0, F_load32_fast
@@ -3459,8 +3906,9 @@
     st_stub st212_1, 1, F_ret_cached
 .gadget stitch_213
     st_body st213_0, 0, F_mov_const, _, _
+    mov x2, x12
     st_body st213_1, 0, F_ospec_subi32, _, _
-    st_body st213_2, 1, F_store8_fast, _, _
+    st_body st213_2, 1, F_store8_fast, 2, _
     st_stub st213_0, 0, F_mov_const
     st_stub st213_1, 0, F_ospec_subi32
     st_stub st213_2, 1, F_store8_fast
@@ -3479,13 +3927,15 @@
     st_stub st214_5, 1, F_bl
 .gadget stitch_215
     st_body st215_0, 0, F_vspec_umov32, _, _
+    mov x2, x12
     st_body st215_1, 0, F_store32_fast, _, _
-    st_body st215_2, 0, F_ospec_addi64, _, _
+    st_body st215_2, 0, F_ospec_addi64, 2, _
     st_body st215_3, 0, F_ospec_orrr64, _, _
     st_body st215_4, 0, F_store64_rxl, 12, _
     st_body st215_5, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st215_6, 0, F_mov_const, _, _
-    st_body st215_7, 0, F_ospec_subi32, _, _
+    st_body st215_7, 0, F_ospec_subi32, 2, _
     st_body st215_8, 1, F_fused_cmpr32_cs, _, 12
     st_stub st215_0, 0, F_vspec_umov32
     st_stub st215_1, 0, F_store32_fast
@@ -3527,8 +3977,9 @@
 .gadget stitch_218
     st_body st218_0, 0, F_ospec_addi64, _, _
     st_body st218_1, 0, F_load64_fast, 12, _
+    mov x2, x17
     st_body st218_2, 0, F_ospec_addr64, 17, _
-    st_body st218_3, 0, F_ospec_bicr64, 12, _
+    st_body st218_3, 0, F_ospec_bicr64, 12, 2
     st_body st218_4, 0, F_ospec_andsi64, 12, _
     st_body st218_5, 1, F_bcond_nf_eq, _, _
     st_stub st218_0, 0, F_ospec_addi64
@@ -3540,18 +3991,21 @@
 .gadget stitch_219
     st_body st219_0, 0, F_store16_fast, _, _
     st_body st219_1, 0, F_ospec_ubfm32, _, _
+    mov x2, x12
     st_body st219_2, 0, F_mov_const, _, _
     st_body st219_3, 0, F_store8_fast, 12, _
-    st_body st219_4, 0, F_ospec_add_sxtw64, _, _
+    st_body st219_4, 0, F_ospec_add_sxtw64, _, 2
+    mov x2, x12
     st_body st219_5, 0, F_store8_fast, _, 12
     st_body st219_6, 0, F_load64_fast, _, _
     st_body st219_7, 0, F_ospec_addi64, 17, _
-    st_body st219_8, 0, F_ospec_subr64, _, 12
-    st_body st219_9, 0, F_store8_fast, _, _
+    st_body st219_8, 0, F_ospec_subr64, 2, 12
+    mov x3, x12
+    st_body st219_9, 0, F_store8_fast, _, 2
     st_body st219_10, 0, F_vspec_umov32, _, _
-    st_body st219_11, 0, F_ospec_ubfm64, _, _
-    st_body st219_12, 0, F_store16_fast, 12, _
-    st_body st219_13, 0, F_ospec_subr64, _, _
+    st_body st219_11, 0, F_ospec_ubfm64, 3, _
+    st_body st219_12, 0, F_store16_fast, 12, 2
+    st_body st219_13, 0, F_ospec_subr64, _, 2
     st_body st219_14, 0, F_ospec_subsr32, 12, _
     st_body st219_15, 1, F_bcond_nf_eq, _, _
     st_stub st219_0, 0, F_store16_fast
@@ -3572,14 +4026,17 @@
     st_stub st219_15, 1, F_bcond_nf_eq
 .gadget stitch_220
     st_body st220_0, 0, F_ospec_add_sxtw64, _, _
+    mov x2, x12
     st_body st220_1, 0, F_ospec_subi32, _, _
-    st_body st220_2, 0, F_ospec_addi64, _, _
+    mov x3, x12
+    st_body st220_2, 0, F_ospec_addi64, 2, _
     st_body st220_3, 0, F_load8_fast, 12, _
     st_body st220_4, 0, F_ospec_addr_lsl64, _, 17
+    mov x2, x12
     st_body st220_5, 0, F_load16_fast, 12, _
     st_body st220_6, 0, F_ospec_addi32, 17, _
-    st_body st220_7, 0, F_store16_fast, 12, _
-    st_body st220_8, 1, F_fused_cmpi32_gt, _, _
+    st_body st220_7, 0, F_store16_fast, 12, 2
+    st_body st220_8, 1, F_fused_cmpi32_gt, 3, _
     st_stub st220_0, 0, F_ospec_add_sxtw64
     st_stub st220_1, 0, F_ospec_subi32
     st_stub st220_2, 0, F_ospec_addi64
@@ -3599,9 +4056,10 @@
 .gadget stitch_222
     st_body st222_0, 0, F_ospec_subi32, _, _
     st_body st222_1, 0, F_ospec_ubfm32, 12, _
+    mov x2, x12
     st_body st222_2, 0, F_ospec_addi32, 12, _
     st_body st222_3, 0, F_load16_rxs, _, 12
-    st_body st222_4, 1, F_ospec_addi32, _, _
+    st_body st222_4, 1, F_ospec_addi32, 2, _
     st_stub st222_0, 0, F_ospec_subi32
     st_stub st222_1, 0, F_ospec_ubfm32
     st_stub st222_2, 0, F_ospec_addi32
@@ -3617,10 +4075,12 @@
 .gadget stitch_224
     st_body st224_0, 0, F_ospec_addi64, _, _
     st_body st224_1, 0, F_load16_rxs, 12, _
+    mov x2, x17
     st_body st224_2, 0, F_mov_const, _, _
-    st_body st224_3, 0, F_ospec_ubfm32, _, _
+    mov x3, x12
+    st_body st224_3, 0, F_ospec_ubfm32, 2, _
     st_body st224_4, 0, F_ospec_subi32, 12, _
-    st_body st224_5, 0, F_ospec_sub_sxtw64, _, 12
+    st_body st224_5, 0, F_ospec_sub_sxtw64, 3, 12
     st_body st224_6, 0, F_ospec_addr64, 12, _
     st_body st224_7, 1, F_ospec_ubfm64, 12, _
     st_stub st224_0, 0, F_ospec_addi64
@@ -3633,18 +4093,23 @@
     st_stub st224_7, 1, F_ospec_ubfm64
 .gadget stitch_225
     st_body st225_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st225_1, 0, F_load64_fast, _, _
-    st_body st225_2, 0, F_ospec_subi64, _, _
+    mov x3, x17
+    st_body st225_2, 0, F_ospec_subi64, 2, _
+    mov x2, x12
     st_body st225_3, 0, F_load8_fast, _, _
-    st_body st225_4, 0, F_ospec_addi64, _, _
-    st_body st225_5, 0, F_store64_fast, _, _
-    st_body st225_6, 0, F_ospec_addr32, _, _
+    mov x4, x17
+    st_body st225_4, 0, F_ospec_addi64, 3, _
+    mov x3, x12
+    st_body st225_5, 0, F_store64_fast, 2, _
+    st_body st225_6, 0, F_ospec_addr32, 4, _
     st_body st225_7, 0, F_store8_rxl, 12, _
     st_body st225_8, 0, F_ospec_addi64, _, _
     st_body st225_9, 0, F_store64_fast, 12, _
     st_body st225_10, 0, F_store8_fast, _, _
-    st_body st225_11, 0, F_store64_fast, _, _
-    st_body st225_12, 1, F_cbz_x, _, _
+    st_body st225_11, 0, F_store64_fast, 3, _
+    st_body st225_12, 1, F_cbz_x, 2, _
     st_stub st225_0, 0, F_load64_fast
     st_stub st225_1, 0, F_load64_fast
     st_stub st225_2, 0, F_ospec_subi64
@@ -3680,8 +4145,9 @@
 .gadget stitch_227
     st_body st227_0, 0, F_ospec_addi64, _, _
     st_body st227_1, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st227_2, 0, F_vspec_umov64, 17, _
-    st_body st227_3, 0, F_load8_fast, _, _
+    st_body st227_3, 0, F_load8_fast, 2, _
     st_body st227_4, 1, F_cbz_w, 17, _
     st_stub st227_0, 0, F_ospec_addi64
     st_stub st227_1, 0, F_load64_fast
@@ -3690,18 +4156,23 @@
     st_stub st227_4, 1, F_cbz_w
 .gadget stitch_228
     st_body st228_0, 0, F_vspec_umov64, _, _
+    mov x2, x12
     st_body st228_1, 0, F_stp64_fast, _, _
     st_body st228_2, 0, F_vspec_umov64, _, _
     st_body st228_3, 0, F_stp64_fast, _, _
     st_body st228_4, 0, F_vspec_umov64, _, _
+    mov x3, x12
     st_body st228_5, 0, F_vspec_umov64, _, _
+    mov x4, x12
     st_body st228_6, 0, F_store64_fast, _, _
     st_body st228_7, 0, F_vspec_umov64, _, _
-    st_body st228_8, 0, F_ospec_ubfm64, _, _
-    st_body st228_9, 0, F_vspec_umov64, _, _
-    st_body st228_10, 0, F_ospec_madd64, _, _
+    mov x5, x12
+    st_body st228_8, 0, F_ospec_ubfm64, 2, _
+    mov x2, x12
+    st_body st228_9, 0, F_vspec_umov64, 3, _
+    st_body st228_10, 0, F_ospec_madd64, 4, 2
     st_body st228_11, 0, F_vspec_umov64, 12, _
-    st_body st228_12, 1, F_blr_cached, _, _
+    st_body st228_12, 1, F_blr_cached, 5, _
     st_stub st228_0, 0, F_vspec_umov64
     st_stub st228_1, 0, F_stp64_fast
     st_stub st228_2, 0, F_vspec_umov64
@@ -3722,12 +4193,14 @@
     st_stub st229_1, 1, F_fused_cmpi32_hi
 .gadget stitch_230
     st_body st230_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st230_1, 0, F_load64_fast, 17, _
-    st_body st230_2, 0, F_load32_fast, _, _
+    mov x3, x17
+    st_body st230_2, 0, F_load32_fast, 2, _
     st_body st230_3, 0, F_ospec_addi32, 17, _
-    st_body st230_4, 0, F_store32_fast, 12, _
-    st_body st230_5, 0, F_store8_rxu, _, _
-    st_body st230_6, 0, F_ospec_addi64, _, _
+    st_body st230_4, 0, F_store32_fast, 12, 2
+    st_body st230_5, 0, F_store8_rxu, _, 3
+    st_body st230_6, 0, F_ospec_addi64, 2, _
     st_body st230_7, 1, F_cbnz_w, _, _
     st_stub st230_0, 0, F_load64_fast
     st_stub st230_1, 0, F_load64_fast
@@ -3752,9 +4225,10 @@
     st_body st232_0, 0, F_load64_rxl, _, _
     st_body st232_1, 0, F_load64_fast, 17, _
     st_body st232_2, 0, F_ospec_add_sxtw64, 17, _
+    mov x2, x12
     st_body st232_3, 0, F_load64_fast, 12, _
     st_body st232_4, 0, F_store64_fast, 17, _
-    st_body st232_5, 0, F_store64_fast, _, _
+    st_body st232_5, 0, F_store64_fast, _, 2
     st_body st232_6, 1, F_tb_nz, _, _
     st_stub st232_0, 0, F_load64_rxl
     st_stub st232_1, 0, F_load64_fast
@@ -3782,9 +4256,10 @@
     st_stub st235_1, 1, F_fused_cmpr32_cc
 .gadget stitch_236
     st_body st236_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st236_1, 0, F_vspec_umov32, _, _
     st_body st236_2, 0, F_load32_fast, _, _
-    st_body st236_3, 0, F_ospec_subsr32, _, 17
+    st_body st236_3, 0, F_ospec_subsr32, 2, 17
     st_body st236_4, 1, F_bcond_nf_eq, _, _
     st_stub st236_0, 0, F_load32_fast
     st_stub st236_1, 0, F_vspec_umov32
@@ -3794,35 +4269,52 @@
 .gadget stitch_237
     st_body st237_0, 0, F_ospec_ror32, _, _
     st_body st237_1, 0, F_ospec_addr32, _, 12
+    mov x2, x12
     st_body st237_2, 0, F_ospec_ror32, _, _
     st_body st237_3, 0, F_ospec_addr32, _, 12
+    mov x3, x12
     st_body st237_4, 0, F_ospec_ror32, _, _
     st_body st237_5, 0, F_ospec_addr32, _, 12
+    mov x4, x12
     st_body st237_6, 0, F_ospec_ror32, _, _
+    mov x5, x12
     st_body st237_7, 0, F_ospec_addr32, _, 12
-    st_body st237_8, 0, F_ospec_eorr32, _, _
-    st_body st237_9, 0, F_ospec_eorr32, _, _
-    st_body st237_10, 0, F_ospec_eorr32, _, _
-    st_body st237_11, 0, F_ospec_eorr32, _, _
-    st_body st237_12, 0, F_ospec_ror32, _, _
+    mov x1, x12
+    st_body st237_8, 0, F_ospec_eorr32, 2, _
+    mov x2, x12
+    st_body st237_9, 0, F_ospec_eorr32, 3, _
+    mov x3, x12
+    st_body st237_10, 0, F_ospec_eorr32, 4, _
+    mov x4, x12
+    st_body st237_11, 0, F_ospec_eorr32, 1, _
+    mov x1, x12
+    st_body st237_12, 0, F_ospec_ror32, 2, _
     st_body st237_13, 0, F_ospec_addr32, _, 12
-    st_body st237_14, 0, F_ospec_ror32, _, _
+    mov x2, x12
+    st_body st237_14, 0, F_ospec_ror32, 3, _
     st_body st237_15, 0, F_ospec_addr32, _, 12
-    st_body st237_16, 0, F_ospec_ror32, _, _
+    mov x3, x12
+    st_body st237_16, 0, F_ospec_ror32, 4, _
     st_body st237_17, 0, F_ospec_addr32, _, 12
-    st_body st237_18, 0, F_ospec_ror32, _, _
+    mov x4, x12
+    st_body st237_18, 0, F_ospec_ror32, 1, _
     st_body st237_19, 0, F_ospec_addr32, _, 12
-    st_body st237_20, 0, F_ospec_eorr32, _, _
-    st_body st237_21, 0, F_ospec_eorr32, _, _
-    st_body st237_22, 0, F_ospec_eorr32, _, _
-    st_body st237_23, 0, F_ospec_eorr32, _, _
-    st_body st237_24, 0, F_ospec_ror32, _, _
+    mov x1, x12
+    st_body st237_20, 0, F_ospec_eorr32, 3, 5
+    mov x3, x12
+    st_body st237_21, 0, F_ospec_eorr32, 4, _
+    mov x4, x12
+    st_body st237_22, 0, F_ospec_eorr32, 1, _
+    mov x5, x12
+    st_body st237_23, 0, F_ospec_eorr32, 2, _
+    mov x2, x12
+    st_body st237_24, 0, F_ospec_ror32, 3, _
     st_body st237_25, 0, F_ospec_addr32, _, 12
-    st_body st237_26, 0, F_ospec_ror32, _, _
+    st_body st237_26, 0, F_ospec_ror32, 4, _
     st_body st237_27, 0, F_ospec_addr32, _, 12
-    st_body st237_28, 0, F_ospec_ror32, _, _
+    st_body st237_28, 0, F_ospec_ror32, 5, _
     st_body st237_29, 0, F_ospec_addr32, _, 12
-    st_body st237_30, 0, F_ospec_ror32, _, _
+    st_body st237_30, 0, F_ospec_ror32, 2, _
     st_body st237_31, 1, F_ospec_addr32, _, 12
     st_stub st237_0, 0, F_ospec_ror32
     st_stub st237_1, 0, F_ospec_addr32
@@ -3858,37 +4350,56 @@
     st_stub st237_31, 1, F_ospec_addr32
 .gadget stitch_238
     st_body st238_0, 0, F_ospec_eorr32, _, _
+    mov x2, x12
     st_body st238_1, 0, F_ospec_eorr32, _, _
+    mov x3, x12
     st_body st238_2, 0, F_ospec_eorr32, _, _
+    mov x4, x12
     st_body st238_3, 0, F_ospec_eorr32, _, _
-    st_body st238_4, 0, F_ospec_ror32, _, _
+    mov x5, x12
+    st_body st238_4, 0, F_ospec_ror32, 2, _
     st_body st238_5, 0, F_ospec_addr32, _, 12
-    st_body st238_6, 0, F_ospec_ror32, _, _
+    mov x2, x12
+    st_body st238_6, 0, F_ospec_ror32, 3, _
     st_body st238_7, 0, F_ospec_addr32, _, 12
-    st_body st238_8, 0, F_ospec_ror32, _, _
+    mov x3, x12
+    st_body st238_8, 0, F_ospec_ror32, 4, _
     st_body st238_9, 0, F_ospec_addr32, _, 12
-    st_body st238_10, 0, F_ospec_ror32, _, _
+    mov x4, x12
+    st_body st238_10, 0, F_ospec_ror32, 5, _
     st_body st238_11, 0, F_ospec_addr32, _, 12
-    st_body st238_12, 0, F_ospec_eorr32, _, _
-    st_body st238_13, 0, F_ospec_eorr32, _, _
-    st_body st238_14, 0, F_ospec_eorr32, _, _
-    st_body st238_15, 0, F_ospec_eorr32, _, _
-    st_body st238_16, 0, F_ospec_ror32, _, _
+    mov x5, x12
+    st_body st238_12, 0, F_ospec_eorr32, 2, _
+    mov x2, x12
+    st_body st238_13, 0, F_ospec_eorr32, 3, _
+    mov x3, x12
+    st_body st238_14, 0, F_ospec_eorr32, 4, _
+    mov x4, x12
+    st_body st238_15, 0, F_ospec_eorr32, 5, _
+    mov x5, x12
+    st_body st238_16, 0, F_ospec_ror32, 2, _
     st_body st238_17, 0, F_ospec_addr32, _, 12
-    st_body st238_18, 0, F_ospec_ror32, _, _
+    mov x2, x12
+    st_body st238_18, 0, F_ospec_ror32, 3, _
     st_body st238_19, 0, F_ospec_addr32, _, 12
-    st_body st238_20, 0, F_ospec_ror32, _, _
+    mov x3, x12
+    st_body st238_20, 0, F_ospec_ror32, 4, _
     st_body st238_21, 0, F_ospec_addr32, _, 12
-    st_body st238_22, 0, F_ospec_ror32, _, _
+    mov x4, x12
+    st_body st238_22, 0, F_ospec_ror32, 5, _
     st_body st238_23, 0, F_ospec_addr32, _, 12
-    st_body st238_24, 0, F_ospec_eorr32, _, _
-    st_body st238_25, 0, F_ospec_eorr32, _, _
-    st_body st238_26, 0, F_ospec_eorr32, _, _
-    st_body st238_27, 0, F_ospec_eorr32, _, _
+    mov x5, x12
+    st_body st238_24, 0, F_ospec_eorr32, 2, _
+    mov x2, x12
+    st_body st238_25, 0, F_ospec_eorr32, 3, _
+    mov x3, x12
+    st_body st238_26, 0, F_ospec_eorr32, 4, _
+    mov x4, x12
+    st_body st238_27, 0, F_ospec_eorr32, 5, _
     st_body st238_28, 0, F_ospec_addi32, _, _
-    st_body st238_29, 0, F_ospec_ror32, _, _
-    st_body st238_30, 0, F_ospec_ror32, _, _
-    st_body st238_31, 1, F_ospec_ror32, _, _
+    st_body st238_29, 0, F_ospec_ror32, 2, _
+    st_body st238_30, 0, F_ospec_ror32, 3, _
+    st_body st238_31, 1, F_ospec_ror32, 4, _
     st_stub st238_0, 0, F_ospec_eorr32
     st_stub st238_1, 0, F_ospec_eorr32
     st_stub st238_2, 0, F_ospec_eorr32
@@ -3961,9 +4472,11 @@
 .gadget stitch_242
     st_body st242_0, 0, F_load64_fast, _, _
     st_body st242_1, 0, F_load64_fast, 17, _
+    mov x2, x17
     st_body st242_2, 0, F_load64_fast, _, _
-    st_body st242_3, 0, F_load64_fast, _, _
-    st_body st242_4, 0, F_ospec_subsr64, _, 17
+    mov x3, x17
+    st_body st242_3, 0, F_load64_fast, 2, _
+    st_body st242_4, 0, F_ospec_subsr64, 3, 17
     st_body st242_5, 0, F_mov_const, _, _
     st_body st242_6, 1, F_bcond_nf_ne, _, _
     st_stub st242_0, 0, F_load64_fast
@@ -3975,9 +4488,10 @@
     st_stub st242_6, 1, F_bcond_nf_ne
 .gadget stitch_243
     st_body st243_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st243_1, 0, F_ospec_orri32, _, _
     st_body st243_2, 0, F_mov_const, _, _
-    st_body st243_3, 0, F_ospec_subr32, _, _
+    st_body st243_3, 0, F_ospec_subr32, _, 2
     st_body st243_4, 0, F_ospec_add_uxtw64, 12, _
     st_body st243_5, 0, F_ospec_addr_lsl64, _, 12
     st_body st243_6, 1, F_b, _, _
@@ -3990,9 +4504,10 @@
     st_stub st243_6, 1, F_b
 .gadget stitch_244
     st_body st244_0, 0, F_load8_fast, _, _
+    mov x2, x17
     st_body st244_1, 0, F_vspec_umov64, _, _
     st_body st244_2, 0, F_ospec_addi64, _, _
-    st_body st244_3, 0, F_ospec_andi32, _, _
+    st_body st244_3, 0, F_ospec_andi32, 2, _
     st_body st244_4, 1, F_cbz_w, 12, _
     st_stub st244_0, 0, F_load8_fast
     st_stub st244_1, 0, F_vspec_umov64
@@ -4028,8 +4543,9 @@
     st_stub st245_12, 1, F_ret_cached
 .gadget stitch_246
     st_body st246_0, 0, F_ospec_andi32, _, _
+    mov x2, x12
     st_body st246_1, 0, F_vspec_umov64, _, _
-    st_body st246_2, 0, F_store32_fast, _, _
+    st_body st246_2, 0, F_store32_fast, 2, _
     st_body st246_3, 0, F_mov_const, _, _
     st_body st246_4, 0, F_mov_const, _, _
     st_body st246_5, 0, F_mov_const, _, _
@@ -4067,8 +4583,9 @@
     st_stub st246_18, 1, F_ret_cached
 .gadget stitch_247
     st_body st247_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st247_1, 0, F_load32_fast, _, _
-    st_body st247_2, 0, F_ospec_subr32, 17, _
+    st_body st247_2, 0, F_ospec_subr32, 17, 2
     st_body st247_3, 1, F_fused_cmpi32_ls, 12, _
     st_stub st247_0, 0, F_load32_fast
     st_stub st247_1, 0, F_load32_fast
@@ -4089,13 +4606,19 @@
     st_stub st248_5, 1, F_stp64_fast
 .gadget stitch_249
     st_body st249_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st249_1, 0, F_ospec_eorr64, 17, _
-    st_body st249_2, 0, F_ospec_eonr64, _, _
-    st_body st249_3, 0, F_ospec_addr64, _, _
-    st_body st249_4, 0, F_ospec_addr64, _, _
-    st_body st249_5, 0, F_ospec_andr64, _, _
-    st_body st249_6, 0, F_ospec_bicr64, _, _
-    st_body st249_7, 0, F_ospec_orrr64, 12, _
+    mov x3, x12
+    st_body st249_2, 0, F_ospec_eonr64, 2, _
+    mov x4, x12
+    st_body st249_3, 0, F_ospec_addr64, 3, _
+    mov x3, x12
+    st_body st249_4, 0, F_ospec_addr64, 2, _
+    mov x5, x12
+    st_body st249_5, 0, F_ospec_andr64, 4, 3
+    mov x3, x12
+    st_body st249_6, 0, F_ospec_bicr64, 5, 2
+    st_body st249_7, 0, F_ospec_orrr64, 12, 3
     st_body st249_8, 0, F_ospec_andsi64, 12, _
     st_body st249_9, 1, F_bcond_nf_ne, _, _
     st_stub st249_0, 0, F_load64_fast
@@ -4138,12 +4661,14 @@
 .gadget stitch_251
     st_body st251_0, 0, F_ospec_addi64, _, _
     st_body st251_1, 0, F_ospec_addr64, _, _
+    mov x2, x12
     st_body st251_2, 0, F_ospec_addi32, _, _
+    mov x3, x12
     st_body st251_3, 0, F_store64_rxl, _, _
     st_body st251_4, 0, F_ospec_addr64, _, _
-    st_body st251_5, 0, F_store64_rxl, _, _
+    st_body st251_5, 0, F_store64_rxl, 2, _
     st_body st251_6, 0, F_load32_fast, _, _
-    st_body st251_7, 1, F_fused_cmpr32_lt, _, 17
+    st_body st251_7, 1, F_fused_cmpr32_lt, 3, 17
     st_stub st251_0, 0, F_ospec_addi64
     st_stub st251_1, 0, F_ospec_addr64
     st_stub st251_2, 0, F_ospec_addi32
@@ -4199,8 +4724,9 @@
 .gadget stitch_256
     st_body st256_0, 0, F_load64_fast, _, _
     st_body st256_1, 0, F_ospec_subi64, 17, _
+    mov x2, x12
     st_body st256_2, 0, F_store32_fast, 12, _
-    st_body st256_3, 1, F_cbnz_x, _, _
+    st_body st256_3, 1, F_cbnz_x, 2, _
     st_stub st256_0, 0, F_load64_fast
     st_stub st256_1, 0, F_ospec_subi64
     st_stub st256_2, 0, F_store32_fast
@@ -4217,10 +4743,12 @@
 .gadget stitch_258
     st_body st258_0, 0, F_mov_const, _, _
     st_body st258_1, 0, F_ospec_smull, _, 12
+    mov x2, x12
     st_body st258_2, 0, F_ospec_addr64, _, 12
-    st_body st258_3, 0, F_load32_rxl, _, _
+    st_body st258_3, 0, F_load32_rxl, _, 2
+    mov x2, x17
     st_body st258_4, 0, F_load64_fast, _, _
-    st_body st258_5, 0, F_ospec_addr64, 17, _
+    st_body st258_5, 0, F_ospec_addr64, 17, 2
     st_body st258_6, 1, F_fused_cmpi32_eq, _, _
     st_stub st258_0, 0, F_mov_const
     st_stub st258_1, 0, F_ospec_smull
@@ -4231,14 +4759,17 @@
     st_stub st258_6, 1, F_fused_cmpi32_eq
 .gadget stitch_259
     st_body st259_0, 0, F_ospec_subr64, _, _
+    mov x2, x12
     st_body st259_1, 0, F_ospec_sbfm64, _, _
     st_body st259_2, 0, F_ospec_subr_lsl64, _, 12
+    mov x3, x12
     st_body st259_3, 0, F_load64_fast, _, _
-    st_body st259_4, 0, F_ospec_subr64, _, _
+    mov x4, x17
+    st_body st259_4, 0, F_ospec_subr64, _, 3
     st_body st259_5, 0, F_ospec_sbfm64, 12, _
-    st_body st259_6, 0, F_ospec_orr_lsl64, _, 12
+    st_body st259_6, 0, F_ospec_orr_lsl64, 4, 12
     st_body st259_7, 0, F_ospec_ubfm64, _, _
-    st_body st259_8, 1, F_fused_cmpr64_ls, 12, _
+    st_body st259_8, 1, F_fused_cmpr64_ls, 12, 2
     st_stub st259_0, 0, F_ospec_subr64
     st_stub st259_1, 0, F_ospec_sbfm64
     st_stub st259_2, 0, F_ospec_subr_lsl64
@@ -4275,67 +4806,73 @@
     st_stub st260_11, 1, F_ret_cached
 .gadget stitch_261
     st_body st261_0, 0, F_load64_fast, _, _
-    st_body st261_1, 0, F_store64_fast, 17, _
-    st_body st261_2, 0, F_store64_fast, _, _
-    st_body st261_3, 0, F_ldp64_post, _, _
-    st_body st261_4, 1, F_ret_cached, _, _
+    mov x2, x17
+    st_body st261_1, 0, F_stp64_fast, _, _
+    st_body st261_2, 0, F_vspec_umov64, _, _
+    st_body st261_3, 0, F_stp64_fast, _, _
+    st_body st261_4, 0, F_stp64_fast, _, _
+    st_body st261_5, 0, F_stp64_fast, _, _
+    st_body st261_6, 0, F_store64_fast, _, _
+    st_body st261_7, 0, F_load64_fast, 2, _
+    st_body st261_8, 0, F_store64_fast, 17, _
+    st_body st261_9, 0, F_mov_const, _, _
+    st_body st261_10, 0, F_load32_fast, _, _
+    st_body st261_11, 1, F_tb_z, 17, _
     st_stub st261_0, 0, F_load64_fast
-    st_stub st261_1, 0, F_store64_fast
-    st_stub st261_2, 0, F_store64_fast
-    st_stub st261_3, 0, F_ldp64_post
-    st_stub st261_4, 1, F_ret_cached
+    st_stub st261_1, 0, F_stp64_fast
+    st_stub st261_2, 0, F_vspec_umov64
+    st_stub st261_3, 0, F_stp64_fast
+    st_stub st261_4, 0, F_stp64_fast
+    st_stub st261_5, 0, F_stp64_fast
+    st_stub st261_6, 0, F_store64_fast
+    st_stub st261_7, 0, F_load64_fast
+    st_stub st261_8, 0, F_store64_fast
+    st_stub st261_9, 0, F_mov_const
+    st_stub st261_10, 0, F_load32_fast
+    st_stub st261_11, 1, F_tb_z
 .gadget stitch_262
-    st_body st262_0, 0, F_load64_fast, _, _
-    st_body st262_1, 0, F_stp64_fast, _, _
-    st_body st262_2, 0, F_vspec_umov64, _, _
-    st_body st262_3, 0, F_stp64_fast, _, _
-    st_body st262_4, 0, F_stp64_fast, _, _
-    st_body st262_5, 0, F_stp64_fast, _, _
-    st_body st262_6, 0, F_store64_fast, _, _
-    st_body st262_7, 0, F_load64_fast, _, _
-    st_body st262_8, 0, F_store64_fast, 17, _
-    st_body st262_9, 0, F_mov_const, _, _
-    st_body st262_10, 0, F_load32_fast, _, _
-    st_body st262_11, 1, F_tb_z, 17, _
-    st_stub st262_0, 0, F_load64_fast
-    st_stub st262_1, 0, F_stp64_fast
-    st_stub st262_2, 0, F_vspec_umov64
-    st_stub st262_3, 0, F_stp64_fast
-    st_stub st262_4, 0, F_stp64_fast
-    st_stub st262_5, 0, F_stp64_fast
-    st_stub st262_6, 0, F_store64_fast
-    st_stub st262_7, 0, F_load64_fast
-    st_stub st262_8, 0, F_store64_fast
-    st_stub st262_9, 0, F_mov_const
-    st_stub st262_10, 0, F_load32_fast
-    st_stub st262_11, 1, F_tb_z
+    st_body st262_0, 0, F_ldp64_fast, _, _
+    st_body st262_1, 0, F_ldp64_fast, _, _
+    st_body st262_2, 0, F_ldp64_fast, _, _
+    st_body st262_3, 0, F_ospec_addi64, _, _
+    st_body st262_4, 1, F_ret_cached, _, _
+    st_stub st262_0, 0, F_ldp64_fast
+    st_stub st262_1, 0, F_ldp64_fast
+    st_stub st262_2, 0, F_ldp64_fast
+    st_stub st262_3, 0, F_ospec_addi64
+    st_stub st262_4, 1, F_ret_cached
 .gadget stitch_263
-    st_body st263_0, 0, F_ldp64_fast, _, _
-    st_body st263_1, 0, F_ldp64_fast, _, _
-    st_body st263_2, 0, F_ldp64_fast, _, _
-    st_body st263_3, 0, F_ospec_addi64, _, _
+    st_body st263_0, 0, F_load64_fast, _, _
+    st_body st263_1, 0, F_store64_fast, 17, _
+    st_body st263_2, 0, F_store64_fast, _, _
+    st_body st263_3, 0, F_ldp64_post, _, _
     st_body st263_4, 1, F_ret_cached, _, _
-    st_stub st263_0, 0, F_ldp64_fast
-    st_stub st263_1, 0, F_ldp64_fast
-    st_stub st263_2, 0, F_ldp64_fast
-    st_stub st263_3, 0, F_ospec_addi64
+    st_stub st263_0, 0, F_load64_fast
+    st_stub st263_1, 0, F_store64_fast
+    st_stub st263_2, 0, F_store64_fast
+    st_stub st263_3, 0, F_ldp64_post
     st_stub st263_4, 1, F_ret_cached
 .gadget stitch_264
     st_body st264_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st264_1, 0, F_ospec_subi64, _, _
+    mov x3, x12
     st_body st264_2, 0, F_ospec_subi64, _, _
+    mov x4, x12
     st_body st264_3, 0, F_store64_fast, _, _
-    st_body st264_4, 0, F_load64_rxs, _, _
+    st_body st264_4, 0, F_load64_rxs, 2, _
+    mov x2, x17
     st_body st264_5, 0, F_ospec_subi64, _, _
-    st_body st264_6, 0, F_store64_fast, _, _
-    st_body st264_7, 0, F_store64_fast, _, _
-    st_body st264_8, 0, F_store64_fast, _, _
-    st_body st264_9, 0, F_store64_fast, _, _
+    mov x5, x12
+    st_body st264_6, 0, F_store64_fast, _, 3
+    st_body st264_7, 0, F_store64_fast, _, 3
+    st_body st264_8, 0, F_store64_fast, _, 3
+    st_body st264_9, 0, F_store64_fast, _, 3
     st_body st264_10, 0, F_ospec_andi64, _, _
-    st_body st264_11, 0, F_store64_fast, _, _
+    st_body st264_11, 0, F_store64_fast, _, 5
     st_body st264_12, 0, F_ospec_andi64, _, _
-    st_body st264_13, 0, F_store64_fast, _, _
-    st_body st264_14, 1, F_blr_cached, _, _
+    st_body st264_13, 0, F_store64_fast, _, 4
+    st_body st264_14, 1, F_blr_cached, 2, _
     st_stub st264_0, 0, F_load64_fast
     st_stub st264_1, 0, F_ospec_subi64
     st_stub st264_2, 0, F_ospec_subi64
@@ -4362,8 +4899,9 @@
     st_stub st265_3, 1, F_fused_cmpi32_gt
 .gadget stitch_266
     st_body st266_0, 0, F_vspec_umov64, _, _
+    mov x2, x12
     st_body st266_1, 0, F_vspec_umov64, _, _
-    st_body st266_2, 0, F_store8_rxl, _, _
+    st_body st266_2, 0, F_store8_rxl, _, 2
     st_body st266_3, 0, F_mov_const, _, _
     st_body st266_4, 0, F_mov_const, _, _
     st_body st266_5, 0, F_mov_const, _, _
@@ -4412,8 +4950,9 @@
     st_stub st267_10, 1, F_ret_cached
 .gadget stitch_268
     st_body st268_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st268_1, 0, F_load64_fast, _, _
-    st_body st268_2, 0, F_ospec_addr64, _, _
+    st_body st268_2, 0, F_ospec_addr64, 2, _
     st_body st268_3, 0, F_store64_fast, 12, _
     st_body st268_4, 0, F_load64_fast, _, _
     st_body st268_5, 0, F_ospec_subr64, 17, _
@@ -4464,37 +5003,57 @@
     st_stub st269_14, 1, F_ret_cached
 .gadget stitch_270
     st_body st270_0, 0, F_ospec_addr32, _, _
+    mov x2, x12
     st_body st270_1, 0, F_ospec_addr32, _, _
+    mov x3, x12
     st_body st270_2, 0, F_ospec_addr32, _, _
+    mov x4, x12
     st_body st270_3, 0, F_ospec_addr32, _, _
-    st_body st270_4, 0, F_ospec_eorr32, _, _
-    st_body st270_5, 0, F_ospec_eorr32, _, _
-    st_body st270_6, 0, F_ospec_eorr32, _, _
-    st_body st270_7, 0, F_ospec_eorr32, _, _
-    st_body st270_8, 0, F_ospec_ror32, _, _
+    mov x5, x12
+    st_body st270_4, 0, F_ospec_eorr32, _, 2
+    mov x2, x12
+    st_body st270_5, 0, F_ospec_eorr32, 3, _
+    mov x3, x12
+    st_body st270_6, 0, F_ospec_eorr32, 4, _
+    mov x4, x12
+    st_body st270_7, 0, F_ospec_eorr32, 5, _
+    mov x5, x12
+    st_body st270_8, 0, F_ospec_ror32, 2, _
     st_body st270_9, 0, F_ospec_addr32, 12, _
-    st_body st270_10, 0, F_ospec_ror32, _, _
+    mov x2, x12
+    st_body st270_10, 0, F_ospec_ror32, 3, _
     st_body st270_11, 0, F_ospec_addr32, 12, _
-    st_body st270_12, 0, F_ospec_ror32, _, _
+    mov x3, x12
+    st_body st270_12, 0, F_ospec_ror32, 4, _
     st_body st270_13, 0, F_ospec_addr32, 12, _
-    st_body st270_14, 0, F_ospec_ror32, _, _
+    mov x4, x12
+    st_body st270_14, 0, F_ospec_ror32, 5, _
     st_body st270_15, 0, F_ospec_addr32, 12, _
-    st_body st270_16, 0, F_ospec_eorr32, _, _
-    st_body st270_17, 0, F_ospec_eorr32, _, _
-    st_body st270_18, 0, F_ospec_eorr32, _, _
-    st_body st270_19, 0, F_ospec_eorr32, _, _
-    st_body st270_20, 0, F_ospec_ror32, _, _
+    mov x5, x12
+    st_body st270_16, 0, F_ospec_eorr32, _, 2
+    mov x2, x12
+    st_body st270_17, 0, F_ospec_eorr32, _, 3
+    mov x3, x12
+    st_body st270_18, 0, F_ospec_eorr32, 4, _
+    mov x4, x12
+    st_body st270_19, 0, F_ospec_eorr32, 5, _
+    mov x5, x12
+    st_body st270_20, 0, F_ospec_ror32, 2, _
     st_body st270_21, 0, F_ospec_addr32, _, 12
-    st_body st270_22, 0, F_ospec_ror32, _, _
+    mov x2, x12
+    st_body st270_22, 0, F_ospec_ror32, 3, _
     st_body st270_23, 0, F_ospec_addr32, _, 12
-    st_body st270_24, 0, F_ospec_ror32, _, _
+    mov x3, x12
+    st_body st270_24, 0, F_ospec_ror32, 4, _
     st_body st270_25, 0, F_ospec_addr32, _, 12
-    st_body st270_26, 0, F_ospec_ror32, _, _
+    mov x4, x12
+    st_body st270_26, 0, F_ospec_ror32, 5, _
     st_body st270_27, 0, F_ospec_addr32, _, 12
-    st_body st270_28, 0, F_ospec_eorr32, _, _
-    st_body st270_29, 0, F_ospec_eorr32, _, _
-    st_body st270_30, 0, F_ospec_eorr32, _, _
-    st_body st270_31, 1, F_ospec_eorr32, _, _
+    mov x5, x12
+    st_body st270_28, 0, F_ospec_eorr32, 2, _
+    st_body st270_29, 0, F_ospec_eorr32, 3, _
+    st_body st270_30, 0, F_ospec_eorr32, 4, _
+    st_body st270_31, 1, F_ospec_eorr32, 5, _
     st_stub st270_0, 0, F_ospec_addr32
     st_stub st270_1, 0, F_ospec_addr32
     st_stub st270_2, 0, F_ospec_addr32
@@ -4581,21 +5140,25 @@
     st_body st277_0, 0, F_store64_fast, _, _
     st_body st277_1, 0, F_vspec_umov64, _, _
     st_body st277_2, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st277_3, 0, F_stp64_fast, _, _
     st_body st277_4, 0, F_vspec_umov32, _, _
+    mov x3, x12
     st_body st277_5, 0, F_stp64_fast, _, _
     st_body st277_6, 0, F_stp64_fast, _, _
     st_body st277_7, 0, F_stp64_fast, _, _
-    st_body st277_8, 0, F_load64_fast, _, _
+    st_body st277_8, 0, F_load64_fast, 2, _
     st_body st277_9, 0, F_store64_fast, 17, _
     st_body st277_10, 0, F_mov_const, _, _
     st_body st277_11, 0, F_mov_const, _, _
-    st_body st277_12, 0, F_ospec_andr32, _, 12
+    st_body st277_12, 0, F_ospec_andr32, 3, 12
     st_body st277_13, 0, F_store32_fast, 12, _
-    st_body st277_14, 0, F_ospec_ubfm64, _, _
-    st_body st277_15, 0, F_ospec_ubfm64, _, _
-    st_body st277_16, 0, F_ospec_eori64, _, _
-    st_body st277_17, 1, F_ospec_addr_lsl64, _, 12
+    st_body st277_14, 0, F_ospec_ubfm64, 3, _
+    mov x2, x12
+    st_body st277_15, 0, F_ospec_ubfm64, 3, _
+    mov x3, x12
+    st_body st277_16, 0, F_ospec_eori64, 2, _
+    st_body st277_17, 1, F_ospec_addr_lsl64, 3, 12
     st_stub st277_0, 0, F_store64_fast
     st_stub st277_1, 0, F_vspec_umov64
     st_stub st277_2, 0, F_load64_fast
@@ -4618,12 +5181,15 @@
     st_body st278_0, 0, F_ospec_add_uxtw64, _, _
     st_body st278_1, 0, F_ospec_addi64, 12, _
     st_body st278_2, 0, F_load8_fast, 12, _
+    mov x2, x17
     st_body st278_3, 0, F_store32_fast, 17, _
-    st_body st278_4, 0, F_ospec_addi32, _, _
+    st_body st278_4, 0, F_ospec_addi32, 2, _
     st_body st278_5, 0, F_ospec_ubfm64, 12, _
+    mov x2, x12
     st_body st278_6, 0, F_ospec_addr64, _, 12
-    st_body st278_7, 0, F_load16_rxl, _, _
-    st_body st278_8, 0, F_load16_fast, _, _
+    mov x3, x12
+    st_body st278_7, 0, F_load16_rxl, _, 2
+    st_body st278_8, 0, F_load16_fast, 3, _
     st_body st278_9, 1, F_bl, _, _
     st_stub st278_0, 0, F_ospec_add_uxtw64
     st_stub st278_1, 0, F_ospec_addi64
@@ -4653,10 +5219,13 @@
     st_stub st280_3, 1, F_ospec_addr32
 .gadget stitch_281
     st_body st281_0, 0, F_ospec_eorr32, _, _
+    mov x2, x12
     st_body st281_1, 0, F_ospec_addr32, _, _
-    st_body st281_2, 0, F_ospec_addr32, _, _
+    mov x3, x12
+    st_body st281_2, 0, F_ospec_addr32, 2, _
+    mov x2, x12
     st_body st281_3, 0, F_ospec_addr32, _, _
-    st_body st281_4, 0, F_ospec_addr32, _, _
+    st_body st281_4, 0, F_ospec_addr32, 3, 2
     st_body st281_5, 1, F_mov_const, _, _
     st_stub st281_0, 0, F_ospec_eorr32
     st_stub st281_1, 0, F_ospec_addr32
@@ -4666,8 +5235,9 @@
     st_stub st281_5, 1, F_mov_const
 .gadget stitch_282
     st_body st282_0, 0, F_ospec_addr32, _, _
+    mov x2, x12
     st_body st282_1, 0, F_ospec_addr32, _, _
-    st_body st282_2, 0, F_ospec_addr32, 12, _
+    st_body st282_2, 0, F_ospec_addr32, 12, 2
     st_body st282_3, 0, F_ospec_addr32, _, _
     st_body st282_4, 1, F_ospec_addr32, _, _
     st_stub st282_0, 0, F_ospec_addr32
@@ -4678,425 +5248,483 @@
 .gadget stitch_283
     st_body st283_0, 0, F_ospec_ror32, _, _
     st_body st283_1, 0, F_ospec_addr32, _, 12
+    mov x2, x12
     st_body st283_2, 0, F_mov_const, _, _
-    st_body st283_3, 1, F_ospec_andr32, _, _
+    st_body st283_3, 1, F_ospec_andr32, _, 2
     st_stub st283_0, 0, F_ospec_ror32
     st_stub st283_1, 0, F_ospec_addr32
     st_stub st283_2, 0, F_mov_const
     st_stub st283_3, 1, F_ospec_andr32
 .gadget stitch_284
-    st_body st284_0, 0, F_load8_fast, _, _
-    st_body st284_1, 0, F_ospec_subi64, _, _
-    st_body st284_2, 1, F_fused_cmpr32_ne, _, _
-    st_stub st284_0, 0, F_load8_fast
-    st_stub st284_1, 0, F_ospec_subi64
-    st_stub st284_2, 1, F_fused_cmpr32_ne
+    st_body st284_0, 0, F_ospec_sbfm64, _, _
+    mov x2, x12
+    st_body st284_1, 0, F_ospec_addi64, _, _
+    mov x3, x12
+    st_body st284_2, 0, F_ospec_subi64, 2, _
+    mov x2, x12
+    st_body st284_3, 0, F_ospec_addi64, _, _
+    mov x4, x12
+    st_body st284_4, 0, F_ospec_addr64, 3, 2
+    st_body st284_5, 0, F_ospec_addr64, 4, 2
+    st_body st284_6, 0, F_load32_rxl, 3, 2
+    mov x3, x17
+    st_body st284_7, 0, F_load32_rxl, 4, 2
+    st_body st284_8, 1, F_fused_cmpr32_eq, 17, 3
+    st_stub st284_0, 0, F_ospec_sbfm64
+    st_stub st284_1, 0, F_ospec_addi64
+    st_stub st284_2, 0, F_ospec_subi64
+    st_stub st284_3, 0, F_ospec_addi64
+    st_stub st284_4, 0, F_ospec_addr64
+    st_stub st284_5, 0, F_ospec_addr64
+    st_stub st284_6, 0, F_load32_rxl
+    st_stub st284_7, 0, F_load32_rxl
+    st_stub st284_8, 1, F_fused_cmpr32_eq
 .gadget stitch_285
-    st_body st285_0, 0, F_ospec_sbfm64, _, _
-    st_body st285_1, 0, F_ospec_addi64, _, _
-    st_body st285_2, 0, F_ospec_subi64, _, _
-    st_body st285_3, 0, F_ospec_addi64, _, _
-    st_body st285_4, 0, F_ospec_addr64, _, _
-    st_body st285_5, 0, F_ospec_addr64, _, _
-    st_body st285_6, 0, F_load32_rxl, _, _
-    st_body st285_7, 0, F_load32_rxl, _, _
-    st_body st285_8, 1, F_fused_cmpr32_eq, 17, _
-    st_stub st285_0, 0, F_ospec_sbfm64
-    st_stub st285_1, 0, F_ospec_addi64
-    st_stub st285_2, 0, F_ospec_subi64
-    st_stub st285_3, 0, F_ospec_addi64
-    st_stub st285_4, 0, F_ospec_addr64
-    st_stub st285_5, 0, F_ospec_addr64
-    st_stub st285_6, 0, F_load32_rxl
-    st_stub st285_7, 0, F_load32_rxl
-    st_stub st285_8, 1, F_fused_cmpr32_eq
+    st_body st285_0, 0, F_ospec_addi64, _, _
+    mov x2, x12
+    st_body st285_1, 0, F_ospec_ubfm32, _, _
+    st_body st285_2, 0, F_load16_rxs, 2, 12
+    st_body st285_3, 0, F_ospec_ubfm64, 17, _
+    mov x2, x12
+    st_body st285_4, 0, F_load64_fast, _, _
+    mov x3, x17
+    st_body st285_5, 0, F_ospec_sbfm64, _, _
+    mov x4, x12
+    st_body st285_6, 0, F_ospec_addi64, 3, _
+    st_body st285_7, 0, F_ospec_madd64, 4, 2
+    st_body st285_8, 0, F_load8_fast, 12, _
+    st_body st285_9, 1, F_cbz_w, 17, _
+    st_stub st285_0, 0, F_ospec_addi64
+    st_stub st285_1, 0, F_ospec_ubfm32
+    st_stub st285_2, 0, F_load16_rxs
+    st_stub st285_3, 0, F_ospec_ubfm64
+    st_stub st285_4, 0, F_load64_fast
+    st_stub st285_5, 0, F_ospec_sbfm64
+    st_stub st285_6, 0, F_ospec_addi64
+    st_stub st285_7, 0, F_ospec_madd64
+    st_stub st285_8, 0, F_load8_fast
+    st_stub st285_9, 1, F_cbz_w
 .gadget stitch_286
     st_body st286_0, 0, F_ospec_addi64, _, _
-    st_body st286_1, 0, F_ospec_ubfm32, _, _
-    st_body st286_2, 0, F_load16_rxs, _, 12
-    st_body st286_3, 0, F_ospec_ubfm64, 17, _
-    st_body st286_4, 0, F_load64_fast, _, _
-    st_body st286_5, 0, F_ospec_sbfm64, _, _
-    st_body st286_6, 0, F_ospec_addi64, _, _
-    st_body st286_7, 0, F_ospec_madd64, _, _
-    st_body st286_8, 0, F_load8_fast, 12, _
-    st_body st286_9, 1, F_cbz_w, 17, _
+    mov x2, x12
+    st_body st286_1, 0, F_ospec_ubfm32, 12, _
+    st_body st286_2, 0, F_ospec_orr_lsr32, 12, 2
+    st_body st286_3, 0, F_ospec_orr_lsr32, 12, 12
+    st_body st286_4, 0, F_ospec_orr_lsr32, 12, 12
+    st_body st286_5, 0, F_ospec_orr_lsr32, 12, 12
+    st_body st286_6, 0, F_ospec_orr_lsr32, 12, 12
+    st_body st286_7, 0, F_ospec_addi32, 12, _
+    st_body st286_8, 1, F_ospec_addi64, _, _
     st_stub st286_0, 0, F_ospec_addi64
     st_stub st286_1, 0, F_ospec_ubfm32
-    st_stub st286_2, 0, F_load16_rxs
-    st_stub st286_3, 0, F_ospec_ubfm64
-    st_stub st286_4, 0, F_load64_fast
-    st_stub st286_5, 0, F_ospec_sbfm64
-    st_stub st286_6, 0, F_ospec_addi64
-    st_stub st286_7, 0, F_ospec_madd64
-    st_stub st286_8, 0, F_load8_fast
-    st_stub st286_9, 1, F_cbz_w
+    st_stub st286_2, 0, F_ospec_orr_lsr32
+    st_stub st286_3, 0, F_ospec_orr_lsr32
+    st_stub st286_4, 0, F_ospec_orr_lsr32
+    st_stub st286_5, 0, F_ospec_orr_lsr32
+    st_stub st286_6, 0, F_ospec_orr_lsr32
+    st_stub st286_7, 0, F_ospec_addi32
+    st_stub st286_8, 1, F_ospec_addi64
 .gadget stitch_287
-    st_body st287_0, 0, F_ospec_addi64, _, _
-    st_body st287_1, 0, F_ospec_ubfm32, 12, _
-    st_body st287_2, 0, F_ospec_orr_lsr32, 12, _
-    st_body st287_3, 0, F_ospec_orr_lsr32, 12, _
-    st_body st287_4, 0, F_ospec_orr_lsr32, 12, _
-    st_body st287_5, 0, F_ospec_orr_lsr32, 12, _
-    st_body st287_6, 0, F_ospec_orr_lsr32, 12, _
-    st_body st287_7, 0, F_ospec_addi32, 12, _
-    st_body st287_8, 1, F_ospec_addi64, _, _
-    st_stub st287_0, 0, F_ospec_addi64
-    st_stub st287_1, 0, F_ospec_ubfm32
-    st_stub st287_2, 0, F_ospec_orr_lsr32
-    st_stub st287_3, 0, F_ospec_orr_lsr32
-    st_stub st287_4, 0, F_ospec_orr_lsr32
-    st_stub st287_5, 0, F_ospec_orr_lsr32
-    st_stub st287_6, 0, F_ospec_orr_lsr32
-    st_stub st287_7, 0, F_ospec_addi32
-    st_stub st287_8, 1, F_ospec_addi64
+    st_body st287_0, 0, F_stp64_pre, _, _
+    st_body st287_1, 0, F_vspec_umov64, _, _
+    st_body st287_2, 0, F_load32_fast, _, _
+    st_body st287_3, 1, F_tb_nz, 17, _
+    st_stub st287_0, 0, F_stp64_pre
+    st_stub st287_1, 0, F_vspec_umov64
+    st_stub st287_2, 0, F_load32_fast
+    st_stub st287_3, 1, F_tb_nz
 .gadget stitch_288
-    st_body st288_0, 0, F_stp64_pre, _, _
-    st_body st288_1, 0, F_vspec_umov64, _, _
-    st_body st288_2, 0, F_load32_fast, _, _
-    st_body st288_3, 1, F_tb_nz, 17, _
-    st_stub st288_0, 0, F_stp64_pre
-    st_stub st288_1, 0, F_vspec_umov64
-    st_stub st288_2, 0, F_load32_fast
-    st_stub st288_3, 1, F_tb_nz
+    st_body st288_0, 0, F_ospec_addi64, _, _
+    st_body st288_1, 1, F_load16_rxu, 12, _
+    st_stub st288_0, 0, F_ospec_addi64
+    st_stub st288_1, 1, F_load16_rxu
 .gadget stitch_289
-    st_body st289_0, 0, F_ospec_addi64, _, _
-    st_body st289_1, 1, F_load16_rxu, 12, _
-    st_stub st289_0, 0, F_ospec_addi64
-    st_stub st289_1, 1, F_load16_rxu
+    st_body st289_0, 0, F_load64_fast, _, _
+    st_body st289_1, 0, F_stp64_fast, _, _
+    st_body st289_2, 0, F_stp64_fast, _, _
+    st_body st289_3, 1, F_stp64_fast, _, _
+    st_stub st289_0, 0, F_load64_fast
+    st_stub st289_1, 0, F_stp64_fast
+    st_stub st289_2, 0, F_stp64_fast
+    st_stub st289_3, 1, F_stp64_fast
 .gadget stitch_290
-    st_body st290_0, 0, F_load64_fast, _, _
-    st_body st290_1, 0, F_stp64_fast, _, _
-    st_body st290_2, 0, F_stp64_fast, _, _
-    st_body st290_3, 1, F_stp64_fast, _, _
-    st_stub st290_0, 0, F_load64_fast
-    st_stub st290_1, 0, F_stp64_fast
-    st_stub st290_2, 0, F_stp64_fast
-    st_stub st290_3, 1, F_stp64_fast
+    st_body st290_0, 0, F_vspec_umov64, _, _
+    st_body st290_1, 0, F_ospec_andi32, _, _
+    st_body st290_2, 1, F_fused_cmpi32_eq, 12, _
+    st_stub st290_0, 0, F_vspec_umov64
+    st_stub st290_1, 0, F_ospec_andi32
+    st_stub st290_2, 1, F_fused_cmpi32_eq
 .gadget stitch_291
-    st_body st291_0, 0, F_vspec_umov64, _, _
-    st_body st291_1, 0, F_ospec_andi32, _, _
-    st_body st291_2, 1, F_fused_cmpi32_eq, 12, _
-    st_stub st291_0, 0, F_vspec_umov64
-    st_stub st291_1, 0, F_ospec_andi32
-    st_stub st291_2, 1, F_fused_cmpi32_eq
+    st_body st291_0, 0, F_ospec_ubfm64, _, _
+    st_body st291_1, 0, F_ospec_subi32, 12, _
+    st_body st291_2, 1, F_fused_cmpi32_hi, 12, _
+    st_stub st291_0, 0, F_ospec_ubfm64
+    st_stub st291_1, 0, F_ospec_subi32
+    st_stub st291_2, 1, F_fused_cmpi32_hi
 .gadget stitch_292
-    st_body st292_0, 0, F_ospec_ubfm64, _, _
-    st_body st292_1, 0, F_ospec_subi32, 12, _
-    st_body st292_2, 1, F_fused_cmpi32_hi, 12, _
-    st_stub st292_0, 0, F_ospec_ubfm64
-    st_stub st292_1, 0, F_ospec_subi32
-    st_stub st292_2, 1, F_fused_cmpi32_hi
+    st_body st292_0, 0, F_load64_fast, _, _
+    st_body st292_1, 0, F_vspec_umov64, _, _
+    st_body st292_2, 0, F_ldp64_fast, _, _
+    st_body st292_3, 0, F_ldp64_fast, _, _
+    st_body st292_4, 0, F_ldp64_fast, _, _
+    st_body st292_5, 0, F_ldp64_post, _, _
+    st_body st292_6, 0, F_mov_const, _, _
+    st_body st292_7, 0, F_mov_const, _, _
+    st_body st292_8, 0, F_mov_const, _, _
+    st_body st292_9, 0, F_mov_const, _, _
+    st_body st292_10, 0, F_mov_const, _, _
+    st_body st292_11, 0, F_mov_const, _, _
+    st_body st292_12, 1, F_ret_cached, _, _
+    st_stub st292_0, 0, F_load64_fast
+    st_stub st292_1, 0, F_vspec_umov64
+    st_stub st292_2, 0, F_ldp64_fast
+    st_stub st292_3, 0, F_ldp64_fast
+    st_stub st292_4, 0, F_ldp64_fast
+    st_stub st292_5, 0, F_ldp64_post
+    st_stub st292_6, 0, F_mov_const
+    st_stub st292_7, 0, F_mov_const
+    st_stub st292_8, 0, F_mov_const
+    st_stub st292_9, 0, F_mov_const
+    st_stub st292_10, 0, F_mov_const
+    st_stub st292_11, 0, F_mov_const
+    st_stub st292_12, 1, F_ret_cached
 .gadget stitch_293
-    st_body st293_0, 0, F_load64_fast, _, _
-    st_body st293_1, 0, F_vspec_umov64, _, _
-    st_body st293_2, 0, F_ldp64_fast, _, _
-    st_body st293_3, 0, F_ldp64_fast, _, _
-    st_body st293_4, 0, F_ldp64_fast, _, _
-    st_body st293_5, 0, F_ldp64_post, _, _
-    st_body st293_6, 0, F_mov_const, _, _
-    st_body st293_7, 0, F_mov_const, _, _
-    st_body st293_8, 0, F_mov_const, _, _
-    st_body st293_9, 0, F_mov_const, _, _
-    st_body st293_10, 0, F_mov_const, _, _
-    st_body st293_11, 0, F_mov_const, _, _
-    st_body st293_12, 1, F_ret_cached, _, _
-    st_stub st293_0, 0, F_load64_fast
-    st_stub st293_1, 0, F_vspec_umov64
-    st_stub st293_2, 0, F_ldp64_fast
-    st_stub st293_3, 0, F_ldp64_fast
-    st_stub st293_4, 0, F_ldp64_fast
-    st_stub st293_5, 0, F_ldp64_post
-    st_stub st293_6, 0, F_mov_const
-    st_stub st293_7, 0, F_mov_const
-    st_stub st293_8, 0, F_mov_const
-    st_stub st293_9, 0, F_mov_const
-    st_stub st293_10, 0, F_mov_const
-    st_stub st293_11, 0, F_mov_const
-    st_stub st293_12, 1, F_ret_cached
+    st_body st293_0, 0, F_load32_fast, _, _
+    mov x2, x17
+    st_body st293_1, 0, F_ospec_addi64, _, _
+    mov x3, x12
+    st_body st293_2, 0, F_ospec_addi64, _, _
+    st_body st293_3, 0, F_ospec_subr64, _, _
+    st_body st293_4, 0, F_ospec_subr64, 2, _
+    mov x2, x12
+    st_body st293_5, 0, F_store32_fast, 12, _
+    st_body st293_6, 0, F_vspec_umov32, 2, _
+    st_body st293_7, 0, F_ospec_ubfm64, 2, _
+    st_body st293_8, 1, F_fused_cmpr64_hi, _, 3
+    st_stub st293_0, 0, F_load32_fast
+    st_stub st293_1, 0, F_ospec_addi64
+    st_stub st293_2, 0, F_ospec_addi64
+    st_stub st293_3, 0, F_ospec_subr64
+    st_stub st293_4, 0, F_ospec_subr64
+    st_stub st293_5, 0, F_store32_fast
+    st_stub st293_6, 0, F_vspec_umov32
+    st_stub st293_7, 0, F_ospec_ubfm64
+    st_stub st293_8, 1, F_fused_cmpr64_hi
 .gadget stitch_294
-    st_body st294_0, 0, F_load32_fast, _, _
-    st_body st294_1, 0, F_ospec_addi64, _, _
-    st_body st294_2, 0, F_ospec_addi64, _, _
-    st_body st294_3, 0, F_ospec_subr64, _, _
-    st_body st294_4, 0, F_ospec_subr64, _, _
-    st_body st294_5, 0, F_store32_fast, 12, _
-    st_body st294_6, 0, F_vspec_umov32, _, _
-    st_body st294_7, 0, F_ospec_ubfm64, _, _
-    st_body st294_8, 1, F_fused_cmpr64_hi, _, _
-    st_stub st294_0, 0, F_load32_fast
-    st_stub st294_1, 0, F_ospec_addi64
-    st_stub st294_2, 0, F_ospec_addi64
-    st_stub st294_3, 0, F_ospec_subr64
-    st_stub st294_4, 0, F_ospec_subr64
-    st_stub st294_5, 0, F_store32_fast
-    st_stub st294_6, 0, F_vspec_umov32
-    st_stub st294_7, 0, F_ospec_ubfm64
-    st_stub st294_8, 1, F_fused_cmpr64_hi
+    st_body st294_0, 0, F_vspec_umov64, _, _
+    st_body st294_1, 0, F_load64_fast, 12, _
+    st_body st294_2, 1, F_b, _, _
+    st_stub st294_0, 0, F_vspec_umov64
+    st_stub st294_1, 0, F_load64_fast
+    st_stub st294_2, 1, F_b
 .gadget stitch_295
-    st_body st295_0, 0, F_vspec_umov64, _, _
-    st_body st295_1, 0, F_load64_fast, 12, _
-    st_body st295_2, 1, F_b, _, _
-    st_stub st295_0, 0, F_vspec_umov64
+    st_body st295_0, 0, F_vspec_umov32, _, _
+    st_body st295_1, 0, F_load64_fast, _, _
+    st_body st295_2, 1, F_fused_cmpr64_eq, 17, _
+    st_stub st295_0, 0, F_vspec_umov32
     st_stub st295_1, 0, F_load64_fast
-    st_stub st295_2, 1, F_b
+    st_stub st295_2, 1, F_fused_cmpr64_eq
 .gadget stitch_296
-    st_body st296_0, 0, F_vspec_umov32, _, _
-    st_body st296_1, 0, F_load64_fast, _, _
-    st_body st296_2, 1, F_fused_cmpr64_eq, 17, _
-    st_stub st296_0, 0, F_vspec_umov32
-    st_stub st296_1, 0, F_load64_fast
-    st_stub st296_2, 1, F_fused_cmpr64_eq
+    st_body st296_0, 0, F_load32_fast, _, _
+    st_body st296_1, 1, F_ospec_subr32, 17, _
+    st_stub st296_0, 0, F_load32_fast
+    st_stub st296_1, 1, F_ospec_subr32
 .gadget stitch_297
-    st_body st297_0, 0, F_load32_fast, _, _
-    st_body st297_1, 1, F_ospec_subr32, 17, _
-    st_stub st297_0, 0, F_load32_fast
-    st_stub st297_1, 1, F_ospec_subr32
+    st_body st297_0, 0, F_load64_fast, _, _
+    mov x2, x17
+    st_body st297_1, 0, F_load64_fast, _, _
+    mov x3, x17
+    st_body st297_2, 0, F_load64_fast, 2, _
+    st_body st297_3, 0, F_ospec_subsr64, 3, 17
+    st_body st297_4, 0, F_mov_const, _, _
+    st_body st297_5, 1, F_bcond_nf_eq, _, _
+    st_stub st297_0, 0, F_load64_fast
+    st_stub st297_1, 0, F_load64_fast
+    st_stub st297_2, 0, F_load64_fast
+    st_stub st297_3, 0, F_ospec_subsr64
+    st_stub st297_4, 0, F_mov_const
+    st_stub st297_5, 1, F_bcond_nf_eq
 .gadget stitch_298
-    st_body st298_0, 0, F_load64_fast, _, _
-    st_body st298_1, 0, F_load64_fast, _, _
-    st_body st298_2, 0, F_load64_fast, _, _
-    st_body st298_3, 0, F_ospec_subsr64, _, 17
-    st_body st298_4, 0, F_mov_const, _, _
-    st_body st298_5, 1, F_bcond_nf_eq, _, _
-    st_stub st298_0, 0, F_load64_fast
-    st_stub st298_1, 0, F_load64_fast
-    st_stub st298_2, 0, F_load64_fast
-    st_stub st298_3, 0, F_ospec_subsr64
-    st_stub st298_4, 0, F_mov_const
-    st_stub st298_5, 1, F_bcond_nf_eq
+    st_body st298_0, 0, F_ospec_addr64, _, _
+    st_body st298_1, 1, F_fused_cmpi64_hi, _, _
+    st_stub st298_0, 0, F_ospec_addr64
+    st_stub st298_1, 1, F_fused_cmpi64_hi
 .gadget stitch_299
-    st_body st299_0, 0, F_ospec_addr64, _, _
-    st_body st299_1, 1, F_fused_cmpi64_hi, _, _
-    st_stub st299_0, 0, F_ospec_addr64
-    st_stub st299_1, 1, F_fused_cmpi64_hi
+    st_body st299_0, 0, F_ospec_add_uxtw64, _, _
+    mov x2, x12
+    st_body st299_1, 0, F_ospec_andi32, _, _
+    mov x3, x12
+    st_body st299_2, 0, F_ospec_addi32, 12, _
+    mov x4, x12
+    st_body st299_3, 0, F_ospec_ubfm64, _, _
+    mov x5, x12
+    st_body st299_4, 0, F_ospec_addr_lsl64, _, 2
+    mov x1, x12
+    st_body st299_5, 0, F_ospec_addr_lsl64, _, 2
+    mov x2, x12
+    st_body st299_6, 0, F_mov_const, _, _
+    st_body st299_7, 0, F_ospec_addr64, _, 12
+    st_body st299_8, 0, F_ospec_ubfm64, 4, _
+    st_body st299_9, 0, F_mov_const, _, _
+    st_body st299_10, 0, F_store32_fast, 3, 1
+    st_body st299_11, 0, F_ospec_addr64, _, _
+    mov x3, x12
+    st_body st299_12, 0, F_store64_fast, _, 2
+    st_body st299_13, 0, F_ospec_addr_lsl32, 5, 4
+    mov x4, x12
+    st_body st299_14, 0, F_store32_fast, 5, 1
+    st_body st299_15, 0, F_ospec_ubfm64, _, _
+    mov x5, x12
+    st_body st299_16, 0, F_ospec_addr64, 3, _
+    st_body st299_17, 0, F_store64_fast, 12, 2
+    st_body st299_18, 0, F_ospec_addr_lsl32, 5, 4
+    mov x2, x12
+    st_body st299_19, 0, F_ospec_ubfm64, 4, _
+    mov x4, x12
+    st_body st299_20, 0, F_store32_fast, 5, _
+    st_body st299_21, 0, F_ospec_addr64, 3, 4
+    st_body st299_22, 0, F_store64_fast, 12, _
+    st_body st299_23, 0, F_ospec_addi64, _, _
+    mov x3, x12
+    st_body st299_24, 0, F_ospec_ubfm64, _, _
+    mov x4, x12
+    st_body st299_25, 0, F_ospec_ubfm64, 2, _
+    mov x2, x12
+    st_body st299_26, 0, F_store32_fast, 4, _
+    st_body st299_27, 0, F_ospec_addr64, _, 2
+    st_body st299_28, 0, F_store64_fast, 12, _
+    st_body st299_29, 0, F_ospec_addi64, _, _
+    st_body st299_30, 0, F_store64_fast, 12, _
+    st_body st299_31, 1, F_load32_fast, 3, _
+    st_stub st299_0, 0, F_ospec_add_uxtw64
+    st_stub st299_1, 0, F_ospec_andi32
+    st_stub st299_2, 0, F_ospec_addi32
+    st_stub st299_3, 0, F_ospec_ubfm64
+    st_stub st299_4, 0, F_ospec_addr_lsl64
+    st_stub st299_5, 0, F_ospec_addr_lsl64
+    st_stub st299_6, 0, F_mov_const
+    st_stub st299_7, 0, F_ospec_addr64
+    st_stub st299_8, 0, F_ospec_ubfm64
+    st_stub st299_9, 0, F_mov_const
+    st_stub st299_10, 0, F_store32_fast
+    st_stub st299_11, 0, F_ospec_addr64
+    st_stub st299_12, 0, F_store64_fast
+    st_stub st299_13, 0, F_ospec_addr_lsl32
+    st_stub st299_14, 0, F_store32_fast
+    st_stub st299_15, 0, F_ospec_ubfm64
+    st_stub st299_16, 0, F_ospec_addr64
+    st_stub st299_17, 0, F_store64_fast
+    st_stub st299_18, 0, F_ospec_addr_lsl32
+    st_stub st299_19, 0, F_ospec_ubfm64
+    st_stub st299_20, 0, F_store32_fast
+    st_stub st299_21, 0, F_ospec_addr64
+    st_stub st299_22, 0, F_store64_fast
+    st_stub st299_23, 0, F_ospec_addi64
+    st_stub st299_24, 0, F_ospec_ubfm64
+    st_stub st299_25, 0, F_ospec_ubfm64
+    st_stub st299_26, 0, F_store32_fast
+    st_stub st299_27, 0, F_ospec_addr64
+    st_stub st299_28, 0, F_store64_fast
+    st_stub st299_29, 0, F_ospec_addi64
+    st_stub st299_30, 0, F_store64_fast
+    st_stub st299_31, 1, F_load32_fast
 .gadget stitch_300
-    st_body st300_0, 0, F_ospec_add_uxtw64, _, _
-    st_body st300_1, 0, F_ospec_andi32, _, _
-    st_body st300_2, 0, F_ospec_addi32, 12, _
-    st_body st300_3, 0, F_ospec_ubfm64, _, _
-    st_body st300_4, 0, F_ospec_addr_lsl64, _, _
-    st_body st300_5, 0, F_ospec_addr_lsl64, _, _
-    st_body st300_6, 0, F_mov_const, _, _
-    st_body st300_7, 0, F_ospec_addr64, _, 12
-    st_body st300_8, 0, F_ospec_ubfm64, _, _
-    st_body st300_9, 0, F_mov_const, _, _
-    st_body st300_10, 0, F_store32_fast, _, _
-    st_body st300_11, 0, F_ospec_addr64, _, _
-    st_body st300_12, 0, F_store64_fast, _, _
-    st_body st300_13, 0, F_ospec_addr_lsl32, _, _
-    st_body st300_14, 0, F_store32_fast, _, _
-    st_body st300_15, 0, F_ospec_ubfm64, _, _
-    st_body st300_16, 0, F_ospec_addr64, _, _
-    st_body st300_17, 0, F_store64_fast, 12, _
-    st_body st300_18, 0, F_ospec_addr_lsl32, _, _
-    st_body st300_19, 0, F_ospec_ubfm64, _, _
-    st_body st300_20, 0, F_store32_fast, _, _
-    st_body st300_21, 0, F_ospec_addr64, _, _
-    st_body st300_22, 0, F_store64_fast, 12, _
-    st_body st300_23, 0, F_ospec_addi64, _, _
-    st_body st300_24, 0, F_ospec_ubfm64, _, _
-    st_body st300_25, 0, F_ospec_ubfm64, _, _
-    st_body st300_26, 0, F_store32_fast, _, _
-    st_body st300_27, 0, F_ospec_addr64, _, _
-    st_body st300_28, 0, F_store64_fast, 12, _
-    st_body st300_29, 0, F_ospec_addi64, _, _
-    st_body st300_30, 0, F_store64_fast, 12, _
-    st_body st300_31, 1, F_load32_fast, _, _
-    st_stub st300_0, 0, F_ospec_add_uxtw64
+    st_body st300_0, 0, F_ospec_subi32, _, _
+    st_body st300_1, 0, F_ospec_andi32, 12, _
+    st_body st300_2, 1, F_fused_cmpi32_hi, 12, _
+    st_stub st300_0, 0, F_ospec_subi32
     st_stub st300_1, 0, F_ospec_andi32
-    st_stub st300_2, 0, F_ospec_addi32
-    st_stub st300_3, 0, F_ospec_ubfm64
-    st_stub st300_4, 0, F_ospec_addr_lsl64
-    st_stub st300_5, 0, F_ospec_addr_lsl64
-    st_stub st300_6, 0, F_mov_const
-    st_stub st300_7, 0, F_ospec_addr64
-    st_stub st300_8, 0, F_ospec_ubfm64
-    st_stub st300_9, 0, F_mov_const
-    st_stub st300_10, 0, F_store32_fast
-    st_stub st300_11, 0, F_ospec_addr64
-    st_stub st300_12, 0, F_store64_fast
-    st_stub st300_13, 0, F_ospec_addr_lsl32
-    st_stub st300_14, 0, F_store32_fast
-    st_stub st300_15, 0, F_ospec_ubfm64
-    st_stub st300_16, 0, F_ospec_addr64
-    st_stub st300_17, 0, F_store64_fast
-    st_stub st300_18, 0, F_ospec_addr_lsl32
-    st_stub st300_19, 0, F_ospec_ubfm64
-    st_stub st300_20, 0, F_store32_fast
-    st_stub st300_21, 0, F_ospec_addr64
-    st_stub st300_22, 0, F_store64_fast
-    st_stub st300_23, 0, F_ospec_addi64
-    st_stub st300_24, 0, F_ospec_ubfm64
-    st_stub st300_25, 0, F_ospec_ubfm64
-    st_stub st300_26, 0, F_store32_fast
-    st_stub st300_27, 0, F_ospec_addr64
-    st_stub st300_28, 0, F_store64_fast
-    st_stub st300_29, 0, F_ospec_addi64
-    st_stub st300_30, 0, F_store64_fast
-    st_stub st300_31, 1, F_load32_fast
+    st_stub st300_2, 1, F_fused_cmpi32_hi
 .gadget stitch_301
-    st_body st301_0, 0, F_ospec_subi32, _, _
-    st_body st301_1, 0, F_ospec_andi32, 12, _
-    st_body st301_2, 1, F_fused_cmpi32_hi, 12, _
-    st_stub st301_0, 0, F_ospec_subi32
-    st_stub st301_1, 0, F_ospec_andi32
-    st_stub st301_2, 1, F_fused_cmpi32_hi
+    st_body st301_0, 0, F_stp64_pre, _, _
+    st_body st301_1, 0, F_ospec_addi64, _, _
+    st_body st301_2, 0, F_stp64_fast, _, _
+    st_body st301_3, 0, F_vspec_umov64, _, _
+    st_body st301_4, 0, F_stp64_fast, _, _
+    st_body st301_5, 0, F_vspec_umov64, _, _
+    st_body st301_6, 0, F_stp64_fast, _, _
+    st_body st301_7, 0, F_vspec_umov64, _, _
+    st_body st301_8, 0, F_load64_fast, _, _
+    st_body st301_9, 1, F_ospec_andsi64, 17, _
+    st_stub st301_0, 0, F_stp64_pre
+    st_stub st301_1, 0, F_ospec_addi64
+    st_stub st301_2, 0, F_stp64_fast
+    st_stub st301_3, 0, F_vspec_umov64
+    st_stub st301_4, 0, F_stp64_fast
+    st_stub st301_5, 0, F_vspec_umov64
+    st_stub st301_6, 0, F_stp64_fast
+    st_stub st301_7, 0, F_vspec_umov64
+    st_stub st301_8, 0, F_load64_fast
+    st_stub st301_9, 1, F_ospec_andsi64
 .gadget stitch_302
-    st_body st302_0, 0, F_stp64_pre, _, _
-    st_body st302_1, 0, F_ospec_addi64, _, _
-    st_body st302_2, 0, F_stp64_fast, _, _
-    st_body st302_3, 0, F_vspec_umov64, _, _
-    st_body st302_4, 0, F_stp64_fast, _, _
-    st_body st302_5, 0, F_vspec_umov64, _, _
-    st_body st302_6, 0, F_stp64_fast, _, _
-    st_body st302_7, 0, F_vspec_umov64, _, _
-    st_body st302_8, 0, F_load64_fast, _, _
-    st_body st302_9, 1, F_ospec_andsi64, 17, _
-    st_stub st302_0, 0, F_stp64_pre
-    st_stub st302_1, 0, F_ospec_addi64
-    st_stub st302_2, 0, F_stp64_fast
-    st_stub st302_3, 0, F_vspec_umov64
-    st_stub st302_4, 0, F_stp64_fast
-    st_stub st302_5, 0, F_vspec_umov64
-    st_stub st302_6, 0, F_stp64_fast
-    st_stub st302_7, 0, F_vspec_umov64
-    st_stub st302_8, 0, F_load64_fast
-    st_stub st302_9, 1, F_ospec_andsi64
+    st_body st302_0, 0, F_ospec_eorr64, _, _
+    mov x2, x12
+    st_body st302_1, 0, F_ospec_addr64, _, _
+    mov x3, x12
+    st_body st302_2, 0, F_ospec_eor_ror64, 12, _
+    mov x4, x12
+    st_body st302_3, 0, F_ospec_addr64, _, 2
+    mov x5, x12
+    st_body st302_4, 0, F_ospec_eor_ror64, 12, 2
+    mov x2, x12
+    st_body st302_5, 0, F_ospec_ror64, 3, _
+    mov x3, x12
+    st_body st302_6, 0, F_ospec_addr64, 4, 5
+    mov x5, x12
+    st_body st302_7, 0, F_ospec_addr64, 3, 2
+    mov x3, x12
+    st_body st302_8, 0, F_ospec_eor_ror64, 5, 4
+    st_body st302_9, 0, F_ospec_eor_ror64, 3, 2
+    st_body st302_10, 0, F_ospec_eorr64, 3, _
+    st_body st302_11, 0, F_ospec_ror64, 5, _
+    st_body st302_12, 1, F_fused_cmpi64_ls, _, _
+    st_stub st302_0, 0, F_ospec_eorr64
+    st_stub st302_1, 0, F_ospec_addr64
+    st_stub st302_2, 0, F_ospec_eor_ror64
+    st_stub st302_3, 0, F_ospec_addr64
+    st_stub st302_4, 0, F_ospec_eor_ror64
+    st_stub st302_5, 0, F_ospec_ror64
+    st_stub st302_6, 0, F_ospec_addr64
+    st_stub st302_7, 0, F_ospec_addr64
+    st_stub st302_8, 0, F_ospec_eor_ror64
+    st_stub st302_9, 0, F_ospec_eor_ror64
+    st_stub st302_10, 0, F_ospec_eorr64
+    st_stub st302_11, 0, F_ospec_ror64
+    st_stub st302_12, 1, F_fused_cmpi64_ls
 .gadget stitch_303
     st_body st303_0, 0, F_ospec_eorr64, _, _
-    st_body st303_1, 0, F_ospec_addr64, _, _
-    st_body st303_2, 0, F_ospec_eor_ror64, 12, _
-    st_body st303_3, 0, F_ospec_addr64, _, _
-    st_body st303_4, 0, F_ospec_eor_ror64, 12, _
-    st_body st303_5, 0, F_ospec_ror64, _, _
-    st_body st303_6, 0, F_ospec_addr64, _, _
-    st_body st303_7, 0, F_ospec_addr64, _, _
-    st_body st303_8, 0, F_ospec_eor_ror64, _, _
-    st_body st303_9, 0, F_ospec_eor_ror64, _, _
-    st_body st303_10, 0, F_ospec_eorr64, _, _
-    st_body st303_11, 0, F_ospec_ror64, _, _
-    st_body st303_12, 1, F_fused_cmpi64_ls, _, _
+    mov x2, x12
+    st_body st303_1, 0, F_ospec_addi64, _, _
+    mov x3, x12
+    st_body st303_2, 0, F_ospec_eorr64, 2, _
+    mov x4, x12
+    st_body st303_3, 0, F_ospec_addr64, _, 3
+    mov x3, x12
+    st_body st303_4, 0, F_ospec_ror64, 2, _
+    st_body st303_5, 0, F_ospec_addr64, 4, 12
+    st_body st303_6, 0, F_ospec_ror64, 4, _
+    mov x2, x12
+    st_body st303_7, 0, F_load64_fast, 3, _
+    mov x3, x17
+    st_body st303_8, 0, F_ospec_addr_lsl64, 2, 2
+    st_body st303_9, 0, F_ospec_eorr64, 3, _
+    st_body st303_10, 0, F_ospec_addr64, 12, _
+    mov x2, x12
+    st_body st303_11, 0, F_ospec_eorr64, 3, _
+    mov x4, x12
+    st_body st303_12, 0, F_ospec_addr64, 3, _
+    mov x5, x12
+    st_body st303_13, 0, F_ospec_andr64, 2, 4
+    mov x2, x12
+    st_body st303_14, 0, F_ospec_bicr64, 5, 3
+    st_body st303_15, 0, F_ospec_orrr64, 2, 12
+    st_body st303_16, 0, F_ospec_andsi64, 12, _
+    st_body st303_17, 1, F_bcond_nf_eq, _, _
     st_stub st303_0, 0, F_ospec_eorr64
-    st_stub st303_1, 0, F_ospec_addr64
-    st_stub st303_2, 0, F_ospec_eor_ror64
+    st_stub st303_1, 0, F_ospec_addi64
+    st_stub st303_2, 0, F_ospec_eorr64
     st_stub st303_3, 0, F_ospec_addr64
-    st_stub st303_4, 0, F_ospec_eor_ror64
-    st_stub st303_5, 0, F_ospec_ror64
-    st_stub st303_6, 0, F_ospec_addr64
-    st_stub st303_7, 0, F_ospec_addr64
-    st_stub st303_8, 0, F_ospec_eor_ror64
-    st_stub st303_9, 0, F_ospec_eor_ror64
-    st_stub st303_10, 0, F_ospec_eorr64
-    st_stub st303_11, 0, F_ospec_ror64
-    st_stub st303_12, 1, F_fused_cmpi64_ls
+    st_stub st303_4, 0, F_ospec_ror64
+    st_stub st303_5, 0, F_ospec_addr64
+    st_stub st303_6, 0, F_ospec_ror64
+    st_stub st303_7, 0, F_load64_fast
+    st_stub st303_8, 0, F_ospec_addr_lsl64
+    st_stub st303_9, 0, F_ospec_eorr64
+    st_stub st303_10, 0, F_ospec_addr64
+    st_stub st303_11, 0, F_ospec_eorr64
+    st_stub st303_12, 0, F_ospec_addr64
+    st_stub st303_13, 0, F_ospec_andr64
+    st_stub st303_14, 0, F_ospec_bicr64
+    st_stub st303_15, 0, F_ospec_orrr64
+    st_stub st303_16, 0, F_ospec_andsi64
+    st_stub st303_17, 1, F_bcond_nf_eq
 .gadget stitch_304
-    st_body st304_0, 0, F_ospec_eorr64, _, _
-    st_body st304_1, 0, F_ospec_addi64, _, _
-    st_body st304_2, 0, F_ospec_eorr64, _, _
-    st_body st304_3, 0, F_ospec_addr64, _, _
-    st_body st304_4, 0, F_ospec_ror64, _, _
-    st_body st304_5, 0, F_ospec_addr64, _, 12
-    st_body st304_6, 0, F_ospec_ror64, _, _
-    st_body st304_7, 0, F_load64_fast, _, _
-    st_body st304_8, 0, F_ospec_addr_lsl64, _, _
-    st_body st304_9, 0, F_ospec_eorr64, _, _
-    st_body st304_10, 0, F_ospec_addr64, 12, _
-    st_body st304_11, 0, F_ospec_eorr64, _, _
-    st_body st304_12, 0, F_ospec_addr64, _, _
-    st_body st304_13, 0, F_ospec_andr64, _, _
-    st_body st304_14, 0, F_ospec_bicr64, _, _
-    st_body st304_15, 0, F_ospec_orrr64, _, 12
-    st_body st304_16, 0, F_ospec_andsi64, 12, _
-    st_body st304_17, 1, F_bcond_nf_eq, _, _
-    st_stub st304_0, 0, F_ospec_eorr64
-    st_stub st304_1, 0, F_ospec_addi64
-    st_stub st304_2, 0, F_ospec_eorr64
-    st_stub st304_3, 0, F_ospec_addr64
-    st_stub st304_4, 0, F_ospec_ror64
-    st_stub st304_5, 0, F_ospec_addr64
-    st_stub st304_6, 0, F_ospec_ror64
-    st_stub st304_7, 0, F_load64_fast
-    st_stub st304_8, 0, F_ospec_addr_lsl64
-    st_stub st304_9, 0, F_ospec_eorr64
-    st_stub st304_10, 0, F_ospec_addr64
-    st_stub st304_11, 0, F_ospec_eorr64
-    st_stub st304_12, 0, F_ospec_addr64
-    st_stub st304_13, 0, F_ospec_andr64
-    st_stub st304_14, 0, F_ospec_bicr64
-    st_stub st304_15, 0, F_ospec_orrr64
-    st_stub st304_16, 0, F_ospec_andsi64
-    st_stub st304_17, 1, F_bcond_nf_eq
+    st_body st304_0, 0, F_vspec_umov64, _, _
+    st_body st304_1, 0, F_load32_fast, _, _
+    st_body st304_2, 1, F_tb_nz, 17, _
+    st_stub st304_0, 0, F_vspec_umov64
+    st_stub st304_1, 0, F_load32_fast
+    st_stub st304_2, 1, F_tb_nz
 .gadget stitch_305
-    st_body st305_0, 0, F_vspec_umov64, _, _
-    st_body st305_1, 0, F_load32_fast, _, _
-    st_body st305_2, 1, F_tb_nz, 17, _
-    st_stub st305_0, 0, F_vspec_umov64
-    st_stub st305_1, 0, F_load32_fast
-    st_stub st305_2, 1, F_tb_nz
+    st_body st305_0, 0, F_ospec_andi64, _, _
+    mov x2, x12
+    st_body st305_1, 0, F_ospec_ubfm64, _, _
+    mov x3, x12
+    st_body st305_2, 0, F_load64_fast, _, _
+    mov x4, x17
+    st_body st305_3, 0, F_load64_fast, _, _
+    st_body st305_4, 0, F_ospec_subr64, 2, 4
+    st_body st305_5, 0, F_ospec_orri64, 12, _
+    mov x2, x12
+    st_body st305_6, 0, F_ldp64_fast, _, _
+    st_body st305_7, 0, F_ospec_add_uxtw64, 2, 3
+    st_body st305_8, 0, F_ldp64_post, _, _
+    st_body st305_9, 0, F_mov_const, _, _
+    st_body st305_10, 0, F_mov_const, _, _
+    st_body st305_11, 0, F_mov_const, _, _
+    st_body st305_12, 0, F_mov_const, _, _
+    st_body st305_13, 0, F_mov_const, _, _
+    st_body st305_14, 1, F_ret_cached, _, _
+    st_stub st305_0, 0, F_ospec_andi64
+    st_stub st305_1, 0, F_ospec_ubfm64
+    st_stub st305_2, 0, F_load64_fast
+    st_stub st305_3, 0, F_load64_fast
+    st_stub st305_4, 0, F_ospec_subr64
+    st_stub st305_5, 0, F_ospec_orri64
+    st_stub st305_6, 0, F_ldp64_fast
+    st_stub st305_7, 0, F_ospec_add_uxtw64
+    st_stub st305_8, 0, F_ldp64_post
+    st_stub st305_9, 0, F_mov_const
+    st_stub st305_10, 0, F_mov_const
+    st_stub st305_11, 0, F_mov_const
+    st_stub st305_12, 0, F_mov_const
+    st_stub st305_13, 0, F_mov_const
+    st_stub st305_14, 1, F_ret_cached
 .gadget stitch_306
-    st_body st306_0, 0, F_ospec_andi64, _, _
-    st_body st306_1, 0, F_ospec_ubfm64, _, _
-    st_body st306_2, 0, F_load64_fast, _, _
-    st_body st306_3, 0, F_load64_fast, _, _
-    st_body st306_4, 0, F_ospec_subr64, _, _
-    st_body st306_5, 0, F_ospec_orri64, 12, _
-    st_body st306_6, 0, F_ldp64_fast, _, _
-    st_body st306_7, 0, F_ospec_add_uxtw64, _, _
-    st_body st306_8, 0, F_ldp64_post, _, _
-    st_body st306_9, 0, F_mov_const, _, _
-    st_body st306_10, 0, F_mov_const, _, _
-    st_body st306_11, 0, F_mov_const, _, _
-    st_body st306_12, 0, F_mov_const, _, _
-    st_body st306_13, 0, F_mov_const, _, _
-    st_body st306_14, 1, F_ret_cached, _, _
-    st_stub st306_0, 0, F_ospec_andi64
-    st_stub st306_1, 0, F_ospec_ubfm64
-    st_stub st306_2, 0, F_load64_fast
-    st_stub st306_3, 0, F_load64_fast
-    st_stub st306_4, 0, F_ospec_subr64
-    st_stub st306_5, 0, F_ospec_orri64
-    st_stub st306_6, 0, F_ldp64_fast
-    st_stub st306_7, 0, F_ospec_add_uxtw64
-    st_stub st306_8, 0, F_ldp64_post
-    st_stub st306_9, 0, F_mov_const
-    st_stub st306_10, 0, F_mov_const
-    st_stub st306_11, 0, F_mov_const
-    st_stub st306_12, 0, F_mov_const
-    st_stub st306_13, 0, F_mov_const
-    st_stub st306_14, 1, F_ret_cached
+    st_body st306_0, 0, F_ospec_ubfm64, _, _
+    mov x2, x12
+    st_body st306_1, 0, F_ospec_addr_lsl64, _, _
+    mov x3, x12
+    st_body st306_2, 0, F_ospec_addi64, 2, _
+    st_body st306_3, 0, F_ospec_addr64, 12, 3
+    st_body st306_4, 0, F_ospec_andr64, _, 12
+    st_body st306_5, 1, F_fused_cmpi32_gt, _, _
+    st_stub st306_0, 0, F_ospec_ubfm64
+    st_stub st306_1, 0, F_ospec_addr_lsl64
+    st_stub st306_2, 0, F_ospec_addi64
+    st_stub st306_3, 0, F_ospec_addr64
+    st_stub st306_4, 0, F_ospec_andr64
+    st_stub st306_5, 1, F_fused_cmpi32_gt
 .gadget stitch_307
-    st_body st307_0, 0, F_ospec_ubfm64, _, _
-    st_body st307_1, 0, F_ospec_addr_lsl64, _, _
-    st_body st307_2, 0, F_ospec_addi64, _, _
-    st_body st307_3, 0, F_ospec_addr64, 12, _
-    st_body st307_4, 0, F_ospec_andr64, _, 12
-    st_body st307_5, 1, F_fused_cmpi32_gt, _, _
-    st_stub st307_0, 0, F_ospec_ubfm64
-    st_stub st307_1, 0, F_ospec_addr_lsl64
-    st_stub st307_2, 0, F_ospec_addi64
-    st_stub st307_3, 0, F_ospec_addr64
-    st_stub st307_4, 0, F_ospec_andr64
-    st_stub st307_5, 1, F_fused_cmpi32_gt
+    st_body st307_0, 0, F_ospec_subi64, _, _
+    mov x2, x12
+    st_body st307_1, 0, F_load64_rxl, _, 12
+    st_body st307_2, 0, F_store64_rxl, 17, _
+    st_body st307_3, 1, F_fused_cmpr64_ne, 2, _
+    st_stub st307_0, 0, F_ospec_subi64
+    st_stub st307_1, 0, F_load64_rxl
+    st_stub st307_2, 0, F_store64_rxl
+    st_stub st307_3, 1, F_fused_cmpr64_ne
 .gadget stitch_308
-    st_body st308_0, 0, F_ospec_subi64, _, _
-    st_body st308_1, 0, F_load64_rxl, _, 12
-    st_body st308_2, 0, F_store64_rxl, 17, _
-    st_body st308_3, 1, F_fused_cmpr64_ne, _, _
-    st_stub st308_0, 0, F_ospec_subi64
-    st_stub st308_1, 0, F_load64_rxl
-    st_stub st308_2, 0, F_store64_rxl
-    st_stub st308_3, 1, F_fused_cmpr64_ne
+    st_body st308_0, 0, F_load8_fast, _, _
+    mov x2, x17
+    st_body st308_1, 0, F_ospec_subi64, _, _
+    st_body st308_2, 1, F_fused_cmpr32_ne, 2, _
+    st_stub st308_0, 0, F_load8_fast
+    st_stub st308_1, 0, F_ospec_subi64
+    st_stub st308_2, 1, F_fused_cmpr32_ne
 .gadget stitch_309
     st_body st309_0, 0, F_load16_fast, _, _
     st_body st309_1, 0, F_ospec_andi64, 17, _
     st_body st309_2, 0, F_ospec_orrr64, _, 12
     st_body st309_3, 0, F_store64_fast, 12, _
     st_body st309_4, 0, F_ospec_subi64, _, _
+    mov x2, x12
     st_body st309_5, 0, F_load64_fast, 12, _
-    st_body st309_6, 0, F_load64_fast, _, _
-    st_body st309_7, 0, F_load64_fast, _, _
-    st_body st309_8, 0, F_ospec_andsi64, _, _
+    mov x3, x17
+    st_body st309_6, 0, F_load64_fast, 2, _
+    st_body st309_7, 0, F_load64_fast, 2, _
+    st_body st309_8, 0, F_ospec_andsi64, 3, _
     st_body st309_9, 1, F_bcond_nf_eq, _, _
     st_stub st309_0, 0, F_load16_fast
     st_stub st309_1, 0, F_ospec_andi64
@@ -5166,8 +5794,9 @@
     st_stub st311_11, 1, F_load32_fast
 .gadget stitch_312
     st_body st312_0, 0, F_load8_fast, _, _
+    mov x2, x17
     st_body st312_1, 0, F_load16_fast, _, _
-    st_body st312_2, 1, F_cbz_w, _, _
+    st_body st312_2, 1, F_cbz_w, 2, _
     st_stub st312_0, 0, F_load8_fast
     st_stub st312_1, 0, F_load16_fast
     st_stub st312_2, 1, F_cbz_w
@@ -5185,12 +5814,16 @@
     st_stub st314_2, 1, F_ret_cached
 .gadget stitch_315
     st_body st315_0, 0, F_vspec_umov64, _, _
+    mov x2, x12
     st_body st315_1, 0, F_vspec_umov64, _, _
+    mov x3, x12
     st_body st315_2, 0, F_ospec_addi64, _, _
-    st_body st315_3, 0, F_loads8_64_rxl, _, _
+    st_body st315_3, 0, F_loads8_64_rxl, 3, 2
+    mov x3, x17
     st_body st315_4, 0, F_vspec_umov64, _, _
-    st_body st315_5, 0, F_ospec_addsr64, _, _
-    st_body st315_6, 1, F_loads8_64_rxl, _, _
+    mov x4, x12
+    st_body st315_5, 0, F_ospec_addsr64, 3, _
+    st_body st315_6, 1, F_loads8_64_rxl, 4, 2
     st_stub st315_0, 0, F_vspec_umov64
     st_stub st315_1, 0, F_vspec_umov64
     st_stub st315_2, 0, F_ospec_addi64
@@ -5204,13 +5837,14 @@
     st_body st316_2, 0, F_stp64_fast, _, _
     st_body st316_3, 0, F_vspec_umov32, _, _
     st_body st316_4, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st316_5, 0, F_load64_fast, _, _
     st_body st316_6, 0, F_store64_fast, 17, _
     st_body st316_7, 0, F_mov_const, _, _
     st_body st316_8, 0, F_load64_fast, _, _
     st_body st316_9, 0, F_store8_fast, _, _
     st_body st316_10, 0, F_stp64_fast, _, _
-    st_body st316_11, 1, F_tb_z, _, _
+    st_body st316_11, 1, F_tb_z, 2, _
     st_stub st316_0, 0, F_stp64_fast
     st_stub st316_1, 0, F_ospec_addi64
     st_stub st316_2, 0, F_stp64_fast
@@ -5225,9 +5859,10 @@
     st_stub st316_11, 1, F_tb_z
 .gadget stitch_317
     st_body st317_0, 0, F_load8_fast, _, _
+    mov x2, x17
     st_body st317_1, 0, F_ospec_addi64, _, _
-    st_body st317_2, 0, F_store8_fast, _, _
-    st_body st317_3, 1, F_cbnz_w_bk, _, _
+    st_body st317_2, 0, F_store8_fast, 2, _
+    st_body st317_3, 1, F_cbnz_w_bk, 2, _
     st_stub st317_0, 0, F_load8_fast
     st_stub st317_1, 0, F_ospec_addi64
     st_stub st317_2, 0, F_store8_fast
@@ -5240,123 +5875,150 @@
     st_stub st318_1, 0, F_store64_fast
     st_stub st318_2, 1, F_bl
 .gadget stitch_319
-    st_body st319_0, 0, F_stp64_pre, _, _
-    st_body st319_1, 0, F_vspec_umov64, _, _
-    st_body st319_2, 0, F_ospec_addi64, _, _
-    st_body st319_3, 0, F_store64_fast, _, _
-    st_body st319_4, 0, F_vspec_umov64, _, _
-    st_body st319_5, 0, F_load8_fast, _, _
-    st_body st319_6, 1, F_cbz_w, 17, _
-    st_stub st319_0, 0, F_stp64_pre
-    st_stub st319_1, 0, F_vspec_umov64
-    st_stub st319_2, 0, F_ospec_addi64
-    st_stub st319_3, 0, F_store64_fast
-    st_stub st319_4, 0, F_vspec_umov64
-    st_stub st319_5, 0, F_load8_fast
-    st_stub st319_6, 1, F_cbz_w
+    st_body st319_0, 0, F_load64_fast, _, _
+    mov x2, x17
+    st_body st319_1, 0, F_load64_fast, _, _
+    mov x3, x17
+    st_body st319_2, 0, F_vspec_umov64, 2, _
+    mov x4, x12
+    st_body st319_3, 0, F_ospec_addi64, 2, _
+    mov x2, x12
+    st_body st319_4, 0, F_ospec_addi64, 3, _
+    mov x5, x12
+    st_body st319_5, 0, F_load64_fast, 4, _
+    mov x4, x17
+    st_body st319_6, 0, F_store64_fast, 2, _
+    st_body st319_7, 0, F_store64_fast, 5, _
+    st_body st319_8, 0, F_store64_fast, 4, 3
+    st_body st319_9, 0, F_load64_fast, _, _
+    st_body st319_10, 1, F_cbnz_x, 17, _
+    st_stub st319_0, 0, F_load64_fast
+    st_stub st319_1, 0, F_load64_fast
+    st_stub st319_2, 0, F_vspec_umov64
+    st_stub st319_3, 0, F_ospec_addi64
+    st_stub st319_4, 0, F_ospec_addi64
+    st_stub st319_5, 0, F_load64_fast
+    st_stub st319_6, 0, F_store64_fast
+    st_stub st319_7, 0, F_store64_fast
+    st_stub st319_8, 0, F_store64_fast
+    st_stub st319_9, 0, F_load64_fast
+    st_stub st319_10, 1, F_cbnz_x
 .gadget stitch_320
     st_body st320_0, 0, F_load64_fast, _, _
-    st_body st320_1, 0, F_load64_fast, _, _
-    st_body st320_2, 0, F_vspec_umov64, _, _
-    st_body st320_3, 0, F_ospec_addi64, _, _
-    st_body st320_4, 0, F_ospec_addi64, _, _
-    st_body st320_5, 0, F_load64_fast, _, _
-    st_body st320_6, 0, F_store64_fast, _, _
-    st_body st320_7, 0, F_store64_fast, _, _
-    st_body st320_8, 0, F_store64_fast, _, _
-    st_body st320_9, 0, F_load64_fast, _, _
-    st_body st320_10, 1, F_cbnz_x, 17, _
+    st_body st320_1, 0, F_ldp64_fast, _, _
+    st_body st320_2, 0, F_ldp64_post, _, _
+    st_body st320_3, 1, F_ret_cached, _, _
     st_stub st320_0, 0, F_load64_fast
-    st_stub st320_1, 0, F_load64_fast
-    st_stub st320_2, 0, F_vspec_umov64
-    st_stub st320_3, 0, F_ospec_addi64
-    st_stub st320_4, 0, F_ospec_addi64
-    st_stub st320_5, 0, F_load64_fast
-    st_stub st320_6, 0, F_store64_fast
-    st_stub st320_7, 0, F_store64_fast
-    st_stub st320_8, 0, F_store64_fast
-    st_stub st320_9, 0, F_load64_fast
-    st_stub st320_10, 1, F_cbnz_x
+    st_stub st320_1, 0, F_ldp64_fast
+    st_stub st320_2, 0, F_ldp64_post
+    st_stub st320_3, 1, F_ret_cached
 .gadget stitch_321
-    st_body st321_0, 0, F_load64_fast, _, _
-    st_body st321_1, 0, F_ldp64_fast, _, _
-    st_body st321_2, 0, F_ldp64_post, _, _
-    st_body st321_3, 1, F_ret_cached, _, _
-    st_stub st321_0, 0, F_load64_fast
-    st_stub st321_1, 0, F_ldp64_fast
-    st_stub st321_2, 0, F_ldp64_post
-    st_stub st321_3, 1, F_ret_cached
+    st_body st321_0, 0, F_ldp64_post, _, _
+    st_body st321_1, 0, F_mov_const, _, _
+    st_body st321_2, 0, F_mov_const, _, _
+    st_body st321_3, 0, F_mov_const, _, _
+    st_body st321_4, 0, F_mov_const, _, _
+    st_body st321_5, 0, F_mov_const, _, _
+    st_body st321_6, 0, F_mov_const, _, _
+    st_body st321_7, 1, F_ret_cached, _, _
+    st_stub st321_0, 0, F_ldp64_post
+    st_stub st321_1, 0, F_mov_const
+    st_stub st321_2, 0, F_mov_const
+    st_stub st321_3, 0, F_mov_const
+    st_stub st321_4, 0, F_mov_const
+    st_stub st321_5, 0, F_mov_const
+    st_stub st321_6, 0, F_mov_const
+    st_stub st321_7, 1, F_ret_cached
 .gadget stitch_322
-    st_body st322_0, 0, F_ldp64_post, _, _
+    st_body st322_0, 0, F_ospec_subi32, _, _
+    mov x2, x12
     st_body st322_1, 0, F_mov_const, _, _
-    st_body st322_2, 0, F_mov_const, _, _
-    st_body st322_3, 0, F_mov_const, _, _
-    st_body st322_4, 0, F_mov_const, _, _
-    st_body st322_5, 0, F_mov_const, _, _
-    st_body st322_6, 0, F_mov_const, _, _
-    st_body st322_7, 1, F_ret_cached, _, _
-    st_stub st322_0, 0, F_ldp64_post
+    st_body st322_2, 0, F_ospec_andsr32, 2, 12
+    st_body st322_3, 1, F_bcond_nf_eq, _, _
+    st_stub st322_0, 0, F_ospec_subi32
     st_stub st322_1, 0, F_mov_const
-    st_stub st322_2, 0, F_mov_const
-    st_stub st322_3, 0, F_mov_const
-    st_stub st322_4, 0, F_mov_const
-    st_stub st322_5, 0, F_mov_const
-    st_stub st322_6, 0, F_mov_const
-    st_stub st322_7, 1, F_ret_cached
+    st_stub st322_2, 0, F_ospec_andsr32
+    st_stub st322_3, 1, F_bcond_nf_eq
 .gadget stitch_323
-    st_body st323_0, 0, F_ospec_subi32, _, _
-    st_body st323_1, 0, F_mov_const, _, _
-    st_body st323_2, 0, F_ospec_andsr32, _, 12
-    st_body st323_3, 1, F_bcond_nf_eq, _, _
-    st_stub st323_0, 0, F_ospec_subi32
-    st_stub st323_1, 0, F_mov_const
-    st_stub st323_2, 0, F_ospec_andsr32
-    st_stub st323_3, 1, F_bcond_nf_eq
+    st_body st323_0, 0, F_ospec_addi32, _, _
+    mov x2, x12
+    st_body st323_1, 0, F_store32_rxl, _, _
+    st_body st323_2, 1, F_fused_cmpr32_eq, _, 2
+    st_stub st323_0, 0, F_ospec_addi32
+    st_stub st323_1, 0, F_store32_rxl
+    st_stub st323_2, 1, F_fused_cmpr32_eq
 .gadget stitch_324
-    st_body st324_0, 0, F_ospec_addi32, _, _
-    st_body st324_1, 0, F_store32_rxl, _, _
-    st_body st324_2, 1, F_fused_cmpr32_eq, _, _
-    st_stub st324_0, 0, F_ospec_addi32
-    st_stub st324_1, 0, F_store32_rxl
-    st_stub st324_2, 1, F_fused_cmpr32_eq
+    st_body st324_0, 0, F_ospec_eorr32, _, _
+    st_body st324_1, 1, F_cbnz_w, 12, _
+    st_stub st324_0, 0, F_ospec_eorr32
+    st_stub st324_1, 1, F_cbnz_w
 .gadget stitch_325
-    st_body st325_0, 0, F_ospec_eorr32, _, _
-    st_body st325_1, 1, F_cbnz_w, 12, _
-    st_stub st325_0, 0, F_ospec_eorr32
-    st_stub st325_1, 1, F_cbnz_w
+    st_body st325_0, 0, F_stp64_pre, _, _
+    st_body st325_1, 0, F_vspec_umov64, _, _
+    st_body st325_2, 0, F_ospec_addi64, _, _
+    st_body st325_3, 0, F_store64_fast, _, _
+    st_body st325_4, 0, F_vspec_umov64, _, _
+    st_body st325_5, 0, F_load8_fast, _, _
+    st_body st325_6, 1, F_cbz_w, 17, _
+    st_stub st325_0, 0, F_stp64_pre
+    st_stub st325_1, 0, F_vspec_umov64
+    st_stub st325_2, 0, F_ospec_addi64
+    st_stub st325_3, 0, F_store64_fast
+    st_stub st325_4, 0, F_vspec_umov64
+    st_stub st325_5, 0, F_load8_fast
+    st_stub st325_6, 1, F_cbz_w
 .gadget stitch_326
     st_body st326_0, 0, F_ospec_orr_lsl32, _, _
+    mov x2, x12
     st_body st326_1, 0, F_ospec_andr32, 12, _
-    st_body st326_2, 0, F_ospec_andr32, _, _
+    mov x3, x12
+    st_body st326_2, 0, F_ospec_andr32, 2, _
     st_body st326_3, 0, F_ospec_ubfm32, 12, _
-    st_body st326_4, 0, F_ospec_orr_lsl32, 12, _
+    st_body st326_4, 0, F_ospec_orr_lsl32, 12, 3
+    mov x2, x12
     st_body st326_5, 0, F_ospec_ubfm64, _, _
+    mov x3, x12
     st_body st326_6, 0, F_ospec_ubfm32, _, _
-    st_body st326_7, 0, F_ospec_andr32, _, _
-    st_body st326_8, 0, F_ospec_orr_lsl32, _, _
-    st_body st326_9, 0, F_ospec_andr32, _, _
-    st_body st326_10, 0, F_ospec_andr32, _, _
-    st_body st326_11, 0, F_ospec_andr32, _, _
+    mov x4, x12
+    st_body st326_7, 0, F_ospec_andr32, 2, _
+    mov x5, x12
+    st_body st326_8, 0, F_ospec_orr_lsl32, 4, 3
+    mov x3, x12
+    st_body st326_9, 0, F_ospec_andr32, 2, _
+    mov x2, x12
+    st_body st326_10, 0, F_ospec_andr32, 3, _
+    mov x4, x12
+    st_body st326_11, 0, F_ospec_andr32, 3, _
     st_body st326_12, 0, F_ospec_andi32, 12, _
-    st_body st326_13, 0, F_ospec_ubfm32, _, _
-    st_body st326_14, 0, F_ospec_orr_lsl32, 12, _
-    st_body st326_15, 0, F_ospec_ubfm32, _, _
-    st_body st326_16, 0, F_ospec_orr_lsl32, 12, _
+    mov x3, x12
+    st_body st326_13, 0, F_ospec_ubfm32, 2, _
+    st_body st326_14, 0, F_ospec_orr_lsl32, 12, 5
+    mov x2, x12
+    st_body st326_15, 0, F_ospec_ubfm32, 3, _
+    st_body st326_16, 0, F_ospec_orr_lsl32, 12, 4
+    mov x3, x12
     st_body st326_17, 0, F_ospec_andr32, 12, _
-    st_body st326_18, 0, F_ospec_andr32, _, _
-    st_body st326_19, 0, F_ospec_ubfm32, _, _
-    st_body st326_20, 0, F_ospec_orr_lsl32, 12, _
-    st_body st326_21, 0, F_ospec_eor_lsr32, 12, _
+    mov x4, x12
+    st_body st326_18, 0, F_ospec_andr32, 3, _
+    mov x3, x12
+    st_body st326_19, 0, F_ospec_ubfm32, 4, _
+    st_body st326_20, 0, F_ospec_orr_lsl32, 12, 3
+    st_body st326_21, 0, F_ospec_eor_lsr32, 12, 2
     st_body st326_22, 0, F_ospec_ubfm64, 12, _
     st_body st326_23, 0, F_load16_rxl, _, 12
-    st_body st326_24, 0, F_ospec_eor_lsl32, 17, _
-    st_body st326_25, 0, F_ospec_andi32, _, _
-    st_body st326_26, 0, F_ospec_ubfm64, _, _
-    st_body st326_27, 0, F_ospec_orr_lsl32, 12, _
+    mov x3, x17
+    st_body st326_24, 0, F_ospec_eor_lsl32, 17, 2
+    mov x2, x12
+    st_body st326_25, 0, F_ospec_andi32, 3, _
+    mov x3, x12
+    st_body st326_26, 0, F_ospec_ubfm64, 2, _
+    st_body st326_27, 0, F_ospec_orr_lsl32, 12, 3
+    mov x2, x12
     st_body st326_28, 0, F_ospec_andr32, 12, _
-    st_body st326_29, 0, F_ospec_andr32, _, _
+    mov x3, x12
+    st_body st326_29, 0, F_ospec_andr32, 2, _
     st_body st326_30, 0, F_ospec_ubfm32, 12, _
-    st_body st326_31, 1, F_ospec_orr_lsl32, 12, _
+    st_body st326_31, 1, F_ospec_orr_lsl32, 12, 3
     st_stub st326_0, 0, F_ospec_orr_lsl32
     st_stub st326_1, 0, F_ospec_andr32
     st_stub st326_2, 0, F_ospec_andr32
@@ -5391,37 +6053,57 @@
     st_stub st326_31, 1, F_ospec_orr_lsl32
 .gadget stitch_327
     st_body st327_0, 0, F_ospec_andi32, _, _
+    mov x2, x12
     st_body st327_1, 0, F_ospec_ubfm64, _, _
+    mov x3, x12
     st_body st327_2, 0, F_mov_const, _, _
+    mov x4, x12
     st_body st327_3, 0, F_mov_const, _, _
-    st_body st327_4, 0, F_ospec_orr_lsl32, _, _
+    mov x5, x12
+    st_body st327_4, 0, F_ospec_orr_lsl32, 3, 2
+    mov x2, x12
     st_body st327_5, 0, F_mov_const, _, _
-    st_body st327_6, 0, F_ospec_andr32, _, 12
-    st_body st327_7, 0, F_ospec_andr32, _, _
+    st_body st327_6, 0, F_ospec_andr32, 2, 12
+    mov x3, x12
+    st_body st327_7, 0, F_ospec_andr32, 2, 4
+    mov x2, x12
     st_body st327_8, 0, F_ospec_andi32, _, _
+    mov x4, x12
     st_body st327_9, 0, F_mov_const, _, _
-    st_body st327_10, 0, F_ospec_ubfm32, _, _
+    st_body st327_10, 0, F_ospec_ubfm32, 2, _
+    mov x2, x12
     st_body st327_11, 0, F_mov_const, _, _
-    st_body st327_12, 0, F_ospec_orr_lsl32, _, _
+    mov x1, x12
+    st_body st327_12, 0, F_ospec_orr_lsl32, 2, 3
+    mov x2, x12
     st_body st327_13, 0, F_mov_const, _, _
-    st_body st327_14, 0, F_ospec_andr32, _, 12
-    st_body st327_15, 0, F_ospec_andr32, _, _
+    st_body st327_14, 0, F_ospec_andr32, 2, 12
+    mov x3, x12
+    st_body st327_15, 0, F_ospec_andr32, 2, 5
+    mov x2, x12
     st_body st327_16, 0, F_mov_const, _, _
+    mov x5, x12
     st_body st327_17, 0, F_mov_const, _, _
-    st_body st327_18, 0, F_ospec_ubfm32, _, _
+    st_body st327_18, 0, F_ospec_ubfm32, 2, _
+    mov x2, x12
     st_body st327_19, 0, F_ospec_ubfm32, _, _
-    st_body st327_20, 0, F_ospec_orr_lsl32, _, _
+    st_body st327_20, 0, F_ospec_orr_lsl32, 2, 3
+    mov x2, x12
     st_body st327_21, 0, F_ospec_ubfm64, _, _
-    st_body st327_22, 0, F_ospec_orr_lsl32, 12, _
+    st_body st327_22, 0, F_ospec_orr_lsl32, 12, 4
+    mov x3, x12
     st_body st327_23, 0, F_mov_const, _, _
-    st_body st327_24, 0, F_ospec_andr32, _, 12
-    st_body st327_25, 0, F_ospec_andr32, _, _
-    st_body st327_26, 0, F_ospec_andr32, _, _
-    st_body st327_27, 0, F_ospec_andr32, _, _
-    st_body st327_28, 0, F_ospec_ubfm32, _, _
-    st_body st327_29, 0, F_ospec_orr_lsl32, 12, _
+    st_body st327_24, 0, F_ospec_andr32, 3, 12
+    mov x4, x12
+    st_body st327_25, 0, F_ospec_andr32, 3, _
+    mov x3, x12
+    st_body st327_26, 0, F_ospec_andr32, 2, 1
+    st_body st327_27, 0, F_ospec_andr32, 2, 5
+    st_body st327_28, 0, F_ospec_ubfm32, 3, _
+    st_body st327_29, 0, F_ospec_orr_lsl32, 12, 4
+    mov x2, x12
     st_body st327_30, 0, F_mov_const, _, _
-    st_body st327_31, 1, F_ospec_andr32, _, 12
+    st_body st327_31, 1, F_ospec_andr32, 2, 12
     st_stub st327_0, 0, F_ospec_andi32
     st_stub st327_1, 0, F_ospec_ubfm64
     st_stub st327_2, 0, F_mov_const
@@ -5458,33 +6140,52 @@
     st_body st328_0, 0, F_ospec_andr32, _, _
     st_body st328_1, 0, F_ospec_ubfm32, 12, _
     st_body st328_2, 0, F_ospec_orr_lsl32, 12, _
+    mov x2, x12
     st_body st328_3, 0, F_ospec_andi32, 12, _
-    st_body st328_4, 0, F_ospec_ubfm32, _, _
-    st_body st328_5, 0, F_ospec_orr_lsl32, 12, _
+    mov x3, x12
+    st_body st328_4, 0, F_ospec_ubfm32, 2, _
+    st_body st328_5, 0, F_ospec_orr_lsl32, 12, 3
+    mov x2, x12
     st_body st328_6, 0, F_ospec_andr32, 12, _
-    st_body st328_7, 0, F_ospec_andr32, _, _
+    mov x3, x12
+    st_body st328_7, 0, F_ospec_andr32, 2, _
     st_body st328_8, 0, F_ospec_ubfm32, 12, _
-    st_body st328_9, 0, F_ospec_orr_lsl32, 12, _
+    st_body st328_9, 0, F_ospec_orr_lsl32, 12, 3
+    mov x2, x12
     st_body st328_10, 0, F_ospec_andr32, 12, _
-    st_body st328_11, 0, F_ospec_andr32, _, _
+    mov x3, x12
+    st_body st328_11, 0, F_ospec_andr32, 2, _
     st_body st328_12, 0, F_ospec_ubfm32, 12, _
-    st_body st328_13, 0, F_ospec_orr_lsl32, 12, _
+    st_body st328_13, 0, F_ospec_orr_lsl32, 12, 3
+    mov x2, x12
     st_body st328_14, 0, F_ospec_ubfm64, _, _
     st_body st328_15, 0, F_ospec_orr_lsl32, 12, _
-    st_body st328_16, 0, F_ospec_andr32, _, _
-    st_body st328_17, 0, F_ospec_andr32, _, _
-    st_body st328_18, 0, F_ospec_andr32, _, _
-    st_body st328_19, 0, F_ospec_andi32, _, _
-    st_body st328_20, 0, F_ospec_andr32, _, _
-    st_body st328_21, 0, F_ospec_ubfm32, _, _
-    st_body st328_22, 0, F_ospec_ubfm32, _, _
-    st_body st328_23, 0, F_ospec_orr_lsl32, _, _
-    st_body st328_24, 0, F_ospec_orr_lsl32, _, _
-    st_body st328_25, 0, F_ospec_andr32, _, _
-    st_body st328_26, 0, F_ospec_andr32, _, _
-    st_body st328_27, 0, F_ospec_ubfm32, _, _
-    st_body st328_28, 0, F_ospec_orr_lsl32, 12, _
-    st_body st328_29, 0, F_ospec_eor_lsr32, 12, _
+    mov x3, x12
+    st_body st328_16, 0, F_ospec_andr32, 2, _
+    mov x4, x12
+    st_body st328_17, 0, F_ospec_andr32, 3, _
+    mov x5, x12
+    st_body st328_18, 0, F_ospec_andr32, 3, _
+    mov x3, x12
+    st_body st328_19, 0, F_ospec_andi32, 5, _
+    mov x5, x12
+    st_body st328_20, 0, F_ospec_andr32, 2, _
+    mov x2, x12
+    st_body st328_21, 0, F_ospec_ubfm32, 5, _
+    mov x5, x12
+    st_body st328_22, 0, F_ospec_ubfm32, 2, _
+    mov x2, x12
+    st_body st328_23, 0, F_ospec_orr_lsl32, 5, 3
+    mov x3, x12
+    st_body st328_24, 0, F_ospec_orr_lsl32, 2, 4
+    mov x2, x12
+    st_body st328_25, 0, F_ospec_andr32, 3, _
+    mov x4, x12
+    st_body st328_26, 0, F_ospec_andr32, 3, _
+    mov x3, x12
+    st_body st328_27, 0, F_ospec_ubfm32, 4, _
+    st_body st328_28, 0, F_ospec_orr_lsl32, 12, 3
+    st_body st328_29, 0, F_ospec_eor_lsr32, 12, 2
     st_body st328_30, 0, F_ospec_ubfm64, 12, _
     st_body st328_31, 1, F_load16_rxl, _, 12
     st_stub st328_0, 0, F_ospec_andr32
@@ -5521,8 +6222,9 @@
     st_stub st328_31, 1, F_load16_rxl
 .gadget stitch_329
     st_body st329_0, 0, F_ospec_subi64, _, _
+    mov x2, x12
     st_body st329_1, 0, F_ospec_addi64, _, _
-    st_body st329_2, 1, F_cbz_x, _, _
+    st_body st329_2, 1, F_cbz_x, 2, _
     st_stub st329_0, 0, F_ospec_subi64
     st_stub st329_1, 0, F_ospec_addi64
     st_stub st329_2, 1, F_cbz_x
@@ -5546,14 +6248,17 @@
     st_stub st331_1, 1, F_stp64_fast
 .gadget stitch_332
     st_body st332_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st332_1, 0, F_mov_const, _, _
-    st_body st332_2, 0, F_ospec_subr64, _, _
+    st_body st332_2, 0, F_ospec_subr64, 2, _
+    mov x2, x12
     st_body st332_3, 0, F_ospec_addr_lsl64, _, 12
     st_body st332_4, 0, F_store64_fast, 12, _
-    st_body st332_5, 0, F_ospec_addr_lsl64, _, _
+    st_body st332_5, 0, F_ospec_addr_lsl64, _, 2
     st_body st332_6, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st332_7, 0, F_load64_fast, _, _
-    st_body st332_8, 1, F_tb_z, _, _
+    st_body st332_8, 1, F_tb_z, 2, _
     st_stub st332_0, 0, F_load64_fast
     st_stub st332_1, 0, F_mov_const
     st_stub st332_2, 0, F_ospec_subr64
@@ -5585,36 +6290,56 @@
     st_stub st334_5, 1, F_bcond_nf_ne
 .gadget stitch_335
     st_body st335_0, 0, F_vspec_umov32, _, _
+    mov x2, x12
     st_body st335_1, 0, F_vspec_umov32, _, _
+    mov x3, x12
     st_body st335_2, 0, F_vspec_umov32, _, _
     st_body st335_3, 0, F_vspec_umov32, _, _
     st_body st335_4, 0, F_vspec_umov32, _, _
+    mov x4, x12
     st_body st335_5, 0, F_vspec_umov32, _, _
     st_body st335_6, 0, F_ospec_addi64, _, _
+    mov x5, x12
     st_body st335_7, 0, F_mov_const, _, _
-    st_body st335_8, 0, F_load64_rxl, _, 12
-    st_body st335_9, 0, F_ospec_ror32, _, _
-    st_body st335_10, 0, F_ospec_eor_ror32, 12, _
-    st_body st335_11, 0, F_ospec_andr32, _, _
-    st_body st335_12, 0, F_ospec_eor_ror32, _, _
-    st_body st335_13, 0, F_ospec_ubfm64, _, _
-    st_body st335_14, 0, F_ospec_addr32, _, 12
-    st_body st335_15, 0, F_ospec_bicr32, _, _
-    st_body st335_16, 0, F_ospec_eorr32, 12, _
-    st_body st335_17, 0, F_load32_rxl, _, _
-    st_body st335_18, 0, F_ospec_addi64, _, _
-    st_body st335_19, 0, F_ospec_addr32, _, _
+    mov x1, x12
+    st_body st335_8, 0, F_load64_rxl, 5, 12
+    mov x5, x17
+    st_body st335_9, 0, F_ospec_ror32, 3, _
+    st_body st335_10, 0, F_ospec_eor_ror32, 12, 3
+    mov x6, x12
+    st_body st335_11, 0, F_ospec_andr32, 3, 2
+    mov x2, x12
+    st_body st335_12, 0, F_ospec_eor_ror32, 6, 3
+    mov x6, x12
+    st_body st335_13, 0, F_ospec_ubfm64, 5, _
+    st_body st335_14, 0, F_ospec_addr32, 6, 12
+    mov x5, x12
+    st_body st335_15, 0, F_ospec_bicr32, 4, 3
+    st_body st335_16, 0, F_ospec_eorr32, 12, 2
+    mov x2, x12
+    st_body st335_17, 0, F_load32_rxl, _, 1
+    mov x3, x17
+    st_body st335_18, 0, F_ospec_addi64, 1, _
+    st_body st335_19, 0, F_ospec_addr32, 2, 3
+    mov x2, x12
     st_body st335_20, 0, F_ospec_andr32, _, _
-    st_body st335_21, 0, F_ospec_addr32, _, _
+    mov x3, x12
+    st_body st335_21, 0, F_ospec_addr32, 5, 2
+    mov x2, x12
     st_body st335_22, 0, F_ospec_ror32, _, _
-    st_body st335_23, 0, F_ospec_addr32, _, _
+    mov x4, x12
+    st_body st335_23, 0, F_ospec_addr32, 2, _
+    mov x2, x12
     st_body st335_24, 0, F_ospec_eorr32, _, _
-    st_body st335_25, 0, F_ospec_eor_ror32, _, _
-    st_body st335_26, 0, F_ospec_andr32, _, _
-    st_body st335_27, 0, F_ospec_eorr32, 12, _
-    st_body st335_28, 0, F_ospec_eor_ror32, _, _
-    st_body st335_29, 0, F_ospec_addr32, 12, _
-    st_body st335_30, 0, F_ospec_addr32, _, _
+    mov x5, x12
+    st_body st335_25, 0, F_ospec_eor_ror32, 4, _
+    mov x4, x12
+    st_body st335_26, 0, F_ospec_andr32, 5, _
+    st_body st335_27, 0, F_ospec_eorr32, 12, 3
+    mov x3, x12
+    st_body st335_28, 0, F_ospec_eor_ror32, 4, _
+    st_body st335_29, 0, F_ospec_addr32, 12, 3
+    st_body st335_30, 0, F_ospec_addr32, 2, _
     st_body st335_31, 1, F_vspec_umov32, _, _
     st_stub st335_0, 0, F_vspec_umov32
     st_stub st335_1, 0, F_vspec_umov32
@@ -5650,11 +6375,14 @@
     st_stub st335_31, 1, F_vspec_umov32
 .gadget stitch_336
     st_body st336_0, 0, F_load16_fast, _, _
+    mov x2, x17
     st_body st336_1, 0, F_load64_fast, _, _
-    st_body st336_2, 0, F_ospec_ubfm32, _, _
-    st_body st336_3, 0, F_ospec_andi32, _, _
-    st_body st336_4, 0, F_ospec_addi64, _, _
-    st_body st336_5, 0, F_load64_rxs, 12, _
+    mov x3, x17
+    st_body st336_2, 0, F_ospec_ubfm32, 2, _
+    st_body st336_3, 0, F_ospec_andi32, 2, _
+    mov x2, x12
+    st_body st336_4, 0, F_ospec_addi64, 3, _
+    st_body st336_5, 0, F_load64_rxs, 12, 2
     st_body st336_6, 1, F_br_cached, 17, _
     st_stub st336_0, 0, F_load16_fast
     st_stub st336_1, 0, F_load64_fast
@@ -5688,8 +6416,9 @@
     st_stub st337_10, 1, F_b
 .gadget stitch_338
     st_body st338_0, 0, F_ospec_subr64, _, _
+    mov x2, x12
     st_body st338_1, 0, F_store8_fast, _, _
-    st_body st338_2, 0, F_ospec_ubfm64, _, _
+    st_body st338_2, 0, F_ospec_ubfm64, 2, _
     st_body st338_3, 0, F_store16_fast, 12, _
     st_body st338_4, 0, F_ospec_subr64, _, _
     st_body st338_5, 0, F_ospec_subsr32, 12, _
@@ -5775,9 +6504,11 @@
     st_stub st342_12, 1, F_ret_cached
 .gadget stitch_343
     st_body st343_0, 0, F_load8_rxl, _, _
+    mov x2, x17
     st_body st343_1, 0, F_ospec_addi64, _, _
-    st_body st343_2, 0, F_ospec_addr32, _, _
-    st_body st343_3, 1, F_fused_cmpi64_ne, _, _
+    mov x3, x12
+    st_body st343_2, 0, F_ospec_addr32, _, 2
+    st_body st343_3, 1, F_fused_cmpi64_ne, 3, _
     st_stub st343_0, 0, F_load8_rxl
     st_stub st343_1, 0, F_ospec_addi64
     st_stub st343_2, 0, F_ospec_addr32
@@ -5792,44 +6523,62 @@
 .gadget stitch_345
     st_body st345_0, 0, F_load32_fast, _, _
     st_body st345_1, 0, F_ospec_subi32, 17, _
+    mov x2, x12
     st_body st345_2, 0, F_store32_fast, 12, _
-    st_body st345_3, 1, F_cbnz_w, _, _
+    st_body st345_3, 1, F_cbnz_w, 2, _
     st_stub st345_0, 0, F_load32_fast
     st_stub st345_1, 0, F_ospec_subi32
     st_stub st345_2, 0, F_store32_fast
     st_stub st345_3, 1, F_cbnz_w
 .gadget stitch_346
     st_body st346_0, 0, F_ospec_ubfm64, _, _
+    mov x2, x12
     st_body st346_1, 0, F_ospec_andr32, _, _
+    mov x3, x12
     st_body st346_2, 0, F_ospec_andr32, _, _
-    st_body st346_3, 0, F_ospec_orr_lsl32, _, _
+    mov x4, x12
+    st_body st346_3, 0, F_ospec_orr_lsl32, _, 2
+    mov x2, x12
     st_body st346_4, 0, F_ospec_ubfm64, _, _
-    st_body st346_5, 0, F_ospec_andr32, _, _
-    st_body st346_6, 0, F_ospec_andr32, _, _
+    st_body st346_5, 0, F_ospec_andr32, 2, _
+    mov x5, x12
+    st_body st346_6, 0, F_ospec_andr32, 2, _
     st_body st346_7, 0, F_ospec_andi32, 12, _
-    st_body st346_8, 0, F_ospec_ubfm32, _, _
-    st_body st346_9, 0, F_ospec_orr_lsl32, 12, _
-    st_body st346_10, 0, F_ospec_ubfm32, _, _
-    st_body st346_11, 0, F_ospec_orr_lsl32, 12, _
+    mov x2, x12
+    st_body st346_8, 0, F_ospec_ubfm32, 4, _
+    st_body st346_9, 0, F_ospec_orr_lsl32, 12, 3
+    mov x3, x12
+    st_body st346_10, 0, F_ospec_ubfm32, 2, _
+    st_body st346_11, 0, F_ospec_orr_lsl32, 12, 5
+    mov x2, x12
     st_body st346_12, 0, F_ospec_andr32, 12, _
-    st_body st346_13, 0, F_ospec_andr32, _, _
-    st_body st346_14, 0, F_ospec_ubfm32, _, _
-    st_body st346_15, 0, F_ospec_orr_lsl32, 12, _
-    st_body st346_16, 0, F_ospec_eor_lsr32, 12, _
+    mov x4, x12
+    st_body st346_13, 0, F_ospec_andr32, 2, _
+    mov x2, x12
+    st_body st346_14, 0, F_ospec_ubfm32, 4, _
+    st_body st346_15, 0, F_ospec_orr_lsl32, 12, 2
+    st_body st346_16, 0, F_ospec_eor_lsr32, 12, 3
     st_body st346_17, 0, F_ospec_ubfm64, 12, _
     st_body st346_18, 0, F_load16_rxl, _, 12
-    st_body st346_19, 0, F_ospec_eor_lsl32, 17, _
-    st_body st346_20, 0, F_ospec_andi32, _, _
-    st_body st346_21, 0, F_ospec_ubfm64, _, _
-    st_body st346_22, 0, F_ospec_orr_lsl32, 12, _
+    mov x2, x17
+    st_body st346_19, 0, F_ospec_eor_lsl32, 17, 3
+    mov x3, x12
+    st_body st346_20, 0, F_ospec_andi32, 2, _
+    mov x2, x12
+    st_body st346_21, 0, F_ospec_ubfm64, 3, _
+    st_body st346_22, 0, F_ospec_orr_lsl32, 12, 2
+    mov x2, x12
     st_body st346_23, 0, F_ospec_andr32, 12, _
-    st_body st346_24, 0, F_ospec_andr32, _, _
+    mov x3, x12
+    st_body st346_24, 0, F_ospec_andr32, 2, _
     st_body st346_25, 0, F_ospec_ubfm32, 12, _
-    st_body st346_26, 0, F_ospec_orr_lsl32, 12, _
+    st_body st346_26, 0, F_ospec_orr_lsl32, 12, 3
+    mov x2, x12
     st_body st346_27, 0, F_ospec_andr32, 12, _
-    st_body st346_28, 0, F_ospec_andr32, _, _
+    mov x3, x12
+    st_body st346_28, 0, F_ospec_andr32, 2, _
     st_body st346_29, 0, F_ospec_ubfm32, 12, _
-    st_body st346_30, 0, F_ospec_orr_lsl32, 12, _
+    st_body st346_30, 0, F_ospec_orr_lsl32, 12, 3
     st_body st346_31, 1, F_ospec_andr32, 12, _
     st_stub st346_0, 0, F_ospec_ubfm64
     st_stub st346_1, 0, F_ospec_andr32
@@ -5872,10 +6621,12 @@
     st_stub st347_2, 1, F_cbz_w
 .gadget stitch_348
     st_body st348_0, 0, F_load8_fast, _, _
+    mov x2, x17
     st_body st348_1, 0, F_ospec_addi64, _, _
-    st_body st348_2, 0, F_vspec_umov64, _, _
-    st_body st348_3, 0, F_ospec_ubfm64, _, _
-    st_body st348_4, 0, F_store32_rxl, _, _
+    mov x3, x12
+    st_body st348_2, 0, F_vspec_umov64, 2, _
+    st_body st348_3, 0, F_ospec_ubfm64, 2, _
+    st_body st348_4, 0, F_store32_rxl, _, 3
     st_body st348_5, 0, F_load64_rxs, _, _
     st_body st348_6, 1, F_tb_nz, 17, _
     st_stub st348_0, 0, F_load8_fast
@@ -5925,12 +6676,14 @@
     st_stub st352_3, 1, F_ret_cached
 .gadget stitch_353
     st_body st353_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st353_1, 0, F_load32_fast, _, _
-    st_body st353_2, 0, F_ospec_subr64, 17, _
+    st_body st353_2, 0, F_ospec_subr64, 17, 2
     st_body st353_3, 0, F_ospec_subr64, 12, _
+    mov x2, x12
     st_body st353_4, 0, F_store32_fast, 12, _
-    st_body st353_5, 0, F_vspec_umov32, _, _
-    st_body st353_6, 0, F_ospec_ubfm64, _, _
+    st_body st353_5, 0, F_vspec_umov32, 2, _
+    st_body st353_6, 0, F_ospec_ubfm64, 2, _
     st_body st353_7, 0, F_ospec_addi64, _, _
     st_body st353_8, 1, F_fused_cmpr64_ls, _, 12
     st_stub st353_0, 0, F_load32_fast
@@ -5945,9 +6698,11 @@
 .gadget stitch_354
     st_body st354_0, 0, F_vspec_umov64, _, _
     st_body st354_1, 0, F_load64_rxl, 12, _
+    mov x2, x17
     st_body st354_2, 0, F_mov_const, _, _
-    st_body st354_3, 0, F_load64_fast, _, _
-    st_body st354_4, 0, F_ospec_addr64, 17, _
+    mov x3, x12
+    st_body st354_3, 0, F_load64_fast, 2, _
+    st_body st354_4, 0, F_ospec_addr64, 17, 3
     st_body st354_5, 0, F_load64_fast, 12, _
     st_body st354_6, 1, F_cbz_x, 17, _
     st_stub st354_0, 0, F_vspec_umov64
@@ -5959,10 +6714,12 @@
     st_stub st354_6, 1, F_cbz_x
 .gadget stitch_355
     st_body st355_0, 0, F_vspec_umov64, _, _
+    mov x2, x12
     st_body st355_1, 0, F_ospec_subr32, _, _
+    mov x3, x12
     st_body st355_2, 0, F_ospec_bicr32, _, 12
-    st_body st355_3, 0, F_store32_fast, 12, _
-    st_body st355_4, 0, F_ospec_andsr32, _, _
+    st_body st355_3, 0, F_store32_fast, 12, 2
+    st_body st355_4, 0, F_ospec_andsr32, 3, _
     st_body st355_5, 1, F_bcond_nf_eq, _, _
     st_stub st355_0, 0, F_vspec_umov64
     st_stub st355_1, 0, F_ospec_subr32
@@ -6012,9 +6769,10 @@
     st_stub st357_2, 1, F_fused_cmpr64_ls
 .gadget stitch_358
     st_body st358_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st358_1, 0, F_vspec_umov64, _, _
     st_body st358_2, 0, F_load32_fast, _, _
-    st_body st358_3, 1, F_fused_cmpr32_lt, 17, _
+    st_body st358_3, 1, F_fused_cmpr32_lt, 17, 2
     st_stub st358_0, 0, F_load32_fast
     st_stub st358_1, 0, F_vspec_umov64
     st_stub st358_2, 0, F_load32_fast
@@ -6036,10 +6794,12 @@
     st_stub st359_6, 1, F_ret_cached
 .gadget stitch_360
     st_body st360_0, 0, F_ospec_addi64, _, _
+    mov x2, x12
     st_body st360_1, 0, F_ospec_sbfm64, _, _
-    st_body st360_2, 0, F_ospec_add_sxtw64, _, _
-    st_body st360_3, 0, F_load32_fast, _, _
-    st_body st360_4, 0, F_load64_fast, _, _
+    st_body st360_2, 0, F_ospec_add_sxtw64, 2, _
+    mov x3, x12
+    st_body st360_3, 0, F_load32_fast, 2, _
+    st_body st360_4, 0, F_load64_fast, 3, _
     st_body st360_5, 1, F_b, _, _
     st_stub st360_0, 0, F_ospec_addi64
     st_stub st360_1, 0, F_ospec_sbfm64
@@ -6060,8 +6820,9 @@
     st_stub st361_4, 1, F_cbnz_w_bk
 .gadget stitch_362
     st_body st362_0, 0, F_load8_fast, _, _
+    mov x2, x17
     st_body st362_1, 0, F_ospec_addr32, _, _
-    st_body st362_2, 0, F_ospec_andsi32, _, _
+    st_body st362_2, 0, F_ospec_andsi32, 2, _
     st_body st362_3, 1, F_bcond_nf_eq, _, _
     st_stub st362_0, 0, F_load8_fast
     st_stub st362_1, 0, F_ospec_addr32
@@ -6069,9 +6830,10 @@
     st_stub st362_3, 1, F_bcond_nf_eq
 .gadget stitch_363
     st_body st363_0, 0, F_ospec_subi64, _, _
+    mov x2, x12
     st_body st363_1, 0, F_stp64_fast, 12, _
-    st_body st363_2, 0, F_ospec_addi64, _, _
-    st_body st363_3, 0, F_stp64_fast, _, _
+    st_body st363_2, 0, F_ospec_addi64, 2, _
+    st_body st363_3, 0, F_stp64_fast, 2, _
     st_body st363_4, 0, F_vspec_umov64, _, _
     st_body st363_5, 1, F_vspec_umov64, _, _
     st_stub st363_0, 0, F_ospec_subi64
@@ -6081,37 +6843,40 @@
     st_stub st363_4, 0, F_vspec_umov64
     st_stub st363_5, 1, F_vspec_umov64
 .gadget stitch_364
-    st_body st364_0, 0, F_vspec_umov64, _, _
-    st_body st364_1, 0, F_vspec_umov64, _, _
-    st_body st364_2, 0, F_vspec_umov64, _, _
-    st_body st364_3, 0, F_mov_const, _, _
-    st_body st364_4, 1, F_b, _, _
-    st_stub st364_0, 0, F_vspec_umov64
-    st_stub st364_1, 0, F_vspec_umov64
-    st_stub st364_2, 0, F_vspec_umov64
-    st_stub st364_3, 0, F_mov_const
-    st_stub st364_4, 1, F_b
+    st_body st364_0, 0, F_store32_fast, _, _
+    st_body st364_1, 0, F_ospec_addi64, _, _
+    st_body st364_2, 0, F_ospec_addi64, _, _
+    st_body st364_3, 0, F_ospec_addi64, _, _
+    st_body st364_4, 1, F_loads32_64_fast, _, _
+    st_stub st364_0, 0, F_store32_fast
+    st_stub st364_1, 0, F_ospec_addi64
+    st_stub st364_2, 0, F_ospec_addi64
+    st_stub st364_3, 0, F_ospec_addi64
+    st_stub st364_4, 1, F_loads32_64_fast
 .gadget stitch_365
-    st_body st365_0, 0, F_store32_fast, _, _
-    st_body st365_1, 0, F_ospec_addi64, _, _
-    st_body st365_2, 0, F_ospec_addi64, _, _
-    st_body st365_3, 0, F_ospec_addi64, _, _
-    st_body st365_4, 1, F_loads32_64_fast, _, _
-    st_stub st365_0, 0, F_store32_fast
-    st_stub st365_1, 0, F_ospec_addi64
-    st_stub st365_2, 0, F_ospec_addi64
-    st_stub st365_3, 0, F_ospec_addi64
-    st_stub st365_4, 1, F_loads32_64_fast
+    st_body st365_0, 0, F_vspec_umov64, _, _
+    mov x2, x12
+    st_body st365_1, 0, F_vspec_umov64, _, _
+    st_body st365_2, 0, F_vspec_umov64, 2, _
+    st_body st365_3, 0, F_mov_const, _, _
+    st_body st365_4, 1, F_b, _, _
+    st_stub st365_0, 0, F_vspec_umov64
+    st_stub st365_1, 0, F_vspec_umov64
+    st_stub st365_2, 0, F_vspec_umov64
+    st_stub st365_3, 0, F_mov_const
+    st_stub st365_4, 1, F_b
 .gadget stitch_366
     st_body st366_0, 0, F_ospec_addi64, _, _
     st_body st366_1, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st366_2, 0, F_vspec_umov64, _, _
     st_body st366_3, 0, F_ospec_addi64, _, _
-    st_body st366_4, 0, F_ospec_addi32, _, _
+    st_body st366_4, 0, F_ospec_addi32, 2, _
     st_body st366_5, 0, F_store32_fast, 12, _
     st_body st366_6, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st366_7, 0, F_vspec_umov64, _, _
-    st_body st366_8, 0, F_ospec_addr64, _, 12
+    st_body st366_8, 0, F_ospec_addr64, 2, 12
     st_body st366_9, 1, F_b, _, _
     st_stub st366_0, 0, F_ospec_addi64
     st_stub st366_1, 0, F_load32_fast
@@ -6125,8 +6890,9 @@
     st_stub st366_9, 1, F_b
 .gadget stitch_367
     st_body st367_0, 0, F_load8_rxl, _, _
+    mov x2, x17
     st_body st367_1, 0, F_store8_fast, _, _
-    st_body st367_2, 0, F_store8_rxl, _, _
+    st_body st367_2, 0, F_store8_rxl, 2, _
     st_body st367_3, 1, F_store8_fast, _, _
     st_stub st367_0, 0, F_load8_rxl
     st_stub st367_1, 0, F_store8_fast
@@ -6139,17 +6905,21 @@
     st_stub st368_1, 1, F_fused_cmpr32_le
 .gadget stitch_369
     st_body st369_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st369_1, 0, F_vspec_umov64, _, _
     st_body st369_2, 0, F_stp64_fast, _, _
     st_body st369_3, 0, F_ospec_addi64, _, _
     st_body st369_4, 0, F_load32_fast, _, _
-    st_body st369_5, 0, F_load64_fast, _, _
+    mov x3, x17
+    st_body st369_5, 0, F_load64_fast, 2, _
     st_body st369_6, 0, F_store64_fast, 17, _
     st_body st369_7, 0, F_mov_const, _, _
     st_body st369_8, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st369_9, 0, F_load32_fast, _, _
-    st_body st369_10, 0, F_ospec_subr32, _, _
-    st_body st369_11, 1, F_fused_cmpr32_ls, _, 12
+    mov x4, x17
+    st_body st369_10, 0, F_ospec_subr32, 2, 3
+    st_body st369_11, 1, F_fused_cmpr32_ls, 4, 12
     st_stub st369_0, 0, F_load64_fast
     st_stub st369_1, 0, F_vspec_umov64
     st_stub st369_2, 0, F_stp64_fast
@@ -6164,6 +6934,7 @@
     st_stub st369_11, 1, F_fused_cmpr32_ls
 .gadget stitch_370
     st_body st370_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st370_1, 0, F_stp64_fast, _, _
     st_body st370_2, 0, F_ospec_addi64, _, _
     st_body st370_3, 0, F_stp64_fast, _, _
@@ -6172,10 +6943,11 @@
     st_body st370_6, 0, F_store64_fast, _, _
     st_body st370_7, 0, F_vspec_umov64, _, _
     st_body st370_8, 0, F_load64_fast, _, _
-    st_body st370_9, 0, F_load64_fast, _, _
+    mov x3, x17
+    st_body st370_9, 0, F_load64_fast, 2, _
     st_body st370_10, 0, F_store64_fast, 17, _
     st_body st370_11, 0, F_mov_const, _, _
-    st_body st370_12, 1, F_blr_cached, _, _
+    st_body st370_12, 1, F_blr_cached, 3, _
     st_stub st370_0, 0, F_load64_fast
     st_stub st370_1, 0, F_stp64_fast
     st_stub st370_2, 0, F_ospec_addi64
@@ -6201,8 +6973,9 @@
     st_stub st372_1, 1, F_ospec_sbfm64
 .gadget stitch_373
     st_body st373_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st373_1, 0, F_load64_fast, _, _
-    st_body st373_2, 0, F_ospec_subsr64, _, 17
+    st_body st373_2, 0, F_ospec_subsr64, 2, 17
     st_body st373_3, 0, F_mov_const, _, _
     st_body st373_4, 1, F_bcond_nf_eq, _, _
     st_stub st373_0, 0, F_load64_fast
@@ -6212,12 +6985,16 @@
     st_stub st373_4, 1, F_bcond_nf_eq
 .gadget stitch_374
     st_body st374_0, 0, F_ospec_addi64, _, _
+    mov x2, x12
     st_body st374_1, 0, F_load64_fast, _, _
-    st_body st374_2, 0, F_load64_rxs, _, _
-    st_body st374_3, 0, F_ospec_addr64, _, 17
+    mov x3, x17
+    st_body st374_2, 0, F_load64_rxs, 2, _
+    st_body st374_3, 0, F_ospec_addr64, 3, 17
+    mov x2, x12
     st_body st374_4, 0, F_ospec_addi64, 12, _
-    st_body st374_5, 0, F_load64_fast, _, _
-    st_body st374_6, 1, F_fused_cmpr64_eq, _, 17
+    mov x3, x12
+    st_body st374_5, 0, F_load64_fast, 2, _
+    st_body st374_6, 1, F_fused_cmpr64_eq, 3, 17
     st_stub st374_0, 0, F_ospec_addi64
     st_stub st374_1, 0, F_load64_fast
     st_stub st374_2, 0, F_load64_rxs
@@ -6227,12 +7004,14 @@
     st_stub st374_6, 1, F_fused_cmpr64_eq
 .gadget stitch_375
     st_body st375_0, 0, F_ospec_addr32, _, _
+    mov x2, x12
     st_body st375_1, 0, F_ospec_addi32, _, _
-    st_body st375_2, 0, F_ospec_ubfm64, _, _
+    mov x3, x12
+    st_body st375_2, 0, F_ospec_ubfm64, 2, _
     st_body st375_3, 0, F_load16_rxl, _, 12
     st_body st375_4, 0, F_ospec_subr32, 17, _
     st_body st375_5, 0, F_store16_rxl, 12, _
-    st_body st375_6, 1, F_fused_cmpr32_cc, _, _
+    st_body st375_6, 1, F_fused_cmpr32_cc, 3, _
     st_stub st375_0, 0, F_ospec_addr32
     st_stub st375_1, 0, F_ospec_addi32
     st_stub st375_2, 0, F_ospec_ubfm64
@@ -6242,11 +7021,13 @@
     st_stub st375_6, 1, F_fused_cmpr32_cc
 .gadget stitch_376
     st_body st376_0, 0, F_ospec_ubfm64, _, _
+    mov x2, x12
     st_body st376_1, 0, F_ospec_addi32, _, _
-    st_body st376_2, 0, F_load16_rxl, _, _
+    mov x3, x12
+    st_body st376_2, 0, F_load16_rxl, _, 2
     st_body st376_3, 0, F_ospec_addr32, _, 17
     st_body st376_4, 0, F_store16_rxl, 12, _
-    st_body st376_5, 1, F_fused_cmpr32_ne, _, _
+    st_body st376_5, 1, F_fused_cmpr32_ne, _, 3
     st_stub st376_0, 0, F_ospec_ubfm64
     st_stub st376_1, 0, F_ospec_addi32
     st_stub st376_2, 0, F_load16_rxl
@@ -6255,8 +7036,9 @@
     st_stub st376_5, 1, F_fused_cmpr32_ne
 .gadget stitch_377
     st_body st377_0, 0, F_ospec_addr32, _, _
+    mov x2, x12
     st_body st377_1, 0, F_ospec_subi32, _, _
-    st_body st377_2, 1, F_fused_cmpr32_eq, _, 12
+    st_body st377_2, 1, F_fused_cmpr32_eq, 2, 12
     st_stub st377_0, 0, F_ospec_addr32
     st_stub st377_1, 0, F_ospec_subi32
     st_stub st377_2, 1, F_fused_cmpr32_eq
@@ -6271,10 +7053,12 @@
     st_body st379_2, 0, F_load64_fast, 12, _
     st_body st379_3, 0, F_ospec_add_sxtw64, 17, _
     st_body st379_4, 0, F_load64_fast, 12, _
+    mov x2, x17
     st_body st379_5, 0, F_load32_fast, 17, _
+    mov x3, x17
     st_body st379_6, 0, F_store64_fast, _, _
-    st_body st379_7, 0, F_ospec_addi32, _, _
-    st_body st379_8, 1, F_store32_fast, 12, _
+    st_body st379_7, 0, F_ospec_addi32, 3, _
+    st_body st379_8, 1, F_store32_fast, 12, 2
     st_stub st379_0, 0, F_load64_fast
     st_stub st379_1, 0, F_ospec_andi64
     st_stub st379_2, 0, F_load64_fast
@@ -6286,9 +7070,11 @@
     st_stub st379_8, 1, F_store32_fast
 .gadget stitch_380
     st_body st380_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st380_1, 0, F_ospec_ubfm32, _, _
+    mov x3, x12
     st_body st380_2, 0, F_store32_fast, 12, _
-    st_body st380_3, 0, F_ospec_add_uxtw64, _, _
+    st_body st380_3, 0, F_ospec_add_uxtw64, 2, 3
     st_body st380_4, 0, F_store64_fast, 12, _
     st_body st380_5, 1, F_b, _, _
     st_stub st380_0, 0, F_load64_fast
@@ -6299,18 +7085,28 @@
     st_stub st380_5, 1, F_b
 .gadget stitch_381
     st_body st381_0, 0, F_ospec_ror64, _, _
+    mov x2, x12
     st_body st381_1, 0, F_ospec_eor_ror64, _, _
-    st_body st381_2, 0, F_ospec_addr64, _, _
+    mov x3, x12
+    st_body st381_2, 0, F_ospec_addr64, _, 2
+    mov x2, x12
     st_body st381_3, 0, F_ospec_eor_ror64, 12, _
+    mov x4, x12
     st_body st381_4, 0, F_ospec_ror64, _, _
-    st_body st381_5, 0, F_ospec_addr64, _, _
-    st_body st381_6, 0, F_ospec_addr64, _, _
-    st_body st381_7, 0, F_ospec_eor_ror64, _, _
-    st_body st381_8, 0, F_ospec_eor_ror64, _, _
-    st_body st381_9, 0, F_ospec_addr64, _, _
-    st_body st381_10, 0, F_ospec_eor_ror64, 12, _
-    st_body st381_11, 0, F_ospec_ror64, _, _
-    st_body st381_12, 1, F_ospec_eor_ror64, 12, _
+    mov x5, x12
+    st_body st381_5, 0, F_ospec_addr64, 2, 3
+    mov x2, x12
+    st_body st381_6, 0, F_ospec_addr64, 4, 5
+    mov x5, x12
+    st_body st381_7, 0, F_ospec_eor_ror64, 2, 3
+    mov x2, x12
+    st_body st381_8, 0, F_ospec_eor_ror64, 5, 4
+    mov x3, x12
+    st_body st381_9, 0, F_ospec_addr64, 5, 2
+    mov x4, x12
+    st_body st381_10, 0, F_ospec_eor_ror64, 12, 2
+    st_body st381_11, 0, F_ospec_ror64, 4, _
+    st_body st381_12, 1, F_ospec_eor_ror64, 12, 3
     st_stub st381_0, 0, F_ospec_ror64
     st_stub st381_1, 0, F_ospec_eor_ror64
     st_stub st381_2, 0, F_ospec_addr64
@@ -6377,37 +7173,54 @@
     st_stub st386_2, 1, F_fused_cmpi32_ne
 .gadget stitch_387
     st_body st387_0, 0, F_ospec_eor_lsr32, _, _
+    mov x2, x12
     st_body st387_1, 0, F_ospec_addi64, _, _
+    mov x3, x12
     st_body st387_2, 0, F_ospec_ubfm64, _, _
-    st_body st387_3, 0, F_ospec_ubfm64, _, _
-    st_body st387_4, 0, F_load16_rxl, _, 12
+    st_body st387_3, 0, F_ospec_ubfm64, 2, _
+    st_body st387_4, 0, F_load16_rxl, 3, 12
+    mov x2, x17
     st_body st387_5, 0, F_ospec_eor_lsl32, 17, _
-    st_body st387_6, 0, F_ospec_andi32, _, _
-    st_body st387_7, 0, F_ospec_ubfm64, _, _
-    st_body st387_8, 0, F_ospec_orr_lsl32, 12, _
+    mov x3, x12
+    st_body st387_6, 0, F_ospec_andi32, 2, _
+    mov x2, x12
+    st_body st387_7, 0, F_ospec_ubfm64, 3, _
+    st_body st387_8, 0, F_ospec_orr_lsl32, 12, 2
+    mov x2, x12
     st_body st387_9, 0, F_ospec_andr32, 12, _
-    st_body st387_10, 0, F_ospec_andr32, _, _
+    mov x3, x12
+    st_body st387_10, 0, F_ospec_andr32, 2, _
     st_body st387_11, 0, F_ospec_ubfm32, 12, _
-    st_body st387_12, 0, F_ospec_orr_lsl32, 12, _
+    st_body st387_12, 0, F_ospec_orr_lsl32, 12, 3
+    mov x2, x12
     st_body st387_13, 0, F_ospec_andr32, 12, _
-    st_body st387_14, 0, F_ospec_andr32, _, _
+    mov x3, x12
+    st_body st387_14, 0, F_ospec_andr32, 2, _
     st_body st387_15, 0, F_ospec_ubfm32, 12, _
-    st_body st387_16, 0, F_ospec_orr_lsl32, 12, _
+    st_body st387_16, 0, F_ospec_orr_lsl32, 12, 3
+    mov x2, x12
     st_body st387_17, 0, F_ospec_andr32, 12, _
-    st_body st387_18, 0, F_ospec_andr32, _, _
+    mov x3, x12
+    st_body st387_18, 0, F_ospec_andr32, 2, _
     st_body st387_19, 0, F_ospec_ubfm32, 12, _
-    st_body st387_20, 0, F_ospec_orr_lsl32, 12, _
+    st_body st387_20, 0, F_ospec_orr_lsl32, 12, 3
+    mov x2, x12
     st_body st387_21, 0, F_ospec_andi32, 12, _
-    st_body st387_22, 0, F_ospec_ubfm32, _, _
-    st_body st387_23, 0, F_ospec_orr_lsl32, 12, _
+    mov x3, x12
+    st_body st387_22, 0, F_ospec_ubfm32, 2, _
+    st_body st387_23, 0, F_ospec_orr_lsl32, 12, 3
+    mov x2, x12
     st_body st387_24, 0, F_ospec_andr32, 12, _
-    st_body st387_25, 0, F_ospec_andr32, _, _
+    mov x3, x12
+    st_body st387_25, 0, F_ospec_andr32, 2, _
     st_body st387_26, 0, F_ospec_ubfm32, 12, _
-    st_body st387_27, 0, F_ospec_orr_lsl32, 12, _
+    st_body st387_27, 0, F_ospec_orr_lsl32, 12, 3
+    mov x2, x12
     st_body st387_28, 0, F_ospec_andr32, 12, _
-    st_body st387_29, 0, F_ospec_andr32, _, _
+    mov x3, x12
+    st_body st387_29, 0, F_ospec_andr32, 2, _
     st_body st387_30, 0, F_ospec_ubfm32, 12, _
-    st_body st387_31, 1, F_ospec_orr_lsl32, 12, _
+    st_body st387_31, 1, F_ospec_orr_lsl32, 12, 3
     st_stub st387_0, 0, F_ospec_eor_lsr32
     st_stub st387_1, 0, F_ospec_addi64
     st_stub st387_2, 0, F_ospec_ubfm64
@@ -6481,10 +7294,11 @@
 .gadget stitch_390
     st_body st390_0, 0, F_stp64_fast, _, _
     st_body st390_1, 0, F_ospec_addr64, _, _
+    mov x2, x12
     st_body st390_2, 0, F_ospec_ubfm32, _, _
     st_body st390_3, 0, F_ospec_orri32, 12, _
     st_body st390_4, 0, F_store8_fast, 12, _
-    st_body st390_5, 0, F_store8_fast, _, _
+    st_body st390_5, 0, F_store8_fast, _, 2
     st_body st390_6, 0, F_ldp64_fast, _, _
     st_body st390_7, 0, F_vspec_umov64, _, _
     st_body st390_8, 0, F_ldp64_post, _, _
@@ -6532,10 +7346,13 @@
     st_stub st393_2, 1, F_bl
 .gadget stitch_394
     st_body st394_0, 0, F_ospec_addi64, _, _
+    mov x2, x12
     st_body st394_1, 0, F_ospec_addi64, _, _
-    st_body st394_2, 0, F_load8_fast, _, _
-    st_body st394_3, 0, F_load8_fast, _, _
-    st_body st394_4, 1, F_fused_cmpr32_ne, _, 17
+    mov x3, x12
+    st_body st394_2, 0, F_load8_fast, 2, _
+    mov x2, x17
+    st_body st394_3, 0, F_load8_fast, 3, _
+    st_body st394_4, 1, F_fused_cmpr32_ne, 2, 17
     st_stub st394_0, 0, F_ospec_addi64
     st_stub st394_1, 0, F_ospec_addi64
     st_stub st394_2, 0, F_load8_fast
@@ -6569,9 +7386,10 @@
     st_stub st398_1, 1, F_vspec_umov64
 .gadget stitch_399
     st_body st399_0, 0, F_ospec_add_sxtw64, _, _
+    mov x2, x12
     st_body st399_1, 0, F_load8_rxs, _, _
     st_body st399_2, 0, F_vspec_umov32, _, _
-    st_body st399_3, 1, F_load8_fast, _, _
+    st_body st399_3, 1, F_load8_fast, 2, _
     st_stub st399_0, 0, F_ospec_add_sxtw64
     st_stub st399_1, 0, F_load8_rxs
     st_stub st399_2, 0, F_vspec_umov32
@@ -6630,13 +7448,14 @@
     st_stub st401_3, 1, F_ret_cached
 .gadget stitch_402
     st_body st402_0, 0, F_ospec_addi64, _, _
+    mov x4, x12
     st_body st402_1, 0, F_vspec_umov32, _, _
-    st_body st402_2, 0, F_ldp64_fast, _, _
-    st_body st402_3, 0, F_ldp64_fast, _, _
-    st_body st402_4, 0, F_ldp64_fast, _, _
-    st_body st402_5, 0, F_ldp64_fast, _, _
-    st_body st402_6, 0, F_ldp64_fast, _, _
-    st_body st402_7, 0, F_ldp64_post, _, _
+    st_body st402_2, 0, F_ldp64_fast, 4, _
+    st_body st402_3, 0, F_ldp64_fast, 4, _
+    st_body st402_4, 0, F_ldp64_fast, 4, _
+    st_body st402_5, 0, F_ldp64_fast, 4, _
+    st_body st402_6, 0, F_ldp64_fast, 4, _
+    st_body st402_7, 0, F_ldp64_post, 4, _
     st_body st402_8, 1, F_ret_cached, _, _
     st_stub st402_0, 0, F_ospec_addi64
     st_stub st402_1, 0, F_vspec_umov32
@@ -6649,12 +7468,15 @@
     st_stub st402_8, 1, F_ret_cached
 .gadget stitch_403
     st_body st403_0, 0, F_load16_fast, _, _
+    mov x2, x17
     st_body st403_1, 0, F_ospec_andi32, _, _
+    mov x3, x12
     st_body st403_2, 0, F_vspec_umov64, _, _
     st_body st403_3, 0, F_ospec_ubfm32, _, _
-    st_body st403_4, 0, F_ospec_addr32, 12, _
-    st_body st403_5, 0, F_ospec_mvn32, _, _
-    st_body st403_6, 1, F_ospec_addr_lsl32, _, _
+    st_body st403_4, 0, F_ospec_addr32, 12, 3
+    mov x4, x12
+    st_body st403_5, 0, F_ospec_mvn32, 2, _
+    st_body st403_6, 1, F_ospec_addr_lsl32, 3, 4
     st_stub st403_0, 0, F_load16_fast
     st_stub st403_1, 0, F_ospec_andi32
     st_stub st403_2, 0, F_vspec_umov64
@@ -6691,8 +7513,9 @@
     st_stub st404_12, 1, F_vspec_umov64
 .gadget stitch_405
     st_body st405_0, 0, F_ospec_subi64, _, _
+    mov x2, x12
     st_body st405_1, 0, F_ospec_subr64, _, _
-    st_body st405_2, 0, F_ospec_andsr64, 12, _
+    st_body st405_2, 0, F_ospec_andsr64, 12, 2
     st_body st405_3, 1, F_bcond_nf_eq, _, _
     st_stub st405_0, 0, F_ospec_subi64
     st_stub st405_1, 0, F_ospec_subr64
@@ -6713,75 +7536,79 @@
     st_stub st406_5, 1, F_ret_cached
 .gadget stitch_407
     st_body st407_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st407_1, 0, F_vspec_umov64, _, _
-    st_body st407_2, 0, F_load8_fast, _, _
+    st_body st407_2, 0, F_load8_fast, 2, _
     st_body st407_3, 1, F_cbz_w, 17, _
     st_stub st407_0, 0, F_load64_fast
     st_stub st407_1, 0, F_vspec_umov64
     st_stub st407_2, 0, F_load8_fast
     st_stub st407_3, 1, F_cbz_w
 .gadget stitch_408
-    st_body st408_0, 0, F_vspec_umov64, _, _
-    st_body st408_1, 0, F_vspec_umov64, _, _
-    st_body st408_2, 0, F_vspec_umov64, _, _
-    st_body st408_3, 1, F_bl, _, _
-    st_stub st408_0, 0, F_vspec_umov64
-    st_stub st408_1, 0, F_vspec_umov64
-    st_stub st408_2, 0, F_vspec_umov64
-    st_stub st408_3, 1, F_bl
+    st_body st408_0, 0, F_load32_fast, _, _
+    st_body st408_1, 0, F_ospec_subr32, _, 17
+    st_body st408_2, 0, F_ospec_subi32, 12, _
+    st_body st408_3, 0, F_store32_fast, 12, _
+    st_body st408_4, 0, F_store64_fast, _, _
+    st_body st408_5, 0, F_load64_fast, _, _
+    st_body st408_6, 1, F_load8_fast, 17, _
+    st_stub st408_0, 0, F_load32_fast
+    st_stub st408_1, 0, F_ospec_subr32
+    st_stub st408_2, 0, F_ospec_subi32
+    st_stub st408_3, 0, F_store32_fast
+    st_stub st408_4, 0, F_store64_fast
+    st_stub st408_5, 0, F_load64_fast
+    st_stub st408_6, 1, F_load8_fast
 .gadget stitch_409
-    st_body st409_0, 0, F_load32_fast, _, _
-    st_body st409_1, 0, F_ospec_subr32, _, 17
-    st_body st409_2, 0, F_ospec_subi32, 12, _
-    st_body st409_3, 0, F_store32_fast, 12, _
-    st_body st409_4, 0, F_store64_fast, _, _
-    st_body st409_5, 0, F_load64_fast, _, _
-    st_body st409_6, 1, F_load8_fast, 17, _
-    st_stub st409_0, 0, F_load32_fast
-    st_stub st409_1, 0, F_ospec_subr32
-    st_stub st409_2, 0, F_ospec_subi32
-    st_stub st409_3, 0, F_store32_fast
-    st_stub st409_4, 0, F_store64_fast
-    st_stub st409_5, 0, F_load64_fast
-    st_stub st409_6, 1, F_load8_fast
+    st_body st409_0, 0, F_store32_fast, _, _
+    st_body st409_1, 0, F_ospec_addr32, _, _
+    st_body st409_2, 1, F_store32_fast, _, _
+    st_stub st409_0, 0, F_store32_fast
+    st_stub st409_1, 0, F_ospec_addr32
+    st_stub st409_2, 1, F_store32_fast
 .gadget stitch_410
-    st_body st410_0, 0, F_store32_fast, _, _
-    st_body st410_1, 0, F_ospec_addr32, _, _
-    st_body st410_2, 1, F_store32_fast, _, _
-    st_stub st410_0, 0, F_store32_fast
-    st_stub st410_1, 0, F_ospec_addr32
-    st_stub st410_2, 1, F_store32_fast
+    st_body st410_0, 0, F_vspec_umov32, _, _
+    st_body st410_1, 0, F_mov_const, _, _
+    st_body st410_2, 0, F_mov_const, _, _
+    st_body st410_3, 0, F_mov_const, _, _
+    st_body st410_4, 0, F_mov_const, _, _
+    st_body st410_5, 0, F_mov_const, _, _
+    st_body st410_6, 0, F_mov_const, _, _
+    st_body st410_7, 1, F_ret_cached, _, _
+    st_stub st410_0, 0, F_vspec_umov32
+    st_stub st410_1, 0, F_mov_const
+    st_stub st410_2, 0, F_mov_const
+    st_stub st410_3, 0, F_mov_const
+    st_stub st410_4, 0, F_mov_const
+    st_stub st410_5, 0, F_mov_const
+    st_stub st410_6, 0, F_mov_const
+    st_stub st410_7, 1, F_ret_cached
 .gadget stitch_411
-    st_body st411_0, 0, F_vspec_umov32, _, _
-    st_body st411_1, 0, F_mov_const, _, _
-    st_body st411_2, 0, F_mov_const, _, _
-    st_body st411_3, 0, F_mov_const, _, _
-    st_body st411_4, 0, F_mov_const, _, _
-    st_body st411_5, 0, F_mov_const, _, _
-    st_body st411_6, 0, F_mov_const, _, _
-    st_body st411_7, 1, F_ret_cached, _, _
-    st_stub st411_0, 0, F_vspec_umov32
-    st_stub st411_1, 0, F_mov_const
-    st_stub st411_2, 0, F_mov_const
-    st_stub st411_3, 0, F_mov_const
-    st_stub st411_4, 0, F_mov_const
-    st_stub st411_5, 0, F_mov_const
-    st_stub st411_6, 0, F_mov_const
-    st_stub st411_7, 1, F_ret_cached
+    st_body st411_0, 0, F_vspec_umov64, _, _
+    st_body st411_1, 0, F_vspec_umov64, _, _
+    st_body st411_2, 0, F_vspec_umov64, _, _
+    st_body st411_3, 1, F_bl, _, _
+    st_stub st411_0, 0, F_vspec_umov64
+    st_stub st411_1, 0, F_vspec_umov64
+    st_stub st411_2, 0, F_vspec_umov64
+    st_stub st411_3, 1, F_bl
 .gadget stitch_412
     st_body st412_0, 0, F_load8_fast, _, _
+    mov x2, x17
     st_body st412_1, 0, F_load8_fast, _, _
-    st_body st412_2, 1, F_fused_cmpr32_ne, _, 17
+    st_body st412_2, 1, F_fused_cmpr32_ne, 2, 17
     st_stub st412_0, 0, F_load8_fast
     st_stub st412_1, 0, F_load8_fast
     st_stub st412_2, 1, F_fused_cmpr32_ne
 .gadget stitch_413
     st_body st413_0, 0, F_ospec_addi64, _, _
+    mov x2, x12
     st_body st413_1, 0, F_ospec_addi64, _, _
+    mov x3, x12
     st_body st413_2, 0, F_ospec_andi32, _, _
-    st_body st413_3, 0, F_load64_rxl, _, _
+    st_body st413_3, 0, F_load64_rxl, 2, 3
     st_body st413_4, 0, F_ospec_addr64, 17, _
-    st_body st413_5, 0, F_store64_rxl, 12, _
+    st_body st413_5, 0, F_store64_rxl, 12, 2
     st_body st413_6, 0, F_mov_const, _, _
     st_body st413_7, 1, F_store64_fast, _, _
     st_stub st413_0, 0, F_ospec_addi64
@@ -6795,8 +7622,9 @@
 .gadget stitch_414
     st_body st414_0, 0, F_ospec_ubfm32, _, _
     st_body st414_1, 0, F_ospec_ubfm32, _, _
+    mov x2, x12
     st_body st414_2, 0, F_stp64_fast, _, _
-    st_body st414_3, 0, F_store32_fast, _, _
+    st_body st414_3, 0, F_store32_fast, 2, _
     st_body st414_4, 0, F_load32_rxl, _, _
     st_body st414_5, 1, F_fused_cmpi32_ne, 17, _
     st_stub st414_0, 0, F_ospec_ubfm32
@@ -6807,8 +7635,9 @@
     st_stub st414_5, 1, F_fused_cmpi32_ne
 .gadget stitch_415
     st_body st415_0, 0, F_ospec_subi64, _, _
+    mov x2, x12
     st_body st415_1, 0, F_ospec_addr64, _, _
-    st_body st415_2, 0, F_ospec_ubfm64, _, _
+    st_body st415_2, 0, F_ospec_ubfm64, 2, _
     st_body st415_3, 1, F_cbnz_x_bk, 12, _
     st_stub st415_0, 0, F_ospec_subi64
     st_stub st415_1, 0, F_ospec_addr64
@@ -6818,9 +7647,11 @@
     st_body st416_0, 0, F_ospec_addi64, _, _
     st_body st416_1, 0, F_load8_fast, 12, _
     st_body st416_2, 0, F_ospec_ubfm64, 17, _
+    mov x2, x12
     st_body st416_3, 0, F_ospec_addr64, _, 12
-    st_body st416_4, 0, F_load16_rxl, _, _
-    st_body st416_5, 0, F_load16_fast, _, _
+    mov x3, x12
+    st_body st416_4, 0, F_load16_rxl, _, 2
+    st_body st416_5, 0, F_load16_fast, 3, _
     st_body st416_6, 1, F_bl, _, _
     st_stub st416_0, 0, F_ospec_addi64
     st_stub st416_1, 0, F_load8_fast
@@ -6858,9 +7689,10 @@
 .gadget stitch_419
     st_body st419_0, 0, F_ospec_ubfm64, _, _
     st_body st419_1, 0, F_ospec_addi64, _, _
+    mov x2, x12
     st_body st419_2, 0, F_store64_rxl, _, _
     st_body st419_3, 0, F_load32_fast, _, _
-    st_body st419_4, 1, F_fused_cmpr32_gt, 17, _
+    st_body st419_4, 1, F_fused_cmpr32_gt, 17, 2
     st_stub st419_0, 0, F_ospec_ubfm64
     st_stub st419_1, 0, F_ospec_addi64
     st_stub st419_2, 0, F_store64_rxl
@@ -6902,12 +7734,14 @@
     st_stub st421_5, 1, F_load32_fast
 .gadget stitch_422
     st_body st422_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st422_1, 0, F_stp64_fast, _, _
     st_body st422_2, 0, F_load64_fast, _, _
-    st_body st422_3, 0, F_load64_fast, _, _
+    mov x3, x17
+    st_body st422_3, 0, F_load64_fast, 2, _
     st_body st422_4, 0, F_store64_fast, 17, _
     st_body st422_5, 0, F_mov_const, _, _
-    st_body st422_6, 1, F_cbz_x, _, _
+    st_body st422_6, 1, F_cbz_x, 3, _
     st_stub st422_0, 0, F_load64_fast
     st_stub st422_1, 0, F_stp64_fast
     st_stub st422_2, 0, F_load64_fast
@@ -6917,9 +7751,10 @@
     st_stub st422_6, 1, F_cbz_x
 .gadget stitch_423
     st_body st423_0, 0, F_ospec_addi32, _, _
+    mov x2, x12
     st_body st423_1, 0, F_ospec_add_uxtw64, _, _
     st_body st423_2, 0, F_store64_fast, 12, _
-    st_body st423_3, 0, F_ospec_addr_lsl32, _, _
+    st_body st423_3, 0, F_ospec_addr_lsl32, _, 2
     st_body st423_4, 0, F_store32_fast, 12, _
     st_body st423_5, 0, F_store64_rxu, _, _
     st_body st423_6, 0, F_ldp64_post, _, _
@@ -6941,8 +7776,9 @@
     st_stub st424_2, 1, F_ospec_ubfm64
 .gadget stitch_425
     st_body st425_0, 0, F_ospec_addi64, _, _
+    mov x2, x12
     st_body st425_1, 0, F_ospec_addi64, _, _
-    st_body st425_2, 1, F_load64_rxl, 12, _
+    st_body st425_2, 1, F_load64_rxl, 12, 2
     st_stub st425_0, 0, F_ospec_addi64
     st_stub st425_1, 0, F_ospec_addi64
     st_stub st425_2, 1, F_load64_rxl
@@ -6957,14 +7793,21 @@
     st_stub st426_3, 1, F_fused_cmpi32_ls
 .gadget stitch_427
     st_body st427_0, 0, F_ospec_mul64, _, _
+    mov x2, x12
     st_body st427_1, 0, F_load64_fast, _, _
-    st_body st427_2, 0, F_ospec_eorr64, 17, _
-    st_body st427_3, 0, F_ospec_eonr64, _, _
-    st_body st427_4, 0, F_ospec_addr64, _, _
-    st_body st427_5, 0, F_ospec_addr64, _, _
-    st_body st427_6, 0, F_ospec_andr64, _, _
-    st_body st427_7, 0, F_ospec_bicr64, _, _
-    st_body st427_8, 0, F_ospec_orrr64, 12, _
+    mov x3, x17
+    st_body st427_2, 0, F_ospec_eorr64, 17, 2
+    mov x4, x12
+    st_body st427_3, 0, F_ospec_eonr64, 3, 2
+    mov x2, x12
+    st_body st427_4, 0, F_ospec_addr64, 4, _
+    mov x4, x12
+    st_body st427_5, 0, F_ospec_addr64, 3, _
+    mov x5, x12
+    st_body st427_6, 0, F_ospec_andr64, 2, 4
+    mov x2, x12
+    st_body st427_7, 0, F_ospec_bicr64, 5, 3
+    st_body st427_8, 0, F_ospec_orrr64, 12, 2
     st_body st427_9, 0, F_ospec_andsi64, 12, _
     st_body st427_10, 1, F_bcond_nf_ne, _, _
     st_stub st427_0, 0, F_ospec_mul64
@@ -7019,18 +7862,20 @@
     st_stub st430_12, 1, F_ret_cached
 .gadget stitch_431
     st_body st431_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st431_1, 0, F_stp64_fast, _, _
     st_body st431_2, 0, F_ospec_addi64, _, _
     st_body st431_3, 0, F_stp64_fast, _, _
     st_body st431_4, 0, F_vspec_umov64, _, _
+    mov x3, x12
     st_body st431_5, 0, F_vspec_umov64, _, _
     st_body st431_6, 0, F_stp64_fast, _, _
     st_body st431_7, 0, F_vspec_umov64, _, _
     st_body st431_8, 0, F_vspec_umov64, _, _
-    st_body st431_9, 0, F_load64_fast, _, _
+    st_body st431_9, 0, F_load64_fast, 2, _
     st_body st431_10, 0, F_store64_fast, 17, _
     st_body st431_11, 0, F_mov_const, _, _
-    st_body st431_12, 0, F_load64_fast, _, _
+    st_body st431_12, 0, F_load64_fast, 3, _
     st_body st431_13, 1, F_cbnz_x, 17, _
     st_stub st431_0, 0, F_load64_fast
     st_stub st431_1, 0, F_stp64_fast
@@ -7126,14 +7971,16 @@
 .gadget stitch_437
     st_body st437_0, 0, F_stp64_fast, _, _
     st_body st437_1, 0, F_vspec_umov64, _, _
+    mov x2, x12
     st_body st437_2, 0, F_stp64_fast, _, _
     st_body st437_3, 0, F_ospec_sbfm64, _, _
     st_body st437_4, 0, F_load32_fast, _, _
     st_body st437_5, 0, F_ospec_addi32, 17, _
     st_body st437_6, 0, F_store32_fast, 12, _
-    st_body st437_7, 0, F_load64_fast, _, _
+    st_body st437_7, 0, F_load64_fast, 2, _
+    mov x2, x17
     st_body st437_8, 0, F_vspec_umov64, _, _
-    st_body st437_9, 0, F_load32_rxl, _, 12
+    st_body st437_9, 0, F_load32_rxl, 2, 12
     st_body st437_10, 1, F_b, _, _
     st_stub st437_0, 0, F_stp64_fast
     st_stub st437_1, 0, F_vspec_umov64
@@ -7148,26 +7995,34 @@
     st_stub st437_10, 1, F_b
 .gadget stitch_438
     st_body st438_0, 0, F_ospec_subr32, _, _
+    mov x2, x12
     st_body st438_1, 0, F_ospec_mvn32, _, _
+    mov x3, x12
     st_body st438_2, 0, F_ospec_subi64, _, _
+    mov x4, x12
     st_body st438_3, 0, F_ospec_subi64, _, _
-    st_body st438_4, 0, F_ospec_add_sxtw64, _, _
+    mov x5, x12
+    st_body st438_4, 0, F_ospec_add_sxtw64, _, 2
+    mov x2, x12
     st_body st438_5, 0, F_ospec_subi64, _, _
-    st_body st438_6, 0, F_store64_fast, _, 12
-    st_body st438_7, 0, F_ospec_sbfm64, _, _
-    st_body st438_8, 0, F_store64_fast, 12, _
-    st_body st438_9, 0, F_ospec_addr64, _, _
-    st_body st438_10, 0, F_store64_fast, 12, _
-    st_body st438_11, 0, F_load64_rxl, _, _
+    st_body st438_6, 0, F_store64_fast, 2, 12
+    st_body st438_7, 0, F_ospec_sbfm64, 3, _
+    mov x2, x12
+    st_body st438_8, 0, F_store64_fast, 12, 4
+    st_body st438_9, 0, F_ospec_addr64, _, 2
+    st_body st438_10, 0, F_store64_fast, 12, 5
+    st_body st438_11, 0, F_load64_rxl, _, 2
+    mov x2, x17
     st_body st438_12, 0, F_mov_const, _, _
     st_body st438_13, 0, F_ospec_subr32, 12, _
+    mov x3, x12
     st_body st438_14, 0, F_store64_fast, _, _
-    st_body st438_15, 0, F_vspec_umov64, _, _
+    st_body st438_15, 0, F_vspec_umov64, 2, _
     st_body st438_16, 0, F_ospec_addi64, _, _
-    st_body st438_17, 0, F_ospec_sbfm64, _, _
-    st_body st438_18, 0, F_ospec_add_sxtw64, _, _
+    st_body st438_17, 0, F_ospec_sbfm64, 3, _
+    st_body st438_18, 0, F_ospec_add_sxtw64, _, 3
     st_body st438_19, 0, F_store64_fast, 12, _
-    st_body st438_20, 1, F_fused_cmpi64_eq, _, _
+    st_body st438_20, 1, F_fused_cmpi64_eq, 2, _
     st_stub st438_0, 0, F_ospec_subr32
     st_stub st438_1, 0, F_ospec_mvn32
     st_stub st438_2, 0, F_ospec_subi64
@@ -7191,15 +8046,17 @@
     st_stub st438_20, 1, F_fused_cmpi64_eq
 .gadget stitch_439
     st_body st439_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st439_1, 0, F_vspec_umov64, _, _
-    st_body st439_2, 1, F_tb_z, _, _
+    st_body st439_2, 1, F_tb_z, 2, _
     st_stub st439_0, 0, F_load32_fast
     st_stub st439_1, 0, F_vspec_umov64
     st_stub st439_2, 1, F_tb_z
 .gadget stitch_440
     st_body st440_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st440_1, 0, F_ospec_addi32, _, _
-    st_body st440_2, 0, F_load64_fast, _, _
+    st_body st440_2, 0, F_load64_fast, 2, _
     st_body st440_3, 0, F_loads8_32_fast, 17, _
     st_body st440_4, 0, F_ospec_andi32, 17, _
     st_body st440_5, 0, F_ospec_addr32, _, 12
@@ -7224,10 +8081,12 @@
     st_stub st441_3, 1, F_cbz_x
 .gadget stitch_442
     st_body st442_0, 0, F_ospec_addi32, _, _
+    mov x2, x12
     st_body st442_1, 0, F_store64_rxl, _, _
-    st_body st442_2, 0, F_ospec_andi32, _, _
+    st_body st442_2, 0, F_ospec_andi32, 2, _
+    mov x2, x12
     st_body st442_3, 0, F_store8_fast, 12, _
-    st_body st442_4, 1, F_fused_cmpi32_ne, _, _
+    st_body st442_4, 1, F_fused_cmpi32_ne, 2, _
     st_stub st442_0, 0, F_ospec_addi32
     st_stub st442_1, 0, F_store64_rxl
     st_stub st442_2, 0, F_ospec_andi32
@@ -7237,8 +8096,9 @@
     st_body st443_0, 0, F_load64_rxs, _, _
     st_body st443_1, 0, F_ospec_andi64, 17, _
     st_body st443_2, 0, F_load64_fast, 12, _
+    mov x2, x17
     st_body st443_3, 0, F_ospec_subi64, 17, _
-    st_body st443_4, 1, F_ospec_andsi64, _, _
+    st_body st443_4, 1, F_ospec_andsi64, 2, _
     st_stub st443_0, 0, F_load64_rxs
     st_stub st443_1, 0, F_ospec_andi64
     st_stub st443_2, 0, F_load64_fast
@@ -7247,10 +8107,11 @@
 .gadget stitch_444
     st_body st444_0, 0, F_load64_fast, _, _
     st_body st444_1, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st444_2, 0, F_load64_fast, _, _
-    st_body st444_3, 0, F_ospec_andi32, _, _
+    st_body st444_3, 0, F_ospec_andi32, 2, _
     st_body st444_4, 0, F_vspec_umov32, 12, _
-    st_body st444_5, 1, F_tb_nz, _, _
+    st_body st444_5, 1, F_tb_nz, 2, _
     st_stub st444_0, 0, F_load64_fast
     st_stub st444_1, 0, F_load64_fast
     st_stub st444_2, 0, F_load64_fast
@@ -7272,9 +8133,11 @@
     st_body st446_0, 0, F_vspec_umov64, _, _
     st_body st446_1, 0, F_load64_rxl, 12, _
     st_body st446_2, 0, F_load64_fast, 17, _
+    mov x2, x17
     st_body st446_3, 0, F_load64_fast, 17, _
-    st_body st446_4, 0, F_ospec_addr64, _, _
-    st_body st446_5, 1, F_fused_cmpi64_hi, _, _
+    mov x3, x17
+    st_body st446_4, 0, F_ospec_addr64, 2, _
+    st_body st446_5, 1, F_fused_cmpi64_hi, 3, _
     st_stub st446_0, 0, F_vspec_umov64
     st_stub st446_1, 0, F_load64_rxl
     st_stub st446_2, 0, F_load64_fast
@@ -7290,8 +8153,9 @@
     st_stub st447_2, 1, F_fused_cmpr32_ge
 .gadget stitch_448
     st_body st448_0, 0, F_vspec_umov64, _, _
+    mov x2, x12
     st_body st448_1, 0, F_ldp64_fast, _, _
-    st_body st448_2, 0, F_vspec_umov64, _, _
+    st_body st448_2, 0, F_vspec_umov64, 2, _
     st_body st448_3, 0, F_ldp64_post, _, _
     st_body st448_4, 0, F_mov_const, _, _
     st_body st448_5, 0, F_mov_const, _, _
@@ -7315,14 +8179,20 @@
     st_stub st448_11, 1, F_ret_cached
 .gadget stitch_449
     st_body st449_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st449_1, 0, F_load64_fast, _, _
-    st_body st449_2, 0, F_vspec_umov64, _, _
-    st_body st449_3, 0, F_ospec_subi64, _, _
-    st_body st449_4, 0, F_ospec_subi64, _, _
-    st_body st449_5, 0, F_load64_fast, _, _
-    st_body st449_6, 0, F_store64_fast, _, _
-    st_body st449_7, 0, F_store64_fast, _, _
-    st_body st449_8, 0, F_store64_fast, _, _
+    mov x3, x17
+    st_body st449_2, 0, F_vspec_umov64, 2, _
+    mov x4, x12
+    st_body st449_3, 0, F_ospec_subi64, 2, _
+    mov x2, x12
+    st_body st449_4, 0, F_ospec_subi64, 3, _
+    mov x5, x12
+    st_body st449_5, 0, F_load64_fast, 4, _
+    mov x4, x17
+    st_body st449_6, 0, F_store64_fast, 2, _
+    st_body st449_7, 0, F_store64_fast, 5, _
+    st_body st449_8, 0, F_store64_fast, 4, 3
     st_body st449_9, 0, F_load64_fast, _, _
     st_body st449_10, 1, F_cbnz_x, 17, _
     st_stub st449_0, 0, F_load64_fast
@@ -7338,11 +8208,14 @@
     st_stub st449_10, 1, F_cbnz_x
 .gadget stitch_450
     st_body st450_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st450_1, 0, F_load32_fast, _, _
+    mov x3, x17
     st_body st450_2, 0, F_load32_fast, _, _
-    st_body st450_3, 0, F_ospec_addi32, _, _
+    mov x4, x17
+    st_body st450_3, 0, F_ospec_addi32, 3, _
     st_body st450_4, 0, F_store32_fast, 12, _
-    st_body st450_5, 0, F_store8_rxu, _, _
+    st_body st450_5, 0, F_store8_rxu, 4, 2
     st_body st450_6, 0, F_load32_fast, _, _
     st_body st450_7, 1, F_fused_cmpi32_ne, 17, _
     st_stub st450_0, 0, F_load64_fast
@@ -7358,9 +8231,11 @@
     st_body st451_1, 0, F_ospec_addi32, 17, _
     st_body st451_2, 0, F_store32_fast, 12, _
     st_body st451_3, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st451_4, 0, F_vspec_umov64, _, _
-    st_body st451_5, 0, F_ospec_addr_lsl64, _, _
-    st_body st451_6, 1, F_ospec_addr64, 12, _
+    mov x3, x12
+    st_body st451_5, 0, F_ospec_addr_lsl64, 2, _
+    st_body st451_6, 1, F_ospec_addr64, 12, 3
     st_stub st451_0, 0, F_load32_fast
     st_stub st451_1, 0, F_ospec_addi32
     st_stub st451_2, 0, F_store32_fast
@@ -7370,20 +8245,30 @@
     st_stub st451_6, 1, F_ospec_addr64
 .gadget stitch_452
     st_body st452_0, 0, F_ospec_subi64, _, _
+    mov x2, x12
     st_body st452_1, 0, F_ospec_subi64, _, _
-    st_body st452_2, 0, F_load64_fast, _, _
-    st_body st452_3, 0, F_load64_fast, _, _
-    st_body st452_4, 0, F_load64_fast, _, _
-    st_body st452_5, 0, F_ospec_addi64, _, _
-    st_body st452_6, 0, F_load16_fast, _, _
-    st_body st452_7, 0, F_load64_fast, _, _
-    st_body st452_8, 0, F_ospec_ubfm32, _, _
-    st_body st452_9, 0, F_ospec_andi32, _, _
-    st_body st452_10, 0, F_ospec_subi64, _, _
-    st_body st452_11, 0, F_load64_rxs, _, _
+    mov x3, x12
+    st_body st452_2, 0, F_load64_fast, 2, _
+    mov x4, x17
+    st_body st452_3, 0, F_load64_fast, 3, _
+    mov x3, x17
+    st_body st452_4, 0, F_load64_fast, 2, _
+    mov x2, x17
+    st_body st452_5, 0, F_ospec_addi64, 3, _
+    mov x3, x12
+    st_body st452_6, 0, F_load16_fast, 4, _
+    mov x4, x17
+    st_body st452_7, 0, F_load64_fast, 2, _
+    mov x2, x17
+    st_body st452_8, 0, F_ospec_ubfm32, 4, _
+    st_body st452_9, 0, F_ospec_andi32, 4, _
+    mov x4, x12
+    st_body st452_10, 0, F_ospec_subi64, 2, _
+    st_body st452_11, 0, F_load64_rxs, 3, 4
+    mov x2, x17
     st_body st452_12, 0, F_ospec_subi64, _, _
     st_body st452_13, 0, F_load64_fast, 12, _
-    st_body st452_14, 1, F_br_cached, _, _
+    st_body st452_14, 1, F_br_cached, 2, _
     st_stub st452_0, 0, F_ospec_subi64
     st_stub st452_1, 0, F_ospec_subi64
     st_stub st452_2, 0, F_load64_fast
@@ -7408,10 +8293,12 @@
     st_body st453_5, 0, F_mov_const, _, _
     st_body st453_6, 0, F_ldp64_fast, _, _
     st_body st453_7, 0, F_ospec_andi64, _, _
+    mov x2, x12
     st_body st453_8, 0, F_ospec_ubfm64, _, _
     st_body st453_9, 0, F_ospec_andi32, 12, _
-    st_body st453_10, 0, F_ospec_addi64, _, _
-    st_body st453_11, 1, F_ospec_subi32, _, _
+    mov x3, x12
+    st_body st453_10, 0, F_ospec_addi64, 2, _
+    st_body st453_11, 1, F_ospec_subi32, 3, _
     st_stub st453_0, 0, F_stp64_pre
     st_stub st453_1, 0, F_vspec_umov64
     st_stub st453_2, 0, F_ospec_andi32
@@ -7441,15 +8328,17 @@
     st_stub st454_6, 1, F_bl
 .gadget stitch_455
     st_body st455_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st455_1, 0, F_ospec_addi64, _, _
-    st_body st455_2, 1, F_cbz_x, _, _
+    st_body st455_2, 1, F_cbz_x, 2, _
     st_stub st455_0, 0, F_load64_fast
     st_stub st455_1, 0, F_ospec_addi64
     st_stub st455_2, 1, F_cbz_x
 .gadget stitch_456
     st_body st456_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st456_1, 0, F_ospec_addr64, 17, _
-    st_body st456_2, 0, F_ospec_bicr64, 12, _
+    st_body st456_2, 0, F_ospec_bicr64, 12, 2
     st_body st456_3, 0, F_ospec_andsi64, 12, _
     st_body st456_4, 1, F_bcond_nf_eq, _, _
     st_stub st456_0, 0, F_load64_fast
@@ -7481,13 +8370,15 @@
     st_stub st458_7, 1, F_bl
 .gadget stitch_459
     st_body st459_0, 0, F_ospec_addi64, _, _
+    mov x2, x12
     st_body st459_1, 0, F_mov_const, _, _
     st_body st459_2, 0, F_vspec_umov64, _, _
+    mov x3, x12
     st_body st459_3, 0, F_vspec_umov64, _, _
-    st_body st459_4, 0, F_ospec_addr64, _, 12
+    st_body st459_4, 0, F_ospec_addr64, 3, 12
     st_body st459_5, 0, F_load64_fast, 12, _
     st_body st459_6, 0, F_load32_fast, 17, _
-    st_body st459_7, 1, F_load32_fast, _, _
+    st_body st459_7, 1, F_load32_fast, 2, _
     st_stub st459_0, 0, F_ospec_addi64
     st_stub st459_1, 0, F_mov_const
     st_stub st459_2, 0, F_vspec_umov64
@@ -7527,8 +8418,9 @@
     st_stub st462_4, 1, F_fused_cmpr32_ne
 .gadget stitch_463
     st_body st463_0, 0, F_load8_fast, _, _
+    mov x2, x17
     st_body st463_1, 0, F_ospec_ubfm64, 17, _
-    st_body st463_2, 1, F_cbz_w, _, _
+    st_body st463_2, 1, F_cbz_w, 2, _
     st_stub st463_0, 0, F_load8_fast
     st_stub st463_1, 0, F_ospec_ubfm64
     st_stub st463_2, 1, F_cbz_w
@@ -7536,8 +8428,9 @@
     st_body st464_0, 0, F_ldp64_fast, _, _
     st_body st464_1, 0, F_mov_const, _, _
     st_body st464_2, 0, F_load8_fast, _, _
+    mov x2, x17
     st_body st464_3, 0, F_ospec_addi64, _, _
-    st_body st464_4, 1, F_ospec_ubfm64, _, _
+    st_body st464_4, 1, F_ospec_ubfm64, 2, _
     st_stub st464_0, 0, F_ldp64_fast
     st_stub st464_1, 0, F_mov_const
     st_stub st464_2, 0, F_load8_fast
@@ -7545,8 +8438,9 @@
     st_stub st464_4, 1, F_ospec_ubfm64
 .gadget stitch_465
     st_body st465_0, 0, F_ospec_addi64, _, _
+    mov x2, x12
     st_body st465_1, 0, F_mov_const, _, _
-    st_body st465_2, 0, F_vspec_umov64, _, _
+    st_body st465_2, 0, F_vspec_umov64, 2, _
     st_body st465_3, 0, F_mov_const, _, _
     st_body st465_4, 0, F_stp64_fast, _, _
     st_body st465_5, 1, F_bl, _, _
@@ -7561,9 +8455,10 @@
     st_body st466_1, 0, F_load64_rxl, 12, _
     st_body st466_2, 0, F_load64_fast, 17, _
     st_body st466_3, 0, F_ospec_add_sxtw64, 17, _
+    mov x2, x12
     st_body st466_4, 0, F_load64_fast, 12, _
     st_body st466_5, 0, F_store64_fast, 17, _
-    st_body st466_6, 0, F_store64_fast, _, _
+    st_body st466_6, 0, F_store64_fast, _, 2
     st_body st466_7, 0, F_load64_fast, _, _
     st_body st466_8, 0, F_vspec_umov64, _, _
     st_body st466_9, 0, F_ldp64_fast, _, _
@@ -7587,13 +8482,15 @@
     st_body st467_0, 0, F_stp64_fast, _, _
     st_body st467_1, 0, F_ospec_addr_lsr64, _, _
     st_body st467_2, 0, F_ospec_ubfm64, 12, _
+    mov x2, x12
     st_body st467_3, 0, F_vspec_umov64, _, _
-    st_body st467_4, 0, F_load64_fast, _, _
+    st_body st467_4, 0, F_load64_fast, 2, _
+    mov x2, x17
     st_body st467_5, 0, F_vspec_umov64, _, _
     st_body st467_6, 0, F_vspec_umov64, 12, _
     st_body st467_7, 0, F_store64_fast, _, _
-    st_body st467_8, 0, F_ospec_subi64, _, _
-    st_body st467_9, 1, F_ospec_andsi64, _, _
+    st_body st467_8, 0, F_ospec_subi64, 2, _
+    st_body st467_9, 1, F_ospec_andsi64, 2, _
     st_stub st467_0, 0, F_stp64_fast
     st_stub st467_1, 0, F_ospec_addr_lsr64
     st_stub st467_2, 0, F_ospec_ubfm64
@@ -7641,8 +8538,9 @@
 .gadget stitch_472
     st_body st472_0, 0, F_store16_fast, _, _
     st_body st472_1, 0, F_loads16_32_fast, _, _
+    mov x2, x17
     st_body st472_2, 0, F_loads16_32_fast, _, _
-    st_body st472_3, 0, F_ospec_subr32, _, 17
+    st_body st472_3, 0, F_ospec_subr32, 2, 17
     st_body st472_4, 1, F_ret_cached, _, _
     st_stub st472_0, 0, F_store16_fast
     st_stub st472_1, 0, F_loads16_32_fast
@@ -7672,26 +8570,37 @@
     st_stub st473_9, 1, F_ret_cached
 .gadget stitch_474
     st_body st474_0, 0, F_ospec_eor_lsl32, _, _
+    mov x2, x12
     st_body st474_1, 0, F_ospec_andi32, _, _
-    st_body st474_2, 0, F_ospec_ubfm64, _, _
-    st_body st474_3, 0, F_ospec_orr_lsl32, 12, _
+    mov x3, x12
+    st_body st474_2, 0, F_ospec_ubfm64, 2, _
+    st_body st474_3, 0, F_ospec_orr_lsl32, 12, 3
+    mov x2, x12
     st_body st474_4, 0, F_ospec_andr32, 12, _
-    st_body st474_5, 0, F_ospec_andr32, _, _
+    mov x3, x12
+    st_body st474_5, 0, F_ospec_andr32, 2, _
     st_body st474_6, 0, F_ospec_ubfm32, 12, _
-    st_body st474_7, 0, F_ospec_orr_lsl32, 12, _
+    st_body st474_7, 0, F_ospec_orr_lsl32, 12, 3
+    mov x2, x12
     st_body st474_8, 0, F_ospec_andr32, 12, _
-    st_body st474_9, 0, F_ospec_andr32, _, _
+    mov x3, x12
+    st_body st474_9, 0, F_ospec_andr32, 2, _
     st_body st474_10, 0, F_ospec_ubfm32, 12, _
-    st_body st474_11, 0, F_ospec_orr_lsl32, 12, _
+    st_body st474_11, 0, F_ospec_orr_lsl32, 12, 3
+    mov x2, x12
     st_body st474_12, 0, F_ospec_andr32, 12, _
-    st_body st474_13, 0, F_ospec_andr32, _, _
+    mov x3, x12
+    st_body st474_13, 0, F_ospec_andr32, 2, _
     st_body st474_14, 0, F_ospec_ubfm32, 12, _
-    st_body st474_15, 0, F_ospec_orr_lsl32, 12, _
+    st_body st474_15, 0, F_ospec_orr_lsl32, 12, 3
+    mov x2, x12
     st_body st474_16, 0, F_ospec_andi32, 12, _
-    st_body st474_17, 0, F_ospec_ubfm32, _, _
-    st_body st474_18, 0, F_ospec_orr_lsl32, 12, _
+    mov x3, x12
+    st_body st474_17, 0, F_ospec_ubfm32, 2, _
+    st_body st474_18, 0, F_ospec_orr_lsl32, 12, 3
+    mov x2, x12
     st_body st474_19, 0, F_ospec_andr32, 12, _
-    st_body st474_20, 0, F_ospec_andr32, _, _
+    st_body st474_20, 0, F_ospec_andr32, 2, _
     st_body st474_21, 0, F_ospec_ubfm32, 12, _
     st_body st474_22, 1, F_b, _, _
     st_stub st474_0, 0, F_ospec_eor_lsl32
@@ -7724,12 +8633,15 @@
     st_stub st475_1, 1, F_fused_cmpr32_ls
 .gadget stitch_476
     st_body st476_0, 0, F_ospec_ubfm32, _, _
+    mov x2, x12
     st_body st476_1, 0, F_mov_const, _, _
-    st_body st476_2, 0, F_ospec_sub_sxtw64, 12, _
+    st_body st476_2, 0, F_ospec_sub_sxtw64, 12, 2
+    mov x2, x12
     st_body st476_3, 0, F_ospec_addr64, _, 12
-    st_body st476_4, 0, F_load64_rxl, _, _
+    mov x3, x12
+    st_body st476_4, 0, F_load64_rxl, _, 2
     st_body st476_5, 0, F_load64_fast, 17, _
-    st_body st476_6, 1, F_fused_cmpr64_eq, _, 17
+    st_body st476_6, 1, F_fused_cmpr64_eq, 3, 17
     st_stub st476_0, 0, F_ospec_ubfm32
     st_stub st476_1, 0, F_mov_const
     st_stub st476_2, 0, F_ospec_sub_sxtw64
@@ -7766,9 +8678,10 @@
     st_stub st477_12, 1, F_ret_cached
 .gadget stitch_478
     st_body st478_0, 0, F_ospec_add_sxtw64, _, _
+    mov x2, x12
     st_body st478_1, 0, F_load16_fast, 12, _
     st_body st478_2, 0, F_ospec_addi32, 17, _
-    st_body st478_3, 0, F_store16_fast, 12, _
+    st_body st478_3, 0, F_store16_fast, 12, 2
     st_body st478_4, 0, F_load8_fast, _, _
     st_body st478_5, 0, F_ospec_ubfm32, 17, _
     st_body st478_6, 0, F_store8_fast, 12, _
@@ -7792,9 +8705,10 @@
     st_body st479_3, 0, F_stp64_fast, _, _
     st_body st479_4, 0, F_vspec_umov64, _, _
     st_body st479_5, 0, F_vspec_umov32, _, _
+    mov x2, x12
     st_body st479_6, 0, F_store64_fast, _, _
     st_body st479_7, 0, F_ospec_andi32, _, _
-    st_body st479_8, 1, F_tb_nz, _, _
+    st_body st479_8, 1, F_tb_nz, 2, _
     st_stub st479_0, 0, F_stp64_pre
     st_stub st479_1, 0, F_vspec_umov64
     st_stub st479_2, 0, F_ospec_addi64
@@ -7813,9 +8727,10 @@
     st_stub st480_2, 1, F_fused_cmpr64_cc
 .gadget stitch_481
     st_body st481_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st481_1, 0, F_ospec_addi32, _, _
     st_body st481_2, 0, F_ospec_andi32, 12, _
-    st_body st481_3, 0, F_ospec_andsi32, _, _
+    st_body st481_3, 0, F_ospec_andsi32, 2, _
     st_body st481_4, 1, F_load64_fast, _, _
     st_stub st481_0, 0, F_load64_fast
     st_stub st481_1, 0, F_ospec_addi32
@@ -7824,8 +8739,9 @@
     st_stub st481_4, 1, F_load64_fast
 .gadget stitch_482
     st_body st482_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st482_1, 0, F_load64_fast, _, _
-    st_body st482_2, 0, F_ospec_subi64, _, _
+    st_body st482_2, 0, F_ospec_subi64, 2, _
     st_body st482_3, 0, F_stp64_fast, _, _
     st_body st482_4, 0, F_mov_const, _, _
     st_body st482_5, 1, F_store64_fast, 12, _
@@ -7837,9 +8753,10 @@
     st_stub st482_5, 1, F_store64_fast
 .gadget stitch_483
     st_body st483_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st483_1, 0, F_vspec_umov64, _, _
     st_body st483_2, 0, F_vspec_umov64, _, _
-    st_body st483_3, 0, F_load32_fast, _, _
+    st_body st483_3, 0, F_load32_fast, 2, _
     st_body st483_4, 0, F_ospec_mvn64, 17, _
     st_body st483_5, 0, F_ospec_addr64, _, 12
     st_body st483_6, 1, F_bl, _, _
@@ -7852,13 +8769,15 @@
     st_stub st483_6, 1, F_bl
 .gadget stitch_484
     st_body st484_0, 0, F_ospec_addr_lsl32, _, _
+    mov x2, x12
     st_body st484_1, 0, F_store32_fast, _, _
     st_body st484_2, 0, F_ospec_addr64, _, _
     st_body st484_3, 0, F_store64_fast, 12, _
-    st_body st484_4, 0, F_ospec_ubfm64, _, _
+    st_body st484_4, 0, F_ospec_ubfm64, 2, _
+    mov x2, x12
     st_body st484_5, 0, F_ospec_andi32, _, _
     st_body st484_6, 0, F_store32_fast, 12, _
-    st_body st484_7, 0, F_ospec_addr64, _, _
+    st_body st484_7, 0, F_ospec_addr64, _, 2
     st_body st484_8, 0, F_store64_fast, 12, _
     st_body st484_9, 0, F_ospec_addi64, _, _
     st_body st484_10, 0, F_store64_fast, 12, _
@@ -7908,12 +8827,15 @@
     st_body st486_0, 0, F_ospec_addi64, _, _
     st_body st486_1, 0, F_load16_rxs, 12, _
     st_body st486_2, 0, F_ospec_ubfm64, 17, _
+    mov x2, x12
     st_body st486_3, 0, F_ospec_addi64, _, _
     st_body st486_4, 0, F_vspec_umov32, _, _
+    mov x3, x12
     st_body st486_5, 0, F_ospec_ubfm32, _, _
-    st_body st486_6, 0, F_ospec_madd64, _, _
-    st_body st486_7, 0, F_ospec_subi64, _, _
-    st_body st486_8, 0, F_ospec_addr64, _, 12
+    st_body st486_6, 0, F_ospec_madd64, 3, 2
+    mov x3, x12
+    st_body st486_7, 0, F_ospec_subi64, 2, _
+    st_body st486_8, 0, F_ospec_addr64, 3, 12
     st_body st486_9, 1, F_fused_cmpi32_ls, _, _
     st_stub st486_0, 0, F_ospec_addi64
     st_stub st486_1, 0, F_load16_rxs
@@ -7946,10 +8868,12 @@
     st_stub st489_1, 1, F_fused_cmpr64_cs
 .gadget stitch_490
     st_body st490_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st490_1, 0, F_store64_fast, 17, _
     st_body st490_2, 0, F_mov_const, _, _
-    st_body st490_3, 0, F_load32_fast, _, _
-    st_body st490_4, 1, F_fused_cmpr32_ls, 17, _
+    mov x3, x12
+    st_body st490_3, 0, F_load32_fast, 2, _
+    st_body st490_4, 1, F_fused_cmpr32_ls, 17, 3
     st_stub st490_0, 0, F_load64_fast
     st_stub st490_1, 0, F_store64_fast
     st_stub st490_2, 0, F_mov_const
@@ -8065,20 +8989,21 @@
     st_stub st496_24, 1, F_ret_cached
 .gadget stitch_497
     st_body st497_0, 0, F_ospec_subi64, _, _
+    mov x2, x12
     st_body st497_1, 0, F_stp64_fast, 12, _
-    st_body st497_2, 0, F_ospec_addi64, _, _
-    st_body st497_3, 0, F_stp64_fast, _, _
+    st_body st497_2, 0, F_ospec_addi64, 2, _
+    st_body st497_3, 0, F_stp64_fast, 2, _
     st_body st497_4, 0, F_vspec_umov64, _, _
     st_body st497_5, 0, F_vspec_umov32, _, _
-    st_body st497_6, 0, F_stp64_fast, _, _
+    st_body st497_6, 0, F_stp64_fast, 2, _
     st_body st497_7, 0, F_mov_const, _, _
-    st_body st497_8, 0, F_stp64_fast, _, _
+    st_body st497_8, 0, F_stp64_fast, 2, _
     st_body st497_9, 0, F_vspec_umov64, _, _
     st_body st497_10, 0, F_vspec_umov64, _, _
-    st_body st497_11, 0, F_stp64_fast, _, _
-    st_body st497_12, 0, F_ospec_addi64, _, _
+    st_body st497_11, 0, F_stp64_fast, 2, _
+    st_body st497_12, 0, F_ospec_addi64, 2, _
     st_body st497_13, 0, F_ospec_subr64, _, _
-    st_body st497_14, 0, F_stp64_fast, _, _
+    st_body st497_14, 0, F_stp64_fast, 2, _
     st_body st497_15, 0, F_vspec_umov64, _, _
     st_body st497_16, 0, F_stp64_fast, _, _
     st_body st497_17, 1, F_b, _, _
@@ -8102,10 +9027,11 @@
     st_stub st497_17, 1, F_b
 .gadget stitch_498
     st_body st498_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st498_1, 0, F_vspec_umov32, _, _
     st_body st498_2, 0, F_ospec_subi32, _, _
     st_body st498_3, 0, F_ospec_sbfm64, _, _
-    st_body st498_4, 1, F_ospec_addi64, _, _
+    st_body st498_4, 1, F_ospec_addi64, 2, _
     st_stub st498_0, 0, F_load64_fast
     st_stub st498_1, 0, F_vspec_umov32
     st_stub st498_2, 0, F_ospec_subi32
@@ -8118,9 +9044,11 @@
     st_stub st499_1, 1, F_tb_nz
 .gadget stitch_500
     st_body st500_0, 0, F_ospec_andi64, _, _
+    mov x2, x12
     st_body st500_1, 0, F_mov_const, _, _
-    st_body st500_2, 0, F_ospec_andi64, _, _
-    st_body st500_3, 1, F_fused_cmpr64_eq, 12, _
+    mov x3, x12
+    st_body st500_2, 0, F_ospec_andi64, 2, _
+    st_body st500_3, 1, F_fused_cmpr64_eq, 12, 3
     st_stub st500_0, 0, F_ospec_andi64
     st_stub st500_1, 0, F_mov_const
     st_stub st500_2, 0, F_ospec_andi64
@@ -8149,8 +9077,9 @@
     st_body st503_0, 0, F_load64_fast, _, _
     st_body st503_1, 0, F_load64_fast, 17, _
     st_body st503_2, 0, F_load64_fast, 17, _
+    mov x2, x17
     st_body st503_3, 0, F_store64_fast, _, _
-    st_body st503_4, 1, F_fused_cmpr64_cs, _, _
+    st_body st503_4, 1, F_fused_cmpr64_cs, 2, _
     st_stub st503_0, 0, F_load64_fast
     st_stub st503_1, 0, F_load64_fast
     st_stub st503_2, 0, F_load64_fast
@@ -8159,10 +9088,13 @@
 .gadget stitch_504
     st_body st504_0, 0, F_ospec_orri32, _, _
     st_body st504_1, 0, F_ospec_sbfm64, 12, _
+    mov x2, x12
     st_body st504_2, 0, F_ospec_addi64, 12, _
-    st_body st504_3, 0, F_ospec_addi64, _, _
-    st_body st504_4, 0, F_load64_rxl, _, _
-    st_body st504_5, 0, F_load64_rxl, _, _
+    mov x3, x12
+    st_body st504_3, 0, F_ospec_addi64, 2, _
+    mov x2, x12
+    st_body st504_4, 0, F_load64_rxl, _, 3
+    st_body st504_5, 0, F_load64_rxl, _, 2
     st_body st504_6, 1, F_cbz_x, 17, _
     st_stub st504_0, 0, F_ospec_orri32
     st_stub st504_1, 0, F_ospec_sbfm64
@@ -8189,12 +9121,14 @@
     st_stub st506_2, 1, F_bl
 .gadget stitch_507
     st_body st507_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st507_1, 0, F_load32_fast, _, _
     st_body st507_2, 0, F_ospec_addi32, 17, _
     st_body st507_3, 0, F_store32_fast, 12, _
     st_body st507_4, 0, F_load64_fast, _, _
-    st_body st507_5, 0, F_load64_fast, _, _
-    st_body st507_6, 0, F_ospec_subsr64, _, 17
+    mov x3, x17
+    st_body st507_5, 0, F_load64_fast, 2, _
+    st_body st507_6, 0, F_ospec_subsr64, 3, 17
     st_body st507_7, 0, F_mov_const, _, _
     st_body st507_8, 1, F_bcond_nf_ne, _, _
     st_stub st507_0, 0, F_load64_fast
@@ -8208,9 +9142,10 @@
     st_stub st507_8, 1, F_bcond_nf_ne
 .gadget stitch_508
     st_body st508_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st508_1, 0, F_stp64_fast, _, _
     st_body st508_2, 0, F_ospec_addi64, _, _
-    st_body st508_3, 0, F_load64_fast, _, _
+    st_body st508_3, 0, F_load64_fast, 2, _
     st_body st508_4, 0, F_store64_fast, 17, _
     st_body st508_5, 0, F_mov_const, _, _
     st_body st508_6, 0, F_ospec_subr32, _, _
@@ -8225,19 +9160,25 @@
     st_stub st508_7, 1, F_store32_rxu
 .gadget stitch_509
     st_body st509_0, 0, F_ospec_ubfm32, _, _
+    mov x2, x12
     st_body st509_1, 0, F_ospec_ubfm64, _, _
-    st_body st509_2, 0, F_ospec_andr32, _, _
-    st_body st509_3, 0, F_store32_rxl, _, _
-    st_body st509_4, 0, F_ospec_addr_lsr32, _, _
+    mov x3, x12
+    st_body st509_2, 0, F_ospec_andr32, 2, _
+    mov x4, x12
+    st_body st509_3, 0, F_store32_rxl, 3, _
+    st_body st509_4, 0, F_ospec_addr_lsr32, 4, _
+    mov x3, x12
     st_body st509_5, 0, F_ospec_ubfm32, _, _
-    st_body st509_6, 0, F_ospec_addr32, _, _
-    st_body st509_7, 0, F_ospec_eonr32, _, _
+    mov x4, x12
+    st_body st509_6, 0, F_ospec_addr32, 3, _
+    mov x3, x12
+    st_body st509_7, 0, F_ospec_eonr32, 2, 4
     st_body st509_8, 0, F_ospec_andr32, _, 12
     st_body st509_9, 0, F_vspec_umov64, _, _
-    st_body st509_10, 0, F_ospec_addr_lsl64, _, _
+    st_body st509_10, 0, F_ospec_addr_lsl64, _, 3
     st_body st509_11, 0, F_store64_rxl, 12, _
     st_body st509_12, 0, F_ospec_addi64, _, _
-    st_body st509_13, 1, F_fused_cmpr32_ls, _, _
+    st_body st509_13, 1, F_fused_cmpr32_ls, 4, _
     st_stub st509_0, 0, F_ospec_ubfm32
     st_stub st509_1, 0, F_ospec_ubfm64
     st_stub st509_2, 0, F_ospec_andr32
@@ -8277,12 +9218,16 @@
     st_stub st510_10, 1, F_ret_cached
 .gadget stitch_511
     st_body st511_0, 0, F_ospec_subi32, _, _
+    mov x2, x12
     st_body st511_1, 0, F_load32_fast, _, _
+    mov x3, x17
     st_body st511_2, 0, F_load64_fast, _, _
-    st_body st511_3, 0, F_ospec_ubfm64, _, _
-    st_body st511_4, 0, F_ospec_addr_lsl64, _, _
-    st_body st511_5, 0, F_load32_rxl, _, _
-    st_body st511_6, 1, F_fused_cmpr32_eq, _, 17
+    mov x4, x17
+    st_body st511_3, 0, F_ospec_ubfm64, 2, _
+    mov x5, x12
+    st_body st511_4, 0, F_ospec_addr_lsl64, 4, 2
+    st_body st511_5, 0, F_load32_rxl, 4, 5
+    st_body st511_6, 1, F_fused_cmpr32_eq, 3, 17
     st_stub st511_0, 0, F_ospec_subi32
     st_stub st511_1, 0, F_load32_fast
     st_stub st511_2, 0, F_load64_fast
@@ -8336,11 +9281,14 @@
     st_stub st513_13, 1, F_store64_fast
 .gadget stitch_514
     st_body st514_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st514_1, 0, F_ospec_subi32, _, _
+    mov x3, x12
     st_body st514_2, 0, F_mov_const, _, _
-    st_body st514_3, 0, F_ospec_addi32, _, _
+    mov x4, x12
+    st_body st514_3, 0, F_ospec_addi32, 2, _
     st_body st514_4, 0, F_store32_fast, 12, _
-    st_body st514_5, 0, F_ospec_andsr32, _, _
+    st_body st514_5, 0, F_ospec_andsr32, 3, 4
     st_body st514_6, 1, F_bcond_nf_ne, _, _
     st_stub st514_0, 0, F_load32_fast
     st_stub st514_1, 0, F_ospec_subi32
@@ -8351,9 +9299,11 @@
     st_stub st514_6, 1, F_bcond_nf_ne
 .gadget stitch_515
     st_body st515_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st515_1, 0, F_load32_fast, _, _
-    st_body st515_2, 0, F_store32_fast, _, _
-    st_body st515_3, 0, F_store32_fast, _, _
+    mov x3, x17
+    st_body st515_2, 0, F_store32_fast, 2, _
+    st_body st515_3, 0, F_store32_fast, 3, _
     st_body st515_4, 1, F_ret_cached, _, _
     st_stub st515_0, 0, F_load32_fast
     st_stub st515_1, 0, F_load32_fast
@@ -8397,9 +9347,10 @@
     st_stub st516_16, 1, F_ret_cached
 .gadget stitch_517
     st_body st517_0, 0, F_ospec_addi64, _, _
+    mov x2, x12
     st_body st517_1, 0, F_store64_fast, _, _
     st_body st517_2, 0, F_vspec_umov64, _, _
-    st_body st517_3, 0, F_load16_rxs, _, _
+    st_body st517_3, 0, F_load16_rxs, 2, _
     st_body st517_4, 1, F_bl, _, _
     st_stub st517_0, 0, F_ospec_addi64
     st_stub st517_1, 0, F_store64_fast
@@ -8408,11 +9359,12 @@
     st_stub st517_4, 1, F_bl
 .gadget stitch_518
     st_body st518_0, 0, F_ospec_addi64, _, _
+    mov x2, x12
     st_body st518_1, 0, F_ospec_ubfm32, 12, _
-    st_body st518_2, 0, F_ospec_orr_lsr32, 12, _
-    st_body st518_3, 0, F_ospec_orr_lsr32, 12, _
-    st_body st518_4, 0, F_ospec_orr_lsr32, 12, _
-    st_body st518_5, 1, F_ospec_orr_lsr32, 12, _
+    st_body st518_2, 0, F_ospec_orr_lsr32, 12, 2
+    st_body st518_3, 0, F_ospec_orr_lsr32, 12, 12
+    st_body st518_4, 0, F_ospec_orr_lsr32, 12, 12
+    st_body st518_5, 1, F_ospec_orr_lsr32, 12, 12
     st_stub st518_0, 0, F_ospec_addi64
     st_stub st518_1, 0, F_ospec_ubfm32
     st_stub st518_2, 0, F_ospec_orr_lsr32
@@ -8423,11 +9375,13 @@
     st_body st519_0, 0, F_ospec_addi64, _, _
     st_body st519_1, 0, F_store64_fast, 12, _
     st_body st519_2, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st519_3, 0, F_mov_const, _, _
+    mov x3, x12
     st_body st519_4, 0, F_load64_fast, _, _
-    st_body st519_5, 0, F_ospec_subr32, 17, _
+    st_body st519_5, 0, F_ospec_subr32, 17, 2
     st_body st519_6, 0, F_load64_fast, _, _
-    st_body st519_7, 0, F_ospec_addr64, _, _
+    st_body st519_7, 0, F_ospec_addr64, _, 3
     st_body st519_8, 1, F_bl, _, _
     st_stub st519_0, 0, F_ospec_addi64
     st_stub st519_1, 0, F_store64_fast
@@ -8440,8 +9394,9 @@
     st_stub st519_8, 1, F_bl
 .gadget stitch_520
     st_body st520_0, 0, F_ospec_subi32, _, _
+    mov x2, x12
     st_body st520_1, 0, F_ospec_subi32, _, _
-    st_body st520_2, 0, F_ospec_subr32, _, _
+    st_body st520_2, 0, F_ospec_subr32, 2, _
     st_body st520_3, 1, F_bl, _, _
     st_stub st520_0, 0, F_ospec_subi32
     st_stub st520_1, 0, F_ospec_subi32
@@ -8466,15 +9421,18 @@
     st_body st522_2, 0, F_stp64_fast, _, _
     st_body st522_3, 0, F_vspec_umov64, _, _
     st_body st522_4, 0, F_ospec_ubfm64, _, _
+    mov x2, x12
     st_body st522_5, 0, F_stp64_fast, _, _
     st_body st522_6, 0, F_vspec_umov64, _, _
-    st_body st522_7, 0, F_ospec_addr64, _, _
+    mov x3, x12
+    st_body st522_7, 0, F_ospec_addr64, _, 2
     st_body st522_8, 0, F_stp64_fast, _, _
     st_body st522_9, 0, F_ospec_addi64, _, _
-    st_body st522_10, 0, F_ospec_add_uxtw64, _, _
+    mov x2, x12
+    st_body st522_10, 0, F_ospec_add_uxtw64, 3, _
     st_body st522_11, 0, F_store64_fast, _, _
     st_body st522_12, 0, F_mov_const, _, _
-    st_body st522_13, 0, F_store64_rxl, _, _
+    st_body st522_13, 0, F_store64_rxl, 2, 3
     st_body st522_14, 1, F_b, _, _
     st_stub st522_0, 0, F_stp64_pre
     st_stub st522_1, 0, F_ospec_addi64
@@ -8503,8 +9461,9 @@
     st_stub st524_1, 1, F_ospec_eorr32
 .gadget stitch_525
     st_body st525_0, 0, F_ospec_addr32, _, _
+    mov x2, x12
     st_body st525_1, 0, F_mov_const, _, _
-    st_body st525_2, 0, F_ospec_addr32, _, _
+    st_body st525_2, 0, F_ospec_addr32, 2, _
     st_body st525_3, 1, F_ospec_eorr32, _, _
     st_stub st525_0, 0, F_ospec_addr32
     st_stub st525_1, 0, F_mov_const
@@ -8520,8 +9479,9 @@
     st_body st526_6, 0, F_store64_fast, 17, _
     st_body st526_7, 0, F_mov_const, _, _
     st_body st526_8, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st526_9, 0, F_store64_fast, _, _
-    st_body st526_10, 1, F_vspec_umov32, _, _
+    st_body st526_10, 1, F_vspec_umov32, 2, _
     st_stub st526_0, 0, F_stp64_fast
     st_stub st526_1, 0, F_vspec_umov32
     st_stub st526_2, 0, F_vspec_umov64
@@ -8535,14 +9495,17 @@
     st_stub st526_10, 1, F_vspec_umov32
 .gadget stitch_527
     st_body st527_0, 0, F_ospec_ubfm64, _, _
+    mov x2, x12
     st_body st527_1, 0, F_ospec_addi32, _, _
     st_body st527_2, 0, F_ospec_andi32, 12, _
-    st_body st527_3, 0, F_load64_rxl, _, _
-    st_body st527_4, 0, F_store8_fast, _, _
-    st_body st527_5, 0, F_ospec_addi64, _, _
+    mov x3, x12
+    st_body st527_3, 0, F_load64_rxl, _, 2
+    mov x2, x17
+    st_body st527_4, 0, F_store8_fast, 3, _
+    st_body st527_5, 0, F_ospec_addi64, 2, _
     st_body st527_6, 0, F_store64_fast, 12, _
-    st_body st527_7, 0, F_ospec_ubfm64, _, _
-    st_body st527_8, 1, F_fused_cmpr32_cs, _, _
+    st_body st527_7, 0, F_ospec_ubfm64, 3, _
+    st_body st527_8, 1, F_fused_cmpr32_cs, 3, _
     st_stub st527_0, 0, F_ospec_ubfm64
     st_stub st527_1, 0, F_ospec_addi32
     st_stub st527_2, 0, F_ospec_andi32
@@ -8554,10 +9517,11 @@
     st_stub st527_8, 1, F_fused_cmpr32_cs
 .gadget stitch_528
     st_body st528_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st528_1, 0, F_ospec_addi32, _, _
     st_body st528_2, 0, F_ospec_ubfm64, _, _
-    st_body st528_3, 0, F_vspec_umov64, _, _
-    st_body st528_4, 0, F_store64_rxl, _, _
+    st_body st528_3, 0, F_vspec_umov64, 2, _
+    st_body st528_4, 0, F_store64_rxl, _, 2
     st_body st528_5, 1, F_fused_cmpi64_ne, _, _
     st_stub st528_0, 0, F_load64_fast
     st_stub st528_1, 0, F_ospec_addi32
@@ -8631,9 +9595,11 @@
     st_stub st534_3, 1, F_tb_z
 .gadget stitch_535
     st_body st535_0, 0, F_ospec_sbfm64, _, _
+    mov x2, x12
     st_body st535_1, 0, F_ospec_addi64, _, _
-    st_body st535_2, 0, F_ospec_addi64, _, _
-    st_body st535_3, 0, F_load64_rxl, _, 12
+    mov x3, x12
+    st_body st535_2, 0, F_ospec_addi64, 2, _
+    st_body st535_3, 0, F_load64_rxl, 3, 12
     st_body st535_4, 1, F_fused_cmpr64_eq, _, _
     st_stub st535_0, 0, F_ospec_sbfm64
     st_stub st535_1, 0, F_ospec_addi64
@@ -8711,8 +9677,9 @@
     st_stub st542_1, 1, F_load8_fast
 .gadget stitch_543
     st_body st543_0, 0, F_ospec_addi64, _, _
+    mov x2, x12
     st_body st543_1, 0, F_ospec_addi32, _, _
-    st_body st543_2, 0, F_load32_fast, _, _
+    st_body st543_2, 0, F_load32_fast, 2, _
     st_body st543_3, 0, F_ospec_orri32, 17, _
     st_body st543_4, 1, F_fused_cmpr32_ne, _, 12
     st_stub st543_0, 0, F_ospec_addi64
@@ -8814,8 +9781,9 @@
     st_stub st549_6, 1, F_bl
 .gadget stitch_550
     st_body st550_0, 0, F_ospec_add_sxtw64, _, _
+    mov x2, x12
     st_body st550_1, 0, F_mov_const, _, _
-    st_body st550_2, 0, F_load64_fast, _, _
+    st_body st550_2, 0, F_load64_fast, 2, _
     st_body st550_3, 1, F_cbz_x, _, _
     st_stub st550_0, 0, F_ospec_add_sxtw64
     st_stub st550_1, 0, F_mov_const
@@ -8823,12 +9791,15 @@
     st_stub st550_3, 1, F_cbz_x
 .gadget stitch_551
     st_body st551_0, 0, F_ospec_subr32, _, _
+    mov x2, x12
     st_body st551_1, 0, F_ospec_addi64, _, _
-    st_body st551_2, 0, F_ospec_add_sxtw64, _, _
+    mov x3, x12
+    st_body st551_2, 0, F_ospec_add_sxtw64, _, 2
     st_body st551_3, 0, F_load16_fast, 12, _
+    mov x2, x17
     st_body st551_4, 0, F_ospec_ubfm32, 17, _
-    st_body st551_5, 0, F_ospec_andi32, _, _
-    st_body st551_6, 0, F_load64_rxs, _, 12
+    st_body st551_5, 0, F_ospec_andi32, 2, _
+    st_body st551_6, 0, F_load64_rxs, 3, 12
     st_body st551_7, 1, F_br_cached, 17, _
     st_stub st551_0, 0, F_ospec_subr32
     st_stub st551_1, 0, F_ospec_addi64
@@ -8840,16 +9811,18 @@
     st_stub st551_7, 1, F_br_cached
 .gadget stitch_552
     st_body st552_0, 0, F_ospec_addi64, _, _
+    mov x2, x12
     st_body st552_1, 0, F_vspec_umov64, _, _
     st_body st552_2, 0, F_vspec_umov64, _, _
     st_body st552_3, 0, F_stp64_fast, _, _
     st_body st552_4, 0, F_ospec_addi64, _, _
     st_body st552_5, 0, F_stp64_fast, _, _
     st_body st552_6, 0, F_vspec_umov64, _, _
-    st_body st552_7, 0, F_load64_fast, _, _
+    mov x3, x12
+    st_body st552_7, 0, F_load64_fast, 2, _
     st_body st552_8, 0, F_store64_fast, 17, _
     st_body st552_9, 0, F_mov_const, _, _
-    st_body st552_10, 1, F_cbz_x, _, _
+    st_body st552_10, 1, F_cbz_x, 3, _
     st_stub st552_0, 0, F_ospec_addi64
     st_stub st552_1, 0, F_vspec_umov64
     st_stub st552_2, 0, F_vspec_umov64
@@ -8871,9 +9844,10 @@
 .gadget stitch_554
     st_body st554_0, 0, F_store64_rxl, _, _
     st_body st554_1, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st554_2, 0, F_mov_const, _, _
     st_body st554_3, 0, F_load32_fast, _, _
-    st_body st554_4, 1, F_ospec_ubfm64, _, _
+    st_body st554_4, 1, F_ospec_ubfm64, 2, _
     st_stub st554_0, 0, F_store64_rxl
     st_stub st554_1, 0, F_load64_fast
     st_stub st554_2, 0, F_mov_const
@@ -8881,8 +9855,9 @@
     st_stub st554_4, 1, F_ospec_ubfm64
 .gadget stitch_555
     st_body st555_0, 0, F_ospec_addi64, _, _
+    mov x2, x12
     st_body st555_1, 0, F_ospec_subi64, _, _
-    st_body st555_2, 0, F_ospec_andsi64, _, _
+    st_body st555_2, 0, F_ospec_andsi64, 2, _
     st_body st555_3, 1, F_bcond_nf_eq, _, _
     st_stub st555_0, 0, F_ospec_addi64
     st_stub st555_1, 0, F_ospec_subi64
@@ -8903,75 +9878,79 @@
     st_stub st557_0, 0, F_load32_fast
     st_stub st557_1, 1, F_fused_cmpi32_gt
 .gadget stitch_558
-    st_body st558_0, 0, F_ospec_addi64, _, _
-    st_body st558_1, 0, F_ospec_addi64, _, _
-    st_body st558_2, 0, F_ospec_addi64, _, _
-    st_body st558_3, 0, F_mov_const, _, _
-    st_body st558_4, 1, F_b, _, _
-    st_stub st558_0, 0, F_ospec_addi64
-    st_stub st558_1, 0, F_ospec_addi64
-    st_stub st558_2, 0, F_ospec_addi64
-    st_stub st558_3, 0, F_mov_const
-    st_stub st558_4, 1, F_b
+    st_body st558_0, 0, F_load64_fast, _, _
+    st_body st558_1, 0, F_vspec_umov64, _, _
+    st_body st558_2, 0, F_ldp64_fast, _, _
+    st_body st558_3, 0, F_ldp64_fast, _, _
+    st_body st558_4, 0, F_ldp64_post, _, _
+    st_body st558_5, 1, F_ret_cached, _, _
+    st_stub st558_0, 0, F_load64_fast
+    st_stub st558_1, 0, F_vspec_umov64
+    st_stub st558_2, 0, F_ldp64_fast
+    st_stub st558_3, 0, F_ldp64_fast
+    st_stub st558_4, 0, F_ldp64_post
+    st_stub st558_5, 1, F_ret_cached
 .gadget stitch_559
-    st_body st559_0, 0, F_load64_fast, _, _
-    st_body st559_1, 0, F_vspec_umov64, _, _
-    st_body st559_2, 0, F_ldp64_fast, _, _
-    st_body st559_3, 0, F_ldp64_fast, _, _
-    st_body st559_4, 0, F_ldp64_post, _, _
-    st_body st559_5, 1, F_ret_cached, _, _
-    st_stub st559_0, 0, F_load64_fast
-    st_stub st559_1, 0, F_vspec_umov64
-    st_stub st559_2, 0, F_ldp64_fast
-    st_stub st559_3, 0, F_ldp64_fast
-    st_stub st559_4, 0, F_ldp64_post
-    st_stub st559_5, 1, F_ret_cached
+    st_body st559_0, 0, F_load32_fast, _, _
+    mov x2, x17
+    st_body st559_1, 0, F_ospec_addi64, _, _
+    mov x3, x12
+    st_body st559_2, 0, F_ospec_ubfm32, _, _
+    st_body st559_3, 1, F_fused_cmpr32_hi, 2, 3
+    st_stub st559_0, 0, F_load32_fast
+    st_stub st559_1, 0, F_ospec_addi64
+    st_stub st559_2, 0, F_ospec_ubfm32
+    st_stub st559_3, 1, F_fused_cmpr32_hi
 .gadget stitch_560
-    st_body st560_0, 0, F_load32_fast, _, _
+    st_body st560_0, 0, F_store64_fast, _, _
     st_body st560_1, 0, F_ospec_addi64, _, _
-    st_body st560_2, 0, F_ospec_ubfm32, _, _
-    st_body st560_3, 1, F_fused_cmpr32_hi, _, _
-    st_stub st560_0, 0, F_load32_fast
+    st_body st560_2, 0, F_load16_fast, 12, _
+    mov x2, x17
+    st_body st560_3, 0, F_ldp64_fast, _, _
+    st_body st560_4, 1, F_fused_cmpi32_ls, 2, _
+    st_stub st560_0, 0, F_store64_fast
     st_stub st560_1, 0, F_ospec_addi64
-    st_stub st560_2, 0, F_ospec_ubfm32
-    st_stub st560_3, 1, F_fused_cmpr32_hi
+    st_stub st560_2, 0, F_load16_fast
+    st_stub st560_3, 0, F_ldp64_fast
+    st_stub st560_4, 1, F_fused_cmpi32_ls
 .gadget stitch_561
-    st_body st561_0, 0, F_store64_fast, _, _
-    st_body st561_1, 0, F_ospec_addi64, _, _
-    st_body st561_2, 0, F_load16_fast, 12, _
-    st_body st561_3, 0, F_ldp64_fast, _, _
-    st_body st561_4, 1, F_fused_cmpi32_ls, _, _
-    st_stub st561_0, 0, F_store64_fast
-    st_stub st561_1, 0, F_ospec_addi64
-    st_stub st561_2, 0, F_load16_fast
-    st_stub st561_3, 0, F_ldp64_fast
-    st_stub st561_4, 1, F_fused_cmpi32_ls
+    st_body st561_0, 0, F_load64_fast, _, _
+    mov x2, x17
+    st_body st561_1, 0, F_vspec_umov64, _, _
+    st_body st561_2, 0, F_stp64_fast, _, _
+    st_body st561_3, 0, F_ospec_addi64, _, _
+    st_body st561_4, 0, F_load64_fast, 2, _
+    st_body st561_5, 0, F_store64_fast, 17, _
+    st_body st561_6, 0, F_mov_const, _, _
+    st_body st561_7, 0, F_load64_fast, _, _
+    st_body st561_8, 1, F_cbz_x, 17, _
+    st_stub st561_0, 0, F_load64_fast
+    st_stub st561_1, 0, F_vspec_umov64
+    st_stub st561_2, 0, F_stp64_fast
+    st_stub st561_3, 0, F_ospec_addi64
+    st_stub st561_4, 0, F_load64_fast
+    st_stub st561_5, 0, F_store64_fast
+    st_stub st561_6, 0, F_mov_const
+    st_stub st561_7, 0, F_load64_fast
+    st_stub st561_8, 1, F_cbz_x
 .gadget stitch_562
-    st_body st562_0, 0, F_load64_fast, _, _
-    st_body st562_1, 0, F_vspec_umov64, _, _
-    st_body st562_2, 0, F_stp64_fast, _, _
-    st_body st562_3, 0, F_ospec_addi64, _, _
-    st_body st562_4, 0, F_load64_fast, _, _
-    st_body st562_5, 0, F_store64_fast, 17, _
-    st_body st562_6, 0, F_mov_const, _, _
-    st_body st562_7, 0, F_load64_fast, _, _
-    st_body st562_8, 1, F_cbz_x, 17, _
-    st_stub st562_0, 0, F_load64_fast
-    st_stub st562_1, 0, F_vspec_umov64
-    st_stub st562_2, 0, F_stp64_fast
-    st_stub st562_3, 0, F_ospec_addi64
-    st_stub st562_4, 0, F_load64_fast
-    st_stub st562_5, 0, F_store64_fast
-    st_stub st562_6, 0, F_mov_const
-    st_stub st562_7, 0, F_load64_fast
-    st_stub st562_8, 1, F_cbz_x
+    st_body st562_0, 0, F_mov_const, _, _
+    st_body st562_1, 0, F_ospec_andr32, _, 12
+    st_body st562_2, 1, F_fused_cmpi32_ne, 12, _
+    st_stub st562_0, 0, F_mov_const
+    st_stub st562_1, 0, F_ospec_andr32
+    st_stub st562_2, 1, F_fused_cmpi32_ne
 .gadget stitch_563
-    st_body st563_0, 0, F_mov_const, _, _
-    st_body st563_1, 0, F_ospec_andr32, _, 12
-    st_body st563_2, 1, F_fused_cmpi32_ne, 12, _
-    st_stub st563_0, 0, F_mov_const
-    st_stub st563_1, 0, F_ospec_andr32
-    st_stub st563_2, 1, F_fused_cmpi32_ne
+    st_body st563_0, 0, F_ospec_addi64, _, _
+    st_body st563_1, 0, F_ospec_addi64, _, _
+    st_body st563_2, 0, F_ospec_addi64, _, _
+    st_body st563_3, 0, F_mov_const, _, _
+    st_body st563_4, 1, F_b, _, _
+    st_stub st563_0, 0, F_ospec_addi64
+    st_stub st563_1, 0, F_ospec_addi64
+    st_stub st563_2, 0, F_ospec_addi64
+    st_stub st563_3, 0, F_mov_const
+    st_stub st563_4, 1, F_b
 .gadget stitch_564
     st_body st564_0, 0, F_stp64_fast, _, _
     st_body st564_1, 0, F_stp64_fast, _, _
@@ -9016,10 +9995,12 @@
     st_body st566_0, 0, F_stp64_pre, _, _
     st_body st566_1, 0, F_ospec_addi64, _, _
     st_body st566_2, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st566_3, 0, F_load64_fast, _, _
-    st_body st566_4, 0, F_load64_fast, _, _
+    st_body st566_4, 0, F_load64_fast, 2, _
+    mov x2, x17
     st_body st566_5, 0, F_store64_fast, _, _
-    st_body st566_6, 1, F_cbz_x, _, _
+    st_body st566_6, 1, F_cbz_x, 2, _
     st_stub st566_0, 0, F_stp64_pre
     st_stub st566_1, 0, F_ospec_addi64
     st_stub st566_2, 0, F_load64_fast
@@ -9055,11 +10036,14 @@
     st_stub st568_6, 1, F_bl
 .gadget stitch_569
     st_body st569_0, 0, F_ospec_subi64, _, _
+    mov x2, x12
     st_body st569_1, 0, F_load64_fast, 12, _
-    st_body st569_2, 0, F_load64_fast, _, _
-    st_body st569_3, 0, F_load64_fast, _, _
-    st_body st569_4, 0, F_load64_fast, _, _
-    st_body st569_5, 0, F_vspec_umov64, _, _
+    mov x3, x17
+    st_body st569_2, 0, F_load64_fast, 2, _
+    st_body st569_3, 0, F_load64_fast, 3, _
+    mov x3, x17
+    st_body st569_4, 0, F_load64_fast, 2, _
+    st_body st569_5, 0, F_vspec_umov64, 3, _
     st_body st569_6, 1, F_cbz_x, _, _
     st_stub st569_0, 0, F_ospec_subi64
     st_stub st569_1, 0, F_load64_fast
@@ -9077,17 +10061,21 @@
     st_stub st570_2, 1, F_b
 .gadget stitch_571
     st_body st571_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st571_1, 0, F_vspec_umov64, _, _
     st_body st571_2, 0, F_stp64_fast, _, _
     st_body st571_3, 0, F_ospec_addi64, _, _
-    st_body st571_4, 0, F_load64_fast, _, _
+    st_body st571_4, 0, F_load64_fast, 2, _
     st_body st571_5, 0, F_store64_fast, 17, _
     st_body st571_6, 0, F_mov_const, _, _
     st_body st571_7, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st571_8, 0, F_load64_fast, _, _
-    st_body st571_9, 0, F_ospec_ubfm64, _, _
-    st_body st571_10, 0, F_ospec_ubfm64, _, _
-    st_body st571_11, 1, F_fused_cmpi64_ne, _, _
+    mov x3, x17
+    st_body st571_9, 0, F_ospec_ubfm64, 2, _
+    mov x2, x12
+    st_body st571_10, 0, F_ospec_ubfm64, 3, _
+    st_body st571_11, 1, F_fused_cmpi64_ne, 2, _
     st_stub st571_0, 0, F_load64_fast
     st_stub st571_1, 0, F_vspec_umov64
     st_stub st571_2, 0, F_stp64_fast
@@ -9132,10 +10120,12 @@
     st_stub st573_9, 1, F_ret_cached
 .gadget stitch_574
     st_body st574_0, 0, F_load16_fast, _, _
+    mov x2, x17
     st_body st574_1, 0, F_ospec_addi64, _, _
-    st_body st574_2, 0, F_ospec_ubfm32, _, _
-    st_body st574_3, 0, F_ospec_andi32, _, _
-    st_body st574_4, 0, F_load64_rxs, _, 12
+    mov x3, x12
+    st_body st574_2, 0, F_ospec_ubfm32, 2, _
+    st_body st574_3, 0, F_ospec_andi32, 2, _
+    st_body st574_4, 0, F_load64_rxs, 3, 12
     st_body st574_5, 1, F_br_cached, 17, _
     st_stub st574_0, 0, F_load16_fast
     st_stub st574_1, 0, F_ospec_addi64
@@ -9145,26 +10135,36 @@
     st_stub st574_5, 1, F_br_cached
 .gadget stitch_575
     st_body st575_0, 0, F_mov_const, _, _
+    mov x2, x12
     st_body st575_1, 0, F_store32_fast, _, _
     st_body st575_2, 0, F_ospec_ubfm32, _, _
+    mov x3, x12
     st_body st575_3, 0, F_ospec_addi64, _, _
-    st_body st575_4, 0, F_ospec_add_uxtw64, _, _
-    st_body st575_5, 0, F_store64_fast, _, _
-    st_body st575_6, 0, F_ospec_addr64, _, _
-    st_body st575_7, 0, F_ospec_addi32, _, _
-    st_body st575_8, 0, F_store32_fast, _, _
+    mov x4, x12
+    st_body st575_4, 0, F_ospec_add_uxtw64, 2, _
+    mov x2, x12
+    st_body st575_5, 0, F_store64_fast, 4, _
+    st_body st575_6, 0, F_ospec_addr64, _, 2
+    mov x2, x12
+    st_body st575_7, 0, F_ospec_addi32, 3, _
+    mov x4, x12
+    st_body st575_8, 0, F_store32_fast, 3, _
     st_body st575_9, 0, F_ospec_ubfm64, _, _
-    st_body st575_10, 0, F_ospec_addi64, _, _
+    mov x3, x12
+    st_body st575_10, 0, F_ospec_addi64, 2, _
     st_body st575_11, 0, F_store64_fast, 12, _
-    st_body st575_12, 0, F_ospec_ubfm32, _, _
-    st_body st575_13, 0, F_store32_fast, _, _
-    st_body st575_14, 0, F_ospec_addr64, _, _
-    st_body st575_15, 0, F_ospec_addr_lsl32, _, _
-    st_body st575_16, 0, F_store64_fast, _, _
+    st_body st575_12, 0, F_ospec_ubfm32, 4, _
+    mov x5, x12
+    st_body st575_13, 0, F_store32_fast, 3, _
+    st_body st575_14, 0, F_ospec_addr64, 2, 5
+    mov x5, x12
+    st_body st575_15, 0, F_ospec_addr_lsl32, 3, 4
+    mov x3, x12
+    st_body st575_16, 0, F_store64_fast, 5, _
     st_body st575_17, 0, F_ospec_andi32, _, _
     st_body st575_18, 0, F_store32_fast, 12, _
     st_body st575_19, 0, F_ospec_addi64, _, _
-    st_body st575_20, 0, F_ospec_addr_lsl64, _, _
+    st_body st575_20, 0, F_ospec_addr_lsl64, 2, 3
     st_body st575_21, 0, F_store64_fast, 12, _
     st_body st575_22, 1, F_b, _, _
     st_stub st575_0, 0, F_mov_const
@@ -9258,10 +10258,11 @@
     st_stub st579_2, 1, F_cbz_w
 .gadget stitch_580
     st_body st580_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st580_1, 0, F_vspec_umov64, _, _
     st_body st580_2, 0, F_vspec_umov32, 12, _
     st_body st580_3, 0, F_vspec_umov64, _, _
-    st_body st580_4, 1, F_tb_z_bk, _, _
+    st_body st580_4, 1, F_tb_z_bk, 2, _
     st_stub st580_0, 0, F_load64_fast
     st_stub st580_1, 0, F_vspec_umov64
     st_stub st580_2, 0, F_vspec_umov32
@@ -9276,10 +10277,11 @@
     st_stub st581_2, 1, F_fused_cmpr32_ne
 .gadget stitch_582
     st_body st582_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st582_1, 0, F_vspec_umov64, _, _
     st_body st582_2, 0, F_load64_fast, _, _
     st_body st582_3, 0, F_mov_const, _, _
-    st_body st582_4, 0, F_load64_fast, _, _
+    st_body st582_4, 0, F_load64_fast, 2, _
     st_body st582_5, 0, F_load64_fast, _, _
     st_body st582_6, 1, F_blr_cached, 17, _
     st_stub st582_0, 0, F_load64_fast
@@ -9355,9 +10357,10 @@
     st_stub st586_4, 1, F_cbz_x
 .gadget stitch_587
     st_body st587_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st587_1, 0, F_stp64_fast, _, _
     st_body st587_2, 0, F_ospec_addi64, _, _
-    st_body st587_3, 0, F_load64_fast, _, _
+    st_body st587_3, 0, F_load64_fast, 2, _
     st_body st587_4, 0, F_store64_fast, 17, _
     st_body st587_5, 0, F_mov_const, _, _
     st_body st587_6, 0, F_load32_fast, _, _
@@ -9371,76 +10374,82 @@
     st_stub st587_6, 0, F_load32_fast
     st_stub st587_7, 1, F_tb_nz
 .gadget stitch_588
-    st_body st588_0, 0, F_ospec_subi64, _, _
-    st_body st588_1, 0, F_load64_fast, 12, _
-    st_body st588_2, 0, F_load64_fast, _, _
-    st_body st588_3, 0, F_load64_fast, _, _
-    st_body st588_4, 0, F_load64_fast, _, _
-    st_body st588_5, 1, F_cbz_x_bk, _, _
-    st_stub st588_0, 0, F_ospec_subi64
-    st_stub st588_1, 0, F_load64_fast
-    st_stub st588_2, 0, F_load64_fast
-    st_stub st588_3, 0, F_load64_fast
-    st_stub st588_4, 0, F_load64_fast
-    st_stub st588_5, 1, F_cbz_x_bk
+    st_body st588_0, 0, F_ospec_addi32, _, _
+    mov x2, x12
+    st_body st588_1, 0, F_ospec_addi32, _, _
+    st_body st588_2, 0, F_mov_const, _, _
+    st_body st588_3, 1, F_fused_cmpr32_hi, _, 2
+    st_stub st588_0, 0, F_ospec_addi32
+    st_stub st588_1, 0, F_ospec_addi32
+    st_stub st588_2, 0, F_mov_const
+    st_stub st588_3, 1, F_fused_cmpr32_hi
 .gadget stitch_589
     st_body st589_0, 0, F_ospec_addi32, _, _
+    mov x2, x12
     st_body st589_1, 0, F_ospec_addi32, _, _
     st_body st589_2, 0, F_mov_const, _, _
-    st_body st589_3, 1, F_fused_cmpr32_hi, _, _
+    st_body st589_3, 1, F_fused_cmpr32_ne, 2, _
     st_stub st589_0, 0, F_ospec_addi32
     st_stub st589_1, 0, F_ospec_addi32
     st_stub st589_2, 0, F_mov_const
-    st_stub st589_3, 1, F_fused_cmpr32_hi
+    st_stub st589_3, 1, F_fused_cmpr32_ne
 .gadget stitch_590
-    st_body st590_0, 0, F_ospec_addi32, _, _
-    st_body st590_1, 0, F_ospec_addi32, _, _
-    st_body st590_2, 0, F_mov_const, _, _
-    st_body st590_3, 1, F_fused_cmpr32_ne, _, _
-    st_stub st590_0, 0, F_ospec_addi32
-    st_stub st590_1, 0, F_ospec_addi32
-    st_stub st590_2, 0, F_mov_const
-    st_stub st590_3, 1, F_fused_cmpr32_ne
+    st_body st590_0, 0, F_ospec_ubfm64, _, _
+    mov x2, x12
+    st_body st590_1, 0, F_load64_fast, _, _
+    st_body st590_2, 0, F_vspec_umov32, 2, _
+    st_body st590_3, 1, F_cbnz_x_bk, 2, _
+    st_stub st590_0, 0, F_ospec_ubfm64
+    st_stub st590_1, 0, F_load64_fast
+    st_stub st590_2, 0, F_vspec_umov32
+    st_stub st590_3, 1, F_cbnz_x_bk
 .gadget stitch_591
-    st_body st591_0, 0, F_ospec_ubfm64, _, _
+    st_body st591_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st591_1, 0, F_load64_fast, _, _
-    st_body st591_2, 0, F_vspec_umov32, _, _
-    st_body st591_3, 1, F_cbnz_x_bk, _, _
-    st_stub st591_0, 0, F_ospec_ubfm64
+    st_body st591_2, 0, F_ospec_addr64, 17, 2
+    st_body st591_3, 1, F_fused_cmpi64_ne, _, _
+    st_stub st591_0, 0, F_load64_fast
     st_stub st591_1, 0, F_load64_fast
-    st_stub st591_2, 0, F_vspec_umov32
-    st_stub st591_3, 1, F_cbnz_x_bk
+    st_stub st591_2, 0, F_ospec_addr64
+    st_stub st591_3, 1, F_fused_cmpi64_ne
 .gadget stitch_592
-    st_body st592_0, 0, F_load64_fast, _, _
-    st_body st592_1, 0, F_load64_fast, _, _
-    st_body st592_2, 0, F_ospec_addr64, 17, _
-    st_body st592_3, 1, F_fused_cmpi64_ne, _, _
-    st_stub st592_0, 0, F_load64_fast
-    st_stub st592_1, 0, F_load64_fast
-    st_stub st592_2, 0, F_ospec_addr64
-    st_stub st592_3, 1, F_fused_cmpi64_ne
+    st_body st592_0, 0, F_vspec_umov64, _, _
+    st_body st592_1, 0, F_stp64_fast, _, _
+    st_body st592_2, 0, F_stp64_fast, _, _
+    st_body st592_3, 0, F_store64_fast, _, _
+    st_body st592_4, 1, F_bl, _, _
+    st_stub st592_0, 0, F_vspec_umov64
+    st_stub st592_1, 0, F_stp64_fast
+    st_stub st592_2, 0, F_stp64_fast
+    st_stub st592_3, 0, F_store64_fast
+    st_stub st592_4, 1, F_bl
 .gadget stitch_593
-    st_body st593_0, 0, F_vspec_umov64, _, _
-    st_body st593_1, 0, F_stp64_fast, _, _
-    st_body st593_2, 0, F_stp64_fast, _, _
-    st_body st593_3, 0, F_store64_fast, _, _
-    st_body st593_4, 1, F_bl, _, _
-    st_stub st593_0, 0, F_vspec_umov64
-    st_stub st593_1, 0, F_stp64_fast
-    st_stub st593_2, 0, F_stp64_fast
-    st_stub st593_3, 0, F_store64_fast
-    st_stub st593_4, 1, F_bl
+    st_body st593_0, 0, F_store64_fast, _, _
+    st_body st593_1, 0, F_load64_fast, _, _
+    st_body st593_2, 0, F_ldp64_fast, _, _
+    st_body st593_3, 0, F_ldp64_fast, _, _
+    st_body st593_4, 1, F_cbnz_x, _, _
+    st_stub st593_0, 0, F_store64_fast
+    st_stub st593_1, 0, F_load64_fast
+    st_stub st593_2, 0, F_ldp64_fast
+    st_stub st593_3, 0, F_ldp64_fast
+    st_stub st593_4, 1, F_cbnz_x
 .gadget stitch_594
-    st_body st594_0, 0, F_store64_fast, _, _
-    st_body st594_1, 0, F_load64_fast, _, _
-    st_body st594_2, 0, F_ldp64_fast, _, _
-    st_body st594_3, 0, F_ldp64_fast, _, _
-    st_body st594_4, 1, F_cbnz_x, _, _
-    st_stub st594_0, 0, F_store64_fast
+    st_body st594_0, 0, F_ospec_subi64, _, _
+    mov x2, x12
+    st_body st594_1, 0, F_load64_fast, 12, _
+    mov x3, x17
+    st_body st594_2, 0, F_load64_fast, 2, _
+    st_body st594_3, 0, F_load64_fast, 3, _
+    st_body st594_4, 0, F_load64_fast, 2, _
+    st_body st594_5, 1, F_cbz_x_bk, _, _
+    st_stub st594_0, 0, F_ospec_subi64
     st_stub st594_1, 0, F_load64_fast
-    st_stub st594_2, 0, F_ldp64_fast
-    st_stub st594_3, 0, F_ldp64_fast
-    st_stub st594_4, 1, F_cbnz_x
+    st_stub st594_2, 0, F_load64_fast
+    st_stub st594_3, 0, F_load64_fast
+    st_stub st594_4, 0, F_load64_fast
+    st_stub st594_5, 1, F_cbz_x_bk
 .gadget stitch_595
     st_body st595_0, 0, F_ospec_addi64, _, _
     st_body st595_1, 0, F_ospec_addi64, _, _
@@ -9454,9 +10463,10 @@
     st_stub st595_4, 1, F_bl
 .gadget stitch_596
     st_body st596_0, 0, F_vspec_umov64, _, _
+    mov x2, x12
     st_body st596_1, 0, F_store64_fast, _, _
     st_body st596_2, 0, F_ospec_ubfm32, _, _
-    st_body st596_3, 1, F_load64_rxl, _, _
+    st_body st596_3, 1, F_load64_rxl, 2, _
     st_stub st596_0, 0, F_vspec_umov64
     st_stub st596_1, 0, F_store64_fast
     st_stub st596_2, 0, F_ospec_ubfm32
@@ -9470,8 +10480,9 @@
     st_stub st597_2, 1, F_ospec_sbfm64
 .gadget stitch_598
     st_body st598_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st598_1, 0, F_load64_fast, _, _
-    st_body st598_2, 0, F_ospec_addr64, _, 17
+    st_body st598_2, 0, F_ospec_addr64, 2, 17
     st_body st598_3, 1, F_fused_cmpi32_eq, _, _
     st_stub st598_0, 0, F_load64_fast
     st_stub st598_1, 0, F_load64_fast
@@ -9479,21 +10490,25 @@
     st_stub st598_3, 1, F_fused_cmpi32_eq
 .gadget stitch_599
     st_body st599_0, 0, F_ospec_andr64, _, _
+    mov x2, x12
     st_body st599_1, 0, F_ospec_subi64, _, _
-    st_body st599_2, 1, F_fused_cmpr64_eq, _, 12
+    st_body st599_2, 1, F_fused_cmpr64_eq, 2, 12
     st_stub st599_0, 0, F_ospec_andr64
     st_stub st599_1, 0, F_ospec_subi64
     st_stub st599_2, 1, F_fused_cmpr64_eq
 .gadget stitch_600
     st_body st600_0, 0, F_ospec_addr_lsl64, _, _
+    mov x2, x12
     st_body st600_1, 0, F_ospec_addr_lsl64, _, _
+    mov x3, x12
     st_body st600_2, 0, F_mov_const, _, _
     st_body st600_3, 0, F_ospec_addr64, _, 12
+    mov x4, x12
     st_body st600_4, 0, F_mov_const, _, _
-    st_body st600_5, 0, F_store32_fast, 12, _
-    st_body st600_6, 0, F_ospec_ubfm64, _, _
-    st_body st600_7, 0, F_store64_fast, _, _
-    st_body st600_8, 0, F_ospec_addr_lsl64, _, _
+    st_body st600_5, 0, F_store32_fast, 12, 2
+    st_body st600_6, 0, F_ospec_ubfm64, 4, _
+    st_body st600_7, 0, F_store64_fast, _, 3
+    st_body st600_8, 0, F_ospec_addr_lsl64, _, 4
     st_body st600_9, 1, F_fused_cmpi32_hi, _, _
     st_stub st600_0, 0, F_ospec_addr_lsl64
     st_stub st600_1, 0, F_ospec_addr_lsl64
@@ -9507,10 +10522,13 @@
     st_stub st600_9, 1, F_fused_cmpi32_hi
 .gadget stitch_601
     st_body st601_0, 0, F_ospec_and_lsr64, _, _
+    mov x2, x12
     st_body st601_1, 0, F_ospec_ubfm32, _, _
-    st_body st601_2, 0, F_ospec_mul64, _, _
-    st_body st601_3, 0, F_ospec_add_uxtw64, _, _
-    st_body st601_4, 0, F_ospec_eorr64, _, _
+    mov x3, x12
+    st_body st601_2, 0, F_ospec_mul64, 2, _
+    mov x2, x12
+    st_body st601_3, 0, F_ospec_add_uxtw64, _, 3
+    st_body st601_4, 0, F_ospec_eorr64, 2, _
     st_body st601_5, 0, F_ospec_mul64, 12, _
     st_body st601_6, 1, F_ospec_ubfm64, 12, _
     st_stub st601_0, 0, F_ospec_and_lsr64
@@ -9552,10 +10570,11 @@
     st_stub st605_1, 1, F_cbz_x
 .gadget stitch_606
     st_body st606_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st606_1, 0, F_ospec_subr64, _, _
     st_body st606_2, 0, F_ospec_ubfm64, 12, _
     st_body st606_3, 0, F_vspec_umov32, 12, _
-    st_body st606_4, 1, F_tb_nz, _, _
+    st_body st606_4, 1, F_tb_nz, 2, _
     st_stub st606_0, 0, F_load64_fast
     st_stub st606_1, 0, F_ospec_subr64
     st_stub st606_2, 0, F_ospec_ubfm64
@@ -9586,8 +10605,9 @@
     st_stub st609_2, 1, F_ospec_addi64
 .gadget stitch_610
     st_body st610_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st610_1, 0, F_vspec_umov64, _, _
-    st_body st610_2, 1, F_ospec_subr32, _, _
+    st_body st610_2, 1, F_ospec_subr32, 2, _
     st_stub st610_0, 0, F_load32_fast
     st_stub st610_1, 0, F_vspec_umov64
     st_stub st610_2, 1, F_ospec_subr32
@@ -9621,8 +10641,9 @@
     st_stub st614_2, 1, F_fused_cmpr64_eq
 .gadget stitch_615
     st_body st615_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st615_1, 0, F_ospec_andi64, _, _
-    st_body st615_2, 0, F_load32_fast, _, _
+    st_body st615_2, 0, F_load32_fast, 2, _
     st_body st615_3, 0, F_ospec_addi32, 17, _
     st_body st615_4, 1, F_fused_cmpi32_ne, _, _
     st_stub st615_0, 0, F_load64_fast
@@ -9632,8 +10653,9 @@
     st_stub st615_4, 1, F_fused_cmpi32_ne
 .gadget stitch_616
     st_body st616_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st616_1, 0, F_ospec_addi64, _, _
-    st_body st616_2, 0, F_ospec_subi32, _, _
+    st_body st616_2, 0, F_ospec_subi32, 2, _
     st_body st616_3, 0, F_store32_fast, 12, _
     st_body st616_4, 1, F_ldp64_fast, _, _
     st_stub st616_0, 0, F_load32_fast
@@ -9687,17 +10709,19 @@
     st_stub st620_7, 1, F_bl
 .gadget stitch_621
     st_body st621_0, 0, F_ospec_andi64, _, _
+    mov x2, x12
     st_body st621_1, 0, F_ospec_subr_lsl64, _, 12
     st_body st621_2, 0, F_store64_fast, _, 12
-    st_body st621_3, 1, F_fused_cmpi64_cc, _, _
+    st_body st621_3, 1, F_fused_cmpi64_cc, 2, _
     st_stub st621_0, 0, F_ospec_andi64
     st_stub st621_1, 0, F_ospec_subr_lsl64
     st_stub st621_2, 0, F_store64_fast
     st_stub st621_3, 1, F_fused_cmpi64_cc
 .gadget stitch_622
     st_body st622_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st622_1, 0, F_load32_fast, _, _
-    st_body st622_2, 1, F_cbnz_w, _, _
+    st_body st622_2, 1, F_cbnz_w, 2, _
     st_stub st622_0, 0, F_load32_fast
     st_stub st622_1, 0, F_load32_fast
     st_stub st622_2, 1, F_cbnz_w
@@ -9717,8 +10741,9 @@
     st_body st624_1, 0, F_ospec_eor_ror32, 12, _
     st_body st624_2, 0, F_store32_fast, 12, _
     st_body st624_3, 0, F_ospec_addi64, _, _
+    mov x4, x12
     st_body st624_4, 0, F_ldp64_fast, 12, _
-    st_body st624_5, 0, F_ldp64_post, _, _
+    st_body st624_5, 0, F_ldp64_post, 4, _
     st_body st624_6, 0, F_mov_const, _, _
     st_body st624_7, 0, F_mov_const, _, _
     st_body st624_8, 0, F_mov_const, _, _
@@ -9748,8 +10773,9 @@
     st_stub st625_3, 1, F_ret_cached
 .gadget stitch_626
     st_body st626_0, 0, F_ospec_subr64, _, _
+    mov x2, x12
     st_body st626_1, 0, F_ospec_addi64, _, _
-    st_body st626_2, 1, F_ospec_subi64, _, _
+    st_body st626_2, 1, F_ospec_subi64, 2, _
     st_stub st626_0, 0, F_ospec_subr64
     st_stub st626_1, 0, F_ospec_addi64
     st_stub st626_2, 1, F_ospec_subi64
@@ -9827,9 +10853,10 @@
     st_stub st632_1, 1, F_fused_cmpr32_hi
 .gadget stitch_633
     st_body st633_0, 0, F_ospec_subi32, _, _
+    mov x2, x12
     st_body st633_1, 0, F_vspec_umov64, _, _
     st_body st633_2, 0, F_vspec_umov64, _, _
-    st_body st633_3, 0, F_load64_rxl, _, _
+    st_body st633_3, 0, F_load64_rxl, _, 2
     st_body st633_4, 0, F_load64_fast, _, _
     st_body st633_5, 0, F_ospec_addr64, _, 17
     st_body st633_6, 1, F_blr_cached, _, _
@@ -9849,12 +10876,16 @@
     st_stub st634_2, 1, F_bl
 .gadget stitch_635
     st_body st635_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st635_1, 0, F_ospec_ubfm32, _, _
+    mov x3, x12
     st_body st635_2, 0, F_load64_fast, _, _
-    st_body st635_3, 0, F_ospec_andi32, _, _
-    st_body st635_4, 0, F_load64_fast, _, _
-    st_body st635_5, 0, F_ospec_orri32, _, _
-    st_body st635_6, 0, F_vspec_umov64, _, _
+    st_body st635_3, 0, F_ospec_andi32, 3, _
+    mov x3, x12
+    st_body st635_4, 0, F_load64_fast, 2, _
+    mov x2, x17
+    st_body st635_5, 0, F_ospec_orri32, 3, _
+    st_body st635_6, 0, F_vspec_umov64, 2, _
     st_body st635_7, 1, F_bl, _, _
     st_stub st635_0, 0, F_load64_fast
     st_stub st635_1, 0, F_ospec_ubfm32
@@ -9881,16 +10912,18 @@
     st_body st637_2, 0, F_stp64_fast, _, _
     st_body st637_3, 0, F_vspec_umov64, _, _
     st_body st637_4, 0, F_vspec_umov64, _, _
+    mov x2, x12
     st_body st637_5, 0, F_stp64_fast, _, _
     st_body st637_6, 0, F_stp64_fast, _, _
     st_body st637_7, 0, F_vspec_umov64, _, _
+    mov x3, x12
     st_body st637_8, 0, F_load64_fast, _, _
     st_body st637_9, 0, F_store64_fast, 17, _
     st_body st637_10, 0, F_mov_const, _, _
     st_body st637_11, 0, F_store64_fast, _, _
     st_body st637_12, 0, F_ospec_addi64, _, _
-    st_body st637_13, 0, F_vspec_umov64, _, _
-    st_body st637_14, 0, F_vspec_umov64, _, _
+    st_body st637_13, 0, F_vspec_umov64, 3, _
+    st_body st637_14, 0, F_vspec_umov64, 2, _
     st_body st637_15, 1, F_bl, _, _
     st_stub st637_0, 0, F_stp64_fast
     st_stub st637_1, 0, F_ospec_addi64
@@ -9919,9 +10952,10 @@
     st_stub st638_3, 1, F_tb_z_bk
 .gadget stitch_639
     st_body st639_0, 0, F_load64_rxs, _, _
+    mov x2, x17
     st_body st639_1, 0, F_vspec_umov64, _, _
     st_body st639_2, 0, F_load64_fast, _, _
-    st_body st639_3, 0, F_ospec_subr64, _, _
+    st_body st639_3, 0, F_ospec_subr64, _, 2
     st_body st639_4, 0, F_vspec_umov64, 12, _
     st_body st639_5, 1, F_blr_cached, _, _
     st_stub st639_0, 0, F_load64_rxs
@@ -9941,8 +10975,9 @@
     st_stub st640_3, 1, F_bl
 .gadget stitch_641
     st_body st641_0, 0, F_ospec_subi32, _, _
+    mov x2, x12
     st_body st641_1, 0, F_store64_rxl, _, _
-    st_body st641_2, 1, F_fused_cmpi32_le, _, _
+    st_body st641_2, 1, F_fused_cmpi32_le, 2, _
     st_stub st641_0, 0, F_ospec_subi32
     st_stub st641_1, 0, F_store64_rxl
     st_stub st641_2, 1, F_fused_cmpi32_le
@@ -9963,10 +10998,12 @@
     st_stub st642_6, 1, F_bl
 .gadget stitch_643
     st_body st643_0, 0, F_vspec_umov32, _, _
+    mov x2, x12
     st_body st643_1, 0, F_load8_rxu, _, _
-    st_body st643_2, 0, F_ospec_subr64, _, _
+    mov x3, x17
+    st_body st643_2, 0, F_ospec_subr64, _, 2
     st_body st643_3, 0, F_load8_fast, 12, _
-    st_body st643_4, 1, F_fused_cmpr32_eq, 17, _
+    st_body st643_4, 1, F_fused_cmpr32_eq, 17, 3
     st_stub st643_0, 0, F_vspec_umov32
     st_stub st643_1, 0, F_load8_rxu
     st_stub st643_2, 0, F_ospec_subr64
@@ -9974,9 +11011,11 @@
     st_stub st643_4, 1, F_fused_cmpr32_eq
 .gadget stitch_644
     st_body st644_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st644_1, 0, F_ospec_ubfm64, _, _
-    st_body st644_2, 0, F_ospec_andi64, _, _
-    st_body st644_3, 0, F_ospec_orrr64, 12, _
+    mov x3, x12
+    st_body st644_2, 0, F_ospec_andi64, 2, _
+    st_body st644_3, 0, F_ospec_orrr64, 12, 3
     st_body st644_4, 0, F_ospec_orri64, 12, _
     st_body st644_5, 0, F_store64_fast, 12, _
     st_body st644_6, 1, F_fused_cmpr64_ne, _, _
@@ -9994,9 +11033,10 @@
     st_stub st645_1, 1, F_fused_cmpr64_hi
 .gadget stitch_646
     st_body st646_0, 0, F_ospec_subi64, _, _
+    mov x2, x12
     st_body st646_1, 0, F_store64_rxl, _, _
     st_body st646_2, 0, F_ospec_addi64, _, _
-    st_body st646_3, 1, F_fused_cmpi64_hi, _, _
+    st_body st646_3, 1, F_fused_cmpi64_hi, 2, _
     st_stub st646_0, 0, F_ospec_subi64
     st_stub st646_1, 0, F_store64_rxl
     st_stub st646_2, 0, F_ospec_addi64
@@ -10046,8 +11086,9 @@
 .gadget stitch_649
     st_body st649_0, 0, F_load64_fast, _, _
     st_body st649_1, 0, F_load64_fast, 17, _
+    mov x2, x17
     st_body st649_2, 0, F_ospec_andi64, 17, _
-    st_body st649_3, 1, F_tb_nz, _, _
+    st_body st649_3, 1, F_tb_nz, 2, _
     st_stub st649_0, 0, F_load64_fast
     st_stub st649_1, 0, F_load64_fast
     st_stub st649_2, 0, F_ospec_andi64
@@ -10055,10 +11096,12 @@
 .gadget stitch_650
     st_body st650_0, 0, F_ospec_umulh, _, _
     st_body st650_1, 0, F_ospec_ubfm64, 12, _
-    st_body st650_2, 0, F_ospec_addr_lsl64, 12, _
+    mov x2, x12
+    st_body st650_2, 0, F_ospec_addr_lsl64, 12, 12
     st_body st650_3, 0, F_ospec_subr_lsl64, _, 12
-    st_body st650_4, 0, F_vspec_umov64, _, _
-    st_body st650_5, 1, F_ospec_addi32, _, _
+    mov x3, x12
+    st_body st650_4, 0, F_vspec_umov64, 2, _
+    st_body st650_5, 1, F_ospec_addi32, 3, _
     st_stub st650_0, 0, F_ospec_umulh
     st_stub st650_1, 0, F_ospec_ubfm64
     st_stub st650_2, 0, F_ospec_addr_lsl64
@@ -10067,19 +11110,23 @@
     st_stub st650_5, 1, F_ospec_addi32
 .gadget stitch_651
     st_body st651_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st651_1, 0, F_ospec_addi32, _, _
-    st_body st651_2, 1, F_cbnz_w, _, _
+    st_body st651_2, 1, F_cbnz_w, 2, _
     st_stub st651_0, 0, F_load32_fast
     st_stub st651_1, 0, F_ospec_addi32
     st_stub st651_2, 1, F_cbnz_w
 .gadget stitch_652
     st_body st652_0, 0, F_ospec_sbfm64, _, _
+    mov x2, x12
     st_body st652_1, 0, F_mov_const, _, _
+    mov x3, x12
     st_body st652_2, 0, F_ospec_andi64, _, _
+    mov x4, x12
     st_body st652_3, 0, F_mov_const, _, _
     st_body st652_4, 0, F_ospec_addr64, _, _
-    st_body st652_5, 0, F_ospec_addr64, _, _
-    st_body st652_6, 1, F_ospec_mul64, _, _
+    st_body st652_5, 0, F_ospec_addr64, _, 4
+    st_body st652_6, 1, F_ospec_mul64, 2, 3
     st_stub st652_0, 0, F_ospec_sbfm64
     st_stub st652_1, 0, F_mov_const
     st_stub st652_2, 0, F_ospec_andi64
@@ -10089,9 +11136,10 @@
     st_stub st652_6, 1, F_ospec_mul64
 .gadget stitch_653
     st_body st653_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st653_1, 0, F_vspec_umov64, _, _
     st_body st653_2, 0, F_vspec_umov64, _, _
-    st_body st653_3, 0, F_ospec_subr64, _, _
+    st_body st653_3, 0, F_ospec_subr64, 2, _
     st_body st653_4, 0, F_ospec_addr64, _, 12
     st_body st653_5, 1, F_blr_cached, _, _
     st_stub st653_0, 0, F_load64_fast
@@ -10106,8 +11154,9 @@
     st_body st654_2, 0, F_load8_fast, _, _
     st_body st654_3, 0, F_load32_fast, _, _
     st_body st654_4, 0, F_ospec_addi32, 17, _
+    mov x2, x12
     st_body st654_5, 0, F_store32_fast, 12, _
-    st_body st654_6, 1, F_fused_cmpi32_gt, _, _
+    st_body st654_6, 1, F_fused_cmpi32_gt, 2, _
     st_stub st654_0, 0, F_ospec_addi64
     st_stub st654_1, 0, F_store64_fast
     st_stub st654_2, 0, F_load8_fast
@@ -10124,11 +11173,13 @@
     st_stub st655_2, 1, F_cbz_x
 .gadget stitch_656
     st_body st656_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st656_1, 0, F_ospec_andi64, _, _
     st_body st656_2, 0, F_load64_fast, 12, _
+    mov x3, x17
     st_body st656_3, 0, F_store64_fast, _, _
     st_body st656_4, 0, F_ospec_addi64, _, _
-    st_body st656_5, 1, F_fused_cmpr64_ne, _, _
+    st_body st656_5, 1, F_fused_cmpr64_ne, 3, 2
     st_stub st656_0, 0, F_load64_fast
     st_stub st656_1, 0, F_ospec_andi64
     st_stub st656_2, 0, F_load64_fast
@@ -10156,23 +11207,29 @@
     st_body st658_2, 0, F_vspec_umov64, _, _
     st_body st658_3, 0, F_ospec_addi64, _, _
     st_body st658_4, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st658_5, 0, F_store32_fast, _, _
     st_body st658_6, 0, F_stp64_fast, _, _
     st_body st658_7, 0, F_stp64_fast, _, _
     st_body st658_8, 0, F_stp64_fast, _, _
     st_body st658_9, 0, F_store64_fast, _, _
-    st_body st658_10, 0, F_load64_fast, _, _
+    st_body st658_10, 0, F_load64_fast, 2, _
     st_body st658_11, 0, F_store64_fast, 17, _
     st_body st658_12, 0, F_mov_const, _, _
     st_body st658_13, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st658_14, 0, F_load64_fast, _, _
-    st_body st658_15, 0, F_load64_fast, _, _
-    st_body st658_16, 0, F_load64_fast, _, _
+    mov x3, x17
+    st_body st658_15, 0, F_load64_fast, 2, _
+    mov x2, x17
+    st_body st658_16, 0, F_load64_fast, 3, _
+    mov x3, x17
     st_body st658_17, 0, F_vspec_umov64, _, _
     st_body st658_18, 0, F_load32_fast, _, _
-    st_body st658_19, 0, F_store32_fast, 17, _
-    st_body st658_20, 0, F_store32_fast, _, _
-    st_body st658_21, 0, F_load64_fast, _, _
+    mov x4, x17
+    st_body st658_19, 0, F_store32_fast, 17, 2
+    st_body st658_20, 0, F_store32_fast, 4, 3
+    st_body st658_21, 0, F_load64_fast, 2, _
     st_body st658_22, 1, F_store64_fast, 17, _
     st_stub st658_0, 0, F_ospec_addi64
     st_stub st658_1, 0, F_stp64_fast
@@ -10204,11 +11261,12 @@
     st_stub st659_1, 1, F_cbnz_w
 .gadget stitch_660
     st_body st660_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st660_1, 0, F_stp64_fast, _, _
     st_body st660_2, 0, F_ospec_addi64, _, _
     st_body st660_3, 0, F_stp64_fast, _, _
     st_body st660_4, 0, F_vspec_umov64, _, _
-    st_body st660_5, 0, F_load64_fast, _, _
+    st_body st660_5, 0, F_load64_fast, 2, _
     st_body st660_6, 0, F_store64_fast, 17, _
     st_body st660_7, 0, F_mov_const, _, _
     st_body st660_8, 1, F_cbz_x, _, _
@@ -10223,10 +11281,11 @@
     st_stub st660_8, 1, F_cbz_x
 .gadget stitch_661
     st_body st661_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st661_1, 0, F_vspec_umov64, _, _
     st_body st661_2, 0, F_load32_fast, _, _
-    st_body st661_3, 0, F_ospec_addr64, _, _
-    st_body st661_4, 0, F_load8_rxl, _, _
+    st_body st661_3, 0, F_ospec_addr64, 2, _
+    st_body st661_4, 0, F_load8_rxl, 2, _
     st_body st661_5, 1, F_cbz_w_bk, 17, _
     st_stub st661_0, 0, F_load64_fast
     st_stub st661_1, 0, F_vspec_umov64
@@ -10236,11 +11295,15 @@
     st_stub st661_5, 1, F_cbz_w_bk
 .gadget stitch_662
     st_body st662_0, 0, F_ospec_subi64, _, _
+    mov x2, x12
     st_body st662_1, 0, F_ospec_addi32, _, _
-    st_body st662_2, 0, F_ospec_addr_lsl64, _, _
-    st_body st662_3, 0, F_load32_rxl, _, _
-    st_body st662_4, 0, F_ospec_add_sxtw64, _, _
-    st_body st662_5, 1, F_fused_cmpi32_ls, _, _
+    mov x3, x12
+    st_body st662_2, 0, F_ospec_addr_lsl64, 2, 2
+    mov x4, x12
+    st_body st662_3, 0, F_load32_rxl, _, 2
+    mov x2, x17
+    st_body st662_4, 0, F_ospec_add_sxtw64, 4, 3
+    st_body st662_5, 1, F_fused_cmpi32_ls, 2, _
     st_stub st662_0, 0, F_ospec_subi64
     st_stub st662_1, 0, F_ospec_addi32
     st_stub st662_2, 0, F_ospec_addr_lsl64
@@ -10272,11 +11335,13 @@
     st_stub st663_10, 1, F_ret_cached
 .gadget stitch_664
     st_body st664_0, 0, F_ospec_eorr64, _, _
+    mov x2, x12
     st_body st664_1, 0, F_load32_fast, _, _
     st_body st664_2, 0, F_ospec_andi32, _, _
+    mov x3, x12
     st_body st664_3, 0, F_load32_fast, _, _
-    st_body st664_4, 0, F_ospec_subr32, _, _
-    st_body st664_5, 0, F_ospec_andsi64, _, _
+    st_body st664_4, 0, F_ospec_subr32, _, 3
+    st_body st664_5, 0, F_ospec_andsi64, 2, _
     st_body st664_6, 1, F_bcond_nf_ne, _, _
     st_stub st664_0, 0, F_ospec_eorr64
     st_stub st664_1, 0, F_load32_fast
@@ -10287,8 +11352,9 @@
     st_stub st664_6, 1, F_bcond_nf_ne
 .gadget stitch_665
     st_body st665_0, 0, F_ospec_subi32, _, _
+    mov x2, x12
     st_body st665_1, 0, F_ospec_andsi64, _, _
-    st_body st665_2, 0, F_ospec_andr32, _, _
+    st_body st665_2, 0, F_ospec_andr32, 2, _
     st_body st665_3, 1, F_store8_fast, 12, _
     st_stub st665_0, 0, F_ospec_subi32
     st_stub st665_1, 0, F_ospec_andsi64
@@ -10299,8 +11365,9 @@
     st_body st666_1, 0, F_store64_fast, 12, _
     st_body st666_2, 0, F_load64_fast, _, _
     st_body st666_3, 0, F_ospec_subr64, _, 17
+    mov x2, x12
     st_body st666_4, 0, F_load32_fast, _, _
-    st_body st666_5, 1, F_ospec_subr32, _, _
+    st_body st666_5, 1, F_ospec_subr32, 2, _
     st_stub st666_0, 0, F_ospec_addr64
     st_stub st666_1, 0, F_store64_fast
     st_stub st666_2, 0, F_load64_fast
@@ -10309,9 +11376,10 @@
     st_stub st666_5, 1, F_ospec_subr32
 .gadget stitch_667
     st_body st667_0, 0, F_ospec_umull, _, _
+    mov x2, x12
     st_body st667_1, 0, F_ospec_subi64, _, _
-    st_body st667_2, 0, F_ospec_ubfm64, _, _
-    st_body st667_3, 0, F_ospec_addr_lsl32, 12, _
+    st_body st667_2, 0, F_ospec_ubfm64, 2, _
+    st_body st667_3, 0, F_ospec_addr_lsl32, 12, 12
     st_body st667_4, 0, F_ospec_subr_lsl32, _, 12
     st_body st667_5, 0, F_ospec_addi32, 12, _
     st_body st667_6, 0, F_store8_fast, 12, _
@@ -10338,9 +11406,10 @@
     st_stub st669_1, 1, F_cbz_w
 .gadget stitch_670
     st_body st670_0, 0, F_mov_const, _, _
+    mov x2, x12
     st_body st670_1, 0, F_vspec_umov64, _, _
     st_body st670_2, 0, F_vspec_umov64, _, _
-    st_body st670_3, 0, F_store32_fast, _, _
+    st_body st670_3, 0, F_store32_fast, 2, _
     st_body st670_4, 1, F_bl, _, _
     st_stub st670_0, 0, F_mov_const
     st_stub st670_1, 0, F_vspec_umov64
@@ -10355,26 +11424,30 @@
 .gadget stitch_672
     st_body st672_0, 0, F_mov_const, _, _
     st_body st672_1, 0, F_ospec_addr64, _, 12
+    mov x2, x12
     st_body st672_2, 0, F_mov_const, _, _
-    st_body st672_3, 1, F_fused_cmpr64_hi, _, 12
+    st_body st672_3, 1, F_fused_cmpr64_hi, 2, 12
     st_stub st672_0, 0, F_mov_const
     st_stub st672_1, 0, F_ospec_addr64
     st_stub st672_2, 0, F_mov_const
     st_stub st672_3, 1, F_fused_cmpr64_hi
 .gadget stitch_673
     st_body st673_0, 0, F_ospec_subi64, _, _
+    mov x2, x12
     st_body st673_1, 0, F_ospec_subi64, _, _
-    st_body st673_2, 0, F_store64_fast, _, _
-    st_body st673_3, 0, F_store64_fast, _, _
-    st_body st673_4, 0, F_store64_fast, _, _
-    st_body st673_5, 0, F_store32_fast, _, _
-    st_body st673_6, 0, F_store64_fast, _, _
-    st_body st673_7, 0, F_store64_fast, _, _
+    mov x3, x12
+    st_body st673_2, 0, F_store64_fast, _, 2
+    st_body st673_3, 0, F_store64_fast, _, 2
+    st_body st673_4, 0, F_store64_fast, _, 2
+    st_body st673_5, 0, F_store32_fast, _, 2
+    st_body st673_6, 0, F_store64_fast, _, 2
+    st_body st673_7, 0, F_store64_fast, _, 2
     st_body st673_8, 0, F_ospec_subi32, _, _
+    mov x2, x12
     st_body st673_9, 0, F_ospec_sbfm64, _, _
-    st_body st673_10, 0, F_store64_fast, _, _
-    st_body st673_11, 0, F_store64_fast, _, _
-    st_body st673_12, 0, F_store32_fast, _, _
+    st_body st673_10, 0, F_store64_fast, _, 3
+    st_body st673_11, 0, F_store64_fast, _, 3
+    st_body st673_12, 0, F_store32_fast, 2, 3
     st_body st673_13, 0, F_ospec_subi64, _, _
     st_body st673_14, 1, F_bl, _, _
     st_stub st673_0, 0, F_ospec_subi64
@@ -10394,8 +11467,9 @@
     st_stub st673_14, 1, F_bl
 .gadget stitch_674
     st_body st674_0, 0, F_load8_rxu, _, _
+    mov x2, x17
     st_body st674_1, 0, F_load8_fast, _, _
-    st_body st674_2, 1, F_fused_cmpr32_ne, _, 17
+    st_body st674_2, 1, F_fused_cmpr32_ne, 2, 17
     st_stub st674_0, 0, F_load8_rxu
     st_stub st674_1, 0, F_load8_fast
     st_stub st674_2, 1, F_fused_cmpr32_ne
@@ -10408,37 +11482,66 @@
     st_stub st675_2, 1, F_store32_fast
 .gadget stitch_676
     st_body st676_0, 0, F_ospec_eorr64, _, _
+    mov x2, x12
     st_body st676_1, 0, F_ospec_addr64, _, _
+    mov x3, x12
     st_body st676_2, 0, F_ospec_eor_ror64, 12, _
-    st_body st676_3, 0, F_ospec_addr64, _, _
-    st_body st676_4, 0, F_ospec_eor_ror64, 12, _
-    st_body st676_5, 0, F_ospec_ror64, _, _
-    st_body st676_6, 0, F_ospec_addr64, _, _
-    st_body st676_7, 0, F_ospec_addr64, _, _
-    st_body st676_8, 0, F_ospec_eor_ror64, _, _
-    st_body st676_9, 0, F_ospec_eor_ror64, _, _
-    st_body st676_10, 0, F_ospec_ror64, _, _
-    st_body st676_11, 0, F_ospec_eorr64, _, _
-    st_body st676_12, 0, F_ospec_eori64, _, _
-    st_body st676_13, 0, F_ospec_addr64, _, _
-    st_body st676_14, 0, F_ospec_addr64, _, _
-    st_body st676_15, 0, F_ospec_eor_ror64, _, _
-    st_body st676_16, 0, F_ospec_eor_ror64, _, _
-    st_body st676_17, 0, F_ospec_addr64, _, _
-    st_body st676_18, 0, F_ospec_ror64, _, _
-    st_body st676_19, 0, F_ospec_eor_ror64, _, _
-    st_body st676_20, 0, F_ospec_addr64, _, _
-    st_body st676_21, 0, F_ospec_eor_ror64, 12, _
-    st_body st676_22, 0, F_ospec_ror64, _, _
-    st_body st676_23, 0, F_ospec_addr64, _, _
-    st_body st676_24, 0, F_ospec_addr64, _, _
-    st_body st676_25, 0, F_ospec_eor_ror64, _, _
-    st_body st676_26, 0, F_ospec_eor_ror64, _, _
-    st_body st676_27, 0, F_ospec_addr64, _, _
-    st_body st676_28, 0, F_ospec_ror64, _, _
-    st_body st676_29, 0, F_ospec_eor_ror64, _, _
-    st_body st676_30, 0, F_ospec_addr64, _, _
-    st_body st676_31, 1, F_ospec_eor_ror64, 12, _
+    mov x4, x12
+    st_body st676_3, 0, F_ospec_addr64, 2, _
+    mov x5, x12
+    st_body st676_4, 0, F_ospec_eor_ror64, 12, 2
+    mov x2, x12
+    st_body st676_5, 0, F_ospec_ror64, 3, _
+    mov x3, x12
+    st_body st676_6, 0, F_ospec_addr64, 5, 4
+    mov x5, x12
+    st_body st676_7, 0, F_ospec_addr64, 2, 3
+    mov x3, x12
+    st_body st676_8, 0, F_ospec_eor_ror64, 5, 4
+    mov x4, x12
+    st_body st676_9, 0, F_ospec_eor_ror64, 3, 2
+    mov x2, x12
+    st_body st676_10, 0, F_ospec_ror64, 5, _
+    mov x5, x12
+    st_body st676_11, 0, F_ospec_eorr64, 3, _
+    mov x3, x12
+    st_body st676_12, 0, F_ospec_eori64, 5, _
+    mov x5, x12
+    st_body st676_13, 0, F_ospec_addr64, 4, 3
+    mov x3, x12
+    st_body st676_14, 0, F_ospec_addr64, 2, 5
+    mov x5, x12
+    st_body st676_15, 0, F_ospec_eor_ror64, 3, 4
+    mov x4, x12
+    st_body st676_16, 0, F_ospec_eor_ror64, 5, 2
+    mov x2, x12
+    st_body st676_17, 0, F_ospec_addr64, 5, 4
+    mov x5, x12
+    st_body st676_18, 0, F_ospec_ror64, 3, _
+    mov x3, x12
+    st_body st676_19, 0, F_ospec_eor_ror64, 5, 4
+    mov x4, x12
+    st_body st676_20, 0, F_ospec_addr64, 2, 3
+    mov x3, x12
+    st_body st676_21, 0, F_ospec_eor_ror64, 12, 2
+    mov x2, x12
+    st_body st676_22, 0, F_ospec_ror64, 5, _
+    mov x5, x12
+    st_body st676_23, 0, F_ospec_addr64, 3, 4
+    mov x3, x12
+    st_body st676_24, 0, F_ospec_addr64, 2, 5
+    mov x5, x12
+    st_body st676_25, 0, F_ospec_eor_ror64, 3, 4
+    mov x4, x12
+    st_body st676_26, 0, F_ospec_eor_ror64, 5, 2
+    mov x2, x12
+    st_body st676_27, 0, F_ospec_addr64, 5, 4
+    mov x5, x12
+    st_body st676_28, 0, F_ospec_ror64, 3, _
+    mov x3, x12
+    st_body st676_29, 0, F_ospec_eor_ror64, 5, 4
+    st_body st676_30, 0, F_ospec_addr64, 2, 3
+    st_body st676_31, 1, F_ospec_eor_ror64, 12, 2
     st_stub st676_0, 0, F_ospec_eorr64
     st_stub st676_1, 0, F_ospec_addr64
     st_stub st676_2, 0, F_ospec_eor_ror64
@@ -10473,9 +11576,11 @@
     st_stub st676_31, 1, F_ospec_eor_ror64
 .gadget stitch_677
     st_body st677_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st677_1, 0, F_load8_fast, _, _
-    st_body st677_2, 0, F_ospec_andi64, _, _
-    st_body st677_3, 1, F_fused_cmpr64_ne, _, 12
+    mov x3, x17
+    st_body st677_2, 0, F_ospec_andi64, 2, _
+    st_body st677_3, 1, F_fused_cmpr64_ne, 3, 12
     st_stub st677_0, 0, F_load64_fast
     st_stub st677_1, 0, F_load8_fast
     st_stub st677_2, 0, F_ospec_andi64
@@ -10537,13 +11642,15 @@
 .gadget stitch_682
     st_body st682_0, 0, F_load8_fast, _, _
     st_body st682_1, 0, F_mov_const, _, _
+    mov x2, x12
     st_body st682_2, 0, F_store32_fast, _, _
     st_body st682_3, 0, F_ospec_subi32, _, _
     st_body st682_4, 0, F_store64_fast, _, _
     st_body st682_5, 0, F_ospec_subi32, _, _
+    mov x3, x12
     st_body st682_6, 0, F_store32_fast, _, _
-    st_body st682_7, 0, F_ospec_addr64, _, _
-    st_body st682_8, 1, F_fused_cmpi32_hi, _, _
+    st_body st682_7, 0, F_ospec_addr64, _, 2
+    st_body st682_8, 1, F_fused_cmpi32_hi, 3, _
     st_stub st682_0, 0, F_load8_fast
     st_stub st682_1, 0, F_mov_const
     st_stub st682_2, 0, F_store32_fast
@@ -10577,9 +11684,10 @@
     st_stub st684_2, 1, F_b
 .gadget stitch_685
     st_body st685_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st685_1, 0, F_mov_const, _, _
     st_body st685_2, 0, F_ospec_addi64, _, _
-    st_body st685_3, 0, F_load64_fast, _, _
+    st_body st685_3, 0, F_load64_fast, 2, _
     st_body st685_4, 1, F_ospec_ubfm64, 17, _
     st_stub st685_0, 0, F_load64_fast
     st_stub st685_1, 0, F_mov_const
@@ -10588,8 +11696,9 @@
     st_stub st685_4, 1, F_ospec_ubfm64
 .gadget stitch_686
     st_body st686_0, 0, F_ospec_subr32, _, _
+    mov x2, x12
     st_body st686_1, 0, F_mov_const, _, _
-    st_body st686_2, 1, F_fused_cmpr32_hi, _, 12
+    st_body st686_2, 1, F_fused_cmpr32_hi, 2, 12
     st_stub st686_0, 0, F_ospec_subr32
     st_stub st686_1, 0, F_mov_const
     st_stub st686_2, 1, F_fused_cmpr32_hi
@@ -10704,17 +11813,24 @@
     st_stub st693_17, 1, F_ret_cached
 .gadget stitch_694
     st_body st694_0, 0, F_ospec_addr_lsl32, _, _
+    mov x2, x12
     st_body st694_1, 0, F_ospec_addi64, _, _
-    st_body st694_2, 0, F_ospec_addr32, _, _
+    mov x3, x12
+    st_body st694_2, 0, F_ospec_addr32, 2, _
+    mov x2, x12
     st_body st694_3, 0, F_store32_fast, _, _
-    st_body st694_4, 0, F_ospec_sbfm64, _, _
+    st_body st694_4, 0, F_ospec_sbfm64, 2, _
+    mov x2, x12
     st_body st694_5, 0, F_ospec_addi64, 12, _
-    st_body st694_6, 0, F_ospec_addr_lsl64, _, _
-    st_body st694_7, 0, F_ospec_addr_lsl64, _, _
+    mov x4, x12
+    st_body st694_6, 0, F_ospec_addr_lsl64, _, 2
+    mov x2, x12
+    st_body st694_7, 0, F_ospec_addr_lsl64, _, 4
     st_body st694_8, 0, F_vspec_umov64, 12, _
-    st_body st694_9, 0, F_load64_fast, _, _
-    st_body st694_10, 0, F_vspec_umov64, _, _
-    st_body st694_11, 0, F_vspec_umov64, _, _
+    st_body st694_9, 0, F_load64_fast, 2, _
+    mov x2, x17
+    st_body st694_10, 0, F_vspec_umov64, 3, _
+    st_body st694_11, 0, F_vspec_umov64, 2, _
     st_body st694_12, 1, F_bl, _, _
     st_stub st694_0, 0, F_ospec_addr_lsl32
     st_stub st694_1, 0, F_ospec_addi64
@@ -10730,95 +11846,101 @@
     st_stub st694_11, 0, F_vspec_umov64
     st_stub st694_12, 1, F_bl
 .gadget stitch_695
-    st_body st695_0, 0, F_vspec_umov64, _, _
-    st_body st695_1, 0, F_vspec_umov64, _, _
-    st_body st695_2, 0, F_vspec_umov64, _, _
-    st_body st695_3, 1, F_blr_cached, _, _
-    st_stub st695_0, 0, F_vspec_umov64
-    st_stub st695_1, 0, F_vspec_umov64
-    st_stub st695_2, 0, F_vspec_umov64
-    st_stub st695_3, 1, F_blr_cached
+    st_body st695_0, 0, F_ospec_ubfm64, _, _
+    mov x2, x12
+    st_body st695_1, 0, F_load64_fast, _, _
+    st_body st695_2, 0, F_ospec_subr_asr64, 2, 17
+    st_body st695_3, 1, F_mov_const, _, _
+    st_stub st695_0, 0, F_ospec_ubfm64
+    st_stub st695_1, 0, F_load64_fast
+    st_stub st695_2, 0, F_ospec_subr_asr64
+    st_stub st695_3, 1, F_mov_const
 .gadget stitch_696
-    st_body st696_0, 0, F_ospec_ubfm64, _, _
-    st_body st696_1, 0, F_load64_fast, _, _
-    st_body st696_2, 0, F_ospec_subr_asr64, _, 17
-    st_body st696_3, 1, F_mov_const, _, _
-    st_stub st696_0, 0, F_ospec_ubfm64
-    st_stub st696_1, 0, F_load64_fast
-    st_stub st696_2, 0, F_ospec_subr_asr64
-    st_stub st696_3, 1, F_mov_const
+    st_body st696_0, 0, F_ldp64_fast, _, _
+    st_body st696_1, 0, F_ldp64_post, _, _
+    st_body st696_2, 0, F_mov_const, _, _
+    st_body st696_3, 0, F_mov_const, _, _
+    st_body st696_4, 0, F_mov_const, _, _
+    st_body st696_5, 0, F_mov_const, _, _
+    st_body st696_6, 0, F_mov_const, _, _
+    st_body st696_7, 1, F_ret_cached, _, _
+    st_stub st696_0, 0, F_ldp64_fast
+    st_stub st696_1, 0, F_ldp64_post
+    st_stub st696_2, 0, F_mov_const
+    st_stub st696_3, 0, F_mov_const
+    st_stub st696_4, 0, F_mov_const
+    st_stub st696_5, 0, F_mov_const
+    st_stub st696_6, 0, F_mov_const
+    st_stub st696_7, 1, F_ret_cached
 .gadget stitch_697
-    st_body st697_0, 0, F_ldp64_fast, _, _
-    st_body st697_1, 0, F_ldp64_post, _, _
-    st_body st697_2, 0, F_mov_const, _, _
+    st_body st697_0, 0, F_load64_fast, _, _
+    st_body st697_1, 0, F_vspec_umov64, _, _
+    st_body st697_2, 0, F_vspec_umov64, _, _
     st_body st697_3, 0, F_mov_const, _, _
-    st_body st697_4, 0, F_mov_const, _, _
-    st_body st697_5, 0, F_mov_const, _, _
-    st_body st697_6, 0, F_mov_const, _, _
-    st_body st697_7, 1, F_ret_cached, _, _
-    st_stub st697_0, 0, F_ldp64_fast
-    st_stub st697_1, 0, F_ldp64_post
-    st_stub st697_2, 0, F_mov_const
+    st_body st697_4, 0, F_store64_fast, _, _
+    st_body st697_5, 1, F_bl, _, _
+    st_stub st697_0, 0, F_load64_fast
+    st_stub st697_1, 0, F_vspec_umov64
+    st_stub st697_2, 0, F_vspec_umov64
     st_stub st697_3, 0, F_mov_const
-    st_stub st697_4, 0, F_mov_const
-    st_stub st697_5, 0, F_mov_const
-    st_stub st697_6, 0, F_mov_const
-    st_stub st697_7, 1, F_ret_cached
+    st_stub st697_4, 0, F_store64_fast
+    st_stub st697_5, 1, F_bl
 .gadget stitch_698
     st_body st698_0, 0, F_load64_fast, _, _
-    st_body st698_1, 0, F_vspec_umov64, _, _
-    st_body st698_2, 0, F_vspec_umov64, _, _
-    st_body st698_3, 0, F_mov_const, _, _
-    st_body st698_4, 0, F_store64_fast, _, _
-    st_body st698_5, 1, F_bl, _, _
+    mov x2, x17
+    st_body st698_1, 0, F_ospec_addi64, _, _
+    st_body st698_2, 0, F_ospec_andsi32, 2, _
+    st_body st698_3, 1, F_ospec_addi64, _, _
     st_stub st698_0, 0, F_load64_fast
-    st_stub st698_1, 0, F_vspec_umov64
-    st_stub st698_2, 0, F_vspec_umov64
-    st_stub st698_3, 0, F_mov_const
-    st_stub st698_4, 0, F_store64_fast
-    st_stub st698_5, 1, F_bl
+    st_stub st698_1, 0, F_ospec_addi64
+    st_stub st698_2, 0, F_ospec_andsi32
+    st_stub st698_3, 1, F_ospec_addi64
 .gadget stitch_699
     st_body st699_0, 0, F_load64_fast, _, _
-    st_body st699_1, 0, F_ospec_addi64, _, _
-    st_body st699_2, 0, F_ospec_andsi32, _, _
-    st_body st699_3, 1, F_ospec_addi64, _, _
+    mov x2, x17
+    st_body st699_1, 0, F_load32_fast, _, _
+    st_body st699_2, 0, F_load64_fast, 2, _
+    mov x2, x17
+    st_body st699_3, 0, F_ospec_addi64, _, _
+    st_body st699_4, 1, F_tb_nz, 2, _
     st_stub st699_0, 0, F_load64_fast
-    st_stub st699_1, 0, F_ospec_addi64
-    st_stub st699_2, 0, F_ospec_andsi32
-    st_stub st699_3, 1, F_ospec_addi64
+    st_stub st699_1, 0, F_load32_fast
+    st_stub st699_2, 0, F_load64_fast
+    st_stub st699_3, 0, F_ospec_addi64
+    st_stub st699_4, 1, F_tb_nz
 .gadget stitch_700
     st_body st700_0, 0, F_load64_fast, _, _
-    st_body st700_1, 0, F_load32_fast, _, _
-    st_body st700_2, 0, F_load64_fast, _, _
-    st_body st700_3, 0, F_ospec_addi64, _, _
-    st_body st700_4, 1, F_tb_nz, _, _
+    st_body st700_1, 0, F_load64_fast, 17, _
+    st_body st700_2, 0, F_ospec_andsi64, 17, _
+    st_body st700_3, 1, F_bcond_nf_ne, _, _
     st_stub st700_0, 0, F_load64_fast
-    st_stub st700_1, 0, F_load32_fast
-    st_stub st700_2, 0, F_load64_fast
-    st_stub st700_3, 0, F_ospec_addi64
-    st_stub st700_4, 1, F_tb_nz
+    st_stub st700_1, 0, F_load64_fast
+    st_stub st700_2, 0, F_ospec_andsi64
+    st_stub st700_3, 1, F_bcond_nf_ne
 .gadget stitch_701
-    st_body st701_0, 0, F_load64_fast, _, _
-    st_body st701_1, 0, F_load64_fast, 17, _
-    st_body st701_2, 0, F_ospec_andsi64, 17, _
-    st_body st701_3, 1, F_bcond_nf_ne, _, _
-    st_stub st701_0, 0, F_load64_fast
+    st_body st701_0, 0, F_ospec_addr_lsl64, _, _
+    st_body st701_1, 0, F_load64_fast, 12, _
+    mov x2, x17
+    st_body st701_2, 0, F_ospec_subi64, 17, _
+    st_body st701_3, 1, F_ospec_andsi64, 2, _
+    st_stub st701_0, 0, F_ospec_addr_lsl64
     st_stub st701_1, 0, F_load64_fast
-    st_stub st701_2, 0, F_ospec_andsi64
-    st_stub st701_3, 1, F_bcond_nf_ne
+    st_stub st701_2, 0, F_ospec_subi64
+    st_stub st701_3, 1, F_ospec_andsi64
 .gadget stitch_702
-    st_body st702_0, 0, F_ospec_addr_lsl64, _, _
-    st_body st702_1, 0, F_load64_fast, 12, _
-    st_body st702_2, 0, F_ospec_subi64, 17, _
-    st_body st702_3, 1, F_ospec_andsi64, _, _
-    st_stub st702_0, 0, F_ospec_addr_lsl64
-    st_stub st702_1, 0, F_load64_fast
-    st_stub st702_2, 0, F_ospec_subi64
-    st_stub st702_3, 1, F_ospec_andsi64
+    st_body st702_0, 0, F_vspec_umov64, _, _
+    st_body st702_1, 0, F_vspec_umov64, _, _
+    st_body st702_2, 0, F_vspec_umov64, _, _
+    st_body st702_3, 1, F_blr_cached, _, _
+    st_stub st702_0, 0, F_vspec_umov64
+    st_stub st702_1, 0, F_vspec_umov64
+    st_stub st702_2, 0, F_vspec_umov64
+    st_stub st702_3, 1, F_blr_cached
 .gadget stitch_703
     st_body st703_0, 0, F_vspec_umov64, _, _
+    mov x2, x12
     st_body st703_1, 0, F_vspec_umov64, _, _
-    st_body st703_2, 0, F_store8_rxl, _, _
+    st_body st703_2, 0, F_store8_rxl, _, 2
     st_body st703_3, 0, F_mov_const, _, _
     st_body st703_4, 0, F_mov_const, _, _
     st_body st703_5, 0, F_mov_const, _, _
@@ -10842,8 +11964,9 @@
     st_stub st703_11, 1, F_ret_cached
 .gadget stitch_704
     st_body st704_0, 0, F_load8_fast, _, _
+    mov x2, x17
     st_body st704_1, 0, F_ospec_addr32, _, _
-    st_body st704_2, 1, F_cbz_w, _, _
+    st_body st704_2, 1, F_cbz_w, 2, _
     st_stub st704_0, 0, F_load8_fast
     st_stub st704_1, 0, F_ospec_addr32
     st_stub st704_2, 1, F_cbz_w
@@ -10877,8 +12000,9 @@
     st_stub st708_2, 1, F_bl
 .gadget stitch_709
     st_body st709_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st709_1, 0, F_store32_fast, _, _
-    st_body st709_2, 1, F_fused_cmpr32_ls, _, _
+    st_body st709_2, 1, F_fused_cmpr32_ls, 2, _
     st_stub st709_0, 0, F_load32_fast
     st_stub st709_1, 0, F_store32_fast
     st_stub st709_2, 1, F_fused_cmpr32_ls
@@ -10935,15 +12059,17 @@
     st_stub st710_24, 1, F_ret_cached
 .gadget stitch_711
     st_body st711_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st711_1, 0, F_stp64_fast, _, _
     st_body st711_2, 0, F_vspec_umov64, _, _
     st_body st711_3, 0, F_load32_fast, _, _
-    st_body st711_4, 0, F_load64_fast, _, _
+    mov x3, x17
+    st_body st711_4, 0, F_load64_fast, 2, _
     st_body st711_5, 0, F_store64_fast, 17, _
     st_body st711_6, 0, F_mov_const, _, _
     st_body st711_7, 0, F_load32_fast, _, _
     st_body st711_8, 0, F_vspec_umov64, _, _
-    st_body st711_9, 1, F_cbz_w, _, _
+    st_body st711_9, 1, F_cbz_w, 3, _
     st_stub st711_0, 0, F_load64_fast
     st_stub st711_1, 0, F_stp64_fast
     st_stub st711_2, 0, F_vspec_umov64
@@ -10967,12 +12093,14 @@
     st_stub st712_4, 1, F_cbz_w
 .gadget stitch_713
     st_body st713_0, 0, F_ospec_eor_lsr32, _, _
+    mov x2, x12
     st_body st713_1, 0, F_ospec_and_lsl32, _, 12
-    st_body st713_2, 0, F_ospec_eorr32, _, 12
+    st_body st713_2, 0, F_ospec_eorr32, 2, 12
+    mov x2, x12
     st_body st713_3, 0, F_mov_const, _, _
-    st_body st713_4, 0, F_ospec_and_lsl32, 12, _
-    st_body st713_5, 0, F_ospec_eorr32, _, 12
-    st_body st713_6, 0, F_ospec_eor_lsr32, 12, _
+    st_body st713_4, 0, F_ospec_and_lsl32, 12, 2
+    st_body st713_5, 0, F_ospec_eorr32, 2, 12
+    st_body st713_6, 0, F_ospec_eor_lsr32, 12, 12
     st_body st713_7, 1, F_ret_cached, _, _
     st_stub st713_0, 0, F_ospec_eor_lsr32
     st_stub st713_1, 0, F_ospec_and_lsl32
@@ -10997,10 +12125,13 @@
     st_stub st714_5, 1, F_fused_cmpr64_ne
 .gadget stitch_715
     st_body st715_0, 0, F_ospec_and_lsr64, _, _
+    mov x2, x12
     st_body st715_1, 0, F_ospec_addr_lsr64, _, _
-    st_body st715_2, 0, F_ospec_eorr64, _, _
-    st_body st715_3, 0, F_ospec_addr64, _, _
-    st_body st715_4, 0, F_ospec_mul64, _, _
+    mov x3, x12
+    st_body st715_2, 0, F_ospec_eorr64, 2, _
+    mov x2, x12
+    st_body st715_3, 0, F_ospec_addr64, _, 3
+    st_body st715_4, 0, F_ospec_mul64, 2, _
     st_body st715_5, 0, F_ospec_eorr64, 12, _
     st_body st715_6, 0, F_ospec_mul64, 12, _
     st_body st715_7, 1, F_ospec_ubfm64, 12, _
@@ -11023,18 +12154,21 @@
     st_stub st716_3, 1, F_bcond_nf_eq
 .gadget stitch_717
     st_body st717_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st717_1, 0, F_mov_const, _, _
-    st_body st717_2, 1, F_fused_cmpr32_hi, _, 12
+    st_body st717_2, 1, F_fused_cmpr32_hi, 2, 12
     st_stub st717_0, 0, F_load32_fast
     st_stub st717_1, 0, F_mov_const
     st_stub st717_2, 1, F_fused_cmpr32_hi
 .gadget stitch_718
     st_body st718_0, 0, F_load64_fast, _, _
     st_body st718_1, 0, F_load64_fast, 17, _
+    mov x2, x17
     st_body st718_2, 0, F_load32_fast, 17, _
     st_body st718_3, 0, F_ospec_subi32, 17, _
-    st_body st718_4, 0, F_store32_fast, 12, _
-    st_body st718_5, 1, F_cbnz_w, _, _
+    mov x3, x12
+    st_body st718_4, 0, F_store32_fast, 12, 2
+    st_body st718_5, 1, F_cbnz_w, 3, _
     st_stub st718_0, 0, F_load64_fast
     st_stub st718_1, 0, F_load64_fast
     st_stub st718_2, 0, F_load32_fast
@@ -11065,8 +12199,9 @@
 .gadget stitch_720
     st_body st720_0, 0, F_store64_fast, _, _
     st_body st720_1, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st720_2, 0, F_store64_fast, 17, _
-    st_body st720_3, 0, F_store64_fast, _, _
+    st_body st720_3, 0, F_store64_fast, _, 2
     st_body st720_4, 0, F_load64_fast, _, _
     st_body st720_5, 0, F_store64_fast, _, 17
     st_body st720_6, 0, F_ldp64_post, _, _
@@ -11099,13 +12234,16 @@
     st_stub st722_1, 1, F_fused_cmpr64_le
 .gadget stitch_723
     st_body st723_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st723_1, 0, F_vspec_umov32, _, _
     st_body st723_2, 0, F_mov_const, _, _
-    st_body st723_3, 0, F_ospec_subi32, _, _
-    st_body st723_4, 0, F_ospec_subi32, _, _
-    st_body st723_5, 0, F_ospec_addr_lsl64, _, _
+    mov x3, x12
+    st_body st723_3, 0, F_ospec_subi32, 2, _
+    mov x4, x12
+    st_body st723_4, 0, F_ospec_subi32, 2, _
+    st_body st723_5, 0, F_ospec_addr_lsl64, _, 4
     st_body st723_6, 0, F_load32_fast, 12, _
-    st_body st723_7, 1, F_fused_cmpr32_hi, _, _
+    st_body st723_7, 1, F_fused_cmpr32_hi, 2, 3
     st_stub st723_0, 0, F_load32_fast
     st_stub st723_1, 0, F_vspec_umov32
     st_stub st723_2, 0, F_mov_const
@@ -11117,8 +12255,9 @@
 .gadget stitch_724
     st_body st724_0, 0, F_vspec_umov64, _, _
     st_body st724_1, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st724_2, 0, F_load32_fast, _, _
-    st_body st724_3, 1, F_ospec_subr64, _, _
+    st_body st724_3, 1, F_ospec_subr64, _, 2
     st_stub st724_0, 0, F_vspec_umov64
     st_stub st724_1, 0, F_load64_fast
     st_stub st724_2, 0, F_load32_fast
@@ -11132,9 +12271,11 @@
     st_stub st725_2, 1, F_b
 .gadget stitch_726
     st_body st726_0, 0, F_mov_const, _, _
+    mov x2, x12
     st_body st726_1, 0, F_load8_rxl, _, 12
-    st_body st726_2, 0, F_load8_rxl, _, _
-    st_body st726_3, 1, F_fused_cmpr32_eq, _, 17
+    mov x3, x17
+    st_body st726_2, 0, F_load8_rxl, _, 2
+    st_body st726_3, 1, F_fused_cmpr32_eq, 3, 17
     st_stub st726_0, 0, F_mov_const
     st_stub st726_1, 0, F_load8_rxl
     st_stub st726_2, 0, F_load8_rxl
@@ -11155,10 +12296,12 @@
     st_stub st728_2, 1, F_bcond_nf_ne
 .gadget stitch_729
     st_body st729_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st729_1, 0, F_ospec_eorr64, _, _
     st_body st729_2, 0, F_load64_fast, _, _
-    st_body st729_3, 0, F_load64_fast, _, _
-    st_body st729_4, 0, F_ospec_subsr64, _, 17
+    mov x3, x17
+    st_body st729_3, 0, F_load64_fast, 2, _
+    st_body st729_4, 0, F_ospec_subsr64, 3, 17
     st_body st729_5, 0, F_mov_const, _, _
     st_body st729_6, 1, F_bcond_nf_ne, _, _
     st_stub st729_0, 0, F_load64_fast
@@ -11170,9 +12313,10 @@
     st_stub st729_6, 1, F_bcond_nf_ne
 .gadget stitch_730
     st_body st730_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st730_1, 0, F_stp64_fast, _, _
     st_body st730_2, 0, F_ospec_addi64, _, _
-    st_body st730_3, 0, F_load64_fast, _, _
+    st_body st730_3, 0, F_load64_fast, 2, _
     st_body st730_4, 0, F_store64_fast, 17, _
     st_body st730_5, 0, F_mov_const, _, _
     st_body st730_6, 0, F_mov_const, _, _
@@ -11187,15 +12331,17 @@
     st_stub st730_7, 1, F_mov_const
 .gadget stitch_731
     st_body st731_0, 0, F_vspec_umov64, _, _
+    mov x2, x12
     st_body st731_1, 0, F_vspec_umov64, _, _
     st_body st731_2, 0, F_load64_fast, _, _
     st_body st731_3, 0, F_load64_fast, 17, _
+    mov x3, x17
     st_body st731_4, 0, F_load64_fast, 17, _
-    st_body st731_5, 0, F_store64_fast, 17, _
-    st_body st731_6, 0, F_load64_fast, _, _
-    st_body st731_7, 0, F_store64_fast, 17, _
-    st_body st731_8, 0, F_load64_fast, _, _
-    st_body st731_9, 0, F_store64_fast, 17, _
+    st_body st731_5, 0, F_store64_fast, 17, 2
+    st_body st731_6, 0, F_load64_fast, 3, _
+    st_body st731_7, 0, F_store64_fast, 17, 2
+    st_body st731_8, 0, F_load64_fast, 3, _
+    st_body st731_9, 0, F_store64_fast, 17, 2
     st_body st731_10, 1, F_b, _, _
     st_stub st731_0, 0, F_vspec_umov64
     st_stub st731_1, 0, F_vspec_umov64
@@ -11210,8 +12356,9 @@
     st_stub st731_10, 1, F_b
 .gadget stitch_732
     st_body st732_0, 0, F_ospec_addi32, _, _
+    mov x2, x12
     st_body st732_1, 0, F_ospec_subi32, _, _
-    st_body st732_2, 0, F_store32_fast, _, _
+    st_body st732_2, 0, F_store32_fast, 2, _
     st_body st732_3, 1, F_b, _, _
     st_stub st732_0, 0, F_ospec_addi32
     st_stub st732_1, 0, F_ospec_subi32
@@ -11252,15 +12399,19 @@
 .gadget stitch_737
     st_body st737_0, 0, F_load64_fast, _, _
     st_body st737_1, 0, F_load64_fast, 17, _
+    mov x2, x17
     st_body st737_2, 0, F_load32_fast, 17, _
+    mov x3, x17
     st_body st737_3, 0, F_store64_fast, _, _
-    st_body st737_4, 0, F_ospec_addi32, _, _
-    st_body st737_5, 0, F_store32_fast, 12, _
+    st_body st737_4, 0, F_ospec_addi32, 3, _
+    st_body st737_5, 0, F_store32_fast, 12, 2
     st_body st737_6, 0, F_load64_fast, _, _
     st_body st737_7, 0, F_load64_fast, 17, _
+    mov x2, x17
     st_body st737_8, 0, F_load64_fast, _, _
-    st_body st737_9, 0, F_load64_fast, _, _
-    st_body st737_10, 1, F_fused_cmpr64_ne, 17, _
+    mov x3, x17
+    st_body st737_9, 0, F_load64_fast, 2, _
+    st_body st737_10, 1, F_fused_cmpr64_ne, 17, 3
     st_stub st737_0, 0, F_load64_fast
     st_stub st737_1, 0, F_load64_fast
     st_stub st737_2, 0, F_load32_fast
@@ -11281,11 +12432,13 @@
     st_stub st738_2, 1, F_ospec_subi32
 .gadget stitch_739
     st_body st739_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st739_1, 0, F_ospec_subi32, _, _
     st_body st739_2, 0, F_ospec_andi32, 12, _
-    st_body st739_3, 0, F_ospec_addi32, _, _
+    mov x3, x12
+    st_body st739_3, 0, F_ospec_addi32, 2, _
     st_body st739_4, 0, F_store32_fast, 12, _
-    st_body st739_5, 1, F_fused_cmpi32_ls, _, _
+    st_body st739_5, 1, F_fused_cmpi32_ls, 3, _
     st_stub st739_0, 0, F_load32_fast
     st_stub st739_1, 0, F_ospec_subi32
     st_stub st739_2, 0, F_ospec_andi32
@@ -11307,8 +12460,9 @@
     st_stub st740_5, 1, F_ret_cached
 .gadget stitch_741
     st_body st741_0, 0, F_ospec_addi64, _, _
+    mov x2, x12
     st_body st741_1, 0, F_ospec_addi64, _, _
-    st_body st741_2, 0, F_load64_rxl, _, 12
+    st_body st741_2, 0, F_load64_rxl, 2, 12
     st_body st741_3, 1, F_cbz_x_bk, 17, _
     st_stub st741_0, 0, F_ospec_addi64
     st_stub st741_1, 0, F_ospec_addi64
@@ -11327,8 +12481,9 @@
     st_stub st742_4, 1, F_bl
 .gadget stitch_743
     st_body st743_0, 0, F_ospec_ubfm64, _, _
+    mov x2, x12
     st_body st743_1, 0, F_ospec_addi64, _, _
-    st_body st743_2, 0, F_vspec_umov32, _, _
+    st_body st743_2, 0, F_vspec_umov32, 2, _
     st_body st743_3, 1, F_fused_cmpi64_ls, _, _
     st_stub st743_0, 0, F_ospec_ubfm64
     st_stub st743_1, 0, F_ospec_addi64
@@ -11336,15 +12491,17 @@
     st_stub st743_3, 1, F_fused_cmpi64_ls
 .gadget stitch_744
     st_body st744_0, 0, F_load8_fast, _, _
+    mov x2, x17
     st_body st744_1, 0, F_vspec_umov64, _, _
-    st_body st744_2, 1, F_cbnz_w, _, _
+    st_body st744_2, 1, F_cbnz_w, 2, _
     st_stub st744_0, 0, F_load8_fast
     st_stub st744_1, 0, F_vspec_umov64
     st_stub st744_2, 1, F_cbnz_w
 .gadget stitch_745
     st_body st745_0, 0, F_ospec_ubfm64, _, _
+    mov x2, x12
     st_body st745_1, 0, F_mov_const, _, _
-    st_body st745_2, 0, F_store8_fast, _, _
+    st_body st745_2, 0, F_store8_fast, 2, _
     st_body st745_3, 1, F_b, _, _
     st_stub st745_0, 0, F_ospec_ubfm64
     st_stub st745_1, 0, F_mov_const
@@ -11407,9 +12564,10 @@
     st_stub st748_2, 1, F_tb_z_bk
 .gadget stitch_749
     st_body st749_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st749_1, 0, F_stp64_fast, _, _
     st_body st749_2, 0, F_ospec_addi64, _, _
-    st_body st749_3, 0, F_load64_fast, _, _
+    st_body st749_3, 0, F_load64_fast, 2, _
     st_body st749_4, 0, F_store64_fast, 17, _
     st_body st749_5, 0, F_mov_const, _, _
     st_body st749_6, 0, F_load64_fast, _, _
@@ -11429,10 +12587,11 @@
     st_body st750_1, 0, F_stp64_fast, _, _
     st_body st750_2, 0, F_vspec_umov64, _, _
     st_body st750_3, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st750_4, 0, F_stp64_fast, _, _
     st_body st750_5, 0, F_stp64_fast, _, _
     st_body st750_6, 0, F_store64_fast, _, _
-    st_body st750_7, 0, F_load64_fast, _, _
+    st_body st750_7, 0, F_load64_fast, 2, _
     st_body st750_8, 0, F_store64_fast, 17, _
     st_body st750_9, 0, F_mov_const, _, _
     st_body st750_10, 0, F_load64_fast, _, _
@@ -11451,8 +12610,9 @@
     st_stub st750_11, 1, F_fused_cmpr64_ne
 .gadget stitch_751
     st_body st751_0, 0, F_load8_fast, _, _
+    mov x2, x17
     st_body st751_1, 0, F_store64_fast, _, _
-    st_body st751_2, 0, F_ospec_andi32, _, _
+    st_body st751_2, 0, F_ospec_andi32, 2, _
     st_body st751_3, 1, F_bl, _, _
     st_stub st751_0, 0, F_load8_fast
     st_stub st751_1, 0, F_store64_fast
@@ -11462,8 +12622,9 @@
     st_body st752_0, 0, F_stp64_pre, _, _
     st_body st752_1, 0, F_ospec_addi64, _, _
     st_body st752_2, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st752_3, 0, F_stp64_fast, _, _
-    st_body st752_4, 0, F_vspec_umov64, _, _
+    st_body st752_4, 0, F_vspec_umov64, 2, _
     st_body st752_5, 1, F_bl, _, _
     st_stub st752_0, 0, F_stp64_pre
     st_stub st752_1, 0, F_ospec_addi64
@@ -11540,33 +12701,46 @@
     st_body st759_1, 0, F_ospec_addi32, 12, _
     st_body st759_2, 0, F_store32_fast, 12, _
     st_body st759_3, 0, F_ospec_add_uxtw64, _, _
+    mov x2, x12
     st_body st759_4, 0, F_ospec_andi32, _, _
+    mov x3, x12
     st_body st759_5, 0, F_ospec_addi32, 12, _
+    mov x4, x12
     st_body st759_6, 0, F_ospec_ubfm64, _, _
-    st_body st759_7, 0, F_ospec_addr_lsl64, _, _
-    st_body st759_8, 0, F_ospec_addr_lsl64, _, _
+    mov x5, x12
+    st_body st759_7, 0, F_ospec_addr_lsl64, _, 2
+    mov x1, x12
+    st_body st759_8, 0, F_ospec_addr_lsl64, _, 2
+    mov x2, x12
     st_body st759_9, 0, F_mov_const, _, _
     st_body st759_10, 0, F_ospec_addr64, _, 12
-    st_body st759_11, 0, F_ospec_ubfm64, _, _
+    st_body st759_11, 0, F_ospec_ubfm64, 4, _
     st_body st759_12, 0, F_mov_const, _, _
-    st_body st759_13, 0, F_store32_fast, _, _
+    st_body st759_13, 0, F_store32_fast, 3, 1
     st_body st759_14, 0, F_ospec_addr64, _, _
-    st_body st759_15, 0, F_store64_fast, _, _
-    st_body st759_16, 0, F_ospec_addr_lsl32, _, _
-    st_body st759_17, 0, F_store32_fast, _, _
+    mov x3, x12
+    st_body st759_15, 0, F_store64_fast, _, 2
+    st_body st759_16, 0, F_ospec_addr_lsl32, 5, 4
+    mov x4, x12
+    st_body st759_17, 0, F_store32_fast, 5, 1
     st_body st759_18, 0, F_ospec_ubfm64, _, _
-    st_body st759_19, 0, F_ospec_addr64, _, _
-    st_body st759_20, 0, F_store64_fast, 12, _
-    st_body st759_21, 0, F_ospec_addr_lsl32, _, _
-    st_body st759_22, 0, F_ospec_ubfm64, _, _
-    st_body st759_23, 0, F_store32_fast, _, _
-    st_body st759_24, 0, F_ospec_addr64, _, _
+    mov x5, x12
+    st_body st759_19, 0, F_ospec_addr64, 3, _
+    st_body st759_20, 0, F_store64_fast, 12, 2
+    st_body st759_21, 0, F_ospec_addr_lsl32, 5, 4
+    mov x2, x12
+    st_body st759_22, 0, F_ospec_ubfm64, 4, _
+    mov x4, x12
+    st_body st759_23, 0, F_store32_fast, 5, _
+    st_body st759_24, 0, F_ospec_addr64, 3, 4
     st_body st759_25, 0, F_store64_fast, 12, _
     st_body st759_26, 0, F_ospec_addi64, _, _
     st_body st759_27, 0, F_ospec_ubfm64, _, _
-    st_body st759_28, 0, F_ospec_ubfm64, _, _
-    st_body st759_29, 0, F_store32_fast, _, _
-    st_body st759_30, 0, F_ospec_addr64, _, _
+    mov x3, x12
+    st_body st759_28, 0, F_ospec_ubfm64, 2, _
+    mov x2, x12
+    st_body st759_29, 0, F_store32_fast, 3, _
+    st_body st759_30, 0, F_ospec_addr64, _, 2
     st_body st759_31, 1, F_store64_fast, 12, _
     st_stub st759_0, 0, F_ospec_andi32
     st_stub st759_1, 0, F_ospec_addi32
@@ -11626,10 +12800,11 @@
     st_stub st761_8, 1, F_ret_cached
 .gadget stitch_762
     st_body st762_0, 0, F_ospec_andr32, _, _
+    mov x2, x12
     st_body st762_1, 0, F_ospec_andr32, _, _
     st_body st762_2, 0, F_ospec_orr_lsl32, _, _
     st_body st762_3, 0, F_ospec_ubfm64, _, _
-    st_body st762_4, 1, F_ospec_ubfm32, _, _
+    st_body st762_4, 1, F_ospec_ubfm32, 2, _
     st_stub st762_0, 0, F_ospec_andr32
     st_stub st762_1, 0, F_ospec_andr32
     st_stub st762_2, 0, F_ospec_orr_lsl32
@@ -11678,9 +12853,10 @@
     st_body st764_2, 0, F_load64_fast, _, _
     st_body st764_3, 0, F_mov_const, _, _
     st_body st764_4, 0, F_ospec_ubfm32, _, _
+    mov x2, x12
     st_body st764_5, 0, F_ospec_andi64, _, _
     st_body st764_6, 0, F_ospec_ubfm64, _, _
-    st_body st764_7, 1, F_fused_cmpi32_hi, _, _
+    st_body st764_7, 1, F_fused_cmpi32_hi, 2, _
     st_stub st764_0, 0, F_load64_fast
     st_stub st764_1, 0, F_ospec_addi64
     st_stub st764_2, 0, F_load64_fast
@@ -11750,9 +12926,10 @@
     st_stub st769_11, 1, F_ret_cached
 .gadget stitch_770
     st_body st770_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st770_1, 0, F_mov_const, _, _
     st_body st770_2, 0, F_store64_fast, 12, _
-    st_body st770_3, 1, F_cbnz_x, _, _
+    st_body st770_3, 1, F_cbnz_x, 2, _
     st_stub st770_0, 0, F_load64_fast
     st_stub st770_1, 0, F_mov_const
     st_stub st770_2, 0, F_store64_fast
@@ -11764,12 +12941,14 @@
     st_stub st771_1, 1, F_cbz_x
 .gadget stitch_772
     st_body st772_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st772_1, 0, F_vspec_umov32, _, _
-    st_body st772_2, 0, F_ospec_addi32, _, _
+    st_body st772_2, 0, F_ospec_addi32, 2, _
     st_body st772_3, 0, F_store32_fast, 12, _
     st_body st772_4, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st772_5, 0, F_vspec_umov64, _, _
-    st_body st772_6, 0, F_ospec_addr64, _, 12
+    st_body st772_6, 0, F_ospec_addr64, 2, 12
     st_body st772_7, 1, F_b, _, _
     st_stub st772_0, 0, F_load32_fast
     st_stub st772_1, 0, F_vspec_umov32
@@ -11790,9 +12969,10 @@
     st_stub st773_3, 1, F_fused_cmpi32_hi
 .gadget stitch_774
     st_body st774_0, 0, F_vspec_umov32, _, _
+    mov x2, x12
     st_body st774_1, 0, F_store32_fast, _, _
     st_body st774_2, 0, F_stp64_fast, _, _
-    st_body st774_3, 0, F_ospec_mul64, _, _
+    st_body st774_3, 0, F_ospec_mul64, 2, _
     st_body st774_4, 0, F_stp64_fast, _, _
     st_body st774_5, 0, F_stp64_fast, _, _
     st_body st774_6, 0, F_store64_fast, _, _
@@ -11827,9 +13007,11 @@
     st_body st776_1, 0, F_store64_fast, _, 17
     st_body st776_2, 0, F_store64_fast, _, _
     st_body st776_3, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st776_4, 0, F_load64_fast, _, _
-    st_body st776_5, 0, F_load64_fast, _, _
-    st_body st776_6, 0, F_ospec_subsr64, _, 17
+    mov x3, x17
+    st_body st776_5, 0, F_load64_fast, 2, _
+    st_body st776_6, 0, F_ospec_subsr64, 3, 17
     st_body st776_7, 0, F_mov_const, _, _
     st_body st776_8, 1, F_bcond_nf_eq, _, _
     st_stub st776_0, 0, F_load64_fast
@@ -11843,10 +13025,13 @@
     st_stub st776_8, 1, F_bcond_nf_eq
 .gadget stitch_777
     st_body st777_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st777_1, 0, F_ospec_andi64, 17, _
-    st_body st777_2, 0, F_vspec_umov32, _, _
-    st_body st777_3, 0, F_ospec_subr64, _, _
-    st_body st777_4, 0, F_ospec_orrr64, 12, _
+    mov x3, x12
+    st_body st777_2, 0, F_vspec_umov32, 2, _
+    mov x2, x12
+    st_body st777_3, 0, F_ospec_subr64, _, 3
+    st_body st777_4, 0, F_ospec_orrr64, 12, 2
     st_body st777_5, 0, F_ldp64_post, _, _
     st_body st777_6, 1, F_ret_cached, _, _
     st_stub st777_0, 0, F_load32_fast
@@ -11858,21 +13043,22 @@
     st_stub st777_6, 1, F_ret_cached
 .gadget stitch_778
     st_body st778_0, 0, F_ospec_subi64, _, _
+    mov x2, x12
     st_body st778_1, 0, F_stp64_fast, 12, _
-    st_body st778_2, 0, F_ospec_addi64, _, _
-    st_body st778_3, 0, F_stp64_fast, _, _
+    st_body st778_2, 0, F_ospec_addi64, 2, _
+    st_body st778_3, 0, F_stp64_fast, 2, _
     st_body st778_4, 0, F_vspec_umov32, _, _
     st_body st778_5, 0, F_mov_const, _, _
-    st_body st778_6, 0, F_stp64_fast, _, _
+    st_body st778_6, 0, F_stp64_fast, 2, _
     st_body st778_7, 0, F_vspec_umov64, _, _
-    st_body st778_8, 0, F_stp64_fast, _, _
+    st_body st778_8, 0, F_stp64_fast, 2, _
     st_body st778_9, 0, F_vspec_umov64, _, _
-    st_body st778_10, 0, F_stp64_fast, _, _
+    st_body st778_10, 0, F_stp64_fast, 2, _
     st_body st778_11, 0, F_vspec_umov64, _, _
     st_body st778_12, 0, F_vspec_umov32, _, _
-    st_body st778_13, 0, F_stp64_fast, _, _
+    st_body st778_13, 0, F_stp64_fast, 2, _
     st_body st778_14, 0, F_vspec_umov64, _, _
-    st_body st778_15, 0, F_store64_fast, _, _
+    st_body st778_15, 0, F_store64_fast, _, 2
     st_body st778_16, 0, F_ldp64_fast, _, _
     st_body st778_17, 0, F_store64_fast, _, _
     st_body st778_18, 0, F_ospec_subr64, _, _
@@ -11933,13 +13119,14 @@
     st_stub st780_9, 1, F_ret_cached
 .gadget stitch_781
     st_body st781_0, 0, F_ospec_subi64, _, _
+    mov x2, x12
     st_body st781_1, 0, F_ospec_subi64, _, _
     st_body st781_2, 0, F_store64_fast, 12, _
-    st_body st781_3, 0, F_store64_fast, _, _
-    st_body st781_4, 0, F_store64_fast, _, _
-    st_body st781_5, 0, F_store64_fast, _, _
-    st_body st781_6, 0, F_store64_fast, _, _
-    st_body st781_7, 0, F_store64_fast, _, _
+    st_body st781_3, 0, F_store64_fast, _, 2
+    st_body st781_4, 0, F_store64_fast, _, 2
+    st_body st781_5, 0, F_store64_fast, _, 2
+    st_body st781_6, 0, F_store64_fast, _, 2
+    st_body st781_7, 0, F_store64_fast, _, 2
     st_body st781_8, 0, F_ldp64_fast, _, _
     st_body st781_9, 0, F_ospec_addr64, _, _
     st_body st781_10, 0, F_store64_fast, 12, _
@@ -12018,10 +13205,12 @@
     st_stub st785_7, 1, F_bl
 .gadget stitch_786
     st_body st786_0, 0, F_load16_fast, _, _
+    mov x2, x17
     st_body st786_1, 0, F_ospec_addi64, _, _
-    st_body st786_2, 0, F_ospec_andi64, _, _
+    mov x3, x12
+    st_body st786_2, 0, F_ospec_andi64, 2, _
     st_body st786_3, 0, F_ospec_orrr64, _, 12
-    st_body st786_4, 0, F_load64_fast, _, _
+    st_body st786_4, 0, F_load64_fast, 3, _
     st_body st786_5, 0, F_ospec_andsi32, 17, _
     st_body st786_6, 1, F_bcond_nf_ne, _, _
     st_stub st786_0, 0, F_load16_fast
@@ -12096,25 +13285,34 @@
     st_stub st789_10, 1, F_ret_cached
 .gadget stitch_790
     st_body st790_0, 0, F_mov_const, _, _
+    mov x2, x12
     st_body st790_1, 0, F_store32_fast, _, _
     st_body st790_2, 0, F_ospec_ubfm32, _, _
-    st_body st790_3, 0, F_ospec_add_uxtw64, _, _
+    mov x3, x12
+    st_body st790_3, 0, F_ospec_add_uxtw64, 2, _
+    mov x2, x12
     st_body st790_4, 0, F_store64_fast, _, _
-    st_body st790_5, 0, F_ospec_addr64, _, _
-    st_body st790_6, 0, F_ospec_addi32, _, _
-    st_body st790_7, 0, F_store32_fast, _, _
+    st_body st790_5, 0, F_ospec_addr64, _, 2
+    mov x2, x12
+    st_body st790_6, 0, F_ospec_addi32, 3, _
+    mov x4, x12
+    st_body st790_7, 0, F_store32_fast, 3, _
     st_body st790_8, 0, F_ospec_ubfm64, _, _
-    st_body st790_9, 0, F_ospec_addi64, _, _
+    mov x3, x12
+    st_body st790_9, 0, F_ospec_addi64, 2, _
     st_body st790_10, 0, F_store64_fast, 12, _
-    st_body st790_11, 0, F_ospec_ubfm32, _, _
-    st_body st790_12, 0, F_store32_fast, _, _
-    st_body st790_13, 0, F_ospec_addr64, _, _
-    st_body st790_14, 0, F_ospec_addr_lsl32, _, _
-    st_body st790_15, 0, F_store64_fast, _, _
+    st_body st790_11, 0, F_ospec_ubfm32, 4, _
+    mov x5, x12
+    st_body st790_12, 0, F_store32_fast, 3, _
+    st_body st790_13, 0, F_ospec_addr64, 2, 5
+    mov x5, x12
+    st_body st790_14, 0, F_ospec_addr_lsl32, 3, 4
+    mov x3, x12
+    st_body st790_15, 0, F_store64_fast, 5, _
     st_body st790_16, 0, F_ospec_andi32, _, _
     st_body st790_17, 0, F_store32_fast, 12, _
     st_body st790_18, 0, F_ospec_addi64, _, _
-    st_body st790_19, 0, F_ospec_addr_lsl64, _, _
+    st_body st790_19, 0, F_ospec_addr_lsl64, 2, 3
     st_body st790_20, 0, F_store64_fast, 12, _
     st_body st790_21, 1, F_tb_nz, _, _
     st_stub st790_0, 0, F_mov_const
@@ -12141,11 +13339,15 @@
     st_stub st790_21, 1, F_tb_nz
 .gadget stitch_791
     st_body st791_0, 0, F_vspec_umov32, _, _
+    mov x2, x12
     st_body st791_1, 0, F_vspec_umov32, _, _
-    st_body st791_2, 0, F_ospec_madd64, _, _
-    st_body st791_3, 0, F_ospec_madd64, _, _
-    st_body st791_4, 0, F_ospec_mul64, _, _
-    st_body st791_5, 1, F_fused_cmpr64_cs, _, _
+    mov x3, x12
+    st_body st791_2, 0, F_ospec_madd64, 2, _
+    mov x4, x12
+    st_body st791_3, 0, F_ospec_madd64, 3, _
+    mov x3, x12
+    st_body st791_4, 0, F_ospec_mul64, 2, _
+    st_body st791_5, 1, F_fused_cmpr64_cs, 4, 3
     st_stub st791_0, 0, F_vspec_umov32
     st_stub st791_1, 0, F_vspec_umov32
     st_stub st791_2, 0, F_ospec_madd64
@@ -12163,11 +13365,13 @@
     st_stub st792_3, 1, F_bl
 .gadget stitch_793
     st_body st793_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st793_1, 0, F_ospec_subi64, _, _
-    st_body st793_2, 0, F_store64_fast, _, _
+    st_body st793_2, 0, F_store64_fast, _, 2
     st_body st793_3, 0, F_load8_fast, _, _
+    mov x2, x17
     st_body st793_4, 0, F_load8_fast, _, _
-    st_body st793_5, 0, F_ospec_subsi32, _, _
+    st_body st793_5, 0, F_ospec_subsi32, 2, _
     st_body st793_6, 1, F_bcond_nf_ne, _, _
     st_stub st793_0, 0, F_load64_fast
     st_stub st793_1, 0, F_ospec_subi64
@@ -12178,9 +13382,11 @@
     st_stub st793_6, 1, F_bcond_nf_ne
 .gadget stitch_794
     st_body st794_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st794_1, 0, F_load64_fast, _, _
-    st_body st794_2, 0, F_ospec_ubfm64, _, _
-    st_body st794_3, 0, F_ospec_subr_asr64, 12, _
+    mov x3, x17
+    st_body st794_2, 0, F_ospec_ubfm64, 2, _
+    st_body st794_3, 0, F_ospec_subr_asr64, 12, 3
     st_body st794_4, 1, F_mov_const, _, _
     st_stub st794_0, 0, F_load64_fast
     st_stub st794_1, 0, F_load64_fast
@@ -12195,11 +13401,13 @@
 .gadget stitch_796
     st_body st796_0, 0, F_vspec_umov32, _, _
     st_body st796_1, 0, F_ospec_subi32, _, _
+    mov x2, x12
     st_body st796_2, 0, F_vspec_umov32, _, _
-    st_body st796_3, 0, F_ospec_add_uxtw64, _, _
+    mov x3, x12
+    st_body st796_3, 0, F_ospec_add_uxtw64, _, 2
     st_body st796_4, 0, F_load32_fast, 12, _
     st_body st796_5, 0, F_ospec_addi32, 17, _
-    st_body st796_6, 1, F_fused_cmpr32_eq, 12, _
+    st_body st796_6, 1, F_fused_cmpr32_eq, 12, 3
     st_stub st796_0, 0, F_vspec_umov32
     st_stub st796_1, 0, F_ospec_subi32
     st_stub st796_2, 0, F_vspec_umov32
@@ -12233,10 +13441,12 @@
     st_stub st798_5, 1, F_tb_z
 .gadget stitch_799
     st_body st799_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st799_1, 0, F_ospec_addr64, _, _
     st_body st799_2, 0, F_load64_fast, _, _
-    st_body st799_3, 0, F_load64_fast, _, _
-    st_body st799_4, 0, F_ospec_subsr64, _, 17
+    mov x3, x17
+    st_body st799_3, 0, F_load64_fast, 2, _
+    st_body st799_4, 0, F_ospec_subsr64, 3, 17
     st_body st799_5, 0, F_mov_const, _, _
     st_body st799_6, 1, F_bcond_nf_eq, _, _
     st_stub st799_0, 0, F_load64_fast
@@ -12249,10 +13459,12 @@
 .gadget stitch_800
     st_body st800_0, 0, F_mov_const, _, _
     st_body st800_1, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st800_2, 0, F_vspec_umov64, _, _
-    st_body st800_3, 0, F_load64_rxl, _, _
+    st_body st800_3, 0, F_load64_rxl, _, 2
+    mov x2, x17
     st_body st800_4, 0, F_vspec_umov64, _, _
-    st_body st800_5, 0, F_store64_fast, _, _
+    st_body st800_5, 0, F_store64_fast, 2, _
     st_body st800_6, 1, F_bl, _, _
     st_stub st800_0, 0, F_mov_const
     st_stub st800_1, 0, F_load32_fast
@@ -12313,8 +13525,9 @@
     st_stub st802_21, 1, F_ret_cached
 .gadget stitch_803
     st_body st803_0, 0, F_vspec_umov64, _, _
+    mov x2, x12
     st_body st803_1, 0, F_store8_rxl, _, _
-    st_body st803_2, 0, F_vspec_umov64, _, _
+    st_body st803_2, 0, F_vspec_umov64, 2, _
     st_body st803_3, 0, F_ldp64_fast, _, _
     st_body st803_4, 0, F_ldp64_fast, _, _
     st_body st803_5, 0, F_ldp64_fast, _, _
@@ -12330,12 +13543,16 @@
     st_stub st803_7, 1, F_ret_cached
 .gadget stitch_804
     st_body st804_0, 0, F_load16_fast, _, _
+    mov x2, x17
     st_body st804_1, 0, F_ospec_addi64, _, _
+    mov x3, x12
     st_body st804_2, 0, F_load64_fast, _, _
-    st_body st804_3, 0, F_ospec_ubfm32, _, _
-    st_body st804_4, 0, F_ospec_andi32, _, _
-    st_body st804_5, 0, F_ospec_subi64, _, _
-    st_body st804_6, 0, F_load64_rxs, _, _
+    mov x4, x17
+    st_body st804_3, 0, F_ospec_ubfm32, 2, _
+    st_body st804_4, 0, F_ospec_andi32, 2, _
+    mov x2, x12
+    st_body st804_5, 0, F_ospec_subi64, 4, _
+    st_body st804_6, 0, F_load64_rxs, 3, 2
     st_body st804_7, 1, F_br_cached, 17, _
     st_stub st804_0, 0, F_load16_fast
     st_stub st804_1, 0, F_ospec_addi64
@@ -12353,8 +13570,9 @@
     st_body st805_4, 0, F_ospec_addr_lsl64, _, 17
     st_body st805_5, 0, F_store64_fast, _, 12
     st_body st805_6, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st805_7, 0, F_load64_fast, _, _
-    st_body st805_8, 1, F_fused_cmpr64_eq, _, 17
+    st_body st805_8, 1, F_fused_cmpr64_eq, 2, 17
     st_stub st805_0, 0, F_loads32_64_fast
     st_stub st805_1, 0, F_ospec_ubfm64
     st_stub st805_2, 0, F_store64_rxl
@@ -12366,8 +13584,9 @@
     st_stub st805_8, 1, F_fused_cmpr64_eq
 .gadget stitch_806
     st_body st806_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st806_1, 0, F_mov_const, _, _
-    st_body st806_2, 1, F_cbz_x, _, _
+    st_body st806_2, 1, F_cbz_x, 2, _
     st_stub st806_0, 0, F_load64_fast
     st_stub st806_1, 0, F_mov_const
     st_stub st806_2, 1, F_cbz_x
@@ -12376,10 +13595,13 @@
     st_body st807_1, 0, F_ospec_addi32, 17, _
     st_body st807_2, 0, F_store32_fast, 12, _
     st_body st807_3, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st807_4, 0, F_vspec_umov64, _, _
-    st_body st807_5, 0, F_load8_rxl, _, 12
-    st_body st807_6, 0, F_ospec_addr64, _, _
-    st_body st807_7, 0, F_ospec_andsi32, _, _
+    mov x3, x12
+    st_body st807_5, 0, F_load8_rxl, 2, 12
+    mov x4, x17
+    st_body st807_6, 0, F_ospec_addr64, 2, 3
+    st_body st807_7, 0, F_ospec_andsi32, 4, _
     st_body st807_8, 1, F_bcond_nf_ne, _, _
     st_stub st807_0, 0, F_load32_fast
     st_stub st807_1, 0, F_ospec_addi32
@@ -12403,15 +13625,17 @@
     st_stub st808_4, 1, F_ret_cached
 .gadget stitch_809
     st_body st809_0, 0, F_ospec_addi64, _, _
+    mov x2, x12
     st_body st809_1, 0, F_ospec_umull, _, _
+    mov x3, x12
     st_body st809_2, 0, F_ospec_addi64, _, _
     st_body st809_3, 0, F_stp64_fast, _, _
     st_body st809_4, 0, F_vspec_umov64, _, _
-    st_body st809_5, 0, F_ospec_addr64, _, _
+    st_body st809_5, 0, F_ospec_addr64, 2, 3
     st_body st809_6, 0, F_stp64_fast, _, _
     st_body st809_7, 0, F_vspec_umov64, _, _
     st_body st809_8, 0, F_vspec_umov64, _, _
-    st_body st809_9, 0, F_load64_rxl, _, _
+    st_body st809_9, 0, F_load64_rxl, 2, 3
     st_body st809_10, 1, F_blr_cached, 17, _
     st_stub st809_0, 0, F_ospec_addi64
     st_stub st809_1, 0, F_ospec_umull
@@ -12426,10 +13650,12 @@
     st_stub st809_10, 1, F_blr_cached
 .gadget stitch_810
     st_body st810_0, 0, F_vspec_umov64, _, _
+    mov x2, x12
     st_body st810_1, 0, F_stp64_fast, _, _
-    st_body st810_2, 0, F_load64_rxl, _, _
+    st_body st810_2, 0, F_load64_rxl, 2, _
+    mov x2, x17
     st_body st810_3, 0, F_store64_fast, _, _
-    st_body st810_4, 0, F_ospec_addi64, _, _
+    st_body st810_4, 0, F_ospec_addi64, 2, _
     st_body st810_5, 0, F_load64_fast, 12, _
     st_body st810_6, 1, F_tb_nz, 17, _
     st_stub st810_0, 0, F_vspec_umov64
@@ -12441,10 +13667,11 @@
     st_stub st810_6, 1, F_tb_nz
 .gadget stitch_811
     st_body st811_0, 0, F_ospec_subi64, _, _
+    mov x2, x12
     st_body st811_1, 0, F_vspec_umov64, _, _
-    st_body st811_2, 0, F_stp64_fast, _, _
-    st_body st811_3, 0, F_ospec_addi64, _, _
-    st_body st811_4, 0, F_stp64_fast, _, _
+    st_body st811_2, 0, F_stp64_fast, 2, _
+    st_body st811_3, 0, F_ospec_addi64, 2, _
+    st_body st811_4, 0, F_stp64_fast, 2, _
     st_body st811_5, 1, F_vspec_umov64, _, _
     st_stub st811_0, 0, F_ospec_subi64
     st_stub st811_1, 0, F_vspec_umov64
@@ -12482,13 +13709,16 @@
     st_stub st813_3, 1, F_ret_cached
 .gadget stitch_814
     st_body st814_0, 0, F_vspec_umov64, _, _
+    mov x2, x12
     st_body st814_1, 0, F_ospec_eorr32, _, _
     st_body st814_2, 0, F_ospec_andi32, 12, _
-    st_body st814_3, 0, F_load64_rxl, _, _
+    mov x3, x12
+    st_body st814_3, 0, F_load64_rxl, 2, _
     st_body st814_4, 0, F_load64_fast, 17, _
+    mov x2, x17
     st_body st814_5, 0, F_mov_const, _, _
-    st_body st814_6, 0, F_ospec_umull, _, 12
-    st_body st814_7, 0, F_ospec_addr64, _, 12
+    st_body st814_6, 0, F_ospec_umull, 3, 12
+    st_body st814_7, 0, F_ospec_addr64, 2, 12
     st_body st814_8, 0, F_ospec_addi64, 12, _
     st_body st814_9, 0, F_load32_fast, 12, _
     st_body st814_10, 1, F_fused_cmpr32_ne, _, 17
@@ -12520,9 +13750,10 @@
     st_body st816_2, 0, F_stp64_fast, _, _
     st_body st816_3, 0, F_vspec_umov64, _, _
     st_body st816_4, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st816_5, 0, F_store64_fast, _, _
     st_body st816_6, 0, F_vspec_umov64, _, _
-    st_body st816_7, 1, F_fused_cmpi32_ne, _, _
+    st_body st816_7, 1, F_fused_cmpi32_ne, 2, _
     st_stub st816_0, 0, F_stp64_pre
     st_stub st816_1, 0, F_ospec_addi64
     st_stub st816_2, 0, F_stp64_fast
@@ -12551,11 +13782,13 @@
 .gadget stitch_818
     st_body st818_0, 0, F_stp64_pre, _, _
     st_body st818_1, 0, F_mov_const, _, _
+    mov x2, x12
     st_body st818_2, 0, F_ospec_addi64, _, _
     st_body st818_3, 0, F_load64_fast, _, _
+    mov x3, x17
     st_body st818_4, 0, F_store64_fast, _, _
     st_body st818_5, 0, F_vspec_umov64, _, _
-    st_body st818_6, 0, F_ospec_subr64, _, _
+    st_body st818_6, 0, F_ospec_subr64, 2, 3
     st_body st818_7, 1, F_fused_cmpr64_lt, 12, _
     st_stub st818_0, 0, F_stp64_pre
     st_stub st818_1, 0, F_mov_const
@@ -12567,10 +13800,12 @@
     st_stub st818_7, 1, F_fused_cmpr64_lt
 .gadget stitch_819
     st_body st819_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st819_1, 0, F_vspec_umov64, 17, _
-    st_body st819_2, 0, F_ospec_subi64, _, _
+    st_body st819_2, 0, F_ospec_subi64, 2, _
+    mov x2, x12
     st_body st819_3, 0, F_store64_fast, 12, _
-    st_body st819_4, 1, F_tb_z_bk, _, _
+    st_body st819_4, 1, F_tb_z_bk, 2, _
     st_stub st819_0, 0, F_load64_fast
     st_stub st819_1, 0, F_vspec_umov64
     st_stub st819_2, 0, F_ospec_subi64
@@ -12583,9 +13818,10 @@
     st_body st820_3, 0, F_stp64_fast, _, _
     st_body st820_4, 0, F_stp64_fast, _, _
     st_body st820_5, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st820_6, 0, F_ldp64_fast, _, _
     st_body st820_7, 0, F_ospec_addi64, _, _
-    st_body st820_8, 1, F_fused_cmpi32_ne, _, _
+    st_body st820_8, 1, F_fused_cmpi32_ne, 2, _
     st_stub st820_0, 0, F_stp64_fast
     st_stub st820_1, 0, F_mov_const
     st_stub st820_2, 0, F_mov_const
@@ -12599,7 +13835,7 @@
     st_body st821_0, 0, F_ospec_subi64, _, _
     st_body st821_1, 0, F_ospec_umull, _, _
     st_body st821_2, 0, F_ospec_ubfm64, 12, _
-    st_body st821_3, 0, F_ospec_addr_lsl32, 12, _
+    st_body st821_3, 0, F_ospec_addr_lsl32, 12, 12
     st_body st821_4, 0, F_ospec_subr_lsl32, _, 12
     st_body st821_5, 0, F_ospec_addi32, 12, _
     st_body st821_6, 1, F_store8_fast, 12, _
@@ -12646,7 +13882,7 @@
 .gadget stitch_825
     st_body st825_0, 0, F_ospec_umull, _, _
     st_body st825_1, 0, F_ospec_ubfm64, 12, _
-    st_body st825_2, 0, F_ospec_addr_lsl32, 12, _
+    st_body st825_2, 0, F_ospec_addr_lsl32, 12, 12
     st_body st825_3, 0, F_ospec_subr_lsl32, _, 12
     st_body st825_4, 0, F_ospec_addi32, 12, _
     st_body st825_5, 0, F_store8_fast, 12, _
@@ -12660,8 +13896,9 @@
     st_stub st825_6, 1, F_fused_cmpi32_ls
 .gadget stitch_826
     st_body st826_0, 0, F_ospec_addi64, _, _
+    mov x2, x12
     st_body st826_1, 0, F_ospec_addi64, _, _
-    st_body st826_2, 0, F_load64_rxl, 12, _
+    st_body st826_2, 0, F_load64_rxl, 12, 2
     st_body st826_3, 1, F_fused_cmpr64_eq, 17, _
     st_stub st826_0, 0, F_ospec_addi64
     st_stub st826_1, 0, F_ospec_addi64
@@ -12723,8 +13960,9 @@
     st_stub st832_1, 1, F_b
 .gadget stitch_833
     st_body st833_0, 0, F_ospec_addi64, _, _
+    mov x2, x12
     st_body st833_1, 0, F_ospec_addi64, _, _
-    st_body st833_2, 0, F_store64_rxl, _, _
+    st_body st833_2, 0, F_store64_rxl, _, 2
     st_body st833_3, 1, F_b, _, _
     st_stub st833_0, 0, F_ospec_addi64
     st_stub st833_1, 0, F_ospec_addi64
@@ -12732,13 +13970,16 @@
     st_stub st833_3, 1, F_b
 .gadget stitch_834
     st_body st834_0, 0, F_mov_const, _, _
+    mov x2, x12
     st_body st834_1, 0, F_mov_const, _, _
     st_body st834_2, 0, F_ospec_ubfm64, 12, _
-    st_body st834_3, 0, F_ospec_addi32, _, _
-    st_body st834_4, 0, F_load64_rxl, _, _
+    mov x3, x12
+    st_body st834_3, 0, F_ospec_addi32, 2, _
+    mov x2, x12
+    st_body st834_4, 0, F_load64_rxl, _, 3
     st_body st834_5, 0, F_ospec_andi64, 17, _
     st_body st834_6, 0, F_store64_rxl, 12, _
-    st_body st834_7, 0, F_ospec_sbfm64, _, _
+    st_body st834_7, 0, F_ospec_sbfm64, 2, _
     st_body st834_8, 1, F_fused_cmpr64_lt, 12, _
     st_stub st834_0, 0, F_mov_const
     st_stub st834_1, 0, F_mov_const
@@ -12751,8 +13992,9 @@
     st_stub st834_8, 1, F_fused_cmpr64_lt
 .gadget stitch_835
     st_body st835_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st835_1, 0, F_stp64_fast, _, _
-    st_body st835_2, 0, F_load64_fast, _, _
+    st_body st835_2, 0, F_load64_fast, 2, _
     st_body st835_3, 0, F_store64_fast, 17, _
     st_body st835_4, 0, F_mov_const, _, _
     st_body st835_5, 0, F_load64_fast, _, _
@@ -12766,20 +14008,27 @@
     st_stub st835_6, 1, F_cbz_x
 .gadget stitch_836
     st_body st836_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st836_1, 0, F_ldp64_fast, _, _
     st_body st836_2, 0, F_load32_fast, _, _
+    mov x3, x17
     st_body st836_3, 0, F_load32_fast, _, _
-    st_body st836_4, 0, F_vspec_umov32, _, _
+    mov x4, x17
+    st_body st836_4, 0, F_vspec_umov32, 3, _
+    mov x3, x12
     st_body st836_5, 0, F_load32_fast, _, _
     st_body st836_6, 0, F_load64_fast, _, _
-    st_body st836_7, 0, F_ospec_add_uxtw64, _, _
+    mov x5, x17
+    st_body st836_7, 0, F_ospec_add_uxtw64, _, 2
+    mov x2, x12
     st_body st836_8, 0, F_load64_fast, _, _
-    st_body st836_9, 0, F_ospec_addr_lsl64, _, _
+    st_body st836_9, 0, F_ospec_addr_lsl64, 3, 2
+    mov x2, x12
     st_body st836_10, 0, F_load32_fast, _, _
-    st_body st836_11, 0, F_ospec_ubfm64, _, _
+    st_body st836_11, 0, F_ospec_ubfm64, 2, _
     st_body st836_12, 0, F_ospec_addi64, 12, _
-    st_body st836_13, 0, F_ospec_addr64, _, 12
-    st_body st836_14, 1, F_cbz_w, _, _
+    st_body st836_13, 0, F_ospec_addr64, 5, 12
+    st_body st836_14, 1, F_cbz_w, 4, _
     st_stub st836_0, 0, F_load32_fast
     st_stub st836_1, 0, F_ldp64_fast
     st_stub st836_2, 0, F_load32_fast
@@ -12798,10 +14047,11 @@
 .gadget stitch_837
     st_body st837_0, 0, F_stp64_pre, _, _
     st_body st837_1, 0, F_ospec_sbfm64, _, _
+    mov x2, x12
     st_body st837_2, 0, F_ospec_addi64, _, _
     st_body st837_3, 0, F_stp64_fast, _, _
     st_body st837_4, 0, F_vspec_umov64, _, _
-    st_body st837_5, 0, F_vspec_umov64, _, _
+    st_body st837_5, 0, F_vspec_umov64, 2, _
     st_body st837_6, 0, F_store64_fast, _, _
     st_body st837_7, 0, F_vspec_umov32, _, _
     st_body st837_8, 0, F_load64_fast, _, _
@@ -12827,20 +14077,29 @@
     st_stub st838_3, 1, F_mov_const
 .gadget stitch_839
     st_body st839_0, 0, F_mov_const, _, _
+    mov x2, x12
     st_body st839_1, 0, F_ospec_addr32, 12, _
-    st_body st839_2, 0, F_vspec_umov32, _, _
+    mov x3, x12
+    st_body st839_2, 0, F_vspec_umov32, 2, _
+    mov x2, x12
     st_body st839_3, 0, F_vspec_umov32, _, _
+    mov x4, x12
     st_body st839_4, 0, F_mov_const, _, _
-    st_body st839_5, 0, F_ospec_ubfm64, _, _
-    st_body st839_6, 0, F_loads16_32_rxu, _, _
-    st_body st839_7, 0, F_ospec_addr32, _, _
-    st_body st839_8, 0, F_loads16_32_rxu, _, _
-    st_body st839_9, 0, F_ospec_addi32, _, _
-    st_body st839_10, 0, F_ospec_mul32, _, _
+    st_body st839_5, 0, F_ospec_ubfm64, 3, _
+    st_body st839_6, 0, F_loads16_32_rxu, _, 2
+    mov x3, x17
+    st_body st839_7, 0, F_ospec_addr32, 2, _
+    st_body st839_8, 0, F_loads16_32_rxu, _, 4
+    mov x2, x17
+    st_body st839_9, 0, F_ospec_addi32, 4, _
+    mov x4, x12
+    st_body st839_10, 0, F_ospec_mul32, 2, 3
+    mov x2, x12
     st_body st839_11, 0, F_ospec_ubfm64, 12, _
-    st_body st839_12, 0, F_ospec_ubfm64, _, _
-    st_body st839_13, 0, F_ospec_madd32, _, 12
-    st_body st839_14, 1, F_fused_cmpr32_ne, _, _
+    mov x3, x12
+    st_body st839_12, 0, F_ospec_ubfm64, 2, _
+    st_body st839_13, 0, F_ospec_madd32, 3, 12
+    st_body st839_14, 1, F_fused_cmpr32_ne, 4, _
     st_stub st839_0, 0, F_mov_const
     st_stub st839_1, 0, F_ospec_addr32
     st_stub st839_2, 0, F_vspec_umov32
@@ -12858,8 +14117,9 @@
     st_stub st839_14, 1, F_fused_cmpr32_ne
 .gadget stitch_840
     st_body st840_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st840_1, 0, F_vspec_umov64, _, _
-    st_body st840_2, 0, F_ospec_andsi32, _, _
+    st_body st840_2, 0, F_ospec_andsi32, 2, _
     st_body st840_3, 1, F_bcond_nf_ne, _, _
     st_stub st840_0, 0, F_load64_fast
     st_stub st840_1, 0, F_vspec_umov64
@@ -12867,11 +14127,13 @@
     st_stub st840_3, 1, F_bcond_nf_ne
 .gadget stitch_841
     st_body st841_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st841_1, 0, F_ldp64_fast, _, _
-    st_body st841_2, 0, F_load64_fast, _, _
-    st_body st841_3, 0, F_load64_fast, _, _
+    st_body st841_2, 0, F_load64_fast, 2, _
+    mov x3, x17
+    st_body st841_3, 0, F_load64_fast, 2, _
     st_body st841_4, 0, F_ospec_addi64, _, _
-    st_body st841_5, 1, F_br_cached, _, _
+    st_body st841_5, 1, F_br_cached, 3, _
     st_stub st841_0, 0, F_load64_fast
     st_stub st841_1, 0, F_ldp64_fast
     st_stub st841_2, 0, F_load64_fast
@@ -12891,9 +14153,10 @@
     st_stub st842_4, 1, F_fused_cmpi32_hi
 .gadget stitch_843
     st_body st843_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st843_1, 0, F_ospec_addi64, _, _
-    st_body st843_2, 0, F_load64_fast, _, _
-    st_body st843_3, 0, F_load64_fast, _, _
+    st_body st843_2, 0, F_load64_fast, 2, _
+    st_body st843_3, 0, F_load64_fast, 2, _
     st_body st843_4, 1, F_blr_cached, 17, _
     st_stub st843_0, 0, F_load64_fast
     st_stub st843_1, 0, F_ospec_addi64
@@ -12902,19 +14165,21 @@
     st_stub st843_4, 1, F_blr_cached
 .gadget stitch_844
     st_body st844_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st844_1, 0, F_load64_fast, _, _
-    st_body st844_2, 1, F_fused_cmpr64_ne, _, 17
+    st_body st844_2, 1, F_fused_cmpr64_ne, 2, 17
     st_stub st844_0, 0, F_load64_fast
     st_stub st844_1, 0, F_load64_fast
     st_stub st844_2, 1, F_fused_cmpr64_ne
 .gadget stitch_845
     st_body st845_0, 0, F_ospec_addi64, _, _
+    mov x4, x12
     st_body st845_1, 0, F_ldp64_fast, 12, _
-    st_body st845_2, 0, F_ldp64_fast, _, _
-    st_body st845_3, 0, F_ldp64_fast, _, _
-    st_body st845_4, 0, F_ldp64_fast, _, _
-    st_body st845_5, 0, F_ldp64_fast, _, _
-    st_body st845_6, 0, F_ldp64_post, _, _
+    st_body st845_2, 0, F_ldp64_fast, 4, _
+    st_body st845_3, 0, F_ldp64_fast, 4, _
+    st_body st845_4, 0, F_ldp64_fast, 4, _
+    st_body st845_5, 0, F_ldp64_fast, 4, _
+    st_body st845_6, 0, F_ldp64_post, 4, _
     st_body st845_7, 1, F_ret_cached, _, _
     st_stub st845_0, 0, F_ospec_addi64
     st_stub st845_1, 0, F_ldp64_fast
@@ -12926,18 +14191,20 @@
     st_stub st845_7, 1, F_ret_cached
 .gadget stitch_846
     st_body st846_0, 0, F_ospec_subi64, _, _
+    mov x2, x12
     st_body st846_1, 0, F_ospec_addi64, _, _
     st_body st846_2, 0, F_load64_fast, _, _
+    mov x3, x17
     st_body st846_3, 0, F_store64_fast, _, _
-    st_body st846_4, 0, F_loads32_64_fast, _, _
-    st_body st846_5, 0, F_store64_fast, _, _
-    st_body st846_6, 0, F_store64_fast, _, _
-    st_body st846_7, 0, F_store32_fast, _, _
-    st_body st846_8, 0, F_store64_fast, _, _
-    st_body st846_9, 0, F_store64_fast, _, _
-    st_body st846_10, 0, F_store64_fast, _, _
+    st_body st846_4, 0, F_loads32_64_fast, 2, _
+    st_body st846_5, 0, F_store64_fast, _, 2
+    st_body st846_6, 0, F_store64_fast, _, 2
+    st_body st846_7, 0, F_store32_fast, _, 2
+    st_body st846_8, 0, F_store64_fast, _, 2
+    st_body st846_9, 0, F_store64_fast, _, 2
+    st_body st846_10, 0, F_store64_fast, _, 2
     st_body st846_11, 0, F_vspec_umov64, _, _
-    st_body st846_12, 1, F_blr_cached, _, _
+    st_body st846_12, 1, F_blr_cached, 3, _
     st_stub st846_0, 0, F_ospec_subi64
     st_stub st846_1, 0, F_ospec_addi64
     st_stub st846_2, 0, F_load64_fast
@@ -12953,18 +14220,20 @@
     st_stub st846_12, 1, F_blr_cached
 .gadget stitch_847
     st_body st847_0, 0, F_ospec_subi32, _, _
+    mov x2, x12
     st_body st847_1, 0, F_store32_fast, 12, _
-    st_body st847_2, 1, F_cbnz_w, _, _
+    st_body st847_2, 1, F_cbnz_w, 2, _
     st_stub st847_0, 0, F_ospec_subi32
     st_stub st847_1, 0, F_store32_fast
     st_stub st847_2, 1, F_cbnz_w
 .gadget stitch_848
     st_body st848_0, 0, F_load64_rxl, _, _
+    mov x2, x17
     st_body st848_1, 0, F_store64_fast, _, _
     st_body st848_2, 0, F_store64_rxl, _, _
     st_body st848_3, 0, F_ospec_addi64, _, _
     st_body st848_4, 0, F_store64_fast, _, _
-    st_body st848_5, 0, F_ospec_andsi64, _, _
+    st_body st848_5, 0, F_ospec_andsi64, 2, _
     st_body st848_6, 1, F_bcond_nf_eq, _, _
     st_stub st848_0, 0, F_load64_rxl
     st_stub st848_1, 0, F_store64_fast
@@ -12982,10 +14251,12 @@
     st_stub st849_2, 1, F_bcond_nf_ne
 .gadget stitch_850
     st_body st850_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st850_1, 0, F_mov_const, _, _
-    st_body st850_2, 0, F_load64_fast, _, _
+    st_body st850_2, 0, F_load64_fast, 2, _
+    mov x2, x17
     st_body st850_3, 0, F_ospec_ubfm64, 17, _
-    st_body st850_4, 1, F_ospec_andi32, _, _
+    st_body st850_4, 1, F_ospec_andi32, 2, _
     st_stub st850_0, 0, F_load64_fast
     st_stub st850_1, 0, F_mov_const
     st_stub st850_2, 0, F_load64_fast
@@ -12993,9 +14264,10 @@
     st_stub st850_4, 1, F_ospec_andi32
 .gadget stitch_851
     st_body st851_0, 0, F_ospec_addi64, _, _
+    mov x2, x12
     st_body st851_1, 0, F_store64_fast, _, _
     st_body st851_2, 0, F_ospec_addi64, _, _
-    st_body st851_3, 0, F_load64_fast, _, _
+    st_body st851_3, 0, F_load64_fast, 2, _
     st_body st851_4, 0, F_ospec_andsi32, 17, _
     st_body st851_5, 1, F_bcond_nf_ne, _, _
     st_stub st851_0, 0, F_ospec_addi64
@@ -13043,10 +14315,12 @@
     st_stub st856_2, 1, F_ret_cached
 .gadget stitch_857
     st_body st857_0, 0, F_ospec_addi64, _, _
+    mov x2, x12
     st_body st857_1, 0, F_load8_fast, _, _
+    mov x3, x17
     st_body st857_2, 0, F_ospec_addi64, _, _
-    st_body st857_3, 0, F_store8_fast, _, _
-    st_body st857_4, 1, F_cbnz_w_bk, _, _
+    st_body st857_3, 0, F_store8_fast, 3, 2
+    st_body st857_4, 1, F_cbnz_w_bk, 3, _
     st_stub st857_0, 0, F_ospec_addi64
     st_stub st857_1, 0, F_load8_fast
     st_stub st857_2, 0, F_ospec_addi64
@@ -13054,10 +14328,11 @@
     st_stub st857_4, 1, F_cbnz_w_bk
 .gadget stitch_858
     st_body st858_0, 0, F_load64_rxl, _, _
+    mov x2, x17
     st_body st858_1, 0, F_vspec_umov64, _, _
     st_body st858_2, 0, F_load32_fast, _, _
     st_body st858_3, 0, F_store64_fast, _, _
-    st_body st858_4, 0, F_store64_rxl, _, _
+    st_body st858_4, 0, F_store64_rxl, 2, _
     st_body st858_5, 0, F_vspec_umov64, _, _
     st_body st858_6, 1, F_bl, _, _
     st_stub st858_0, 0, F_load64_rxl
@@ -13070,12 +14345,17 @@
 .gadget stitch_859
     st_body st859_0, 0, F_mov_const, _, _
     st_body st859_1, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st859_2, 0, F_load32_fast, _, _
+    mov x3, x17
     st_body st859_3, 0, F_load32_fast, _, _
-    st_body st859_4, 0, F_vspec_umov32, _, _
-    st_body st859_5, 0, F_ospec_andr32, _, _
-    st_body st859_6, 0, F_ospec_andr32, _, _
-    st_body st859_7, 1, F_ospec_add_uxtw64, _, _
+    mov x4, x17
+    st_body st859_4, 0, F_vspec_umov32, 3, _
+    mov x3, x12
+    st_body st859_5, 0, F_ospec_andr32, 4, 2
+    mov x5, x12
+    st_body st859_6, 0, F_ospec_andr32, 4, 2
+    st_body st859_7, 1, F_ospec_add_uxtw64, 5, 3
     st_stub st859_0, 0, F_mov_const
     st_stub st859_1, 0, F_load64_fast
     st_stub st859_2, 0, F_load32_fast
@@ -13097,20 +14377,21 @@
 .gadget stitch_862
     st_body st862_0, 0, F_mov_const, _, _
     st_body st862_1, 0, F_ospec_subr_lsl64, _, 12
+    mov x2, x12
     st_body st862_2, 0, F_stp64_fast, 12, _
-    st_body st862_3, 0, F_ospec_addi64, _, _
-    st_body st862_4, 0, F_stp64_fast, _, _
+    st_body st862_3, 0, F_ospec_addi64, 2, _
+    st_body st862_4, 0, F_stp64_fast, 2, _
     st_body st862_5, 0, F_vspec_umov32, _, _
-    st_body st862_6, 0, F_stp64_fast, _, _
+    st_body st862_6, 0, F_stp64_fast, 2, _
     st_body st862_7, 0, F_vspec_umov64, _, _
     st_body st862_8, 0, F_vspec_umov32, _, _
-    st_body st862_9, 0, F_stp64_fast, _, _
-    st_body st862_10, 0, F_stp64_fast, _, _
+    st_body st862_9, 0, F_stp64_fast, 2, _
+    st_body st862_10, 0, F_stp64_fast, 2, _
     st_body st862_11, 0, F_mov_const, _, _
-    st_body st862_12, 0, F_stp64_fast, _, _
-    st_body st862_13, 0, F_store32_fast, _, _
-    st_body st862_14, 0, F_store32_fast, _, _
-    st_body st862_15, 0, F_store32_fast, _, _
+    st_body st862_12, 0, F_stp64_fast, 2, _
+    st_body st862_13, 0, F_store32_fast, _, 2
+    st_body st862_14, 0, F_store32_fast, _, 2
+    st_body st862_15, 0, F_store32_fast, _, 2
     st_body st862_16, 1, F_b, _, _
     st_stub st862_0, 0, F_mov_const
     st_stub st862_1, 0, F_ospec_subr_lsl64
@@ -13144,13 +14425,17 @@
     st_body st864_4, 0, F_mov_const, _, _
     st_body st864_5, 0, F_stp64_fast, _, _
     st_body st864_6, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st864_7, 0, F_load64_fast, _, _
-    st_body st864_8, 0, F_ospec_andi64, _, _
-    st_body st864_9, 0, F_ospec_ubfm64, _, _
+    st_body st864_8, 0, F_ospec_andi64, 2, _
+    mov x3, x12
+    st_body st864_9, 0, F_ospec_ubfm64, 2, _
+    mov x2, x12
     st_body st864_10, 0, F_store64_fast, _, _
-    st_body st864_11, 0, F_ospec_andi32, _, _
-    st_body st864_12, 0, F_ospec_addi64, _, _
-    st_body st864_13, 1, F_ospec_subi32, _, _
+    st_body st864_11, 0, F_ospec_andi32, 2, _
+    mov x2, x12
+    st_body st864_12, 0, F_ospec_addi64, 3, _
+    st_body st864_13, 1, F_ospec_subi32, 2, _
     st_stub st864_0, 0, F_stp64_pre
     st_stub st864_1, 0, F_vspec_umov64
     st_stub st864_2, 0, F_ospec_andi32
@@ -13201,11 +14486,13 @@
     st_stub st866_7, 1, F_ret_cached
 .gadget stitch_867
     st_body st867_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st867_1, 0, F_stp64_fast, _, _
     st_body st867_2, 0, F_stp64_fast, _, _
-    st_body st867_3, 0, F_load64_fast, _, _
+    st_body st867_3, 0, F_load64_fast, 2, _
+    mov x2, x17
     st_body st867_4, 0, F_stp64_fast, _, _
-    st_body st867_5, 0, F_load32_fast, _, _
+    st_body st867_5, 0, F_load32_fast, 2, _
     st_body st867_6, 1, F_cbz_w, 17, _
     st_stub st867_0, 0, F_load64_fast
     st_stub st867_1, 0, F_stp64_fast
@@ -13216,8 +14503,9 @@
     st_stub st867_6, 1, F_cbz_w
 .gadget stitch_868
     st_body st868_0, 0, F_ospec_addi32, _, _
+    mov x2, x12
     st_body st868_1, 0, F_ospec_addi64, _, _
-    st_body st868_2, 1, F_ospec_andi32, _, _
+    st_body st868_2, 1, F_ospec_andi32, 2, _
     st_stub st868_0, 0, F_ospec_addi32
     st_stub st868_1, 0, F_ospec_addi64
     st_stub st868_2, 1, F_ospec_andi32
@@ -13228,18 +14516,23 @@
     st_stub st869_1, 1, F_fused_cmpi64_le
 .gadget stitch_870
     st_body st870_0, 0, F_ospec_subr32, _, _
+    mov x2, x12
     st_body st870_1, 0, F_ospec_subi64, _, _
-    st_body st870_2, 0, F_ospec_add_sxtw64, _, _
+    mov x3, x12
+    st_body st870_2, 0, F_ospec_add_sxtw64, _, 2
+    mov x2, x12
     st_body st870_3, 0, F_ospec_subi64, _, _
-    st_body st870_4, 0, F_store64_fast, _, 12
+    st_body st870_4, 0, F_store64_fast, 2, 12
     st_body st870_5, 0, F_ospec_mvn32, _, _
     st_body st870_6, 0, F_ospec_sbfm64, 12, _
+    mov x2, x12
     st_body st870_7, 0, F_ospec_addr64, _, 12
-    st_body st870_8, 0, F_store64_fast, 12, _
-    st_body st870_9, 0, F_vspec_umov64, _, _
-    st_body st870_10, 0, F_load64_rxl, _, _
+    st_body st870_8, 0, F_store64_fast, 12, 3
+    st_body st870_9, 0, F_vspec_umov64, 2, _
+    st_body st870_10, 0, F_load64_rxl, _, 2
+    mov x2, x17
     st_body st870_11, 0, F_vspec_umov64, 17, _
-    st_body st870_12, 1, F_fused_cmpi64_ne, _, _
+    st_body st870_12, 1, F_fused_cmpi64_ne, 2, _
     st_stub st870_0, 0, F_ospec_subr32
     st_stub st870_1, 0, F_ospec_subi64
     st_stub st870_2, 0, F_ospec_add_sxtw64
@@ -13267,16 +14560,21 @@
 .gadget stitch_872
     st_body st872_0, 0, F_vspec_umov32, _, _
     st_body st872_1, 0, F_ospec_subi64, _, _
+    mov x2, x12
     st_body st872_2, 0, F_ospec_subi64, _, _
-    st_body st872_3, 0, F_load64_fast, _, _
-    st_body st872_4, 0, F_load64_fast, _, _
-    st_body st872_5, 0, F_load64_fast, _, _
-    st_body st872_6, 0, F_load64_fast, _, _
-    st_body st872_7, 0, F_load64_fast, _, _
-    st_body st872_8, 0, F_load64_fast, _, _
-    st_body st872_9, 0, F_ospec_subi64, _, _
-    st_body st872_10, 0, F_store64_fast, 12, _
-    st_body st872_11, 1, F_tb_z, _, _
+    mov x3, x12
+    st_body st872_3, 0, F_load64_fast, 2, _
+    mov x2, x17
+    st_body st872_4, 0, F_load64_fast, 3, _
+    st_body st872_5, 0, F_load64_fast, 2, _
+    mov x4, x17
+    st_body st872_6, 0, F_load64_fast, 3, _
+    st_body st872_7, 0, F_load64_fast, 3, _
+    st_body st872_8, 0, F_load64_fast, 3, _
+    mov x3, x17
+    st_body st872_9, 0, F_ospec_subi64, 4, _
+    st_body st872_10, 0, F_store64_fast, 12, 2
+    st_body st872_11, 1, F_tb_z, 3, _
     st_stub st872_0, 0, F_vspec_umov32
     st_stub st872_1, 0, F_ospec_subi64
     st_stub st872_2, 0, F_ospec_subi64
@@ -13346,8 +14644,9 @@
 .gadget stitch_875
     st_body st875_0, 0, F_ospec_sbc64_nf, _, _
     st_body st875_1, 0, F_ospec_andr32, _, 12
+    mov x2, x12
     st_body st875_2, 0, F_vspec_umov64, _, _
-    st_body st875_3, 0, F_load64_rxl, _, _
+    st_body st875_3, 0, F_load64_rxl, _, 2
     st_body st875_4, 1, F_blr_cached, 17, _
     st_stub st875_0, 0, F_ospec_sbc64_nf
     st_stub st875_1, 0, F_ospec_andr32
@@ -13365,14 +14664,18 @@
     st_stub st876_3, 1, F_ret_cached
 .gadget stitch_877
     st_body st877_0, 0, F_ospec_addi64, _, _
+    mov x2, x12
     st_body st877_1, 0, F_load64_fast, _, _
+    mov x3, x17
     st_body st877_2, 0, F_vspec_umov64, _, _
-    st_body st877_3, 0, F_ospec_ubfm64, _, _
+    mov x4, x12
+    st_body st877_3, 0, F_ospec_ubfm64, 3, _
     st_body st877_4, 0, F_ospec_addi64, 12, _
-    st_body st877_5, 0, F_ospec_addr_lsl64, _, 12
-    st_body st877_6, 0, F_load64_rxl, 12, _
+    st_body st877_5, 0, F_ospec_addr_lsl64, 2, 12
+    mov x2, x12
+    st_body st877_6, 0, F_load64_rxl, 12, 4
     st_body st877_7, 0, F_ospec_add_sxtw64, 17, _
-    st_body st877_8, 0, F_store64_rxl, 12, _
+    st_body st877_8, 0, F_store64_rxl, 12, 2
     st_body st877_9, 1, F_load64_fast, _, _
     st_stub st877_0, 0, F_ospec_addi64
     st_stub st877_1, 0, F_load64_fast
@@ -13389,13 +14692,14 @@
     st_body st878_1, 0, F_ospec_addi64, _, _
     st_body st878_2, 0, F_stp64_fast, _, _
     st_body st878_3, 0, F_vspec_umov64, _, _
+    mov x2, x12
     st_body st878_4, 0, F_vspec_umov64, _, _
     st_body st878_5, 0, F_vspec_umov64, 12, _
     st_body st878_6, 0, F_ospec_addi64, _, _
     st_body st878_7, 0, F_stp64_fast, _, _
     st_body st878_8, 0, F_vspec_umov32, _, _
     st_body st878_9, 0, F_vspec_umov32, _, _
-    st_body st878_10, 0, F_vspec_umov64, _, _
+    st_body st878_10, 0, F_vspec_umov64, 2, _
     st_body st878_11, 0, F_store32_fast, _, _
     st_body st878_12, 1, F_bl, _, _
     st_stub st878_0, 0, F_stp64_pre
@@ -13415,9 +14719,11 @@
     st_body st879_0, 0, F_load64_fast, _, _
     st_body st879_1, 0, F_load64_fast, _, _
     st_body st879_2, 0, F_load64_fast, 17, _
+    mov x2, x17
     st_body st879_3, 0, F_load64_fast, _, _
-    st_body st879_4, 0, F_load64_fast, _, _
-    st_body st879_5, 0, F_ospec_subsr64, _, 17
+    mov x3, x17
+    st_body st879_4, 0, F_load64_fast, 2, _
+    st_body st879_5, 0, F_ospec_subsr64, 3, 17
     st_body st879_6, 0, F_mov_const, _, _
     st_body st879_7, 1, F_bcond_nf_eq, _, _
     st_stub st879_0, 0, F_load64_fast
@@ -13445,10 +14751,12 @@
     st_stub st880_6, 1, F_ospec_subr_lsl64
 .gadget stitch_881
     st_body st881_0, 0, F_ospec_ubfm64, _, _
-    st_body st881_1, 0, F_ospec_addr_lsl32, 12, _
+    mov x2, x12
+    st_body st881_1, 0, F_ospec_addr_lsl32, 12, 12
     st_body st881_2, 0, F_ospec_subr_lsl32, _, 12
-    st_body st881_3, 0, F_vspec_umov32, _, _
-    st_body st881_4, 1, F_ospec_addi32, _, _
+    mov x3, x12
+    st_body st881_3, 0, F_vspec_umov32, 2, _
+    st_body st881_4, 1, F_ospec_addi32, 3, _
     st_stub st881_0, 0, F_ospec_ubfm64
     st_stub st881_1, 0, F_ospec_addr_lsl32
     st_stub st881_2, 0, F_ospec_subr_lsl32
@@ -13517,18 +14825,22 @@
     st_stub st886_1, 1, F_fused_cmpi64_eq
 .gadget stitch_887
     st_body st887_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st887_1, 0, F_vspec_umov64, _, _
-    st_body st887_2, 0, F_ospec_addi32, _, _
+    st_body st887_2, 0, F_ospec_addi32, 2, _
     st_body st887_3, 0, F_store32_fast, 12, _
     st_body st887_4, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st887_5, 0, F_load32_fast, _, _
-    st_body st887_6, 0, F_ospec_addi32, _, _
+    st_body st887_6, 0, F_ospec_addi32, 2, _
     st_body st887_7, 0, F_store32_fast, 12, _
     st_body st887_8, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st887_9, 0, F_ospec_addi64, _, _
-    st_body st887_10, 0, F_ospec_add_uxtw64, _, 12
+    st_body st887_10, 0, F_ospec_add_uxtw64, 2, 12
+    mov x2, x12
     st_body st887_11, 0, F_vspec_umov64, _, _
-    st_body st887_12, 1, F_ospec_addr64, _, 12
+    st_body st887_12, 1, F_ospec_addr64, 2, 12
     st_stub st887_0, 0, F_load32_fast
     st_stub st887_1, 0, F_vspec_umov64
     st_stub st887_2, 0, F_ospec_addi32
@@ -13588,8 +14900,9 @@
 .gadget stitch_893
     st_body st893_0, 0, F_load64_fast, _, _
     st_body st893_1, 0, F_ospec_subr64, _, 17
+    mov x2, x12
     st_body st893_2, 0, F_load64_fast, _, _
-    st_body st893_3, 0, F_ospec_ubfm64, _, _
+    st_body st893_3, 0, F_ospec_ubfm64, 2, _
     st_body st893_4, 1, F_bl, _, _
     st_stub st893_0, 0, F_load64_fast
     st_stub st893_1, 0, F_ospec_subr64
@@ -13642,10 +14955,11 @@
     st_stub st895_6, 1, F_ret_cached
 .gadget stitch_896
     st_body st896_0, 0, F_ospec_subi64, _, _
+    mov x2, x12
     st_body st896_1, 0, F_mov_const, _, _
-    st_body st896_2, 0, F_stp64_fast, _, _
-    st_body st896_3, 0, F_ospec_addi64, _, _
-    st_body st896_4, 0, F_stp64_fast, _, _
+    st_body st896_2, 0, F_stp64_fast, 2, _
+    st_body st896_3, 0, F_ospec_addi64, 2, _
+    st_body st896_4, 0, F_stp64_fast, 2, _
     st_body st896_5, 1, F_vspec_umov64, _, _
     st_stub st896_0, 0, F_ospec_subi64
     st_stub st896_1, 0, F_mov_const
@@ -13655,11 +14969,13 @@
     st_stub st896_5, 1, F_vspec_umov64
 .gadget stitch_897
     st_body st897_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st897_1, 0, F_load32_fast, _, _
+    mov x3, x17
     st_body st897_2, 0, F_ospec_andi32, 17, _
-    st_body st897_3, 0, F_ospec_andi32, _, _
+    st_body st897_3, 0, F_ospec_andi32, 3, _
     st_body st897_4, 0, F_store32_fast, 12, _
-    st_body st897_5, 1, F_cbnz_x, _, _
+    st_body st897_5, 1, F_cbnz_x, 2, _
     st_stub st897_0, 0, F_load64_fast
     st_stub st897_1, 0, F_load32_fast
     st_stub st897_2, 0, F_ospec_andi32
@@ -13668,8 +14984,9 @@
     st_stub st897_5, 1, F_cbnz_x
 .gadget stitch_898
     st_body st898_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st898_1, 0, F_vspec_umov64, _, _
-    st_body st898_2, 0, F_ospec_addi32, _, _
+    st_body st898_2, 0, F_ospec_addi32, 2, _
     st_body st898_3, 0, F_store32_fast, 12, _
     st_body st898_4, 1, F_mov_const, _, _
     st_stub st898_0, 0, F_load32_fast
@@ -13679,8 +14996,9 @@
     st_stub st898_4, 1, F_mov_const
 .gadget stitch_899
     st_body st899_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st899_1, 0, F_mov_const, _, _
-    st_body st899_2, 0, F_ospec_andsr64, _, 12
+    st_body st899_2, 0, F_ospec_andsr64, 2, 12
     st_body st899_3, 1, F_bcond_nf_ne, _, _
     st_stub st899_0, 0, F_load64_fast
     st_stub st899_1, 0, F_mov_const
@@ -13688,8 +15006,9 @@
     st_stub st899_3, 1, F_bcond_nf_ne
 .gadget stitch_900
     st_body st900_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st900_1, 0, F_store32_fast, _, _
-    st_body st900_2, 0, F_ospec_andi32, _, _
+    st_body st900_2, 0, F_ospec_andi32, 2, _
     st_body st900_3, 0, F_store32_fast, 12, _
     st_body st900_4, 0, F_load32_fast, _, _
     st_body st900_5, 1, F_tb_nz, 17, _
@@ -13701,8 +15020,9 @@
     st_stub st900_5, 1, F_tb_nz
 .gadget stitch_901
     st_body st901_0, 0, F_mov_const, _, _
+    mov x2, x12
     st_body st901_1, 0, F_ldp64_fast, _, _
-    st_body st901_2, 0, F_vspec_umov32, _, _
+    st_body st901_2, 0, F_vspec_umov32, 2, _
     st_body st901_3, 0, F_ldp64_post, _, _
     st_body st901_4, 0, F_mov_const, _, _
     st_body st901_5, 0, F_mov_const, _, _
@@ -13781,8 +15101,9 @@
     st_stub st904_3, 1, F_fused_cmpr32_ne
 .gadget stitch_905
     st_body st905_0, 0, F_load64_fast, _, _
+    mov x4, x17
     st_body st905_1, 0, F_ldp64_post, _, _
-    st_body st905_2, 0, F_ospec_addr64, _, _
+    st_body st905_2, 0, F_ospec_addr64, _, 4
     st_body st905_3, 1, F_ret_cached, _, _
     st_stub st905_0, 0, F_load64_fast
     st_stub st905_1, 0, F_ldp64_post
@@ -13797,19 +15118,23 @@
     st_stub st906_2, 1, F_fused_cmpi64_ne
 .gadget stitch_907
     st_body st907_0, 0, F_ospec_subi32, _, _
+    mov x2, x12
     st_body st907_1, 0, F_ospec_addi64, _, _
-    st_body st907_2, 0, F_ospec_ubfm64, _, _
-    st_body st907_3, 1, F_cbz_x, _, _
+    mov x3, x12
+    st_body st907_2, 0, F_ospec_ubfm64, 2, _
+    st_body st907_3, 1, F_cbz_x, 3, _
     st_stub st907_0, 0, F_ospec_subi32
     st_stub st907_1, 0, F_ospec_addi64
     st_stub st907_2, 0, F_ospec_ubfm64
     st_stub st907_3, 1, F_cbz_x
 .gadget stitch_908
     st_body st908_0, 0, F_vspec_umov64, _, _
+    mov x2, x12
     st_body st908_1, 0, F_load64_fast, _, _
-    st_body st908_2, 0, F_ospec_addr64, 17, _
+    st_body st908_2, 0, F_ospec_addr64, 17, 2
+    mov x2, x12
     st_body st908_3, 0, F_load64_fast, 12, _
-    st_body st908_4, 0, F_load64_fast, _, _
+    st_body st908_4, 0, F_load64_fast, 2, _
     st_body st908_5, 1, F_fused_cmpr64_ne, 17, _
     st_stub st908_0, 0, F_vspec_umov64
     st_stub st908_1, 0, F_load64_fast
@@ -13819,13 +15144,15 @@
     st_stub st908_5, 1, F_fused_cmpr64_ne
 .gadget stitch_909
     st_body st909_0, 0, F_vspec_umov64, _, _
+    mov x2, x12
     st_body st909_1, 0, F_vspec_umov64, _, _
     st_body st909_2, 0, F_load64_fast, _, _
-    st_body st909_3, 0, F_ospec_ubfm32, _, _
+    st_body st909_3, 0, F_ospec_ubfm32, 2, _
+    mov x3, x12
     st_body st909_4, 0, F_vspec_umov64, _, _
-    st_body st909_5, 0, F_ospec_andi64, _, _
-    st_body st909_6, 0, F_ospec_ubfm64, _, _
-    st_body st909_7, 1, F_fused_cmpi32_ls, _, _
+    st_body st909_5, 0, F_ospec_andi64, 2, _
+    st_body st909_6, 0, F_ospec_ubfm64, 2, _
+    st_body st909_7, 1, F_fused_cmpi32_ls, 3, _
     st_stub st909_0, 0, F_vspec_umov64
     st_stub st909_1, 0, F_vspec_umov64
     st_stub st909_2, 0, F_load64_fast
@@ -13836,6 +15163,7 @@
     st_stub st909_7, 1, F_fused_cmpi32_ls
 .gadget stitch_910
     st_body st910_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st910_1, 0, F_store64_fast, _, _
     st_body st910_2, 0, F_stp64_fast, _, _
     st_body st910_3, 0, F_vspec_umov32, _, _
@@ -13844,15 +15172,16 @@
     st_body st910_6, 0, F_ospec_addi64, _, _
     st_body st910_7, 0, F_stp64_fast, _, _
     st_body st910_8, 0, F_ospec_sbfm64, _, _
+    mov x3, x12
     st_body st910_9, 0, F_stp64_fast, _, _
     st_body st910_10, 0, F_vspec_umov32, _, _
     st_body st910_11, 0, F_vspec_umov32, _, _
-    st_body st910_12, 0, F_load64_fast, _, _
+    st_body st910_12, 0, F_load64_fast, 2, _
     st_body st910_13, 0, F_store64_fast, 17, _
     st_body st910_14, 0, F_mov_const, _, _
     st_body st910_15, 0, F_ospec_addi64, _, _
     st_body st910_16, 0, F_load64_fast, _, _
-    st_body st910_17, 0, F_vspec_umov32, _, _
+    st_body st910_17, 0, F_vspec_umov32, 3, _
     st_body st910_18, 0, F_ospec_addi64, _, _
     st_body st910_19, 1, F_bl, _, _
     st_stub st910_0, 0, F_load64_fast
@@ -13879,35 +15208,43 @@
     st_body st911_0, 0, F_ospec_eorr64, _, _
     st_body st911_1, 0, F_ospec_eor_ror64, _, _
     st_body st911_2, 0, F_ospec_eorr64, _, _
+    mov x2, x12
     st_body st911_3, 0, F_stp64_fast, _, _
     st_body st911_4, 0, F_ospec_orn_ror64, _, _
     st_body st911_5, 0, F_ospec_and_ror64, 12, _
     st_body st911_6, 0, F_ospec_eor_ror64, 12, _
-    st_body st911_7, 0, F_ospec_orn_ror64, _, _
+    st_body st911_7, 0, F_ospec_orn_ror64, _, 2
     st_body st911_8, 0, F_ospec_and_ror64, 12, _
+    mov x3, x12
     st_body st911_9, 0, F_ospec_orn_ror64, _, _
-    st_body st911_10, 0, F_ospec_eor_ror64, _, _
-    st_body st911_11, 0, F_ospec_and_ror64, _, _
-    st_body st911_12, 0, F_ospec_eor_ror64, 12, _
+    mov x4, x12
+    st_body st911_10, 0, F_ospec_eor_ror64, 3, _
+    st_body st911_11, 0, F_ospec_and_ror64, 4, _
+    st_body st911_12, 0, F_ospec_eor_ror64, 12, 2
     st_body st911_13, 0, F_stp64_fast, _, _
     st_body st911_14, 0, F_ospec_orn_ror64, _, _
     st_body st911_15, 0, F_ospec_and_ror64, 12, _
+    mov x2, x12
     st_body st911_16, 0, F_ospec_orn_ror64, _, _
-    st_body st911_17, 0, F_ospec_eor_ror64, _, _
+    st_body st911_17, 0, F_ospec_eor_ror64, 2, _
     st_body st911_18, 0, F_ospec_orn_ror64, _, _
     st_body st911_19, 0, F_ospec_and_ror64, 12, _
+    mov x2, x12
     st_body st911_20, 0, F_ospec_orn_ror64, _, _
     st_body st911_21, 0, F_ospec_and_ror64, 12, _
-    st_body st911_22, 0, F_ospec_eor_ror64, _, _
-    st_body st911_23, 0, F_ospec_eor_ror64, _, _
+    mov x3, x12
+    st_body st911_22, 0, F_ospec_eor_ror64, 2, _
+    st_body st911_23, 0, F_ospec_eor_ror64, 3, _
     st_body st911_24, 0, F_ospec_orn_ror64, _, _
     st_body st911_25, 0, F_ospec_and_ror64, 12, _
+    mov x2, x12
     st_body st911_26, 0, F_ospec_orn_ror64, _, _
-    st_body st911_27, 0, F_ospec_eor_ror64, _, _
+    mov x3, x12
+    st_body st911_27, 0, F_ospec_eor_ror64, 2, _
     st_body st911_28, 0, F_stp64_fast, _, _
     st_body st911_29, 0, F_ospec_orn_ror64, _, _
     st_body st911_30, 0, F_ospec_and_ror64, 12, _
-    st_body st911_31, 1, F_ospec_and_ror64, _, _
+    st_body st911_31, 1, F_ospec_and_ror64, 3, _
     st_stub st911_0, 0, F_ospec_eorr64
     st_stub st911_1, 0, F_ospec_eor_ror64
     st_stub st911_2, 0, F_ospec_eorr64
@@ -13942,12 +15279,15 @@
     st_stub st911_31, 1, F_ospec_and_ror64
 .gadget stitch_912
     st_body st912_0, 0, F_ospec_ubfm64, _, _
+    mov x2, x12
     st_body st912_1, 0, F_ospec_addr64, _, _
-    st_body st912_2, 0, F_ospec_ubfm64, _, _
-    st_body st912_3, 0, F_load64_rxl, _, 12
+    mov x3, x12
+    st_body st912_2, 0, F_ospec_ubfm64, 2, _
+    st_body st912_3, 0, F_load64_rxl, 3, 12
+    mov x2, x17
     st_body st912_4, 0, F_ospec_bicr64, 17, _
-    st_body st912_5, 0, F_store64_rxl, 12, _
-    st_body st912_6, 0, F_ospec_andsr64, _, _
+    st_body st912_5, 0, F_store64_rxl, 12, 3
+    st_body st912_6, 0, F_ospec_andsr64, _, 2
     st_body st912_7, 1, F_bcond_nf_ne, _, _
     st_stub st912_0, 0, F_ospec_ubfm64
     st_stub st912_1, 0, F_ospec_addr64
@@ -13961,8 +15301,9 @@
     st_body st913_0, 0, F_ldp64_fast, _, _
     st_body st913_1, 0, F_stp64_fast, _, _
     st_body st913_2, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st913_3, 0, F_store64_fast, _, _
-    st_body st913_4, 0, F_store32_fast, _, _
+    st_body st913_4, 0, F_store32_fast, 2, _
     st_body st913_5, 1, F_mov_const, _, _
     st_stub st913_0, 0, F_ldp64_fast
     st_stub st913_1, 0, F_stp64_fast
@@ -13972,18 +15313,20 @@
     st_stub st913_5, 1, F_mov_const
 .gadget stitch_914
     st_body st914_0, 0, F_mov_const, _, _
+    mov x2, x12
     st_body st914_1, 0, F_ospec_orri64, _, _
     st_body st914_2, 0, F_ospec_ubfm64, _, _
-    st_body st914_3, 0, F_ospec_addr64, _, _
+    st_body st914_3, 0, F_ospec_addr64, _, 2
     st_body st914_4, 0, F_mov_const, _, _
     st_body st914_5, 0, F_mov_const, _, _
     st_body st914_6, 0, F_mov_const, _, _
     st_body st914_7, 0, F_ldp64_fast, _, _
     st_body st914_8, 0, F_ospec_ubfm64, _, _
     st_body st914_9, 0, F_ospec_ubfm64, _, _
+    mov x2, x12
     st_body st914_10, 0, F_ospec_ubfm64, _, _
     st_body st914_11, 0, F_ospec_andi32, 12, _
-    st_body st914_12, 1, F_cbz_w, _, _
+    st_body st914_12, 1, F_cbz_w, 2, _
     st_stub st914_0, 0, F_mov_const
     st_stub st914_1, 0, F_ospec_orri64
     st_stub st914_2, 0, F_ospec_ubfm64
@@ -13999,8 +15342,9 @@
     st_stub st914_12, 1, F_cbz_w
 .gadget stitch_915
     st_body st915_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st915_1, 0, F_load32_fast, _, _
-    st_body st915_2, 0, F_ospec_andsi32, _, _
+    st_body st915_2, 0, F_ospec_andsi32, 2, _
     st_body st915_3, 1, F_bcond_nf_ne, _, _
     st_stub st915_0, 0, F_load32_fast
     st_stub st915_1, 0, F_load32_fast
@@ -14008,8 +15352,9 @@
     st_stub st915_3, 1, F_bcond_nf_ne
 .gadget stitch_916
     st_body st916_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st916_1, 0, F_mov_const, _, _
-    st_body st916_2, 0, F_ospec_andsr32, _, 12
+    st_body st916_2, 0, F_ospec_andsr32, 2, 12
     st_body st916_3, 1, F_bcond_nf_eq, _, _
     st_stub st916_0, 0, F_load32_fast
     st_stub st916_1, 0, F_mov_const
@@ -14017,9 +15362,11 @@
     st_stub st916_3, 1, F_bcond_nf_eq
 .gadget stitch_917
     st_body st917_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st917_1, 0, F_mov_const, _, _
-    st_body st917_2, 0, F_ospec_eori32, _, _
-    st_body st917_3, 0, F_ospec_andsr32, 12, _
+    mov x3, x12
+    st_body st917_2, 0, F_ospec_eori32, 2, _
+    st_body st917_3, 0, F_ospec_andsr32, 12, 3
     st_body st917_4, 1, F_bcond_nf_eq, _, _
     st_stub st917_0, 0, F_load32_fast
     st_stub st917_1, 0, F_mov_const
@@ -14029,11 +15376,14 @@
 .gadget stitch_918
     st_body st918_0, 0, F_mov_const, _, _
     st_body st918_1, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st918_2, 0, F_vspec_umov64, _, _
-    st_body st918_3, 0, F_ospec_addr64, _, 12
+    mov x3, x12
+    st_body st918_3, 0, F_ospec_addr64, 2, 12
+    mov x4, x12
     st_body st918_4, 0, F_load64_fast, 12, _
-    st_body st918_5, 0, F_load64_rxl, _, _
-    st_body st918_6, 1, F_load64_fast, _, _
+    st_body st918_5, 0, F_load64_rxl, 2, 3
+    st_body st918_6, 1, F_load64_fast, 4, _
     st_stub st918_0, 0, F_mov_const
     st_stub st918_1, 0, F_load64_fast
     st_stub st918_2, 0, F_vspec_umov64
@@ -14063,9 +15413,10 @@
     st_body st921_2, 0, F_store32_fast, 12, _
     st_body st921_3, 0, F_load32_fast, _, _
     st_body st921_4, 0, F_ospec_subi32, 17, _
+    mov x2, x12
     st_body st921_5, 0, F_vspec_umov32, _, _
     st_body st921_6, 0, F_mov_const, _, _
-    st_body st921_7, 0, F_store32_fast, _, _
+    st_body st921_7, 0, F_store32_fast, 2, _
     st_body st921_8, 1, F_b, _, _
     st_stub st921_0, 0, F_load32_fast
     st_stub st921_1, 0, F_ospec_addi32
@@ -14078,8 +15429,9 @@
     st_stub st921_8, 1, F_b
 .gadget stitch_922
     st_body st922_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st922_1, 0, F_vspec_umov64, _, _
-    st_body st922_2, 1, F_fused_cmpr64_ne, _, _
+    st_body st922_2, 1, F_fused_cmpr64_ne, _, 2
     st_stub st922_0, 0, F_load64_fast
     st_stub st922_1, 0, F_vspec_umov64
     st_stub st922_2, 1, F_fused_cmpr64_ne
@@ -14156,18 +15508,20 @@
     st_body st930_0, 0, F_stp64_fast, _, _
     st_body st930_1, 0, F_vspec_umov32, _, _
     st_body st930_2, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st930_3, 0, F_stp64_fast, _, _
     st_body st930_4, 0, F_vspec_umov64, _, _
+    mov x3, x12
     st_body st930_5, 0, F_stp64_fast, _, _
     st_body st930_6, 0, F_stp64_fast, _, _
     st_body st930_7, 0, F_store64_fast, _, _
-    st_body st930_8, 0, F_load64_fast, _, _
+    st_body st930_8, 0, F_load64_fast, 2, _
     st_body st930_9, 0, F_store64_fast, 17, _
     st_body st930_10, 0, F_mov_const, _, _
     st_body st930_11, 0, F_load64_fast, _, _
     st_body st930_12, 0, F_load64_fast, 17, _
     st_body st930_13, 0, F_load32_fast, 17, _
-    st_body st930_14, 1, F_cbz_x, _, _
+    st_body st930_14, 1, F_cbz_x, 3, _
     st_stub st930_0, 0, F_stp64_fast
     st_stub st930_1, 0, F_vspec_umov32
     st_stub st930_2, 0, F_load64_fast
@@ -14203,8 +15557,9 @@
 .gadget stitch_932
     st_body st932_0, 0, F_stp64_pre, _, _
     st_body st932_1, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st932_2, 0, F_stp64_fast, _, _
-    st_body st932_3, 0, F_ospec_subi64, _, _
+    st_body st932_3, 0, F_ospec_subi64, 2, _
     st_body st932_4, 0, F_load32_fast, 12, _
     st_body st932_5, 1, F_cbnz_w, 17, _
     st_stub st932_0, 0, F_stp64_pre
@@ -14215,8 +15570,9 @@
     st_stub st932_5, 1, F_cbnz_w
 .gadget stitch_933
     st_body st933_0, 0, F_ospec_addi64, _, _
+    mov x2, x12
     st_body st933_1, 0, F_ospec_ubfm64, _, _
-    st_body st933_2, 0, F_load64_rxs, _, 12
+    st_body st933_2, 0, F_load64_rxs, 2, 12
     st_body st933_3, 1, F_bl, _, _
     st_stub st933_0, 0, F_ospec_addi64
     st_stub st933_1, 0, F_ospec_ubfm64
@@ -14224,16 +15580,19 @@
     st_stub st933_3, 1, F_bl
 .gadget stitch_934
     st_body st934_0, 0, F_ospec_addi64, _, _
+    mov x2, x12
     st_body st934_1, 0, F_ospec_subr64, _, 12
-    st_body st934_2, 1, F_fused_cmpr64_eq, _, _
+    st_body st934_2, 1, F_fused_cmpr64_eq, 2, _
     st_stub st934_0, 0, F_ospec_addi64
     st_stub st934_1, 0, F_ospec_subr64
     st_stub st934_2, 1, F_fused_cmpr64_eq
 .gadget stitch_935
     st_body st935_0, 0, F_vspec_umov64, _, _
+    mov x2, x12
     st_body st935_1, 0, F_vspec_umov64, _, _
+    mov x3, x12
     st_body st935_2, 0, F_vspec_umov64, _, _
-    st_body st935_3, 0, F_store64_fast, _, _
+    st_body st935_3, 0, F_store64_fast, 3, 2
     st_body st935_4, 1, F_b, _, _
     st_stub st935_0, 0, F_vspec_umov64
     st_stub st935_1, 0, F_vspec_umov64
@@ -14242,15 +15601,18 @@
     st_stub st935_4, 1, F_b
 .gadget stitch_936
     st_body st936_0, 0, F_vspec_umov32, _, _
+    mov x2, x12
     st_body st936_1, 0, F_vspec_umov64, _, _
+    mov x3, x12
     st_body st936_2, 0, F_ospec_andi32, _, _
     st_body st936_3, 0, F_load64_fast, _, _
-    st_body st936_4, 0, F_ospec_ubfm64, _, _
-    st_body st936_5, 0, F_ospec_addr64, _, _
+    st_body st936_4, 0, F_ospec_ubfm64, 2, _
+    mov x2, x12
+    st_body st936_5, 0, F_ospec_addr64, 3, _
     st_body st936_6, 0, F_ospec_andi32, _, _
     st_body st936_7, 0, F_mov_const, _, _
     st_body st936_8, 0, F_ospec_andr32, _, 12
-    st_body st936_9, 0, F_store64_fast, _, _
+    st_body st936_9, 0, F_store64_fast, 2, _
     st_body st936_10, 0, F_ospec_ubfm64, _, _
     st_body st936_11, 1, F_bl, _, _
     st_stub st936_0, 0, F_vspec_umov32
@@ -14266,585 +15628,655 @@
     st_stub st936_10, 0, F_ospec_ubfm64
     st_stub st936_11, 1, F_bl
 .gadget stitch_937
-    st_body st937_0, 0, F_vspec_umov64, _, _
-    st_body st937_1, 0, F_ospec_subi64, _, _
-    st_body st937_2, 0, F_load64_fast, 12, _
-    st_body st937_3, 0, F_load64_fast, _, _
-    st_body st937_4, 0, F_load64_fast, _, _
-    st_body st937_5, 0, F_load64_fast, _, _
-    st_body st937_6, 0, F_load64_fast, _, _
-    st_body st937_7, 0, F_load64_fast, _, _
-    st_body st937_8, 0, F_load64_fast, _, _
-    st_body st937_9, 0, F_ospec_andsi64, _, _
-    st_body st937_10, 1, F_bcond_nf_eq, _, _
-    st_stub st937_0, 0, F_vspec_umov64
-    st_stub st937_1, 0, F_ospec_subi64
-    st_stub st937_2, 0, F_load64_fast
-    st_stub st937_3, 0, F_load64_fast
-    st_stub st937_4, 0, F_load64_fast
-    st_stub st937_5, 0, F_load64_fast
-    st_stub st937_6, 0, F_load64_fast
-    st_stub st937_7, 0, F_load64_fast
-    st_stub st937_8, 0, F_load64_fast
-    st_stub st937_9, 0, F_ospec_andsi64
-    st_stub st937_10, 1, F_bcond_nf_eq
+    st_body st937_0, 0, F_ospec_addr64, _, _
+    st_body st937_1, 1, F_fused_cmpr64_eq, 12, _
+    st_stub st937_0, 0, F_ospec_addr64
+    st_stub st937_1, 1, F_fused_cmpr64_eq
 .gadget stitch_938
-    st_body st938_0, 0, F_ospec_addr64, _, _
-    st_body st938_1, 1, F_fused_cmpr64_eq, 12, _
-    st_stub st938_0, 0, F_ospec_addr64
-    st_stub st938_1, 1, F_fused_cmpr64_eq
+    st_body st938_0, 0, F_load64_fast, _, _
+    mov x2, x17
+    st_body st938_1, 0, F_ospec_subi64, 17, _
+    st_body st938_2, 1, F_ospec_andsi64, 2, _
+    st_stub st938_0, 0, F_load64_fast
+    st_stub st938_1, 0, F_ospec_subi64
+    st_stub st938_2, 1, F_ospec_andsi64
 .gadget stitch_939
-    st_body st939_0, 0, F_load64_fast, _, _
-    st_body st939_1, 0, F_ospec_subi64, 17, _
-    st_body st939_2, 1, F_ospec_andsi64, _, _
-    st_stub st939_0, 0, F_load64_fast
-    st_stub st939_1, 0, F_ospec_subi64
-    st_stub st939_2, 1, F_ospec_andsi64
+    st_body st939_0, 0, F_ospec_msub32, _, _
+    mov x2, x12
+    st_body st939_1, 0, F_load64_fast, _, _
+    mov x3, x17
+    st_body st939_2, 0, F_ospec_addi32, 2, _
+    mov x2, x12
+    st_body st939_3, 0, F_load64_fast, 3, _
+    st_body st939_4, 0, F_ospec_addr_lsl64, 17, 2
+    st_body st939_5, 1, F_ret_cached, _, _
+    st_stub st939_0, 0, F_ospec_msub32
+    st_stub st939_1, 0, F_load64_fast
+    st_stub st939_2, 0, F_ospec_addi32
+    st_stub st939_3, 0, F_load64_fast
+    st_stub st939_4, 0, F_ospec_addr_lsl64
+    st_stub st939_5, 1, F_ret_cached
 .gadget stitch_940
-    st_body st940_0, 0, F_ospec_msub32, _, _
-    st_body st940_1, 0, F_load64_fast, _, _
-    st_body st940_2, 0, F_ospec_addi32, _, _
-    st_body st940_3, 0, F_load64_fast, _, _
-    st_body st940_4, 0, F_ospec_addr_lsl64, 17, _
-    st_body st940_5, 1, F_ret_cached, _, _
-    st_stub st940_0, 0, F_ospec_msub32
-    st_stub st940_1, 0, F_load64_fast
-    st_stub st940_2, 0, F_ospec_addi32
-    st_stub st940_3, 0, F_load64_fast
-    st_stub st940_4, 0, F_ospec_addr_lsl64
-    st_stub st940_5, 1, F_ret_cached
+    st_body st940_0, 0, F_stp64_pre, _, _
+    st_body st940_1, 0, F_vspec_umov64, _, _
+    st_body st940_2, 0, F_vspec_umov64, _, _
+    st_body st940_3, 0, F_ospec_addi64, _, _
+    st_body st940_4, 0, F_vspec_umov64, _, _
+    st_body st940_5, 0, F_load64_fast, _, _
+    mov x2, x17
+    st_body st940_6, 0, F_load64_fast, _, _
+    mov x3, x17
+    st_body st940_7, 0, F_load64_fast, _, _
+    mov x4, x17
+    st_body st940_8, 0, F_ldp64_fast, 2, _
+    st_body st940_9, 1, F_ospec_subr64, 3, 4
+    st_stub st940_0, 0, F_stp64_pre
+    st_stub st940_1, 0, F_vspec_umov64
+    st_stub st940_2, 0, F_vspec_umov64
+    st_stub st940_3, 0, F_ospec_addi64
+    st_stub st940_4, 0, F_vspec_umov64
+    st_stub st940_5, 0, F_load64_fast
+    st_stub st940_6, 0, F_load64_fast
+    st_stub st940_7, 0, F_load64_fast
+    st_stub st940_8, 0, F_ldp64_fast
+    st_stub st940_9, 1, F_ospec_subr64
 .gadget stitch_941
-    st_body st941_0, 0, F_stp64_pre, _, _
-    st_body st941_1, 0, F_vspec_umov64, _, _
-    st_body st941_2, 0, F_vspec_umov64, _, _
-    st_body st941_3, 0, F_ospec_addi64, _, _
-    st_body st941_4, 0, F_vspec_umov64, _, _
-    st_body st941_5, 0, F_load64_fast, _, _
-    st_body st941_6, 0, F_load64_fast, _, _
-    st_body st941_7, 0, F_load64_fast, _, _
-    st_body st941_8, 0, F_ldp64_fast, _, _
-    st_body st941_9, 1, F_ospec_subr64, _, _
-    st_stub st941_0, 0, F_stp64_pre
-    st_stub st941_1, 0, F_vspec_umov64
-    st_stub st941_2, 0, F_vspec_umov64
-    st_stub st941_3, 0, F_ospec_addi64
-    st_stub st941_4, 0, F_vspec_umov64
-    st_stub st941_5, 0, F_load64_fast
-    st_stub st941_6, 0, F_load64_fast
-    st_stub st941_7, 0, F_load64_fast
-    st_stub st941_8, 0, F_ldp64_fast
-    st_stub st941_9, 1, F_ospec_subr64
+    st_body st941_0, 0, F_ospec_addr_lsl64, _, _
+    st_body st941_1, 0, F_ospec_addi64, 12, _
+    st_body st941_2, 0, F_store64_fast, 12, _
+    st_body st941_3, 0, F_ldp64_fast, _, _
+    st_body st941_4, 0, F_ldp64_post, _, _
+    st_body st941_5, 0, F_mov_const, _, _
+    st_body st941_6, 0, F_mov_const, _, _
+    st_body st941_7, 0, F_mov_const, _, _
+    st_body st941_8, 0, F_mov_const, _, _
+    st_body st941_9, 0, F_mov_const, _, _
+    st_body st941_10, 0, F_mov_const, _, _
+    st_body st941_11, 1, F_ret_cached, _, _
+    st_stub st941_0, 0, F_ospec_addr_lsl64
+    st_stub st941_1, 0, F_ospec_addi64
+    st_stub st941_2, 0, F_store64_fast
+    st_stub st941_3, 0, F_ldp64_fast
+    st_stub st941_4, 0, F_ldp64_post
+    st_stub st941_5, 0, F_mov_const
+    st_stub st941_6, 0, F_mov_const
+    st_stub st941_7, 0, F_mov_const
+    st_stub st941_8, 0, F_mov_const
+    st_stub st941_9, 0, F_mov_const
+    st_stub st941_10, 0, F_mov_const
+    st_stub st941_11, 1, F_ret_cached
 .gadget stitch_942
-    st_body st942_0, 0, F_ospec_addr_lsl64, _, _
-    st_body st942_1, 0, F_ospec_addi64, 12, _
-    st_body st942_2, 0, F_store64_fast, 12, _
-    st_body st942_3, 0, F_ldp64_fast, _, _
-    st_body st942_4, 0, F_ldp64_post, _, _
-    st_body st942_5, 0, F_mov_const, _, _
-    st_body st942_6, 0, F_mov_const, _, _
-    st_body st942_7, 0, F_mov_const, _, _
-    st_body st942_8, 0, F_mov_const, _, _
-    st_body st942_9, 0, F_mov_const, _, _
-    st_body st942_10, 0, F_mov_const, _, _
-    st_body st942_11, 1, F_ret_cached, _, _
-    st_stub st942_0, 0, F_ospec_addr_lsl64
-    st_stub st942_1, 0, F_ospec_addi64
-    st_stub st942_2, 0, F_store64_fast
-    st_stub st942_3, 0, F_ldp64_fast
-    st_stub st942_4, 0, F_ldp64_post
-    st_stub st942_5, 0, F_mov_const
-    st_stub st942_6, 0, F_mov_const
-    st_stub st942_7, 0, F_mov_const
-    st_stub st942_8, 0, F_mov_const
-    st_stub st942_9, 0, F_mov_const
-    st_stub st942_10, 0, F_mov_const
-    st_stub st942_11, 1, F_ret_cached
+    st_body st942_0, 0, F_stp64_pre, _, _
+    st_body st942_1, 0, F_vspec_umov64, _, _
+    st_body st942_2, 0, F_vspec_umov64, _, _
+    st_body st942_3, 0, F_ospec_addi64, _, _
+    st_body st942_4, 0, F_load64_fast, _, _
+    mov x2, x17
+    st_body st942_5, 0, F_ospec_ubfm32, 17, _
+    st_body st942_6, 1, F_tb_z, 2, _
+    st_stub st942_0, 0, F_stp64_pre
+    st_stub st942_1, 0, F_vspec_umov64
+    st_stub st942_2, 0, F_vspec_umov64
+    st_stub st942_3, 0, F_ospec_addi64
+    st_stub st942_4, 0, F_load64_fast
+    st_stub st942_5, 0, F_ospec_ubfm32
+    st_stub st942_6, 1, F_tb_z
 .gadget stitch_943
-    st_body st943_0, 0, F_stp64_pre, _, _
-    st_body st943_1, 0, F_vspec_umov64, _, _
-    st_body st943_2, 0, F_vspec_umov64, _, _
-    st_body st943_3, 0, F_ospec_addi64, _, _
-    st_body st943_4, 0, F_load64_fast, _, _
-    st_body st943_5, 0, F_ospec_ubfm32, 17, _
-    st_body st943_6, 1, F_tb_z, _, _
-    st_stub st943_0, 0, F_stp64_pre
-    st_stub st943_1, 0, F_vspec_umov64
-    st_stub st943_2, 0, F_vspec_umov64
-    st_stub st943_3, 0, F_ospec_addi64
-    st_stub st943_4, 0, F_load64_fast
-    st_stub st943_5, 0, F_ospec_ubfm32
-    st_stub st943_6, 1, F_tb_z
+    st_body st943_0, 0, F_load64_fast, _, _
+    st_body st943_1, 0, F_load64_fast, 17, _
+    mov x2, x17
+    st_body st943_2, 0, F_load64_fast, _, _
+    st_body st943_3, 0, F_load32_fast, 17, _
+    st_body st943_4, 0, F_vspec_umov32, 17, _
+    st_body st943_5, 0, F_ospec_addr64, 2, 12
+    st_body st943_6, 0, F_store64_fast, 12, _
+    st_body st943_7, 0, F_load64_fast, _, _
+    st_body st943_8, 0, F_load8_fast, 17, _
+    st_body st943_9, 0, F_ospec_sbfm32, 17, _
+    st_body st943_10, 0, F_ospec_addi32, 12, _
+    st_body st943_11, 0, F_ospec_sbfm32, 12, _
+    st_body st943_12, 0, F_ospec_andi32, 12, _
+    mov x2, x12
+    st_body st943_13, 0, F_load64_fast, _, _
+    st_body st943_14, 0, F_store8_fast, 2, 17
+    st_body st943_15, 0, F_load64_fast, _, _
+    st_body st943_16, 0, F_load32_fast, 17, _
+    mov x2, x17
+    st_body st943_17, 0, F_load64_fast, _, _
+    st_body st943_18, 0, F_load32_fast, 17, _
+    st_body st943_19, 0, F_ospec_addr32, 2, 17
+    st_body st943_20, 0, F_ospec_subi32, 12, _
+    mov x2, x12
+    st_body st943_21, 0, F_load64_fast, _, _
+    st_body st943_22, 0, F_store32_fast, 2, 17
+    st_body st943_23, 0, F_load64_fast, _, _
+    st_body st943_24, 0, F_load32_fast, 17, _
+    st_body st943_25, 1, F_load32_fast, _, _
+    st_stub st943_0, 0, F_load64_fast
+    st_stub st943_1, 0, F_load64_fast
+    st_stub st943_2, 0, F_load64_fast
+    st_stub st943_3, 0, F_load32_fast
+    st_stub st943_4, 0, F_vspec_umov32
+    st_stub st943_5, 0, F_ospec_addr64
+    st_stub st943_6, 0, F_store64_fast
+    st_stub st943_7, 0, F_load64_fast
+    st_stub st943_8, 0, F_load8_fast
+    st_stub st943_9, 0, F_ospec_sbfm32
+    st_stub st943_10, 0, F_ospec_addi32
+    st_stub st943_11, 0, F_ospec_sbfm32
+    st_stub st943_12, 0, F_ospec_andi32
+    st_stub st943_13, 0, F_load64_fast
+    st_stub st943_14, 0, F_store8_fast
+    st_stub st943_15, 0, F_load64_fast
+    st_stub st943_16, 0, F_load32_fast
+    st_stub st943_17, 0, F_load64_fast
+    st_stub st943_18, 0, F_load32_fast
+    st_stub st943_19, 0, F_ospec_addr32
+    st_stub st943_20, 0, F_ospec_subi32
+    st_stub st943_21, 0, F_load64_fast
+    st_stub st943_22, 0, F_store32_fast
+    st_stub st943_23, 0, F_load64_fast
+    st_stub st943_24, 0, F_load32_fast
+    st_stub st943_25, 1, F_load32_fast
 .gadget stitch_944
-    st_body st944_0, 0, F_load64_fast, _, _
-    st_body st944_1, 0, F_load64_fast, 17, _
-    st_body st944_2, 0, F_load64_fast, _, _
-    st_body st944_3, 0, F_load32_fast, 17, _
-    st_body st944_4, 0, F_vspec_umov32, 17, _
-    st_body st944_5, 0, F_ospec_addr64, _, 12
-    st_body st944_6, 0, F_store64_fast, 12, _
-    st_body st944_7, 0, F_load64_fast, _, _
-    st_body st944_8, 0, F_load8_fast, 17, _
-    st_body st944_9, 0, F_ospec_sbfm32, 17, _
-    st_body st944_10, 0, F_ospec_addi32, 12, _
-    st_body st944_11, 0, F_ospec_sbfm32, 12, _
-    st_body st944_12, 0, F_ospec_andi32, 12, _
-    st_body st944_13, 0, F_load64_fast, _, _
-    st_body st944_14, 0, F_store8_fast, _, 17
-    st_body st944_15, 0, F_load64_fast, _, _
-    st_body st944_16, 0, F_load32_fast, 17, _
-    st_body st944_17, 0, F_load64_fast, _, _
-    st_body st944_18, 0, F_load32_fast, 17, _
-    st_body st944_19, 0, F_ospec_addr32, _, 17
-    st_body st944_20, 0, F_ospec_subi32, 12, _
-    st_body st944_21, 0, F_load64_fast, _, _
-    st_body st944_22, 0, F_store32_fast, _, 17
-    st_body st944_23, 0, F_load64_fast, _, _
-    st_body st944_24, 0, F_load32_fast, 17, _
-    st_body st944_25, 1, F_load32_fast, _, _
-    st_stub st944_0, 0, F_load64_fast
-    st_stub st944_1, 0, F_load64_fast
-    st_stub st944_2, 0, F_load64_fast
-    st_stub st944_3, 0, F_load32_fast
-    st_stub st944_4, 0, F_vspec_umov32
-    st_stub st944_5, 0, F_ospec_addr64
-    st_stub st944_6, 0, F_store64_fast
-    st_stub st944_7, 0, F_load64_fast
-    st_stub st944_8, 0, F_load8_fast
-    st_stub st944_9, 0, F_ospec_sbfm32
-    st_stub st944_10, 0, F_ospec_addi32
-    st_stub st944_11, 0, F_ospec_sbfm32
-    st_stub st944_12, 0, F_ospec_andi32
-    st_stub st944_13, 0, F_load64_fast
-    st_stub st944_14, 0, F_store8_fast
-    st_stub st944_15, 0, F_load64_fast
-    st_stub st944_16, 0, F_load32_fast
-    st_stub st944_17, 0, F_load64_fast
-    st_stub st944_18, 0, F_load32_fast
-    st_stub st944_19, 0, F_ospec_addr32
-    st_stub st944_20, 0, F_ospec_subi32
-    st_stub st944_21, 0, F_load64_fast
-    st_stub st944_22, 0, F_store32_fast
-    st_stub st944_23, 0, F_load64_fast
-    st_stub st944_24, 0, F_load32_fast
-    st_stub st944_25, 1, F_load32_fast
+    st_body st944_0, 0, F_vspec_umov32, _, _
+    st_body st944_1, 0, F_vspec_umov64, _, _
+    st_body st944_2, 0, F_vspec_umov64, _, _
+    mov x2, x12
+    st_body st944_3, 0, F_mov_const, _, _
+    st_body st944_4, 0, F_load8_fast, 2, _
+    st_body st944_5, 0, F_ospec_subi32, 17, _
+    st_body st944_6, 1, F_fused_cmpi32_ls, 12, _
+    st_stub st944_0, 0, F_vspec_umov32
+    st_stub st944_1, 0, F_vspec_umov64
+    st_stub st944_2, 0, F_vspec_umov64
+    st_stub st944_3, 0, F_mov_const
+    st_stub st944_4, 0, F_load8_fast
+    st_stub st944_5, 0, F_ospec_subi32
+    st_stub st944_6, 1, F_fused_cmpi32_ls
 .gadget stitch_945
-    st_body st945_0, 0, F_vspec_umov32, _, _
-    st_body st945_1, 0, F_vspec_umov64, _, _
-    st_body st945_2, 0, F_vspec_umov64, _, _
-    st_body st945_3, 0, F_mov_const, _, _
-    st_body st945_4, 0, F_load8_fast, _, _
-    st_body st945_5, 0, F_ospec_subi32, 17, _
-    st_body st945_6, 1, F_fused_cmpi32_ls, 12, _
-    st_stub st945_0, 0, F_vspec_umov32
-    st_stub st945_1, 0, F_vspec_umov64
-    st_stub st945_2, 0, F_vspec_umov64
-    st_stub st945_3, 0, F_mov_const
-    st_stub st945_4, 0, F_load8_fast
-    st_stub st945_5, 0, F_ospec_subi32
-    st_stub st945_6, 1, F_fused_cmpi32_ls
+    st_body st945_0, 0, F_stp64_fast, _, _
+    st_body st945_1, 0, F_ospec_addi64, _, _
+    st_body st945_2, 0, F_mov_const, _, _
+    st_body st945_3, 0, F_load64_fast, _, _
+    st_body st945_4, 0, F_stp64_fast, _, _
+    st_body st945_5, 0, F_mov_const, _, _
+    st_body st945_6, 0, F_store64_fast, _, _
+    st_body st945_7, 0, F_stp64_fast, _, _
+    st_body st945_8, 0, F_vspec_umov64, _, _
+    st_body st945_9, 1, F_bl, _, _
+    st_stub st945_0, 0, F_stp64_fast
+    st_stub st945_1, 0, F_ospec_addi64
+    st_stub st945_2, 0, F_mov_const
+    st_stub st945_3, 0, F_load64_fast
+    st_stub st945_4, 0, F_stp64_fast
+    st_stub st945_5, 0, F_mov_const
+    st_stub st945_6, 0, F_store64_fast
+    st_stub st945_7, 0, F_stp64_fast
+    st_stub st945_8, 0, F_vspec_umov64
+    st_stub st945_9, 1, F_bl
 .gadget stitch_946
-    st_body st946_0, 0, F_stp64_fast, _, _
-    st_body st946_1, 0, F_ospec_addi64, _, _
-    st_body st946_2, 0, F_mov_const, _, _
-    st_body st946_3, 0, F_load64_fast, _, _
-    st_body st946_4, 0, F_stp64_fast, _, _
-    st_body st946_5, 0, F_mov_const, _, _
-    st_body st946_6, 0, F_store64_fast, _, _
-    st_body st946_7, 0, F_stp64_fast, _, _
-    st_body st946_8, 0, F_vspec_umov64, _, _
-    st_body st946_9, 1, F_bl, _, _
-    st_stub st946_0, 0, F_stp64_fast
-    st_stub st946_1, 0, F_ospec_addi64
-    st_stub st946_2, 0, F_mov_const
-    st_stub st946_3, 0, F_load64_fast
-    st_stub st946_4, 0, F_stp64_fast
-    st_stub st946_5, 0, F_mov_const
-    st_stub st946_6, 0, F_store64_fast
-    st_stub st946_7, 0, F_stp64_fast
-    st_stub st946_8, 0, F_vspec_umov64
-    st_stub st946_9, 1, F_bl
+    st_body st946_0, 0, F_ospec_addi64, _, _
+    st_body st946_1, 0, F_load16_rxs, 12, _
+    st_body st946_2, 0, F_ospec_mul32, _, 17
+    st_body st946_3, 1, F_fused_cmpr32_ge, _, 12
+    st_stub st946_0, 0, F_ospec_addi64
+    st_stub st946_1, 0, F_load16_rxs
+    st_stub st946_2, 0, F_ospec_mul32
+    st_stub st946_3, 1, F_fused_cmpr32_ge
 .gadget stitch_947
-    st_body st947_0, 0, F_ospec_addi64, _, _
-    st_body st947_1, 0, F_load16_rxs, 12, _
-    st_body st947_2, 0, F_ospec_mul32, _, 17
-    st_body st947_3, 1, F_fused_cmpr32_ge, _, 12
-    st_stub st947_0, 0, F_ospec_addi64
-    st_stub st947_1, 0, F_load16_rxs
-    st_stub st947_2, 0, F_ospec_mul32
-    st_stub st947_3, 1, F_fused_cmpr32_ge
+    st_body st947_0, 0, F_ospec_addr_lsl64, _, _
+    mov x2, x12
+    st_body st947_1, 0, F_load32_rxl, _, _
+    mov x3, x17
+    st_body st947_2, 0, F_load32_fast, 2, _
+    st_body st947_3, 0, F_ospec_addr32, 3, 17
+    st_body st947_4, 0, F_store32_rxl, 12, _
+    st_body st947_5, 0, F_ospec_addi64, _, _
+    st_body st947_6, 1, F_fused_cmpi64_ne, 12, _
+    st_stub st947_0, 0, F_ospec_addr_lsl64
+    st_stub st947_1, 0, F_load32_rxl
+    st_stub st947_2, 0, F_load32_fast
+    st_stub st947_3, 0, F_ospec_addr32
+    st_stub st947_4, 0, F_store32_rxl
+    st_stub st947_5, 0, F_ospec_addi64
+    st_stub st947_6, 1, F_fused_cmpi64_ne
 .gadget stitch_948
-    st_body st948_0, 0, F_ospec_addr_lsl64, _, _
-    st_body st948_1, 0, F_load32_rxl, _, _
-    st_body st948_2, 0, F_load32_fast, _, _
-    st_body st948_3, 0, F_ospec_addr32, _, 17
-    st_body st948_4, 0, F_store32_rxl, 12, _
-    st_body st948_5, 0, F_ospec_addi64, _, _
-    st_body st948_6, 1, F_fused_cmpi64_ne, 12, _
-    st_stub st948_0, 0, F_ospec_addr_lsl64
-    st_stub st948_1, 0, F_load32_rxl
-    st_stub st948_2, 0, F_load32_fast
-    st_stub st948_3, 0, F_ospec_addr32
-    st_stub st948_4, 0, F_store32_rxl
-    st_stub st948_5, 0, F_ospec_addi64
-    st_stub st948_6, 1, F_fused_cmpi64_ne
+    st_body st948_0, 0, F_vspec_umov64, _, _
+    mov x2, x12
+    st_body st948_1, 0, F_vspec_umov64, _, _
+    mov x3, x12
+    st_body st948_2, 0, F_load8_rxl, 12, 2
+    mov x4, x17
+    st_body st948_3, 0, F_ospec_addr64, 3, 2
+    mov x2, x12
+    st_body st948_4, 0, F_ospec_addi32, 4, _
+    mov x5, x12
+    st_body st948_5, 0, F_ospec_add_uxtb64, 2, 4
+    mov x2, x12
+    st_body st948_6, 0, F_ospec_andi32, 5, _
+    mov x4, x12
+    st_body st948_7, 0, F_store8_rxl, 12, 3
+    st_body st948_8, 0, F_store64_fast, _, 2
+    st_body st948_9, 1, F_fused_cmpi32_eq, 4, _
+    st_stub st948_0, 0, F_vspec_umov64
+    st_stub st948_1, 0, F_vspec_umov64
+    st_stub st948_2, 0, F_load8_rxl
+    st_stub st948_3, 0, F_ospec_addr64
+    st_stub st948_4, 0, F_ospec_addi32
+    st_stub st948_5, 0, F_ospec_add_uxtb64
+    st_stub st948_6, 0, F_ospec_andi32
+    st_stub st948_7, 0, F_store8_rxl
+    st_stub st948_8, 0, F_store64_fast
+    st_stub st948_9, 1, F_fused_cmpi32_eq
 .gadget stitch_949
-    st_body st949_0, 0, F_vspec_umov64, _, _
-    st_body st949_1, 0, F_vspec_umov64, _, _
-    st_body st949_2, 0, F_load8_rxl, 12, _
-    st_body st949_3, 0, F_ospec_addr64, _, _
-    st_body st949_4, 0, F_ospec_addi32, _, _
-    st_body st949_5, 0, F_ospec_add_uxtb64, _, _
-    st_body st949_6, 0, F_ospec_andi32, _, _
-    st_body st949_7, 0, F_store8_rxl, 12, _
-    st_body st949_8, 0, F_store64_fast, _, _
-    st_body st949_9, 1, F_fused_cmpi32_eq, _, _
-    st_stub st949_0, 0, F_vspec_umov64
-    st_stub st949_1, 0, F_vspec_umov64
-    st_stub st949_2, 0, F_load8_rxl
-    st_stub st949_3, 0, F_ospec_addr64
-    st_stub st949_4, 0, F_ospec_addi32
-    st_stub st949_5, 0, F_ospec_add_uxtb64
-    st_stub st949_6, 0, F_ospec_andi32
-    st_stub st949_7, 0, F_store8_rxl
-    st_stub st949_8, 0, F_store64_fast
-    st_stub st949_9, 1, F_fused_cmpi32_eq
+    st_body st949_0, 0, F_ospec_ubfm64, _, _
+    mov x2, x12
+    st_body st949_1, 0, F_ospec_sbfm64, _, _
+    mov x3, x12
+    st_body st949_2, 0, F_ospec_add_sxtw64, 2, _
+    mov x2, x12
+    st_body st949_3, 0, F_ospec_addi64, _, _
+    mov x4, x12
+    st_body st949_4, 0, F_vspec_umov64, _, _
+    st_body st949_5, 0, F_vspec_umov64, 4, _
+    st_body st949_6, 0, F_ospec_addr_lsl64, 3, 2
+    mov x2, x12
+    st_body st949_7, 0, F_store32_fast, _, _
+    st_body st949_8, 0, F_ospec_addr_lsl64, _, 2
+    st_body st949_9, 0, F_load64_fast, 12, _
+    st_body st949_10, 0, F_stp64_fast, _, _
+    st_body st949_11, 0, F_stp64_fast, _, _
+    st_body st949_12, 0, F_stp64_fast, _, _
+    st_body st949_13, 1, F_bl, _, _
+    st_stub st949_0, 0, F_ospec_ubfm64
+    st_stub st949_1, 0, F_ospec_sbfm64
+    st_stub st949_2, 0, F_ospec_add_sxtw64
+    st_stub st949_3, 0, F_ospec_addi64
+    st_stub st949_4, 0, F_vspec_umov64
+    st_stub st949_5, 0, F_vspec_umov64
+    st_stub st949_6, 0, F_ospec_addr_lsl64
+    st_stub st949_7, 0, F_store32_fast
+    st_stub st949_8, 0, F_ospec_addr_lsl64
+    st_stub st949_9, 0, F_load64_fast
+    st_stub st949_10, 0, F_stp64_fast
+    st_stub st949_11, 0, F_stp64_fast
+    st_stub st949_12, 0, F_stp64_fast
+    st_stub st949_13, 1, F_bl
 .gadget stitch_950
-    st_body st950_0, 0, F_ospec_ubfm64, _, _
-    st_body st950_1, 0, F_ospec_sbfm64, _, _
-    st_body st950_2, 0, F_ospec_add_sxtw64, _, _
+    st_body st950_0, 0, F_stp64_pre, _, _
+    st_body st950_1, 0, F_vspec_umov64, _, _
+    st_body st950_2, 0, F_ospec_ubfm32, _, _
+    mov x2, x12
     st_body st950_3, 0, F_ospec_addi64, _, _
-    st_body st950_4, 0, F_vspec_umov64, _, _
-    st_body st950_5, 0, F_vspec_umov64, _, _
-    st_body st950_6, 0, F_ospec_addr_lsl64, _, _
-    st_body st950_7, 0, F_store32_fast, _, _
-    st_body st950_8, 0, F_ospec_addr_lsl64, _, _
-    st_body st950_9, 0, F_load64_fast, 12, _
-    st_body st950_10, 0, F_stp64_fast, _, _
-    st_body st950_11, 0, F_stp64_fast, _, _
-    st_body st950_12, 0, F_stp64_fast, _, _
-    st_body st950_13, 1, F_bl, _, _
-    st_stub st950_0, 0, F_ospec_ubfm64
-    st_stub st950_1, 0, F_ospec_sbfm64
-    st_stub st950_2, 0, F_ospec_add_sxtw64
+    st_body st950_4, 0, F_ospec_andi32, _, _
+    st_body st950_5, 0, F_load64_fast, _, _
+    mov x3, x17
+    st_body st950_6, 0, F_ospec_eori32, 2, _
+    st_body st950_7, 0, F_load64_fast, _, _
+    mov x2, x17
+    st_body st950_8, 0, F_load64_fast, _, _
+    mov x4, x17
+    st_body st950_9, 0, F_ospec_ubfm32, 3, _
+    mov x3, x12
+    st_body st950_10, 0, F_ospec_ubfm64, 2, _
+    st_body st950_11, 0, F_ospec_eori32, 3, _
+    st_body st950_12, 1, F_tb_z, 4, _
+    st_stub st950_0, 0, F_stp64_pre
+    st_stub st950_1, 0, F_vspec_umov64
+    st_stub st950_2, 0, F_ospec_ubfm32
     st_stub st950_3, 0, F_ospec_addi64
-    st_stub st950_4, 0, F_vspec_umov64
-    st_stub st950_5, 0, F_vspec_umov64
-    st_stub st950_6, 0, F_ospec_addr_lsl64
-    st_stub st950_7, 0, F_store32_fast
-    st_stub st950_8, 0, F_ospec_addr_lsl64
-    st_stub st950_9, 0, F_load64_fast
-    st_stub st950_10, 0, F_stp64_fast
-    st_stub st950_11, 0, F_stp64_fast
-    st_stub st950_12, 0, F_stp64_fast
-    st_stub st950_13, 1, F_bl
+    st_stub st950_4, 0, F_ospec_andi32
+    st_stub st950_5, 0, F_load64_fast
+    st_stub st950_6, 0, F_ospec_eori32
+    st_stub st950_7, 0, F_load64_fast
+    st_stub st950_8, 0, F_load64_fast
+    st_stub st950_9, 0, F_ospec_ubfm32
+    st_stub st950_10, 0, F_ospec_ubfm64
+    st_stub st950_11, 0, F_ospec_eori32
+    st_stub st950_12, 1, F_tb_z
 .gadget stitch_951
-    st_body st951_0, 0, F_stp64_pre, _, _
-    st_body st951_1, 0, F_vspec_umov64, _, _
-    st_body st951_2, 0, F_ospec_ubfm32, _, _
-    st_body st951_3, 0, F_ospec_addi64, _, _
-    st_body st951_4, 0, F_ospec_andi32, _, _
-    st_body st951_5, 0, F_load64_fast, _, _
-    st_body st951_6, 0, F_ospec_eori32, _, _
-    st_body st951_7, 0, F_load64_fast, _, _
-    st_body st951_8, 0, F_load64_fast, _, _
-    st_body st951_9, 0, F_ospec_ubfm32, _, _
-    st_body st951_10, 0, F_ospec_ubfm64, _, _
-    st_body st951_11, 0, F_ospec_eori32, _, _
-    st_body st951_12, 1, F_tb_z, _, _
-    st_stub st951_0, 0, F_stp64_pre
-    st_stub st951_1, 0, F_vspec_umov64
-    st_stub st951_2, 0, F_ospec_ubfm32
-    st_stub st951_3, 0, F_ospec_addi64
-    st_stub st951_4, 0, F_ospec_andi32
-    st_stub st951_5, 0, F_load64_fast
-    st_stub st951_6, 0, F_ospec_eori32
-    st_stub st951_7, 0, F_load64_fast
-    st_stub st951_8, 0, F_load64_fast
-    st_stub st951_9, 0, F_ospec_ubfm32
-    st_stub st951_10, 0, F_ospec_ubfm64
-    st_stub st951_11, 0, F_ospec_eori32
-    st_stub st951_12, 1, F_tb_z
+    st_body st951_0, 0, F_ospec_ubfm64, _, _
+    mov x2, x12
+    st_body st951_1, 0, F_ospec_ubfm32, _, _
+    st_body st951_2, 0, F_ospec_add_uxtw64, 2, _
+    mov x2, x12
+    st_body st951_3, 0, F_vspec_umov32, _, _
+    st_body st951_4, 0, F_ospec_addr_lsl64, 12, 2
+    st_body st951_5, 0, F_ospec_addr_lsl64, _, 12
+    mov x2, x12
+    st_body st951_6, 0, F_load64_fast, 12, _
+    st_body st951_7, 0, F_ospec_addr64, _, 17
+    st_body st951_8, 0, F_store64_fast, 12, 2
+    st_body st951_9, 0, F_load64_fast, _, _
+    st_body st951_10, 0, F_ospec_andi32, 17, _
+    st_body st951_11, 1, F_fused_cmpr32_eq, _, 12
+    st_stub st951_0, 0, F_ospec_ubfm64
+    st_stub st951_1, 0, F_ospec_ubfm32
+    st_stub st951_2, 0, F_ospec_add_uxtw64
+    st_stub st951_3, 0, F_vspec_umov32
+    st_stub st951_4, 0, F_ospec_addr_lsl64
+    st_stub st951_5, 0, F_ospec_addr_lsl64
+    st_stub st951_6, 0, F_load64_fast
+    st_stub st951_7, 0, F_ospec_addr64
+    st_stub st951_8, 0, F_store64_fast
+    st_stub st951_9, 0, F_load64_fast
+    st_stub st951_10, 0, F_ospec_andi32
+    st_stub st951_11, 1, F_fused_cmpr32_eq
 .gadget stitch_952
-    st_body st952_0, 0, F_ospec_ubfm64, _, _
-    st_body st952_1, 0, F_ospec_ubfm32, _, _
-    st_body st952_2, 0, F_ospec_add_uxtw64, _, _
-    st_body st952_3, 0, F_vspec_umov32, _, _
-    st_body st952_4, 0, F_ospec_addr_lsl64, 12, _
-    st_body st952_5, 0, F_ospec_addr_lsl64, _, 12
-    st_body st952_6, 0, F_load64_fast, 12, _
-    st_body st952_7, 0, F_ospec_addr64, _, 17
-    st_body st952_8, 0, F_store64_fast, 12, _
-    st_body st952_9, 0, F_load64_fast, _, _
-    st_body st952_10, 0, F_ospec_andi32, 17, _
-    st_body st952_11, 1, F_fused_cmpr32_eq, _, 12
-    st_stub st952_0, 0, F_ospec_ubfm64
-    st_stub st952_1, 0, F_ospec_ubfm32
-    st_stub st952_2, 0, F_ospec_add_uxtw64
-    st_stub st952_3, 0, F_vspec_umov32
-    st_stub st952_4, 0, F_ospec_addr_lsl64
-    st_stub st952_5, 0, F_ospec_addr_lsl64
-    st_stub st952_6, 0, F_load64_fast
-    st_stub st952_7, 0, F_ospec_addr64
-    st_stub st952_8, 0, F_store64_fast
-    st_stub st952_9, 0, F_load64_fast
-    st_stub st952_10, 0, F_ospec_andi32
-    st_stub st952_11, 1, F_fused_cmpr32_eq
+    st_body st952_0, 0, F_ospec_orn_ror64, _, _
+    mov x2, x12
+    st_body st952_1, 0, F_ospec_eorr64, _, _
+    mov x3, x12
+    st_body st952_2, 0, F_ospec_eorr64, _, _
+    st_body st952_3, 0, F_ospec_eorr64, _, _
+    st_body st952_4, 0, F_ospec_eorr64, _, _
+    st_body st952_5, 0, F_ospec_and_ror64, 2, _
+    mov x2, x12
+    st_body st952_6, 0, F_ospec_eorr64, _, _
+    st_body st952_7, 0, F_ospec_orn_ror64, _, _
+    mov x4, x12
+    st_body st952_8, 0, F_ospec_eorr64, 2, 3
+    st_body st952_9, 0, F_ospec_and_ror64, 4, _
+    st_body st952_10, 0, F_ospec_eor_ror64, 12, _
+    st_body st952_11, 0, F_stp64_fast, _, _
+    st_body st952_12, 0, F_ospec_orn_ror64, _, _
+    st_body st952_13, 0, F_ospec_and_ror64, 12, _
+    mov x2, x12
+    st_body st952_14, 0, F_ospec_eorr64, _, _
+    st_body st952_15, 0, F_ospec_eor_ror64, 2, _
+    st_body st952_16, 0, F_ospec_bic_ror64, 3, _
+    st_body st952_17, 0, F_ospec_eor_ror64, 12, _
+    st_body st952_18, 0, F_ospec_mvn64, _, _
+    st_body st952_19, 0, F_ospec_and_ror64, 12, _
+    mov x2, x12
+    st_body st952_20, 0, F_stp64_fast, _, _
+    st_body st952_21, 0, F_ospec_orn_ror64, _, _
+    mov x3, x12
+    st_body st952_22, 0, F_ospec_eor_ror64, 2, _
+    st_body st952_23, 0, F_ospec_and_ror64, 3, _
+    st_body st952_24, 0, F_ospec_eor_ror64, 12, _
+    st_body st952_25, 0, F_stp64_fast, _, _
+    st_body st952_26, 0, F_ospec_orn_ror64, _, _
+    st_body st952_27, 0, F_ospec_and_ror64, 12, _
+    mov x2, x12
+    st_body st952_28, 0, F_ospec_orn_ror64, _, _
+    mov x3, x12
+    st_body st952_29, 0, F_ospec_eor_ror64, 2, _
+    st_body st952_30, 0, F_ospec_and_ror64, 3, _
+    st_body st952_31, 1, F_ospec_eorr64, _, _
+    st_stub st952_0, 0, F_ospec_orn_ror64
+    st_stub st952_1, 0, F_ospec_eorr64
+    st_stub st952_2, 0, F_ospec_eorr64
+    st_stub st952_3, 0, F_ospec_eorr64
+    st_stub st952_4, 0, F_ospec_eorr64
+    st_stub st952_5, 0, F_ospec_and_ror64
+    st_stub st952_6, 0, F_ospec_eorr64
+    st_stub st952_7, 0, F_ospec_orn_ror64
+    st_stub st952_8, 0, F_ospec_eorr64
+    st_stub st952_9, 0, F_ospec_and_ror64
+    st_stub st952_10, 0, F_ospec_eor_ror64
+    st_stub st952_11, 0, F_stp64_fast
+    st_stub st952_12, 0, F_ospec_orn_ror64
+    st_stub st952_13, 0, F_ospec_and_ror64
+    st_stub st952_14, 0, F_ospec_eorr64
+    st_stub st952_15, 0, F_ospec_eor_ror64
+    st_stub st952_16, 0, F_ospec_bic_ror64
+    st_stub st952_17, 0, F_ospec_eor_ror64
+    st_stub st952_18, 0, F_ospec_mvn64
+    st_stub st952_19, 0, F_ospec_and_ror64
+    st_stub st952_20, 0, F_stp64_fast
+    st_stub st952_21, 0, F_ospec_orn_ror64
+    st_stub st952_22, 0, F_ospec_eor_ror64
+    st_stub st952_23, 0, F_ospec_and_ror64
+    st_stub st952_24, 0, F_ospec_eor_ror64
+    st_stub st952_25, 0, F_stp64_fast
+    st_stub st952_26, 0, F_ospec_orn_ror64
+    st_stub st952_27, 0, F_ospec_and_ror64
+    st_stub st952_28, 0, F_ospec_orn_ror64
+    st_stub st952_29, 0, F_ospec_eor_ror64
+    st_stub st952_30, 0, F_ospec_and_ror64
+    st_stub st952_31, 1, F_ospec_eorr64
 .gadget stitch_953
-    st_body st953_0, 0, F_ospec_orn_ror64, _, _
-    st_body st953_1, 0, F_ospec_eorr64, _, _
-    st_body st953_2, 0, F_ospec_eorr64, _, _
-    st_body st953_3, 0, F_ospec_eorr64, _, _
-    st_body st953_4, 0, F_ospec_eorr64, _, _
-    st_body st953_5, 0, F_ospec_and_ror64, _, _
-    st_body st953_6, 0, F_ospec_eorr64, _, _
-    st_body st953_7, 0, F_ospec_orn_ror64, _, _
-    st_body st953_8, 0, F_ospec_eorr64, _, _
-    st_body st953_9, 0, F_ospec_and_ror64, _, _
-    st_body st953_10, 0, F_ospec_eor_ror64, 12, _
-    st_body st953_11, 0, F_stp64_fast, _, _
-    st_body st953_12, 0, F_ospec_orn_ror64, _, _
-    st_body st953_13, 0, F_ospec_and_ror64, 12, _
-    st_body st953_14, 0, F_ospec_eorr64, _, _
-    st_body st953_15, 0, F_ospec_eor_ror64, _, _
-    st_body st953_16, 0, F_ospec_bic_ror64, _, _
-    st_body st953_17, 0, F_ospec_eor_ror64, 12, _
-    st_body st953_18, 0, F_ospec_mvn64, _, _
-    st_body st953_19, 0, F_ospec_and_ror64, 12, _
-    st_body st953_20, 0, F_stp64_fast, _, _
-    st_body st953_21, 0, F_ospec_orn_ror64, _, _
-    st_body st953_22, 0, F_ospec_eor_ror64, _, _
-    st_body st953_23, 0, F_ospec_and_ror64, _, _
-    st_body st953_24, 0, F_ospec_eor_ror64, 12, _
-    st_body st953_25, 0, F_stp64_fast, _, _
-    st_body st953_26, 0, F_ospec_orn_ror64, _, _
-    st_body st953_27, 0, F_ospec_and_ror64, 12, _
-    st_body st953_28, 0, F_ospec_orn_ror64, _, _
-    st_body st953_29, 0, F_ospec_eor_ror64, _, _
-    st_body st953_30, 0, F_ospec_and_ror64, _, _
-    st_body st953_31, 1, F_ospec_eorr64, _, _
-    st_stub st953_0, 0, F_ospec_orn_ror64
-    st_stub st953_1, 0, F_ospec_eorr64
-    st_stub st953_2, 0, F_ospec_eorr64
-    st_stub st953_3, 0, F_ospec_eorr64
-    st_stub st953_4, 0, F_ospec_eorr64
-    st_stub st953_5, 0, F_ospec_and_ror64
-    st_stub st953_6, 0, F_ospec_eorr64
-    st_stub st953_7, 0, F_ospec_orn_ror64
-    st_stub st953_8, 0, F_ospec_eorr64
-    st_stub st953_9, 0, F_ospec_and_ror64
-    st_stub st953_10, 0, F_ospec_eor_ror64
-    st_stub st953_11, 0, F_stp64_fast
-    st_stub st953_12, 0, F_ospec_orn_ror64
-    st_stub st953_13, 0, F_ospec_and_ror64
-    st_stub st953_14, 0, F_ospec_eorr64
-    st_stub st953_15, 0, F_ospec_eor_ror64
-    st_stub st953_16, 0, F_ospec_bic_ror64
-    st_stub st953_17, 0, F_ospec_eor_ror64
-    st_stub st953_18, 0, F_ospec_mvn64
-    st_stub st953_19, 0, F_ospec_and_ror64
-    st_stub st953_20, 0, F_stp64_fast
-    st_stub st953_21, 0, F_ospec_orn_ror64
-    st_stub st953_22, 0, F_ospec_eor_ror64
-    st_stub st953_23, 0, F_ospec_and_ror64
+    st_body st953_0, 0, F_ospec_eor_ror64, _, _
+    st_body st953_1, 0, F_ospec_eor_ror64, _, _
+    st_body st953_2, 0, F_stp64_fast, _, _
+    st_body st953_3, 0, F_ospec_orn_ror64, _, _
+    st_body st953_4, 0, F_ospec_and_ror64, 12, _
+    st_body st953_5, 0, F_ospec_eor_ror64, 12, _
+    st_body st953_6, 0, F_ospec_orn_ror64, _, _
+    st_body st953_7, 0, F_ospec_and_ror64, 12, _
+    mov x2, x12
+    st_body st953_8, 0, F_ospec_orn_ror64, _, _
+    mov x3, x12
+    st_body st953_9, 0, F_ospec_eor_ror64, 2, _
+    st_body st953_10, 0, F_ospec_and_ror64, 3, _
+    st_body st953_11, 0, F_ospec_eor_ror64, 12, _
+    st_body st953_12, 0, F_stp64_fast, _, _
+    st_body st953_13, 0, F_ospec_orn_ror64, _, _
+    st_body st953_14, 0, F_ospec_and_ror64, 12, _
+    mov x2, x12
+    st_body st953_15, 0, F_ospec_orn_ror64, _, _
+    mov x3, x12
+    st_body st953_16, 0, F_ospec_eor_ror64, 2, _
+    st_body st953_17, 0, F_ospec_orn_ror64, _, _
+    st_body st953_18, 0, F_ospec_and_ror64, 12, _
+    mov x2, x12
+    st_body st953_19, 0, F_ospec_orn_ror64, _, _
+    mov x4, x12
+    st_body st953_20, 0, F_ospec_and_ror64, _, _
+    mov x5, x12
+    st_body st953_21, 0, F_ospec_and_ror64, 3, _
+    mov x3, x12
+    st_body st953_22, 0, F_ospec_and_ror64, 4, _
+    mov x4, x12
+    st_body st953_23, 0, F_ospec_eor_ror64, 5, _
+    st_body st953_24, 0, F_ospec_eor_ror64, 3, _
+    st_body st953_25, 0, F_ospec_eor_ror64, 2, _
+    st_body st953_26, 0, F_ospec_eor_ror64, 4, _
+    mov x2, x12
+    st_body st953_27, 0, F_stp64_fast, _, _
+    st_body st953_28, 0, F_stp64_fast, _, _
+    st_body st953_29, 0, F_stp64_fast, _, _
+    st_body st953_30, 0, F_stp64_fast, _, _
+    st_body st953_31, 1, F_store64_fast, 2, _
+    st_stub st953_0, 0, F_ospec_eor_ror64
+    st_stub st953_1, 0, F_ospec_eor_ror64
+    st_stub st953_2, 0, F_stp64_fast
+    st_stub st953_3, 0, F_ospec_orn_ror64
+    st_stub st953_4, 0, F_ospec_and_ror64
+    st_stub st953_5, 0, F_ospec_eor_ror64
+    st_stub st953_6, 0, F_ospec_orn_ror64
+    st_stub st953_7, 0, F_ospec_and_ror64
+    st_stub st953_8, 0, F_ospec_orn_ror64
+    st_stub st953_9, 0, F_ospec_eor_ror64
+    st_stub st953_10, 0, F_ospec_and_ror64
+    st_stub st953_11, 0, F_ospec_eor_ror64
+    st_stub st953_12, 0, F_stp64_fast
+    st_stub st953_13, 0, F_ospec_orn_ror64
+    st_stub st953_14, 0, F_ospec_and_ror64
+    st_stub st953_15, 0, F_ospec_orn_ror64
+    st_stub st953_16, 0, F_ospec_eor_ror64
+    st_stub st953_17, 0, F_ospec_orn_ror64
+    st_stub st953_18, 0, F_ospec_and_ror64
+    st_stub st953_19, 0, F_ospec_orn_ror64
+    st_stub st953_20, 0, F_ospec_and_ror64
+    st_stub st953_21, 0, F_ospec_and_ror64
+    st_stub st953_22, 0, F_ospec_and_ror64
+    st_stub st953_23, 0, F_ospec_eor_ror64
     st_stub st953_24, 0, F_ospec_eor_ror64
-    st_stub st953_25, 0, F_stp64_fast
-    st_stub st953_26, 0, F_ospec_orn_ror64
-    st_stub st953_27, 0, F_ospec_and_ror64
-    st_stub st953_28, 0, F_ospec_orn_ror64
-    st_stub st953_29, 0, F_ospec_eor_ror64
-    st_stub st953_30, 0, F_ospec_and_ror64
-    st_stub st953_31, 1, F_ospec_eorr64
+    st_stub st953_25, 0, F_ospec_eor_ror64
+    st_stub st953_26, 0, F_ospec_eor_ror64
+    st_stub st953_27, 0, F_stp64_fast
+    st_stub st953_28, 0, F_stp64_fast
+    st_stub st953_29, 0, F_stp64_fast
+    st_stub st953_30, 0, F_stp64_fast
+    st_stub st953_31, 1, F_store64_fast
 .gadget stitch_954
-    st_body st954_0, 0, F_ospec_eor_ror64, _, _
-    st_body st954_1, 0, F_ospec_eor_ror64, _, _
-    st_body st954_2, 0, F_stp64_fast, _, _
-    st_body st954_3, 0, F_ospec_orn_ror64, _, _
-    st_body st954_4, 0, F_ospec_and_ror64, 12, _
-    st_body st954_5, 0, F_ospec_eor_ror64, 12, _
-    st_body st954_6, 0, F_ospec_orn_ror64, _, _
-    st_body st954_7, 0, F_ospec_and_ror64, 12, _
-    st_body st954_8, 0, F_ospec_orn_ror64, _, _
-    st_body st954_9, 0, F_ospec_eor_ror64, _, _
-    st_body st954_10, 0, F_ospec_and_ror64, _, _
-    st_body st954_11, 0, F_ospec_eor_ror64, 12, _
-    st_body st954_12, 0, F_stp64_fast, _, _
-    st_body st954_13, 0, F_ospec_orn_ror64, _, _
-    st_body st954_14, 0, F_ospec_and_ror64, 12, _
-    st_body st954_15, 0, F_ospec_orn_ror64, _, _
-    st_body st954_16, 0, F_ospec_eor_ror64, _, _
-    st_body st954_17, 0, F_ospec_orn_ror64, _, _
-    st_body st954_18, 0, F_ospec_and_ror64, 12, _
-    st_body st954_19, 0, F_ospec_orn_ror64, _, _
-    st_body st954_20, 0, F_ospec_and_ror64, _, _
-    st_body st954_21, 0, F_ospec_and_ror64, _, _
-    st_body st954_22, 0, F_ospec_and_ror64, _, _
-    st_body st954_23, 0, F_ospec_eor_ror64, _, _
-    st_body st954_24, 0, F_ospec_eor_ror64, _, _
-    st_body st954_25, 0, F_ospec_eor_ror64, _, _
-    st_body st954_26, 0, F_ospec_eor_ror64, _, _
-    st_body st954_27, 0, F_stp64_fast, _, _
-    st_body st954_28, 0, F_stp64_fast, _, _
-    st_body st954_29, 0, F_stp64_fast, _, _
-    st_body st954_30, 0, F_stp64_fast, _, _
-    st_body st954_31, 1, F_store64_fast, _, _
-    st_stub st954_0, 0, F_ospec_eor_ror64
-    st_stub st954_1, 0, F_ospec_eor_ror64
-    st_stub st954_2, 0, F_stp64_fast
-    st_stub st954_3, 0, F_ospec_orn_ror64
-    st_stub st954_4, 0, F_ospec_and_ror64
-    st_stub st954_5, 0, F_ospec_eor_ror64
-    st_stub st954_6, 0, F_ospec_orn_ror64
-    st_stub st954_7, 0, F_ospec_and_ror64
-    st_stub st954_8, 0, F_ospec_orn_ror64
-    st_stub st954_9, 0, F_ospec_eor_ror64
-    st_stub st954_10, 0, F_ospec_and_ror64
-    st_stub st954_11, 0, F_ospec_eor_ror64
-    st_stub st954_12, 0, F_stp64_fast
-    st_stub st954_13, 0, F_ospec_orn_ror64
-    st_stub st954_14, 0, F_ospec_and_ror64
-    st_stub st954_15, 0, F_ospec_orn_ror64
-    st_stub st954_16, 0, F_ospec_eor_ror64
-    st_stub st954_17, 0, F_ospec_orn_ror64
-    st_stub st954_18, 0, F_ospec_and_ror64
-    st_stub st954_19, 0, F_ospec_orn_ror64
-    st_stub st954_20, 0, F_ospec_and_ror64
-    st_stub st954_21, 0, F_ospec_and_ror64
-    st_stub st954_22, 0, F_ospec_and_ror64
-    st_stub st954_23, 0, F_ospec_eor_ror64
-    st_stub st954_24, 0, F_ospec_eor_ror64
-    st_stub st954_25, 0, F_ospec_eor_ror64
-    st_stub st954_26, 0, F_ospec_eor_ror64
-    st_stub st954_27, 0, F_stp64_fast
-    st_stub st954_28, 0, F_stp64_fast
-    st_stub st954_29, 0, F_stp64_fast
-    st_stub st954_30, 0, F_stp64_fast
-    st_stub st954_31, 1, F_store64_fast
+    st_body st954_0, 0, F_ospec_andi64, _, _
+    mov x2, x12
+    st_body st954_1, 0, F_ospec_andi64, _, _
+    st_body st954_2, 0, F_store64_fast, 2, _
+    st_body st954_3, 0, F_store32_fast, _, _
+    st_body st954_4, 1, F_store8_fast, _, _
+    st_stub st954_0, 0, F_ospec_andi64
+    st_stub st954_1, 0, F_ospec_andi64
+    st_stub st954_2, 0, F_store64_fast
+    st_stub st954_3, 0, F_store32_fast
+    st_stub st954_4, 1, F_store8_fast
 .gadget stitch_955
-    st_body st955_0, 0, F_ospec_andi64, _, _
-    st_body st955_1, 0, F_ospec_andi64, _, _
-    st_body st955_2, 0, F_store64_fast, _, _
-    st_body st955_3, 0, F_store32_fast, _, _
-    st_body st955_4, 1, F_store8_fast, _, _
-    st_stub st955_0, 0, F_ospec_andi64
-    st_stub st955_1, 0, F_ospec_andi64
-    st_stub st955_2, 0, F_store64_fast
-    st_stub st955_3, 0, F_store32_fast
-    st_stub st955_4, 1, F_store8_fast
+    st_body st955_0, 0, F_mov_const, _, _
+    st_body st955_1, 0, F_mov_const, _, _
+    st_body st955_2, 1, F_fused_cmpr32_ne, _, 12
+    st_stub st955_0, 0, F_mov_const
+    st_stub st955_1, 0, F_mov_const
+    st_stub st955_2, 1, F_fused_cmpr32_ne
 .gadget stitch_956
-    st_body st956_0, 0, F_mov_const, _, _
-    st_body st956_1, 0, F_mov_const, _, _
-    st_body st956_2, 1, F_fused_cmpr32_ne, _, 12
-    st_stub st956_0, 0, F_mov_const
-    st_stub st956_1, 0, F_mov_const
-    st_stub st956_2, 1, F_fused_cmpr32_ne
+    st_body st956_0, 0, F_load64_fast, _, _
+    mov x2, x17
+    st_body st956_1, 0, F_load64_fast, _, _
+    mov x3, x17
+    st_body st956_2, 0, F_load64_fast, 2, _
+    st_body st956_3, 0, F_ospec_subsr64, 3, 17
+    st_body st956_4, 1, F_b, _, _
+    st_stub st956_0, 0, F_load64_fast
+    st_stub st956_1, 0, F_load64_fast
+    st_stub st956_2, 0, F_load64_fast
+    st_stub st956_3, 0, F_ospec_subsr64
+    st_stub st956_4, 1, F_b
 .gadget stitch_957
     st_body st957_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st957_1, 0, F_load64_fast, _, _
+    mov x3, x17
     st_body st957_2, 0, F_load64_fast, _, _
-    st_body st957_3, 0, F_ospec_subsr64, _, 17
-    st_body st957_4, 1, F_b, _, _
+    mov x4, x17
+    st_body st957_3, 0, F_ospec_subi64, _, _
+    mov x5, x12
+    st_body st957_4, 0, F_store64_fast, _, _
+    st_body st957_5, 0, F_ospec_orri64, 4, _
+    st_body st957_6, 0, F_mov_const, _, _
+    st_body st957_7, 0, F_vspec_umov64, _, _
+    st_body st957_8, 0, F_store64_fast, _, 5
+    st_body st957_9, 0, F_store64_fast, 2, 5
+    st_body st957_10, 0, F_store64_fast, _, 5
+    st_body st957_11, 0, F_store32_fast, _, 5
+    st_body st957_12, 0, F_store64_fast, _, 5
+    st_body st957_13, 0, F_store64_fast, _, 5
+    st_body st957_14, 0, F_store64_fast, _, 5
+    st_body st957_15, 0, F_vspec_umov64, 3, _
+    st_body st957_16, 1, F_bl, _, _
     st_stub st957_0, 0, F_load64_fast
     st_stub st957_1, 0, F_load64_fast
     st_stub st957_2, 0, F_load64_fast
-    st_stub st957_3, 0, F_ospec_subsr64
-    st_stub st957_4, 1, F_b
+    st_stub st957_3, 0, F_ospec_subi64
+    st_stub st957_4, 0, F_store64_fast
+    st_stub st957_5, 0, F_ospec_orri64
+    st_stub st957_6, 0, F_mov_const
+    st_stub st957_7, 0, F_vspec_umov64
+    st_stub st957_8, 0, F_store64_fast
+    st_stub st957_9, 0, F_store64_fast
+    st_stub st957_10, 0, F_store64_fast
+    st_stub st957_11, 0, F_store32_fast
+    st_stub st957_12, 0, F_store64_fast
+    st_stub st957_13, 0, F_store64_fast
+    st_stub st957_14, 0, F_store64_fast
+    st_stub st957_15, 0, F_vspec_umov64
+    st_stub st957_16, 1, F_bl
 .gadget stitch_958
-    st_body st958_0, 0, F_load64_fast, _, _
-    st_body st958_1, 0, F_load64_fast, _, _
-    st_body st958_2, 0, F_load64_fast, _, _
-    st_body st958_3, 0, F_ospec_subi64, _, _
-    st_body st958_4, 0, F_store64_fast, _, _
-    st_body st958_5, 0, F_ospec_orri64, _, _
-    st_body st958_6, 0, F_mov_const, _, _
-    st_body st958_7, 0, F_vspec_umov64, _, _
-    st_body st958_8, 0, F_store64_fast, _, _
-    st_body st958_9, 0, F_store64_fast, _, _
-    st_body st958_10, 0, F_store64_fast, _, _
-    st_body st958_11, 0, F_store32_fast, _, _
-    st_body st958_12, 0, F_store64_fast, _, _
-    st_body st958_13, 0, F_store64_fast, _, _
-    st_body st958_14, 0, F_store64_fast, _, _
-    st_body st958_15, 0, F_vspec_umov64, _, _
-    st_body st958_16, 1, F_bl, _, _
-    st_stub st958_0, 0, F_load64_fast
-    st_stub st958_1, 0, F_load64_fast
-    st_stub st958_2, 0, F_load64_fast
-    st_stub st958_3, 0, F_ospec_subi64
-    st_stub st958_4, 0, F_store64_fast
-    st_stub st958_5, 0, F_ospec_orri64
-    st_stub st958_6, 0, F_mov_const
-    st_stub st958_7, 0, F_vspec_umov64
-    st_stub st958_8, 0, F_store64_fast
-    st_stub st958_9, 0, F_store64_fast
-    st_stub st958_10, 0, F_store64_fast
-    st_stub st958_11, 0, F_store32_fast
-    st_stub st958_12, 0, F_store64_fast
-    st_stub st958_13, 0, F_store64_fast
-    st_stub st958_14, 0, F_store64_fast
-    st_stub st958_15, 0, F_vspec_umov64
-    st_stub st958_16, 1, F_bl
+    st_body st958_0, 0, F_mov_const, _, _
+    st_body st958_1, 0, F_mov_const, _, _
+    st_body st958_2, 1, F_bl, _, _
+    st_stub st958_0, 0, F_mov_const
+    st_stub st958_1, 0, F_mov_const
+    st_stub st958_2, 1, F_bl
 .gadget stitch_959
-    st_body st959_0, 0, F_mov_const, _, _
-    st_body st959_1, 0, F_mov_const, _, _
-    st_body st959_2, 1, F_bl, _, _
-    st_stub st959_0, 0, F_mov_const
-    st_stub st959_1, 0, F_mov_const
-    st_stub st959_2, 1, F_bl
+    st_body st959_0, 0, F_load32_fast, _, _
+    mov x2, x17
+    st_body st959_1, 0, F_vspec_umov64, _, _
+    st_body st959_2, 0, F_ospec_addi32, 2, _
+    st_body st959_3, 1, F_store32_fast, 12, _
+    st_stub st959_0, 0, F_load32_fast
+    st_stub st959_1, 0, F_vspec_umov64
+    st_stub st959_2, 0, F_ospec_addi32
+    st_stub st959_3, 1, F_store32_fast
 .gadget stitch_960
-    st_body st960_0, 0, F_load32_fast, _, _
-    st_body st960_1, 0, F_vspec_umov64, _, _
-    st_body st960_2, 0, F_ospec_addi32, _, _
-    st_body st960_3, 1, F_store32_fast, 12, _
-    st_stub st960_0, 0, F_load32_fast
-    st_stub st960_1, 0, F_vspec_umov64
+    st_body st960_0, 0, F_ospec_andi64, _, _
+    st_body st960_1, 0, F_load32_fast, 12, _
+    st_body st960_2, 0, F_ospec_addi32, 17, _
+    st_body st960_3, 0, F_ospec_ubfm32, 12, _
+    st_body st960_4, 1, F_fused_cmpr64_hi, _, 12
+    st_stub st960_0, 0, F_ospec_andi64
+    st_stub st960_1, 0, F_load32_fast
     st_stub st960_2, 0, F_ospec_addi32
-    st_stub st960_3, 1, F_store32_fast
+    st_stub st960_3, 0, F_ospec_ubfm32
+    st_stub st960_4, 1, F_fused_cmpr64_hi
 .gadget stitch_961
-    st_body st961_0, 0, F_ospec_andi64, _, _
-    st_body st961_1, 0, F_load32_fast, 12, _
-    st_body st961_2, 0, F_ospec_addi32, 17, _
-    st_body st961_3, 0, F_ospec_ubfm32, 12, _
-    st_body st961_4, 1, F_fused_cmpr64_hi, _, 12
-    st_stub st961_0, 0, F_ospec_andi64
-    st_stub st961_1, 0, F_load32_fast
-    st_stub st961_2, 0, F_ospec_addi32
-    st_stub st961_3, 0, F_ospec_ubfm32
-    st_stub st961_4, 1, F_fused_cmpr64_hi
+    st_body st961_0, 0, F_load32_fast, _, _
+    mov x2, x17
+    st_body st961_1, 0, F_mov_const, _, _
+    mov x3, x12
+    st_body st961_2, 0, F_ospec_subr64, 12, _
+    mov x4, x12
+    st_body st961_3, 0, F_load32_fast, _, _
+    mov x5, x17
+    st_body st961_4, 0, F_ospec_subr64, 3, _
+    st_body st961_5, 0, F_ospec_mul64, 12, 2
+    st_body st961_6, 0, F_ospec_madd64, 4, 5
+    st_body st961_7, 0, F_ospec_addi64, 12, _
+    st_body st961_8, 1, F_fused_cmpi64_hi, 12, _
+    st_stub st961_0, 0, F_load32_fast
+    st_stub st961_1, 0, F_mov_const
+    st_stub st961_2, 0, F_ospec_subr64
+    st_stub st961_3, 0, F_load32_fast
+    st_stub st961_4, 0, F_ospec_subr64
+    st_stub st961_5, 0, F_ospec_mul64
+    st_stub st961_6, 0, F_ospec_madd64
+    st_stub st961_7, 0, F_ospec_addi64
+    st_stub st961_8, 1, F_fused_cmpi64_hi
 .gadget stitch_962
-    st_body st962_0, 0, F_load32_fast, _, _
+    st_body st962_0, 0, F_ospec_addi64, _, _
     st_body st962_1, 0, F_mov_const, _, _
-    st_body st962_2, 0, F_ospec_subr64, 12, _
-    st_body st962_3, 0, F_load32_fast, _, _
-    st_body st962_4, 0, F_ospec_subr64, _, _
-    st_body st962_5, 0, F_ospec_mul64, 12, _
-    st_body st962_6, 0, F_ospec_madd64, _, _
-    st_body st962_7, 0, F_ospec_addi64, 12, _
-    st_body st962_8, 1, F_fused_cmpi64_hi, 12, _
-    st_stub st962_0, 0, F_load32_fast
+    st_body st962_2, 1, F_b, _, _
+    st_stub st962_0, 0, F_ospec_addi64
     st_stub st962_1, 0, F_mov_const
-    st_stub st962_2, 0, F_ospec_subr64
-    st_stub st962_3, 0, F_load32_fast
-    st_stub st962_4, 0, F_ospec_subr64
-    st_stub st962_5, 0, F_ospec_mul64
-    st_stub st962_6, 0, F_ospec_madd64
-    st_stub st962_7, 0, F_ospec_addi64
-    st_stub st962_8, 1, F_fused_cmpi64_hi
+    st_stub st962_2, 1, F_b
 .gadget stitch_963
     st_body st963_0, 0, F_ospec_addi64, _, _
-    st_body st963_1, 0, F_mov_const, _, _
-    st_body st963_2, 1, F_b, _, _
+    mov x2, x12
+    st_body st963_1, 0, F_vspec_umov64, _, _
+    st_body st963_2, 0, F_load64_rxl, 2, 12
+    st_body st963_3, 1, F_cbz_x, 17, _
     st_stub st963_0, 0, F_ospec_addi64
-    st_stub st963_1, 0, F_mov_const
-    st_stub st963_2, 1, F_b
+    st_stub st963_1, 0, F_vspec_umov64
+    st_stub st963_2, 0, F_load64_rxl
+    st_stub st963_3, 1, F_cbz_x
 .gadget stitch_964
-    st_body st964_0, 0, F_ospec_addi64, _, _
-    st_body st964_1, 0, F_vspec_umov64, _, _
-    st_body st964_2, 0, F_load64_rxl, _, 12
-    st_body st964_3, 1, F_cbz_x, 17, _
-    st_stub st964_0, 0, F_ospec_addi64
-    st_stub st964_1, 0, F_vspec_umov64
-    st_stub st964_2, 0, F_load64_rxl
-    st_stub st964_3, 1, F_cbz_x
+    st_body st964_0, 0, F_vspec_umov64, _, _
+    st_body st964_1, 0, F_ospec_subi64, _, _
+    mov x2, x12
+    st_body st964_2, 0, F_load64_fast, 12, _
+    mov x3, x17
+    st_body st964_3, 0, F_load64_fast, 2, _
+    mov x4, x17
+    st_body st964_4, 0, F_load64_fast, 2, _
+    st_body st964_5, 0, F_load64_fast, 4, _
+    st_body st964_6, 0, F_load64_fast, 2, _
+    st_body st964_7, 0, F_load64_fast, 2, _
+    st_body st964_8, 0, F_load64_fast, 2, _
+    st_body st964_9, 0, F_ospec_andsi64, 3, _
+    st_body st964_10, 1, F_bcond_nf_eq, _, _
+    st_stub st964_0, 0, F_vspec_umov64
+    st_stub st964_1, 0, F_ospec_subi64
+    st_stub st964_2, 0, F_load64_fast
+    st_stub st964_3, 0, F_load64_fast
+    st_stub st964_4, 0, F_load64_fast
+    st_stub st964_5, 0, F_load64_fast
+    st_stub st964_6, 0, F_load64_fast
+    st_stub st964_7, 0, F_load64_fast
+    st_stub st964_8, 0, F_load64_fast
+    st_stub st964_9, 0, F_ospec_andsi64
+    st_stub st964_10, 1, F_bcond_nf_eq
 .gadget stitch_965
     st_body st965_0, 0, F_vspec_umov64, _, _
     st_body st965_1, 0, F_load64_fast, _, _
@@ -14855,10 +16287,11 @@
 .gadget stitch_966
     st_body st966_0, 0, F_vspec_umov64, _, _
     st_body st966_1, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st966_2, 0, F_store32_fast, _, _
     st_body st966_3, 0, F_stp64_fast, _, _
     st_body st966_4, 0, F_stp64_fast, _, _
-    st_body st966_5, 0, F_load64_fast, _, _
+    st_body st966_5, 0, F_load64_fast, 2, _
     st_body st966_6, 0, F_store64_fast, 17, _
     st_body st966_7, 0, F_mov_const, _, _
     st_body st966_8, 0, F_ospec_addi64, _, _
@@ -14945,8 +16378,9 @@
     st_stub st970_14, 1, F_ret_cached
 .gadget stitch_971
     st_body st971_0, 0, F_ospec_addi64, _, _
+    mov x2, x12
     st_body st971_1, 0, F_ospec_addi64, _, _
-    st_body st971_2, 1, F_fused_cmpr32_le, _, _
+    st_body st971_2, 1, F_fused_cmpr32_le, _, 2
     st_stub st971_0, 0, F_ospec_addi64
     st_stub st971_1, 0, F_ospec_addi64
     st_stub st971_2, 1, F_fused_cmpr32_le
@@ -14975,15 +16409,17 @@
     st_stub st972_10, 1, F_cbz_w
 .gadget stitch_973
     st_body st973_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st973_1, 0, F_load64_fast, _, _
-    st_body st973_2, 0, F_ospec_andi64, _, _
+    st_body st973_2, 0, F_ospec_andi64, 2, _
     st_body st973_3, 0, F_load64_fast, 12, _
     st_body st973_4, 0, F_ospec_add_sxtw64, 17, _
     st_body st973_5, 0, F_load64_fast, 12, _
     st_body st973_6, 0, F_store64_fast, _, _
     st_body st973_7, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st973_8, 0, F_ospec_addi64, _, _
-    st_body st973_9, 1, F_cbz_x, _, _
+    st_body st973_9, 1, F_cbz_x, 2, _
     st_stub st973_0, 0, F_load64_fast
     st_stub st973_1, 0, F_load64_fast
     st_stub st973_2, 0, F_ospec_andi64
@@ -15051,8 +16487,9 @@
     st_stub st976_14, 1, F_ret_cached
 .gadget stitch_977
     st_body st977_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st977_1, 0, F_ospec_ubfm64, _, _
-    st_body st977_2, 0, F_ospec_mul64, 12, _
+    st_body st977_2, 0, F_ospec_mul64, 12, 2
     st_body st977_3, 1, F_cbz_x, 12, _
     st_stub st977_0, 0, F_load64_fast
     st_stub st977_1, 0, F_ospec_ubfm64
@@ -15060,10 +16497,11 @@
     st_stub st977_3, 1, F_cbz_x
 .gadget stitch_978
     st_body st978_0, 0, F_ospec_subi64, _, _
+    mov x2, x12
     st_body st978_1, 0, F_store64_fast, _, 12
-    st_body st978_2, 0, F_store64_fast, _, _
-    st_body st978_3, 0, F_store64_fast, _, _
-    st_body st978_4, 0, F_store64_fast, _, _
+    st_body st978_2, 0, F_store64_fast, _, 2
+    st_body st978_3, 0, F_store64_fast, _, 2
+    st_body st978_4, 0, F_store64_fast, _, 2
     st_body st978_5, 0, F_vspec_umov64, _, _
     st_body st978_6, 1, F_bl, _, _
     st_stub st978_0, 0, F_ospec_subi64
@@ -15102,19 +16540,22 @@
     st_stub st979_12, 1, F_ret_cached
 .gadget stitch_980
     st_body st980_0, 0, F_load8_fast, _, _
+    mov x2, x17
     st_body st980_1, 0, F_ospec_addi64, _, _
-    st_body st980_2, 1, F_fused_cmpr32_gt, _, 12
+    st_body st980_2, 1, F_fused_cmpr32_gt, 2, 12
     st_stub st980_0, 0, F_load8_fast
     st_stub st980_1, 0, F_ospec_addi64
     st_stub st980_2, 1, F_fused_cmpr32_gt
 .gadget stitch_981
     st_body st981_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st981_1, 0, F_store64_fast, _, _
     st_body st981_2, 0, F_store64_fast, _, _
-    st_body st981_3, 0, F_vspec_umov64, _, _
-    st_body st981_4, 0, F_ospec_subi64, _, _
+    st_body st981_3, 0, F_vspec_umov64, 2, _
+    st_body st981_4, 0, F_ospec_subi64, 2, _
+    mov x2, x12
     st_body st981_5, 0, F_store64_fast, 12, _
-    st_body st981_6, 1, F_tb_nz, _, _
+    st_body st981_6, 1, F_tb_nz, 2, _
     st_stub st981_0, 0, F_load64_fast
     st_stub st981_1, 0, F_store64_fast
     st_stub st981_2, 0, F_store64_fast
@@ -15125,10 +16566,11 @@
 .gadget stitch_982
     st_body st982_0, 0, F_mov_const, _, _
     st_body st982_1, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st982_2, 0, F_store32_fast, _, _
     st_body st982_3, 0, F_stp64_fast, _, _
     st_body st982_4, 0, F_mov_const, _, _
-    st_body st982_5, 1, F_cbz_x, _, _
+    st_body st982_5, 1, F_cbz_x, 2, _
     st_stub st982_0, 0, F_mov_const
     st_stub st982_1, 0, F_load64_fast
     st_stub st982_2, 0, F_store32_fast
@@ -15138,10 +16580,11 @@
 .gadget stitch_983
     st_body st983_0, 0, F_store32_fast, _, _
     st_body st983_1, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st983_2, 0, F_store64_fast, _, _
     st_body st983_3, 0, F_mov_const, _, _
     st_body st983_4, 0, F_store8_fast, 12, _
-    st_body st983_5, 0, F_load64_fast, _, _
+    st_body st983_5, 0, F_load64_fast, 2, _
     st_body st983_6, 1, F_tb_nz, 17, _
     st_stub st983_0, 0, F_store32_fast
     st_stub st983_1, 0, F_load64_fast
@@ -15156,8 +16599,9 @@
     st_body st984_2, 0, F_vspec_umov64, _, _
     st_body st984_3, 0, F_stp64_fast, _, _
     st_body st984_4, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st984_5, 0, F_ospec_ubfm64, 17, _
-    st_body st984_6, 1, F_fused_cmpi64_hi, _, _
+    st_body st984_6, 1, F_fused_cmpi64_hi, 2, _
     st_stub st984_0, 0, F_stp64_fast
     st_stub st984_1, 0, F_stp64_fast
     st_stub st984_2, 0, F_vspec_umov64
@@ -15167,8 +16611,9 @@
     st_stub st984_6, 1, F_fused_cmpi64_hi
 .gadget stitch_985
     st_body st985_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st985_1, 0, F_mov_const, _, _
-    st_body st985_2, 0, F_ospec_addr64, _, _
+    st_body st985_2, 0, F_ospec_addr64, _, 2
     st_body st985_3, 0, F_ospec_addi64, 12, _
     st_body st985_4, 0, F_ospec_addr64, _, 12
     st_body st985_5, 1, F_fused_cmpi64_le, _, _
@@ -15180,11 +16625,14 @@
     st_stub st985_5, 1, F_fused_cmpi64_le
 .gadget stitch_986
     st_body st986_0, 0, F_load64_rxl, _, _
+    mov x2, x17
     st_body st986_1, 0, F_load64_fast, _, _
-    st_body st986_2, 0, F_load64_fast, _, _
-    st_body st986_3, 0, F_ospec_subi64, _, _
-    st_body st986_4, 0, F_ospec_addr_lsl64, 12, _
-    st_body st986_5, 0, F_ospec_addr_lsl64, _, 12
+    mov x3, x17
+    st_body st986_2, 0, F_load64_fast, 2, _
+    mov x2, x17
+    st_body st986_3, 0, F_ospec_subi64, 3, _
+    st_body st986_4, 0, F_ospec_addr_lsl64, 12, 12
+    st_body st986_5, 0, F_ospec_addr_lsl64, 2, 12
     st_body st986_6, 0, F_ospec_addi64, 12, _
     st_body st986_7, 1, F_load64_fast, 12, _
     st_stub st986_0, 0, F_load64_rxl
@@ -15199,10 +16647,13 @@
     st_body st987_0, 0, F_load64_fast, _, _
     st_body st987_1, 0, F_store64_fast, 17, _
     st_body st987_2, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st987_3, 0, F_ospec_orri64, _, _
-    st_body st987_4, 0, F_ospec_andi64, _, _
+    mov x3, x12
+    st_body st987_4, 0, F_ospec_andi64, 2, _
+    mov x2, x12
     st_body st987_5, 0, F_ospec_orrr64, _, 12
-    st_body st987_6, 0, F_store64_fast, _, _
+    st_body st987_6, 0, F_store64_fast, 3, 2
     st_body st987_7, 0, F_stp64_fast, _, _
     st_body st987_8, 0, F_store64_fast, _, _
     st_body st987_9, 0, F_load64_fast, _, _
@@ -15221,13 +16672,15 @@
 .gadget stitch_988
     st_body st988_0, 0, F_ldp64_fast, _, _
     st_body st988_1, 0, F_ospec_andi64, _, _
+    mov x2, x12
     st_body st988_2, 0, F_ospec_andi64, _, _
-    st_body st988_3, 0, F_ospec_subr64, _, _
-    st_body st988_4, 0, F_ospec_addr64, _, _
-    st_body st988_5, 0, F_ldp64_fast, _, _
+    st_body st988_3, 0, F_ospec_subr64, _, 2
+    mov x3, x12
+    st_body st988_4, 0, F_ospec_addr64, _, 2
+    st_body st988_5, 0, F_ldp64_fast, 3, _
     st_body st988_6, 0, F_stp64_fast, _, _
-    st_body st988_7, 0, F_ldp64_fast, _, _
-    st_body st988_8, 1, F_ldp64_fast, _, _
+    st_body st988_7, 0, F_ldp64_fast, 3, _
+    st_body st988_8, 1, F_ldp64_fast, 3, _
     st_stub st988_0, 0, F_ldp64_fast
     st_stub st988_1, 0, F_ospec_andi64
     st_stub st988_2, 0, F_ospec_andi64
@@ -15250,15 +16703,18 @@
     st_stub st989_4, 1, F_ret_cached
 .gadget stitch_990
     st_body st990_0, 0, F_ospec_addi64, _, _
+    mov x2, x12
     st_body st990_1, 0, F_stp64_fast, _, _
-    st_body st990_2, 0, F_ospec_add_sxtw64, _, _
+    st_body st990_2, 0, F_ospec_add_sxtw64, 2, _
+    mov x2, x12
     st_body st990_3, 0, F_stp64_fast, _, _
     st_body st990_4, 0, F_vspec_umov64, _, _
     st_body st990_5, 0, F_vspec_umov32, _, _
-    st_body st990_6, 0, F_store64_fast, _, _
+    st_body st990_6, 0, F_store64_fast, 2, _
     st_body st990_7, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st990_8, 0, F_store32_fast, _, _
-    st_body st990_9, 1, F_fused_cmpr64_eq, _, _
+    st_body st990_9, 1, F_fused_cmpr64_eq, _, 2
     st_stub st990_0, 0, F_ospec_addi64
     st_stub st990_1, 0, F_stp64_fast
     st_stub st990_2, 0, F_ospec_add_sxtw64
@@ -15288,8 +16744,9 @@
     st_stub st991_7, 1, F_ret_cached
 .gadget stitch_992
     st_body st992_0, 0, F_ospec_subi32, _, _
+    mov x2, x12
     st_body st992_1, 0, F_store32_fast, 12, _
-    st_body st992_2, 1, F_cbz_w, _, _
+    st_body st992_2, 1, F_cbz_w, 2, _
     st_stub st992_0, 0, F_ospec_subi32
     st_stub st992_1, 0, F_store32_fast
     st_stub st992_2, 1, F_cbz_w
@@ -15345,11 +16802,14 @@
     st_stub st994_12, 1, F_ret_cached
 .gadget stitch_995
     st_body st995_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st995_1, 0, F_vspec_umov64, _, _
-    st_body st995_2, 0, F_ospec_addr64, _, _
-    st_body st995_3, 0, F_load64_rxl, 12, _
+    mov x3, x12
+    st_body st995_2, 0, F_ospec_addr64, 2, _
+    mov x2, x12
+    st_body st995_3, 0, F_load64_rxl, 12, 3
     st_body st995_4, 0, F_ospec_addi64, 17, _
-    st_body st995_5, 0, F_store64_rxl, 12, _
+    st_body st995_5, 0, F_store64_rxl, 12, 2
     st_body st995_6, 0, F_load32_fast, _, _
     st_body st995_7, 1, F_tb_nz_bk, 17, _
     st_stub st995_0, 0, F_load64_fast
@@ -15362,13 +16822,15 @@
     st_stub st995_7, 1, F_tb_nz_bk
 .gadget stitch_996
     st_body st996_0, 0, F_ospec_addi64, _, _
+    mov x2, x12
     st_body st996_1, 0, F_ospec_andi32, _, _
     st_body st996_2, 0, F_store32_fast, 12, _
     st_body st996_3, 0, F_ospec_ubfm64, _, _
     st_body st996_4, 0, F_load32_fast, _, _
-    st_body st996_5, 0, F_load64_rxs, _, _
+    st_body st996_5, 0, F_load64_rxs, 2, _
+    mov x2, x17
     st_body st996_6, 0, F_mov_const, _, _
-    st_body st996_7, 0, F_ospec_addr64, _, 12
+    st_body st996_7, 0, F_ospec_addr64, 2, 12
     st_body st996_8, 1, F_mov_const, _, _
     st_stub st996_0, 0, F_ospec_addi64
     st_stub st996_1, 0, F_ospec_andi32
@@ -15383,8 +16845,9 @@
     st_body st997_0, 0, F_load32_fast, _, _
     st_body st997_1, 0, F_ospec_ubfm64, _, _
     st_body st997_2, 0, F_ospec_addi64, 12, _
+    mov x2, x12
     st_body st997_3, 0, F_vspec_umov64, _, _
-    st_body st997_4, 0, F_ospec_addr64, _, _
+    st_body st997_4, 0, F_ospec_addr64, _, 2
     st_body st997_5, 0, F_vspec_umov32, _, _
     st_body st997_6, 0, F_vspec_umov32, _, _
     st_body st997_7, 0, F_vspec_umov64, _, _
@@ -15402,13 +16865,17 @@
     st_stub st997_9, 1, F_bl
 .gadget stitch_998
     st_body st998_0, 0, F_ospec_addi64, _, _
+    mov x2, x12
     st_body st998_1, 0, F_load64_rxl, _, _
     st_body st998_2, 0, F_ospec_mul64, _, 17
-    st_body st998_3, 0, F_load64_rxl, _, _
-    st_body st998_4, 0, F_ospec_ubfm64, _, _
-    st_body st998_5, 0, F_ospec_mul64, 12, _
+    mov x3, x12
+    st_body st998_3, 0, F_load64_rxl, _, 2
+    mov x2, x17
+    st_body st998_4, 0, F_ospec_ubfm64, 3, _
+    st_body st998_5, 0, F_ospec_mul64, 12, 2
+    mov x2, x12
     st_body st998_6, 0, F_load64_fast, _, _
-    st_body st998_7, 0, F_ospec_addr_lsr64, 17, _
+    st_body st998_7, 0, F_ospec_addr_lsr64, 17, 2
     st_body st998_8, 0, F_store64_fast, 12, _
     st_body st998_9, 0, F_ldp64_post, _, _
     st_body st998_10, 0, F_mov_const, _, _
@@ -15439,20 +16906,25 @@
     st_stub st998_17, 1, F_ret_cached
 .gadget stitch_999
     st_body st999_0, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st999_1, 0, F_mov_const, _, _
-    st_body st999_2, 1, F_fused_cmpr32_ge, _, 12
+    st_body st999_2, 1, F_fused_cmpr32_ge, 2, 12
     st_stub st999_0, 0, F_load32_fast
     st_stub st999_1, 0, F_mov_const
     st_stub st999_2, 1, F_fused_cmpr32_ge
 .gadget stitch_1000
     st_body st1000_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st1000_1, 0, F_ospec_andi64, _, _
+    mov x3, x12
     st_body st1000_2, 0, F_ospec_ubfm64, _, _
-    st_body st1000_3, 0, F_ospec_subr64, _, _
+    mov x4, x12
+    st_body st1000_3, 0, F_ospec_subr64, 3, 2
     st_body st1000_4, 0, F_ospec_orri64, 12, _
-    st_body st1000_5, 0, F_ospec_addr_lsl64, 12, _
+    st_body st1000_5, 0, F_ospec_addr_lsl64, 12, 4
+    mov x2, x12
     st_body st1000_6, 0, F_store64_fast, 12, _
-    st_body st1000_7, 1, F_cbz_x, _, _
+    st_body st1000_7, 1, F_cbz_x, 2, _
     st_stub st1000_0, 0, F_load64_fast
     st_stub st1000_1, 0, F_ospec_andi64
     st_stub st1000_2, 0, F_ospec_ubfm64
@@ -15463,13 +16935,16 @@
     st_stub st1000_7, 1, F_cbz_x
 .gadget stitch_1001
     st_body st1001_0, 0, F_ospec_ubfm64, _, _
+    mov x2, x12
     st_body st1001_1, 0, F_load64_fast, _, _
+    mov x3, x17
     st_body st1001_2, 0, F_ospec_andi64, _, _
-    st_body st1001_3, 0, F_ospec_subr64, 12, _
+    st_body st1001_3, 0, F_ospec_subr64, 12, 3
     st_body st1001_4, 0, F_ospec_orri64, 12, _
-    st_body st1001_5, 0, F_ospec_add_uxtw64, 12, _
+    st_body st1001_5, 0, F_ospec_add_uxtw64, 12, 2
+    mov x2, x12
     st_body st1001_6, 0, F_store64_fast, 12, _
-    st_body st1001_7, 1, F_cbz_x, _, _
+    st_body st1001_7, 1, F_cbz_x, 2, _
     st_stub st1001_0, 0, F_ospec_ubfm64
     st_stub st1001_1, 0, F_load64_fast
     st_stub st1001_2, 0, F_ospec_andi64
@@ -15503,9 +16978,10 @@
     st_stub st1002_10, 1, F_vspec_umov64
 .gadget stitch_1003
     st_body st1003_0, 0, F_mov_const, _, _
-    st_body st1003_1, 0, F_ospec_addr_lsl32, 12, _
+    st_body st1003_1, 0, F_ospec_addr_lsl32, 12, 12
+    mov x2, x12
     st_body st1003_2, 0, F_ospec_addi64, _, _
-    st_body st1003_3, 0, F_ospec_ubfm32, _, _
+    st_body st1003_3, 0, F_ospec_ubfm32, 2, _
     st_body st1003_4, 1, F_fused_cmpr32_ls, 12, _
     st_stub st1003_0, 0, F_mov_const
     st_stub st1003_1, 0, F_ospec_addr_lsl32
@@ -15568,8 +17044,9 @@
     st_stub st1007_3, 1, F_b
 .gadget stitch_1008
     st_body st1008_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st1008_1, 0, F_vspec_umov32, _, _
-    st_body st1008_2, 1, F_cbz_x, _, _
+    st_body st1008_2, 1, F_cbz_x, 2, _
     st_stub st1008_0, 0, F_load64_fast
     st_stub st1008_1, 0, F_vspec_umov32
     st_stub st1008_2, 1, F_cbz_x
@@ -15580,10 +17057,12 @@
     st_stub st1009_1, 1, F_ospec_ubfm32
 .gadget stitch_1010
     st_body st1010_0, 0, F_load64_fast, _, _
+    mov x2, x17
     st_body st1010_1, 0, F_ospec_subi32, _, _
     st_body st1010_2, 0, F_load64_fast, _, _
-    st_body st1010_3, 0, F_ospec_addi64, _, _
-    st_body st1010_4, 1, F_fused_cmpr64_eq, _, _
+    mov x3, x17
+    st_body st1010_3, 0, F_ospec_addi64, 2, _
+    st_body st1010_4, 1, F_fused_cmpr64_eq, 2, 3
     st_stub st1010_0, 0, F_load64_fast
     st_stub st1010_1, 0, F_ospec_subi32
     st_stub st1010_2, 0, F_load64_fast
@@ -15601,17 +17080,24 @@
     st_stub st1012_1, 1, F_fused_cmpr32_eq
 .gadget stitch_1013
     st_body st1013_0, 0, F_mov_const, _, _
+    mov x2, x12
     st_body st1013_1, 0, F_ospec_addr32, 12, _
-    st_body st1013_2, 0, F_vspec_umov32, _, _
+    mov x3, x12
+    st_body st1013_2, 0, F_vspec_umov32, 2, _
+    mov x2, x12
     st_body st1013_3, 0, F_vspec_umov32, _, _
+    mov x4, x12
     st_body st1013_4, 0, F_mov_const, _, _
-    st_body st1013_5, 0, F_ospec_ubfm64, _, _
-    st_body st1013_6, 0, F_loads16_32_rxu, _, _
-    st_body st1013_7, 0, F_ospec_addi32, _, _
-    st_body st1013_8, 0, F_loads16_32_rxu, _, _
-    st_body st1013_9, 0, F_ospec_addr32, _, _
-    st_body st1013_10, 0, F_ospec_madd32, _, _
-    st_body st1013_11, 1, F_fused_cmpr32_ne, _, _
+    st_body st1013_5, 0, F_ospec_ubfm64, 3, _
+    st_body st1013_6, 0, F_loads16_32_rxu, _, 4
+    mov x3, x17
+    st_body st1013_7, 0, F_ospec_addi32, 4, _
+    mov x4, x12
+    st_body st1013_8, 0, F_loads16_32_rxu, _, 2
+    mov x5, x17
+    st_body st1013_9, 0, F_ospec_addr32, 2, _
+    st_body st1013_10, 0, F_ospec_madd32, 3, 5
+    st_body st1013_11, 1, F_fused_cmpr32_ne, 4, _
     st_stub st1013_0, 0, F_mov_const
     st_stub st1013_1, 0, F_ospec_addr32
     st_stub st1013_2, 0, F_vspec_umov32
@@ -15648,12 +17134,16 @@
 .gadget stitch_1017
     st_body st1017_0, 0, F_store32_fast, _, _
     st_body st1017_1, 0, F_load32_fast, _, _
+    mov x2, x17
     st_body st1017_2, 0, F_ospec_ubfm32, 17, _
-    st_body st1017_3, 0, F_ospec_ubfm32, _, _
+    mov x3, x12
+    st_body st1017_3, 0, F_ospec_ubfm32, 2, _
     st_body st1017_4, 0, F_ospec_andi32, 12, _
-    st_body st1017_5, 0, F_ospec_andi32, _, _
-    st_body st1017_6, 0, F_ospec_orr_lsl32, _, _
-    st_body st1017_7, 0, F_ospec_orrr32, 12, _
+    mov x4, x12
+    st_body st1017_5, 0, F_ospec_andi32, 2, _
+    mov x2, x12
+    st_body st1017_6, 0, F_ospec_orr_lsl32, 4, 3
+    st_body st1017_7, 0, F_ospec_orrr32, 12, 2
     st_body st1017_8, 0, F_store64_fast, 12, _
     st_body st1017_9, 0, F_ldp64_fast, _, _
     st_body st1017_10, 0, F_store64_fast, _, _
@@ -15720,11 +17210,13 @@
     st_body st1020_0, 0, F_ospec_umull, _, _
     st_body st1020_1, 0, F_ospec_addr_lsr64, _, _
     st_body st1020_2, 0, F_ospec_addr_lsl64, _, _
+    mov x2, x12
     st_body st1020_3, 0, F_ospec_ubfm64, _, _
-    st_body st1020_4, 0, F_ospec_addr_lsr64, _, _
+    mov x3, x12
+    st_body st1020_4, 0, F_ospec_addr_lsr64, 2, _
     st_body st1020_5, 0, F_ospec_addr64, _, 12
-    st_body st1020_6, 0, F_ospec_umull, _, _
-    st_body st1020_7, 1, F_ospec_umull, _, _
+    st_body st1020_6, 0, F_ospec_umull, 3, _
+    st_body st1020_7, 1, F_ospec_umull, _, 3
     st_stub st1020_0, 0, F_ospec_umull
     st_stub st1020_1, 0, F_ospec_addr_lsr64
     st_stub st1020_2, 0, F_ospec_addr_lsl64
@@ -15756,12 +17248,14 @@
 .gadget stitch_1023
     st_body st1023_0, 0, F_ldp64_fast, _, _
     st_body st1023_1, 0, F_ospec_ubfm64, _, _
+    mov x2, x12
     st_body st1023_2, 0, F_ospec_ubfm64, _, _
-    st_body st1023_3, 0, F_ospec_addi64, _, _
+    st_body st1023_3, 0, F_ospec_addi64, 2, _
+    mov x2, x12
     st_body st1023_4, 0, F_ospec_ubfm64, _, _
     st_body st1023_5, 0, F_ospec_orr_lsr64, 12, _
     st_body st1023_6, 0, F_ospec_ubfm64, _, _
-    st_body st1023_7, 0, F_ospec_andsi64, _, _
+    st_body st1023_7, 0, F_ospec_andsi64, 2, _
     st_body st1023_8, 1, F_bcond_nf_eq, _, _
     st_stub st1023_0, 0, F_ldp64_fast
     st_stub st1023_1, 0, F_ospec_ubfm64

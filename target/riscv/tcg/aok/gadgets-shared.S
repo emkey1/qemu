@@ -95,10 +95,25 @@ back_\id:
 .macro write_done size, id
 .endm
 
-/* (_ip is \ahead bytes past the body's operands: the last is this host's) */
+/*
+ * (_ip is \ahead bytes past the body's operands: the last is this host's.)
+ * x1-x5 and x8 are kept across the call: a stitched gadget holds a result
+ * there for a body further on (genstitch.py's SAVE).
+ */
+.macro rv_save_held
+    stp x1, x2, [sp, #-48]!
+    stp x3, x4, [sp, #16]
+    stp x5, x8, [sp, #32]
+.endm
+.macro rv_restore_held
+    ldp x3, x4, [sp, #16]
+    ldp x5, x8, [sp, #32]
+    ldp x1, x2, [sp], #48
+.endm
 .macro read_bullshit size, id, ahead=0
 handle_miss_\id:
     aok_fp_end
+    rv_save_held
     ldr x2, [_ip, #-(\ahead + 8)]
     str _sav, [sp, #-16]!
     mov x0, _cpu
@@ -107,6 +122,7 @@ handle_miss_\id:
     add x2, _pc, x2, lsr #32    /* pc */
     bl SYM(aok_rv_helper_load\size)
     ldr _sav, [sp], #16
+    rv_restore_held
     str x0, [x29, #AOK_FRAME_SCRATCH]
     add _addr, x29, #AOK_FRAME_SCRATCH
     mov _hoff, #0
@@ -115,6 +131,7 @@ handle_miss_\id:
 .macro write_bullshit size, id, ahead=0
 handle_miss_\id:
     aok_fp_end
+    rv_save_held
     ldr x3, [_ip, #-(\ahead + 8)]
     mov x0, _cpu
     mov x1, _addr
@@ -122,6 +139,7 @@ handle_miss_\id:
     and x4, x3, #0xffffffff
     add x3, _pc, x3, lsr #32
     bl SYM(aok_rv_helper_store\size)
+    rv_restore_held
     add _addr, x29, #AOK_FRAME_SCRATCH
     mov _hoff, #0
     b back_\id

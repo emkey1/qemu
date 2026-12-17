@@ -1,1024 +1,1024 @@
 add_ri add_ri
-addw_ri addi bne_bk
-and_rr and_rr xor_rr+n addw_rr+m lw srlw_ri addi addw_rr lwu addi addw_rr addw_rr+n srlw_ri sllw_ri addw_rr+n sllw_ri addw_rr+n xor_rr+m srlw_ri sllw_ri addw_rr+n xor_rr+n xor_rr and_rr and_rr xor_rr+n addw_rr+m addw_rr addw_rr add_ri add_ri bne
-lbu addi xor_rr and_ri+n sll_add lw srlw_ri xor_rr+n b
-lw lw srlw_ri sllw_ri srlw_ri addw_rr sllw_ri addw_rr+n xor_rr+m srlw_ri lw xor_rr lw srlw_ri addi addw_rr addw_rr+m srlw_ri sllw_ri addw_rr+n sllw_ri addw_rr+n xor_rr+m srlw_ri xor_rr+n addw_rr+n sw+n bne_bk
-add_ri ld ld ld sll_add ld add_rr+n jalr_cached
-lbu lbu addi addi bne
-lw lw lw lw sw sw sw sw addi addi bne_bk
-ld addi jalr_cached
-lw sllw_ri+n xor_rr+n and_rr+n sw+n addw_rr sll_ri+n srl_ri+n add_rr+n and_rr lhu sll_ri srl_ri+n add_rr+n sh+m sh sw bne_bk
+addw_ri addi bne_bk+n2
+and_rr and_rr xor_rr+n+m2 addw_rr+m lw srlw_ri addi addw_rr+n3+m4 lwu+n2 addi addw_rr+n3+m2 addw_rr+n srlw_ri sllw_ri addw_rr+n+m2 sllw_ri addw_rr+n+m11 xor_rr+n3+m srlw_ri sllw_ri addw_rr+n+m2 xor_rr+n+m4 xor_rr and_rr and_rr+m2 xor_rr+n+m2 addw_rr+n5+m addw_rr addw_rr+m2 add_ri add_ri bne
+lbu addi xor_rr+n2 and_ri+n sll_add lw srlw_ri xor_rr+n+m2 b
+lw lw srlw_ri+n2 sllw_ri+n3 srlw_ri+n4 addw_rr+n2+m3 sllw_ri+n6 addw_rr+n+m3 xor_rr+n3+m srlw_ri+n9 lw xor_rr+n2+m3 lw srlw_ri+n12 addi addw_rr+n3+m5 addw_rr+n5+m srlw_ri sllw_ri addw_rr+n+m2 sllw_ri addw_rr+n+m8 xor_rr+n3+m srlw_ri xor_rr+n+m2 addw_rr+n+m9 sw+n+m12 bne_bk+m13
+add_ri ld ld+n2 ld sll_add ld add_rr+n jalr_cached
+lbu lbu addi addi bne+n4+m3
+lw lw lw lw sw+n4 sw+n4 sw+n4 sw+n4 addi addi bne_bk+n2
+lw sllw_ri+n xor_rr+n and_rr+n sw+n addw_rr+m2 sll_ri+n srl_ri+n add_rr+n and_rr lhu+n2 sll_ri+n2 srl_ri+n add_rr+n sh+n4+m sh+m7 sw bne_bk
 add_ri add_ri add_ri add_ri add_ri add_ri b
-or_rr xor_rr+m addw_rr+n srlw_ri+n sllw_ri addw_rr+n mov_const addw_rr+m addw_rr addw_rr xor_ri
 add_ri b
-lbu lbu addi addi bne_bk
-sll_ri sll_ri srl_ri srl_ri add_rr add_rr lh lh addw_ri addw_rr mulw_rr addw_rr+n bne_bk
-lh addw_ri addw_rr mulw_rr sll_ri+n srl_ri+n sll_ri srl_ri+n mulw_rr+m addw_rr+n bne_bk
-srlw_ri sllw_ri addw_rr+n srlw_ri sllw_ri addw_rr+n xor_rr+m srlw_ri sllw_ri addw_rr+n xor_rr+n xor_ri
-srl_ri sll_add add_rr sll_add sll_ri lbu add_rr sll_ri+n add_ri addi addi sub_rr addi beq
-or_rr xor_rr+n addw_rr+n srlw_ri+n sllw_ri addw_rr+n mov_const addw_rr+m addw_rr addw_rr xor_ri
-and_ri sllw_ri+n sub_rr addw_rr and_ri sub_rr+m sllw_ri addw_rr+n add_rr and_ri sw add_rr sw+m bgeu
-and_ri add_rr+n sub_rr+m sll_ri sw sw sw sw srl_ri add_rr and_ri sll_ri sw sw sw sw add_rr add_rr b
+ld addi jalr_cached
+lbu lbu addi addi bne_bk+n4+m3
+sll_ri sll_ri srl_ri+n2 srl_ri+n2 add_rr+n2 add_rr+n2 lh+n2 lh+n2 addw_ri addw_rr mulw_rr+n4+m3 addw_rr+n bne_bk+m4
+lh addw_ri addw_rr mulw_rr+n3 sll_ri+n srl_ri+n sll_ri+n3 srl_ri+n mulw_rr+n3+m addw_rr+n bne_bk+m9
+srlw_ri sllw_ri addw_rr+n+m2 srlw_ri sllw_ri addw_rr+n+m2 xor_rr+n4+m srlw_ri sllw_ri addw_rr+n+m2 xor_rr+n+m4 xor_ri
+srl_ri sll_add add_rr sll_add sll_ri lbu add_rr+n2 sll_ri+n add_ri addi+n4 addi sub_rr+n4 addi beq+n8
+and_ri sllw_ri+n sub_rr addw_rr+n2+m3 and_ri+n2 sub_rr+m sllw_ri+n3 addw_rr+n+m4 add_rr+n4 and_ri+n4 sw+n3+m2 add_rr+n3+m2 sw+n5+m bgeu+m4
+and_ri add_rr+n sub_rr+m sll_ri sw sw sw sw srl_ri+n5 add_rr+m8 and_ri+n8 sll_ri sw sw sw sw add_rr+n6+m7 add_rr+n6+m9 b
 add_ri jal_link
-addw_rr addi lbu+n sllw_ri addw_rr+n bne_bk
-lw xor_rr sllw_ri xor_rr+n sllw_ri xor_rr+n and_rr+n ld lw addw_rr sll_srl and_ri sll_ri addi sll_ri srl_ri addw_rr add_rr add_rr sll_ri lw add_rr sw sw sw lwu ld sll_add sw lw lw addw_ri
-subw_rr sltu_rr+n sltu_ri sltu_ri or_rr+m addw_ri
-lhu addi sub_rr sltu_rr addi+n
-and_rr xor_rr+m addw_rr+n sd srlw_ri lw sllw_ri addw_rr+n mov_const addw_rr+m addw_rr addw_rr xor_rr and_rr+n xor_rr+n addw_rr+n srlw_ri+n sllw_ri addw_rr+n lw mov_const addw_rr+m addw_rr addw_rr xor_rr and_rr+n xor_rr+n addw_rr+n sd srlw_ri lw sllw_ri
-ld add_ri ld addi jalr_cached
+addw_rr addi lbu+n sllw_ri+n3 addw_rr+n+m4 bne_bk+n3
+lw xor_rr sllw_ri xor_rr+n+m2 sllw_ri xor_rr+n+m2 and_rr+n+m6 ld lw addw_rr+n3 sll_srl and_ri+n10 sll_ri+n3 addi+n3 sll_ri+n3 srl_ri+n3 addw_rr+n8 add_rr+n2+m10 add_rr+n4+m11 sll_ri+n6 lw+n3 add_rr+n2+m14 sw+n6+m4 sw+n7+m2 sw+n8+m7 lwu ld sll_add sw lw lw addw_ri+n2
+subw_rr sltu_rr+n sltu_ri sltu_ri+n2 or_rr+n2+m addw_ri
+lhu addi sub_rr+n2 sltu_rr+n3 addi+n
+and_rr xor_rr+m addw_rr+n sd srlw_ri+n2 lw sllw_ri+n4 addw_rr+n+m3 mov_const addw_rr+n4+m addw_rr+m3 addw_rr+n2 xor_rr and_rr+n+m3 xor_rr+n addw_rr+n+m4 srlw_ri+n sllw_ri+n2 addw_rr+n+m2 lw mov_const addw_rr+n2+m addw_rr+n12+m4 addw_rr+n2 xor_rr+m14 and_rr+n+m3 xor_rr+n addw_rr+n+m4 sd srlw_ri+n2 lw sllw_ri+n4
 lw addi addi sll_add sd lw sll_add sd addi ld+n beq+n
-addi sd+m lw lw lw lw lw mov_const addw_rr addw_ri addw_rr+n xor_rr and_rr+n xor_rr+m addw_rr+n sd srlw_ri lw sllw_ri addw_rr+n addw_rr+n xor_rr mov_const addw_rr and_rr addw_ri addw_rr+n xor_rr lw addw_rr srlw_ri+n sllw_ri
-addw_rr mov_const addw_rr addw_ri addw_rr addw_rr xor_rr and_rr+n sd xor_rr lw addw_rr srlw_ri+n mov_const sllw_ri addw_rr+n addw_ri addw_rr addw_rr addw_rr xor_rr and_rr+n xor_rr+n addw_rr+n lw srlw_ri sllw_ri addw_rr+n mov_const addw_rr+m addw_rr addw_rr
-xor_rr and_rr+n xor_rr+m addw_rr+n sd srlw_ri lw sllw_ri addw_rr+n mov_const addw_rr+m addw_rr addw_rr xor_rr and_rr+n xor_rr+m addw_rr+n lw srlw_ri sllw_ri addw_rr+n mov_const addw_rr+m addw_rr addw_rr xor_rr and_rr+n xor_rr+n addw_rr+n sd srlw_ri lw
-sllw_ri addw_rr+n mov_const addw_rr+m addw_rr addw_rr xor_rr and_rr+n xor_rr+n addw_rr+n sd srlw_ri lw sllw_ri addw_rr+n mov_const addw_rr+m addw_rr addw_rr xor_rr and_rr+n xor_rr+m addw_rr+n srlw_ri+n sllw_ri addw_rr+n lw mov_const addw_rr+m addw_rr addw_rr xor_rr
-addw_rr mov_const addw_rr+m addw_rr addw_rr xor_rr and_rr+n xor_rr+m addw_rr+n srlw_ri+n sllw_ri addw_rr+n lw sd mov_const addw_rr+m addw_rr addw_rr xor_rr and_rr+n xor_rr+m addw_rr+n sd srlw_ri lw sllw_ri addw_rr+n mov_const addw_rr+m addw_rr addw_rr xor_rr
-xor_rr and_rr+m xor_rr+m addw_rr+n srlw_ri+n sllw_ri addw_rr+n mov_const addw_rr addw_rr addw_rr+n xor_rr and_rr+n xor_rr+n addw_rr+n srlw_ri+n sllw_ri addw_rr+n mov_const addw_rr addw_ri xor_rr addw_rr addw_rr+n and_rr xor_rr+m addw_rr+n srlw_ri+n sllw_ri addw_rr+n mov_const addw_rr
-and_ri add_ri beq
-sd add_ri add_ri add_ri addi mov_const lw bltu+n
+addi sd+m lw lw lw lw lw mov_const addw_rr+n5+m6 addw_ri+n2 addw_rr+n+m2 xor_rr+n7+m6 and_rr+n+m6 xor_rr+n8+m addw_rr+n+m4 sd+m15 srlw_ri+n2 lw sllw_ri+n4 addw_rr+n+m3 addw_rr+n+m14 xor_rr+m15 mov_const addw_rr+n6 and_rr+n3+m4 addw_ri+n3 addw_rr+n+m3 xor_rr+m3 lw addw_rr+n2+m3 srlw_ri+n sllw_ri+n2
+addw_rr mov_const addw_rr addw_ri+n2 addw_rr+m4 addw_rr+n2+m3 xor_rr and_rr+n+m3 sd xor_rr+n2 lw addw_rr+n2+m6 srlw_ri+n mov_const sllw_ri+n3 addw_rr+n+m3 addw_ri+n3 addw_rr+n7 addw_rr+n14+m3 addw_rr+n3+m2 xor_rr and_rr+n+m3 xor_rr+n addw_rr+n+m4 lw srlw_ri+n2 sllw_ri+n3 addw_rr+n+m2 mov_const addw_rr+n5+m addw_rr+n3+m12 addw_rr+n2
+xor_rr and_rr+n xor_rr+m addw_rr+n sd srlw_ri+n2 lw sllw_ri+n4 addw_rr+n+m3 mov_const addw_rr+n4+m addw_rr+n3 addw_rr+n2 xor_rr and_rr+n+m3 xor_rr+m addw_rr+n+m4 lw srlw_ri+n2 sllw_ri+n3 addw_rr+n+m2 mov_const addw_rr+n5+m addw_rr+n12+m3 addw_rr+n2 xor_rr+m14 and_rr+n+m3 xor_rr+n addw_rr+n+m4 sd srlw_ri+n2 lw
+sllw_ri addw_rr+n mov_const addw_rr+m addw_rr+m3 addw_rr+n2 xor_rr and_rr+n+m3 xor_rr+n addw_rr+n+m4 sd srlw_ri+n2 lw sllw_ri+n4 addw_rr+n+m3 mov_const addw_rr+n4+m addw_rr+n3+m13 addw_rr+n2 xor_rr+m15 and_rr+n+m3 xor_rr+m addw_rr+n+m4 srlw_ri+n sllw_ri+n2 addw_rr+n+m2 lw mov_const addw_rr+n2+m addw_rr+n4+m12 addw_rr+n2 xor_rr+m14
+addw_rr mov_const addw_rr+m addw_rr+n3 addw_rr+n2 xor_rr and_rr+n+m3 xor_rr+m addw_rr+n+m4 srlw_ri+n sllw_ri+n2 addw_rr+n+m2 lw sd mov_const addw_rr+n3+m addw_rr+n5+m13 addw_rr+n2 xor_rr+m15 and_rr+n+m3 xor_rr+m addw_rr+n+m4 sd srlw_ri+n2 lw sllw_ri+n4 addw_rr+n+m3 mov_const addw_rr+n4+m addw_rr+n13+m3 addw_rr+n2 xor_rr+m15
+xor_rr and_rr+m xor_rr+m addw_rr+n srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+m2 addw_rr+m2 addw_rr+n xor_rr+m3 and_rr+n xor_rr+n addw_rr+n+m4 srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+n11+m2 addw_ri+n2 xor_rr+n13+m2 addw_rr+m2 addw_rr+n and_rr+m3 xor_rr+m addw_rr+n+m3 srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+n2+m12
+ld add_ri ld addi jalr_cached
+and_ri add_ri beq+n2
+sd add_ri add_ri add_ri addi mov_const lw+n4 bltu+n
 add_ri add_ri jal_link
-sllw_ri addw_rr+n mov_const addw_rr+m addw_rr addw_rr xor_rr xor_rr+n addw_rr+n srlw_ri+n sllw_ri addw_rr+n mov_const addw_rr+m addw_rr addw_rr xor_rr xor_rr+n addw_rr+n srlw_ri+n sllw_ri addw_rr+n mov_const addw_rr+m addw_rr addw_rr xor_rr xor_rr+n addw_rr+n srlw_ri+n sllw_ri addw_rr+n
-mov_const addw_rr+m addw_rr addw_rr xor_rr xor_rr+n addw_rr+n srlw_ri+n sllw_ri addw_rr+n mov_const addw_rr+m addw_rr addw_rr xor_rr xor_rr+n addw_rr+n srlw_ri+n sllw_ri addw_rr+n mov_const addw_rr+n addw_rr addw_rr xor_rr xor_rr+n addw_rr+n srlw_ri+n sllw_ri addw_rr+n mov_const addw_rr+m
-addw_rr lw mov_const addw_rr+m addw_rr addw_rr xor_rr and_rr+n xor_rr+n addw_rr+n srlw_ri+n sllw_ri addw_rr+n mov_const addw_rr addw_rr addw_rr+n xor_rr and_rr+m xor_rr+n addw_rr+n srlw_ri+n sllw_ri addw_rr+n mov_const addw_rr addw_rr addw_rr+n xor_rr and_rr+m xor_rr+m addw_rr+n
-srlw_ri sllw_ri addw_rr+n mov_const addw_rr addw_rr addw_rr+n xor_rr and_rr+n xor_rr+n addw_rr+n srlw_ri+n sllw_ri addw_rr+n mov_const addw_rr addw_rr addw_rr+n xor_rr and_rr+n xor_rr+m addw_rr+n srlw_ri+n sllw_ri addw_rr+n mov_const addw_rr addw_rr addw_rr+n xor_rr and_rr+m xor_rr+n
-addw_rr srlw_ri+n sllw_ri addw_rr+n mov_const addw_rr addw_rr addw_rr+n xor_rr and_rr+m xor_rr+m addw_rr+n srlw_ri+n sllw_ri addw_rr+n mov_const addw_rr addw_rr addw_rr+n xor_rr and_rr+n xor_rr+n addw_rr+n srlw_ri+n sllw_ri addw_rr+n mov_const addw_rr addw_rr addw_rr+n xor_rr and_rr+n
-xor_rr addw_rr+n srlw_ri+n sllw_ri addw_rr+n mov_const addw_rr addw_rr addw_rr+n xor_rr and_rr+m xor_rr+n addw_rr+n srlw_ri+n sllw_ri addw_rr+n mov_const addw_rr addw_rr addw_rr+n xor_rr and_rr+m xor_rr+m addw_rr+n srlw_ri+n sllw_ri addw_rr+n mov_const addw_rr addw_rr addw_rr+n xor_rr
-and_rr xor_rr+n addw_rr+n srlw_ri+n sllw_ri addw_rr+n mov_const addw_rr addw_rr addw_rr+n xor_rr and_rr+n xor_rr+m addw_rr+n srlw_ri+n sllw_ri addw_rr+n mov_const addw_rr addw_rr addw_rr+n xor_rr and_rr+m xor_rr+n addw_rr+n srlw_ri+n sllw_ri addw_rr+n mov_const addw_rr addw_rr addw_rr+n
-addw_rr addw_rr+n xor_rr addw_rr+n srlw_ri+n sllw_ri addw_rr+n mov_const addw_rr+m addw_rr addw_rr xor_rr xor_rr+n addw_rr+n srlw_ri+n sllw_ri addw_rr+n mov_const addw_rr+m addw_rr addw_rr xor_rr xor_rr+n addw_rr+n srlw_ri+n sllw_ri addw_rr+n mov_const addw_rr+m addw_rr addw_rr xor_rr
-xor_rr addw_rr+n srlw_ri+n sllw_ri addw_rr+n mov_const addw_rr addw_rr xor_rr addw_rr xor_rr addw_rr+n srlw_ri+n sllw_ri addw_rr+n mov_const addw_rr xor_rr addw_rr addw_rr+n xor_rr addw_rr+n srlw_ri+n sllw_ri addw_rr+n mov_const addw_rr+m addw_rr addw_rr xor_rr xor_rr+n addw_rr+n
-sll_srl sll_ri srl_ri+n add_rr add_rr lbu lbu
-sll_srl addw_rr sub_rr bgeu
+sllw_ri addw_rr+n mov_const addw_rr+m addw_rr+m3 addw_rr+n2 xor_rr xor_rr+n+m3 addw_rr+n+m3 srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+m addw_rr+n3+m10 addw_rr+n2 xor_rr+m12 xor_rr+n+m3 addw_rr+n+m3 srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+m addw_rr+n10+m3 addw_rr+n2 xor_rr+m12 xor_rr+n+m3 addw_rr+n+m3 srlw_ri+n sllw_ri+n2 addw_rr+n+m2
+mov_const addw_rr+m addw_rr addw_rr+n2 xor_rr xor_rr+n+m3 addw_rr+n+m3 srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+m addw_rr+n3+m10 addw_rr+n2 xor_rr+m12 xor_rr+n+m3 addw_rr+n+m3 srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+n addw_rr+n10+m3 addw_rr+n2 xor_rr+m12 xor_rr+n+m3 addw_rr+n+m3 srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+m
+or_rr xor_rr+m addw_rr+n srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+m addw_rr+n3 addw_rr+n2 xor_ri
+addw_rr lw mov_const addw_rr+n2+m addw_rr+m4 addw_rr+n2 xor_rr and_rr+n+m3 xor_rr+n addw_rr+n+m4 srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+n2+m10 addw_rr+m2 addw_rr+n xor_rr+n13+m3 and_rr+m xor_rr+n+m15 addw_rr+n+m4 srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+n2+m11 addw_rr+m2 addw_rr+n xor_rr+n14+m3 and_rr+m xor_rr+m addw_rr+n+m4
+srlw_ri sllw_ri addw_rr+n+m2 mov_const addw_rr+m2 addw_rr+m2 addw_rr+n xor_rr+m3 and_rr+n xor_rr+n addw_rr+n+m4 srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+n11+m2 addw_rr+m2 addw_rr+n xor_rr+n14+m3 and_rr+n xor_rr+m addw_rr+n+m4 srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+n2+m11 addw_rr+m2 addw_rr+n xor_rr+n14+m3 and_rr+m xor_rr+n
+addw_rr srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+n2 addw_rr+m2 addw_rr+n xor_rr+m3 and_rr+m xor_rr+m addw_rr+n+m4 srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+n11+m2 addw_rr+m2 addw_rr+n xor_rr+n14+m3 and_rr+n xor_rr+n addw_rr+n+m4 srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+n11+m2 addw_rr+m2 addw_rr+n xor_rr+n14+m3 and_rr+n
+xor_rr addw_rr+n srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+n2 addw_rr+m2 addw_rr+n xor_rr+m3 and_rr+m xor_rr+n addw_rr+n+m4 srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+n2+m11 addw_rr+m2 addw_rr+n xor_rr+n14+m3 and_rr+m xor_rr+m addw_rr+n+m4 srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+n11+m2 addw_rr+m2 addw_rr+n xor_rr+n14+m3
+and_rr xor_rr+n addw_rr+n srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+m2 addw_rr+m2 addw_rr+n xor_rr+m3 and_rr+n xor_rr+m addw_rr+n+m4 srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+n2+m11 addw_rr+m2 addw_rr+n xor_rr+n14+m3 and_rr+m xor_rr+n addw_rr+n+m4 srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+n2+m11 addw_rr+m2 addw_rr+n
+addw_rr addw_rr+n xor_rr addw_rr+n+m2 srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+m addw_rr+n3 addw_rr+n2 xor_rr xor_rr+n+m3 addw_rr+n+m3 srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+m addw_rr+n10+m3 addw_rr+n2 xor_rr+m12 xor_rr+n+m3 addw_rr+n+m3 srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+m addw_rr+n10+m3 addw_rr+n2 xor_rr+m12
+xor_rr addw_rr+n srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+m2 addw_rr+m2 xor_rr addw_rr+m2 xor_rr+n2+m4 addw_rr+n+m2 srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+n10+m2 xor_rr+m11 addw_rr+m3 addw_rr+n xor_rr+n3+m4 addw_rr+n+m2 srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+m addw_rr+n11+m3 addw_rr+n2 xor_rr+m13 xor_rr+n+m3 addw_rr+n+m3
+sll_srl sll_ri srl_ri+n add_rr+m3 add_rr+n4 lbu+n2 lbu+n2
+sll_srl addw_rr sub_rr+m2 bgeu
 sd add_ri bne_bk
-lw mov_const and_rr+m mov_const or_rr+m ld sw sd ld addi jalr_cached
-lbu addi srl_ri sll_add sll_rr beq
-and_ri add_ri beq_bk
+lw mov_const and_rr+n2+m mov_const or_rr+n2+m ld sw+n2 sd ld addi jalr_cached+n5
+lbu addi srl_ri+n2 sll_add sll_rr beq
+and_ri add_ri beq_bk+n2
 add_ri add_ri add_ri add_ri add_ri jal_link
-ld sll_srl add_rr+m addw_ri lbu lw sw lw sllw_rr or_rr+m addw_ri sw+n b
-srlw_ri sllw_ri addw_rr+n mov_const addw_rr+m addw_rr addw_rr xor_rr xor_rr+n addw_rr+n srlw_ri+n mov_const sllw_ri addw_rr+n addw_ri addw_rr xor_rr addw_rr addw_rr+n xor_rr addw_rr+n srlw_ri+n b
-sllw_ri ld xor_rr and_rr+n mov_const addw_rr+n sw sll_ri srl_ri+n add_rr+n and_rr lhu sll_ri srl_ri+n add_rr+n sh+m sh sw lw addw_ri bne
-lwu lw mov_const mul_rr add_ri add_rr sw+n srl_ri bge
-ld ld slt_rr and_ri addi or_rr b
-ld add_ri addi jalr_cached
-or_rr addw_rr xor_rr addw_rr+n srlw_ri+n sllw_ri addw_rr+n mov_const addw_rr+m addw_rr addw_rr xor_ri
-ld ld xor_rr+n mov_const bne
-sw lw lw lw lw sll_ri sll_ri srl_ri srl_ri subw_rr sub_rr addi sll_add srl_ri sll_ri addi sw addi and_ri add_rr addi bgeu
+ld sll_srl add_rr+n2+m addw_ri lbu+n2 lw sw+n3 lw sllw_rr+n4+m3 or_rr+m addw_ri+n3 sw+n b
+srlw_ri sllw_ri addw_rr+n+m2 mov_const addw_rr+m addw_rr+n3 addw_rr+n2 xor_rr xor_rr+n+m3 addw_rr+n+m3 srlw_ri+n mov_const sllw_ri+n3 addw_rr+n+m3 addw_ri+n3 addw_rr+n10+m2 xor_rr+m11 addw_rr+m3 addw_rr+n xor_rr+n3+m4 addw_rr+n+m2 srlw_ri+n b
+sllw_ri ld xor_rr+n2 and_rr+n mov_const addw_rr+n+m2 sw+n3 sll_ri+n2 srl_ri+n add_rr+n+m8 and_rr lhu+n2 sll_ri+n2 srl_ri+n add_rr+n+m13 sh+n4+m sh+m7 sw lw addw_ri+n8 bne+n9
+lwu lw mov_const mul_rr+n3 add_ri add_rr+n2 sw+n srl_ri+n2 bge+n6+m7
+ld ld slt_rr and_ri+n3 addi+n3 or_rr+n3+m2 b
+or_rr addw_rr xor_rr+n2 addw_rr+n+m2 srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+m addw_rr+m3 addw_rr+n2 xor_ri
+or_rr xor_rr+n addw_rr+n srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+m addw_rr+n3 addw_rr+n2 xor_ri
+or_rr xor_rr+m addw_rr+n srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+m addw_rr+m3 addw_rr+n2 xor_ri
+or_rr xor_rr+n addw_rr+n srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+m addw_rr+m3 addw_rr+n2 xor_ri
+ld ld xor_rr+n+m2 mov_const bne+n2
+sw lw lw lw lw sll_ri+n3 sll_ri+n5 srl_ri+n2 srl_ri+n2 subw_rr+n7+m8 sub_rr+n3+m2 addi sll_add srl_ri sll_ri addi sw addi and_ri+n5 add_rr+n5+m4 addi bgeu+n4
 add_ri beq
 and_rr sll_add lhu bgeu+m
 ld add_ri
-ld add_ri add_ri jal_link
 addi lbu+n bne_bk+n
-sd add_ri add_ri add_ri add_ri ld lbu+n add_ri beq
+sd add_ri add_ri add_ri add_ri ld+n4 lbu+n add_ri+n2 beq+n2
+ld add_ri add_ri jal_link
 add_ri ld add_ri add_ri jal_link
-lw mov_const and_rr+n or_rr+n beq+n
-mov_const add_ri mov_const bne
+lw mov_const and_rr+n or_rr+n+m3 beq+n
+mov_const add_ri mov_const bne+m3
 and_rr sh+n bne_bk
-addi sd+m ld lw lw add_ri and_ri mov_const or_rr mov_const sllw_rr sllw_rr srl_ri and_ri+n addw_ri
-lbu lbu addi addi beq_bk
-ld srlw_ri ld lhu mulw_rr+m srl_ri subw_rr+m subw_rr sll_srl add_rr+n sw sd sh b
+addi sd+m ld lw lw add_ri and_ri+n4 mov_const or_rr+n5+m4 mov_const sllw_rr+n3 sllw_rr+n2+m5 srl_ri+n10 and_ri+n addw_ri+n3
+lbu lbu addi addi beq_bk+n4+m3
+ld srlw_ri ld lhu+n3 mulw_rr+n3+m srl_ri+n2 subw_rr+n3+m subw_rr+m3 sll_srl add_rr+n+m7 sw+n3 sd+n2 sh+n6+m12 b
 add_ri jalr_cached
 add_ri bne
-and_ri add_rr add_rr sub_rr beq
+and_ri add_rr add_rr sub_rr beq+n4
+addw_rr or_rr addw_rr+n2 xor_rr+n2 addw_rr+n+m2 srlw_ri+n sllw_ri+n2 ld addw_rr+n2+m3 addw_rr addw_rr+n+m2 addw_rr addw_rr sw sw+n4 sw+n4 sw+n4
 add_ri ld addi jalr_cached
-or_rr xor_rr+m addw_rr+n srlw_ri+n sllw_ri addw_rr+n mov_const addw_rr addw_rr xor_ri
-addw_rr or_rr addw_rr xor_rr addw_rr+n srlw_ri+n sllw_ri ld addw_rr addw_rr addw_rr+n addw_rr addw_rr sw sw sw sw
-srl_ri or_rr+n srl_ri+n or_rr+m srl_ri+n or_rr+m and_rr+m addw_ri+n bgeu+m
-lwu srl_ri lwu mul_rr srl_ri and_ri+n add_rr sll_srl sub_rr+m sub_rr+n sw+n addi bltu+m
-lw lw addi sw+m sw addi andi_beqz
+srl_ri or_rr+n srl_ri+n or_rr+n2+m srl_ri+n or_rr+n2+m and_rr+m addw_ri+n bgeu+m
+lw lw addi sw+n3+m sw+n3+m2 addi andi_beqz
+lwu srl_ri lwu mul_rr+n3 srl_ri and_ri+n add_rr+n3+m5 sll_srl sub_rr+n6+m sub_rr+n+m4 sw+n addi bltu+m
 ld lh+n bne_bk+n
-ld ld xor_rr+n mov_const beq
-ld srlw_ri mov_const lhu addw_ri mulw_rr subw_rr srlw_ri+n addw_rr+n sw sh b
-addw_ri sll_ri+n addw_ri srl_ri sw
-addw_ri sw+n sltu_rr ld addi jalr_cached
-lw lw sd sllw_rr or_rr+n addw_rr bgeu_ir+n
+ld ld xor_rr+n+m2 mov_const beq+n2
+ld srlw_ri mov_const lhu+n3 addw_ri+n2 mulw_rr+n4+m2 subw_rr+n2+m3 srlw_ri+n addw_rr+n+m5 sw+n4 sh+n2+m10 b
+addw_ri sll_ri+n addw_ri srl_ri+n2 sw+n2
+addw_ri sw+n sltu_rr+m2 ld addi jalr_cached+n2
+lw lw sd sllw_rr+m3 or_rr+n+m3 addw_rr+n5 bgeu_ir+n
 sd add_ri add_ri mov_const
-and_ri add_ri add_ri bltu
-ld lw add_rr add_rr sd+n beq
+and_ri add_ri add_ri bltu+m3
+ld lw add_rr add_rr+m3 sd+n beq+n4
 sd add_ri bge_bk
-mov_const sllw_ri srlw_ri srlw_ri addi and_rr+m or_rr mov_const sllw_ri or_rr and_rr or_rr+n jalr_cached
+mov_const sllw_ri srlw_ri srlw_ri addi+n4 and_rr+n2+m or_rr+n4+m5 mov_const sllw_ri or_rr+n3+m4 and_rr+n2+m3 or_rr+n+m2 jalr_cached
 lwu sll_add lw add_rr+n jalr_cached+n
-sll_ri sll_ri srl_ri srl_ri add_rr
-addw_rr addw_rr xor_rr xor_rr+n addw_rr+n srlw_ri+n sllw_ri addw_rr+n mov_const addw_rr+m addw_rr addw_rr xor_ri
+sll_ri sll_ri srl_ri+n2 srl_ri+n2 add_rr+n2
+addw_rr addw_rr xor_rr xor_rr+n+m3 addw_rr+n+m3 srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+m addw_rr+n3+m10 addw_rr+n2 xor_ri
 sll_add lw add_rr+n jalr_cached+n
+lw ld lw subw_rr+n+m3 sll_add lhu and_rr+n subw_rr+m sw+n lw srlw_rr sw+n subw_rr+n3 sw+n mov_const addi+n
+addi sll_add lhu lw srlw_rr and_rr+n3 addw_rr+n3+m sw+n lw sw+n5 add_ri subw_rr+n3 lw sw+n2 jal_link
+sub_rr srl_ri+n and_ri sh+n2 sub_rr sb+n3 subw_rr+n2 beq+n
 add_ri add_ri add_ri jal_link
-lw ld lw subw_rr+n sll_add lhu and_rr+n subw_rr+m sw+n lw srlw_rr sw+n subw_rr sw+n mov_const addi+n
-addi sll_add lhu lw srlw_rr and_rr addw_rr+m sw+n lw sw add_ri subw_rr lw sw jal_link
-sub_rr srl_ri+n and_ri sh sub_rr sb subw_rr beq+n
-lwu sll_srl lwu addi mul_rr sll_srl sub_rr+m sw+n bltu
-sd ld add_ri add_ri add_ri beq
+lwu sll_srl lwu addi mul_rr+n4+m3 sll_srl sub_rr+n4+m sw+n bltu+m5
+sd ld add_ri add_ri add_ri beq+n4
 addi sd+n lbu jalr_cached
-ld ld ld add_rr bne_bk
-addi sd+m lbu lbu mov_const sll_rr+n add_ri sll_rr addi
-sll_ri add_ri blt
-lbu addi beq_bk
-add_ri sll_ri lbu add_rr lw add_ri lw lbu sll_add lbu xor_rr lw sllw_ri xor_rr+n sllw_ri sll_ri mov_const xor_rr and_rr+n addw_ri ld addw_rr srl_ri lw sll_ri addi and_ri sll_ri+n srl_ri sll_ri addw_rr add_rr
-sw sd ld and_ri and_ri lbu and_ri or_ri+n and_ri or_rr+n sb+n lhu lw sll_ri mov_const or_rr and_rr ld or_rr addw_ri
-or_rr addw_rr xor_rr addw_rr+n srlw_ri+n sllw_ri addw_rr+n mov_const addw_rr addw_rr xor_ri
-or_rr xor_rr+n addw_rr+n srlw_ri+n sllw_ri addw_rr+n mov_const addw_rr addw_rr addw_ri xor_ri
-lw ld sw and_rr sll_ri+n srl_ri+n
+ld ld ld add_rr+n3+m2 bne_bk+n2
+ld add_ri addi jalr_cached
+addi sd+m lbu lbu mov_const sll_rr+n+m3 add_ri sll_rr+n3+m4 addi+n3
+sll_ri add_ri blt+n2
+lbu addi beq_bk+n2
+add_ri sll_ri lbu add_rr+n2 lw add_ri lw+n3 lbu sll_add lbu xor_rr lw sllw_ri+n3 xor_rr+n+m3 sllw_ri+n3 sll_ri+n2 mov_const xor_rr+n4+m3 and_rr+n addw_ri+n3 ld addw_rr+n3+m2 srl_ri+n7 lw sll_ri+n3 addi+n3 and_ri sll_ri+n srl_ri+n4 sll_ri+n4 addw_rr+n7 add_rr+n3+m11
+sw sd ld and_ri and_ri lbu+n3 and_ri or_ri+n and_ri+n3 or_rr+n+m6 sb+n+m8 lhu lw sll_ri+n9 mov_const or_rr+n2+m8 and_rr+n5+m2 ld or_rr+n3+m2 addw_ri+n7
+or_rr addw_rr xor_rr+m2 addw_rr+n+m2 srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+m2 addw_rr+m2 xor_ri
+or_rr xor_rr+n addw_rr+n srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+n2 addw_rr addw_ri+n3 xor_ri
+lw ld sw and_rr+n3 sll_ri+n srl_ri+n
 addi add_rr sb+m beq_bk
-and_ri sll_ri+n srl_ri mov_const mov_const addi or_rr and_rr+n and_rr srlw_ri+n sllw_ri or_rr+n mov_const mov_const addi addi and_ri and_ri and_rr srlw_ri and_rr sllw_ri or_rr+n srlw_ri sllw_ri or_rr+n and_ri mov_const and_ri mov_const addi addi
-sll_ri srl_ri+n add_rr+n ld lw lbu addw_ri sw+n bne_bk
-mov_const sd addi add_ri bltu
+and_ri sll_ri+n srl_ri mov_const mov_const addi+n2 or_rr+n5+m4 and_rr+n+m2 and_rr+n2+m4 srlw_ri+n sllw_ri+n3 or_rr+n+m2 mov_const mov_const addi+n2 addi+n2 and_ri and_ri and_rr+n7+m3 srlw_ri+n2 and_rr+n9+m6 sllw_ri+n5 or_rr+n+m3 srlw_ri+n3 sllw_ri+n6 or_rr+n+m2 and_ri+n4 mov_const and_ri+n6 mov_const addi+n3 addi+n2
+sll_ri srl_ri+n add_rr+n ld lw+n2 lbu+n2 addw_ri+n2 sw+n+m5 bne_bk+n3
+mov_const sd addi+n2 add_ri bltu+n2
 add_ri add_ri add_ri
-lw sll_srl subw_rr sll_srl add_rr+n sll_ri+n or_ri add_rr b
-lbu lbu lbu sb sb lbu lbu sb sb lbu lbu sb lbu sb sb sb add_rr ld srl_ri addi xor_rr srl_ri+n sll_add add_rr xor_rr+m srl_ri+n sll_add sll_add srl_ri sll_add xor_rr add_rr+m
-sllw_rr addi lw lw addw_ri or_rr and_rr+m beq+n
-ld ld add_ri lbu mov_const sllw_rr+n mov_const
-addw_rr sll_ri+n srl_ri+n add_rr+n add_ri lw addw_ri addw_rr slt_rr bge_bk
-sll_ri srl_ri+n add_rr+n add_ri lw addw_ri addw_rr slt_rr bge_bk
-lw add_ri blt
+lw sll_srl subw_rr+m2 sll_srl add_rr+n+m3 sll_ri+n or_ri add_rr+m2 b
+lbu lbu lbu sb+n3 sb+n3 lbu lbu sb+n5 sb+n3 lbu lbu sb+n5 lbu sb+n4 sb+n4 sb+n3 add_rr ld srl_ri+n2 addi xor_rr+m3 srl_ri+n sll_add add_rr xor_rr+m srl_ri+n sll_add sll_add srl_ri sll_add xor_rr add_rr+m
+ld add_ri addi jalr_cached+n3
+sllw_rr addi lw lw addw_ri+n2 or_rr+n3+m2 and_rr+n6+m beq+n
+ld ld add_ri lbu+n3 mov_const sllw_rr+n+m4 mov_const
+addw_rr sll_ri+n srl_ri+n add_rr+n add_ri lw+n2 addw_ri addw_rr+m2 slt_rr+n4+m3 bge_bk+m2
+sll_ri srl_ri+n add_rr+n add_ri lw+n2 addw_ri addw_rr+m2 slt_rr+n4+m3 bge_bk+m2
+lw add_ri blt+n2
 add_ri add_ri add_ri add_ri addi b
-lw add_ri addw_ri
-lbu addi bne_bk
+lw add_ri addw_ri+n2
+lbu addi bne_bk+n2
 sb sb sb sb bgeu_ir
 sw sw sw sw bgeu_ir
 ld sd+n mov_const addi sd+n addi
 addi sd+m mov_const
-ld sd lbu addi add_ri mov_const mov_const srl_ri sll_add add_rr sll_add sll_ri lbu add_rr sll_ri+n add_ri addi addi sub_rr addi beq
-lw srl_ri add_ri xor_rr and_ri+n srlw_ri srlw_ri addi sll_ri+n sll_ri and_ri srlw_ri add_rr add_rr addi and_ri ld ld sll_ri addi add_rr sll_ri ld
+ld sd lbu addi add_ri+n4 mov_const mov_const srl_ri+n5 sll_add add_rr sll_add sll_ri lbu add_rr+n2 sll_ri+n add_ri addi+n4 addi sub_rr+n4 addi beq+n8
+ld addi jalr_cached+n2
+lw srl_ri add_ri xor_rr+n3 and_ri+n srlw_ri+n2 srlw_ri+n3 addi+n3 sll_ri+n sll_ri+n4 and_ri+n4 srlw_ri+n8 add_rr+n4 add_rr+n4 addi+n4 and_ri+n4 ld+n4 ld+n4 sll_ri+n4 addi+n4 add_rr+n2 sll_ri+n2 ld+n2
 lw srlw_rr+n andi_bnez_bk+n
-ld ld add_ri sub_rr add_rr mov_const jalr_cached
-lbu lw addi srlw_rr subw_rr sw+n sw add_ri sd jal_link
-addw_rr sll_ri+n srl_ri+n add_rr+n add_ri add_ri mov_const sll_ri sll_ri srl_ri srl_ri add_rr add_rr lh lh addw_ri addw_rr mulw_rr addw_rr+n bne_bk
+ld ld add_ri sub_rr+m3 add_rr+m4 mov_const jalr_cached+n5
+lbu lw addi srlw_rr+m3 subw_rr+n3+m4 sw+n sw+n3 add_ri sd jal_link
+addw_rr sll_ri+n srl_ri+n add_rr+n add_ri add_ri mov_const sll_ri+n2 sll_ri+n4 srl_ri+n2 srl_ri+n2 add_rr+n2 add_rr+n2 lh+n2 lh+n2 addw_ri+n10 addw_rr+m12 mulw_rr+n4+m3 addw_rr+n+m12 bne_bk+m4
 ld or_rr+m sd+n b
-lbu ld and_ri and_ri and_ri blt_bk
-sllw_ri sub_rr+m ld+n addi ld beq+n
+lbu ld and_ri+n2 and_ri+n2 and_ri+n4 blt_bk+n2+m3
+sllw_ri sub_rr+m ld+n addi+n2 ld+n2 beq+n+m2
 and_ri add_rr+m b
-lw addi sw addi bltu_bk
-ld add_ri beq
-addi mov_const add_ri add_rr and_rr blt
+lw addi sw+n2 addi bltu_bk+n3
+or_rr xor_rr+m addw_rr+n srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+m2 addw_rr+m2 xor_ri
+or_rr xor_rr+m addw_rr+n srlw_ri+n sllw_ri+n2 addw_rr+n+m2 mov_const addw_rr+n2 addw_rr+m2 xor_ri
+addi mov_const add_ri add_rr+n3 and_rr blt+n4
 sd add_ri ld addi jalr_cached
-srl_rr ld addi sll_rr or_rr+n sd+n addi bltu_bk+n
+srl_rr ld addi sll_rr+n2 or_rr+n+m4 sd+n addi bltu_bk+n
 lw and_rr+n bne+n
-add_ri add_ri add_ri addi mov_const addi addw_ri
-mov_const sd lw lw ld sw sd sll_ri bge+n
-lbu lbu beq+m
-ld srl_ri add_ri+n ld sub_rr+m sra_ri+n slt_ri+n beq+n
-ld add_ri ld mov_const sub_rr sll_add sd ld sll_add srl_ri and_rr+n ld beq
-ld ld sub_rr add_rr+m add_ri+n add_ri jalr_cached
-lwu mov_const mul_rr add_rr+m sw+n srl_ri beq
+add_ri add_ri add_ri addi mov_const addi addw_ri+n5
+mov_const sd lw lw ld sw+n2 sd+n2 sll_ri+n5 bge+n
+lbu lbu beq+n2+m
+ld srl_ri add_ri+n ld+n3 sub_rr+m sra_ri+n slt_ri+n beq+n
+ld add_ri ld mov_const sub_rr+n2+m3 sll_add sd ld sll_add srl_ri and_rr+n ld beq+n2
+ld ld sub_rr+m2 add_rr+m add_ri+n add_ri+n4 jalr_cached
+lwu mov_const mul_rr+n2 add_rr+m sw+n srl_ri+n2 beq+m5
 addi ld+n beq+n
-sllw_ri srlw_ri xor_rr sll_ri+n and_ri srl_ri sll_ri or_rr+n and_rr+n and_rr srlw_ri+n sllw_ri or_rr+n and_rr+n and_rr srlw_ri+n sllw_ri or_rr+n and_rr+n and_rr srlw_ri+n sllw_ri or_rr+n and_ri+n sll_ri+n srl_ri or_rr+n and_rr+n and_rr srlw_ri+n and_ri sllw_ri
+sllw_ri srlw_ri xor_rr+n2 sll_ri+n and_ri srl_ri+n2 sll_ri+n2 or_rr+n+m2 and_rr+n and_rr+n2 srlw_ri+n sllw_ri+n3 or_rr+n+m2 and_rr+n and_rr+n2 srlw_ri+n sllw_ri+n3 or_rr+n+m2 and_rr+n and_rr+n2 srlw_ri+n sllw_ri+n3 or_rr+n+m2 and_ri+n sll_ri+n srl_ri+n3 or_rr+n+m2 and_rr+n and_rr+n2 srlw_ri+n and_ri sllw_ri+n4
 ld srl_ri+n andi_beqz+n
-lhu lhu addi and_ri sll_add ld and_ri or_rr+m sd+n srl_ri jalr_cached
-addi srlw_ri+n srlw_ri or_rr+n srlw_ri+n or_rr+m srlw_ri+n or_rr+m srlw_ri+n or_rr+m srlw_ri+n or_rr+m addw_ri+n xor_ri
-lb addi sb addi bltu_bk+n
-sd lw lw add_ri add_ri subw_rr bne+n
+lhu lhu addi and_ri+n3 sll_add ld and_ri or_rr+m sd+n srl_ri jalr_cached+n5
+addi srlw_ri+n srlw_ri+n2 or_rr+n+m2 srlw_ri+n or_rr+n2+m srlw_ri+n or_rr+n2+m srlw_ri+n or_rr+n2+m srlw_ri+n or_rr+n2+m addw_ri+n xor_ri+n2
+lb addi sb+n2 addi bltu_bk+n
+sd lw lw add_ri add_ri subw_rr+n4+m3 bne+n
 mov_const sll_rr+n srlw_ri mov_const mov_const mov_const mov_const b
 sd mov_const b
-lbu add_ri add_ri srl_ri bne+n
-ld sll_add sll_add lwu ld mov_const add_rr beq
-add_ri add_rr lbu lbu addi addi bne_bk
+lbu add_ri add_ri srl_ri+n3 bne+n
+ld sll_add sll_add lwu ld mov_const add_rr+n3+m2 beq+m2
+add_ri add_rr lbu+n2 lbu+n2 addi+n4 addi+n4 bne_bk+n4+m3
 add_ri add_ri add_ri b
-ld ld beq+m
-add_ri mov_const add_ri add_ri b
+add_ri mov_const add_ri add_ri+n3 b
 add_ri addi jalr_cached
+ld ld beq+n2+m
 addi sd+m beq
 ld lbu+n bne_bk+n
 addi ld+n bne_bk+n
-lbu lbu lbu lbu lbu lbu lbu lbu sb sb sb sb sb sb sb sb addi addi andi_beqz
-add_rr sll_ri srl_ri xor_rr xor_rr add_rr sll_ri srl_ri srl_ri add_rr sll_ri xor_ri add_rr xor_rr+n add_rr add_rr xor_rr+n srl_ri srl_ri sll_ri sll_ri add_rr srl_ri add_rr sll_ri add_rr xor_rr+n add_rr add_rr xor_rr+n srl_ri srl_ri
+lbu lbu lbu lbu lbu lbu lbu lbu sb+n8 sb+n8 sb+n8 sb+n8 sb+n8 sb+n8 sb+n8 sb+n8 addi addi andi_beqz
+add_rr sll_ri srl_ri xor_rr+n3 xor_rr add_rr+n4+m3 sll_ri srl_ri srl_ri+n5 add_rr+m5 sll_ri+n7 xor_ri+n6 add_rr+n6+m5 xor_rr+n+m4 add_rr+n11+m3 add_rr+n5+m7 xor_rr+n+m2 srl_ri+n8 srl_ri+n5 sll_ri+n6 sll_ri+n11 add_rr+n7+m8 srl_ri+n6 add_rr+n3+m6 sll_ri+n8 add_rr+n6+m7 xor_rr+n+m5 add_rr+n11+m4 add_rr+n4+m6 xor_rr+n+m2 srl_ri+n9 srl_ri+n5
 lbu sllw_ri+n sraw_ri+n bge+n
-addw_ri sll_ri blt_bk
+addw_ri sll_ri blt_bk+n2
 lw sll_add ld bge_bk+n
 ld add_rr+n sd+n add_ri bne_bk
-mov_const addi addi sd srl_ri bltu+n
-sllw_ri mul_rr+n ld and_ri addi
-lw lw lw sllw_ri srlw_ri or_rr lw sw sllw_ri or_rr+m srlw_ri sllw_ri or_rr+m srlw_ri sllw_ri or_rr+m sw sw sw addi addi srlw_ri bne_bk
-lbu addi beq
-sw lw lw addw_ri sw+n addw_rr bne_bk+n
+mov_const addi addi+n2 sd+m2 srl_ri+n2 bltu+n
+sllw_ri mul_rr+n ld and_ri addi+n2
+lbu addi beq+n2
+sw lw lw addw_ri+n2 sw+n addw_rr+n2+m3 bne_bk+n
 addi lw addw_ri+n sw+n
 and_ri mov_const sh sb addw_ri
-lbu lbu lbu lbu sb sb sb sb ld or_rr+m xor_rr+m srl_ri sll_ri srl_ri add_rr sll_ri add_rr xor_rr+n add_rr add_rr xor_rr+n srl_ri srl_ri sll_ri sll_ri add_rr srl_ri add_rr sll_ri add_rr add_rr xor_rr
-sll_ri sll_ri add_rr srl_ri add_rr sll_ri add_rr xor_rr+n add_rr add_rr xor_rr+n srl_ri srl_ri sll_ri sll_ri add_rr srl_ri add_rr sll_ri add_rr xor_rr+n add_rr add_rr xor_rr+m srl_ri srl_ri sll_ri sll_ri add_rr srl_ri sll_ri add_rr
+lbu lbu lbu lbu sb+n4 sb+n4 sb+n4 sb+n4 ld or_rr+m xor_rr+m srl_ri sll_ri srl_ri+n3 add_rr sll_ri+n5 add_rr+n4+m5 xor_rr+n+m3 add_rr+n8 add_rr+n4+m6 xor_rr+n+m2 srl_ri+n7 srl_ri+n5 sll_ri+n6 sll_ri+n10 add_rr+n7+m8 srl_ri+n6 add_rr+n3+m6 sll_ri+n8 add_rr+n6+m7 add_rr+n10+m3 xor_rr+n2+m6
+sll_ri sll_ri add_rr srl_ri add_rr+n3 sll_ri add_rr+n6 xor_rr+n+m5 add_rr+m4 add_rr+n4+m6 xor_rr+n+m2 srl_ri+n9 srl_ri+n5 sll_ri+n6 sll_ri+n12 add_rr+n7+m8 srl_ri+n6 add_rr+n3+m6 sll_ri+n8 add_rr+n6+m7 xor_rr+n+m5 add_rr+n3+m5 add_rr+n12+m5 xor_rr+n2+m srl_ri+n9 srl_ri+n5 sll_ri+n6 sll_ri+n12 add_rr+n6+m8 srl_ri+n6 sll_ri+n7 add_rr+n5+m6
 lhu addw_ri+n and_ri+n lbu beq+n
 add_ri mov_const mov_const b
 sw sb lbu mov_const b
 srlw_rr and_ri+n addw_ri+n sw+n addi bne_bk
 addi lbu+n srl_ri+n sll_add beq
+sd addi ld add_ri add_ri ld+n3 add_ri add_ri
 add_ri add_ri add_ri sd jal_link
-sd addi ld add_ri add_ri ld add_ri add_ri
 and_ri addw_rr+n sb+n ld addi mov_const sll_srl sd+n lbu and_ri+n or_ri+n sb+n b
 ld add_ri mov_const add_ri add_ri add_ri jal_link
-lw add_ri mov_const bge
-add_ri add_ri add_ri add_ri blt_bk
-and_ri or_rr srlw_ri sllw_ri or_rr+n and_rr and_rr srlw_ri and_ri sllw_ri and_ri or_rr srlw_ri sllw_ri or_rr+n and_rr and_rr and_ri sllw_ri srlw_ri and_ri or_rr srlw_ri sllw_ri or_rr+n srlw_ri xor_rr+n sll_add lhu sllw_ri xor_rr+n sll_ri+n
+lw add_ri mov_const bge+n3
+add_ri add_ri add_ri add_ri blt_bk+n4
+and_ri or_rr srlw_ri+n2 sllw_ri or_rr+n+m2 and_rr+n4 and_rr+n5 srlw_ri+n2 and_ri+n4 sllw_ri+n3 and_ri+n6 or_rr+n2+m4 srlw_ri+n2 sllw_ri+n5 or_rr+n+m2 and_rr+n4 and_rr+n5 and_ri+n3 sllw_ri+n3 srlw_ri+n3 and_ri+n6 or_rr+n3+m2 srlw_ri+n2 sllw_ri+n6 or_rr+n+m2 srlw_ri+n4 xor_rr+n+m2 sll_add lhu sllw_ri xor_rr+n+m2 sll_ri+n
 ld add_ri ld addi b
 ld sd+n mov_const add_ri bne
-lbu lw srlw_rr subw_rr sw sw bne
+lbu lw srlw_rr+m2 subw_rr+n2+m3 sw+n2 sw+n2 bne
 add_ri add_ri add_ri add_ri jal_link
 add_ri sd jal_link
-sb addw_ri add_rr bge_bk
-sll_srl sll_ri+n sw or_rr add_rr sd+m lw mov_const addw_ri
-mov_const and_rr+n ld+n sd+n lw sd addw_ri
-lw addw_rr+n sw+n lw addw_rr+n sw+n lw lw bne
-ld sll_ri sll_ri srl_ri srl_ri add_rr sll_ri add_rr srl_ri bgeu
-lw ld addw_ri sw+n ld sd+n beq
-lw mov_const srlw_rr srl_rr+m andi_beqz+n
-lh sll_ri+n and_ri srl_ri or_rr+n sh+n lh lh sll_ri and_ri srl_ri or_rr+n sh+n lh subw_rr+m jalr_cached
+sb addw_ri add_rr bge_bk+m2
+sll_srl sll_ri+n sw or_rr add_rr+n3 sd+n2+m lw mov_const addw_ri+n2
+mov_const and_rr+n ld+n sd+n lw+n3 sd+m4 addw_ri+n2
+lw addw_rr+n sw+n lw addw_rr+n sw+n lw lw bne+n2
+ld sll_ri sll_ri srl_ri+n2 srl_ri+n2 add_rr+n2+m5 sll_ri add_rr+n7+m3 srl_ri+n2 bgeu+n4+m2
+lw ld addw_ri+n2 sw+n ld+n3 sd+n beq+n2
+lw mov_const srlw_rr+m2 srl_rr+m andi_beqz+n
+lh sll_ri+n and_ri+n2 srl_ri+n2 or_rr+n+m2 sh+n lh lh sll_ri+n2 and_ri+n3 srl_ri+n2 or_rr+n+m2 sh+n lh subw_rr+n7+m jalr_cached
 sll_add sd sll_ri addi+n add_rr+n add_rr add_ri bge
-mov_const add_ri blt
-addi addi lbu+n lbu beq_bk+n
-lbu lw addi lw add_ri add_rr bltu
-and_ri add_ri add_ri mov_const add_ri bne_bk
-addi ld add_ri add_ri and_ri add_ri bne
+mov_const add_ri blt+n2
+addi addi lbu+n lbu+n3 beq_bk+n+m2
+lbu lw addi lw add_ri add_rr+m3 bltu+m5
+and_ri add_ri add_ri mov_const add_ri bne_bk+n5
+addi ld add_ri add_ri and_ri+n3 add_ri bne+n2
 lbu add_ri and_rr sll_add lhu bgeu+m
-ld ld add_ri add_rr sd+n
+ld ld add_ri add_rr+n3+m2 sd+n
 sd addi addi beq
-ld add_ri lbu beq+n
 sub_rr ld+n bne_bk
-sra_ri ld bne_bk
-ld addw_ri sw+n sll_ri srl_ri+n add_rr+n sh+m lbu lbu or_rr+m sb+n b
-lw lw ld addw_ri ld subw_rr addw_ri sw sw mov_const lw addw_ri
-sll_ri addi+n add_rr+m add_rr lw lw beq+n
-sub_rr addi+n and_ri+n add_rr+m addi+n add_rr bgeu_bk
-sd sd add_rr addw_ri addi addi lw add_rr blt_bk
+sra_ri ld bne_bk+n2
+ld addw_ri sw+n sll_ri srl_ri+n add_rr+n+m5 sh+m lbu lbu or_rr+n2+m sb+n b
+lw lw ld addw_ri+n3 ld subw_rr+n2+m4 addw_ri+n5 sw+n2 sw+n2 mov_const lw addw_ri+n5
+sll_ri addi+n add_rr+m add_rr+n2 lw+n2 lw+n2 beq+n+m2
+sub_rr addi+n and_ri+n add_rr+m addi+n add_rr+n3 bgeu_bk+n2
+sd sd add_rr addw_ri addi addi lw add_rr+m5 blt_bk+n5+m2
 subw_rr jalr_cached
-sll_ri addi+n addi addi add_rr+n
+sll_ri addi+n addi addi add_rr+n+m3
 mov_const mov_const mov_const mov_const b
 ld add_ri jal_link
-mov_const mov_const mov_const mov_const addi mov_const addi mov_const addi mov_const addi mov_const addi addi sll_ri addi sll_ri addi sll_ri addi sll_ri
-lw sub_rr sra_ri+n srl_ri add_rr+m sll_ri+n and_ri or_rr beq
-sd addi ld lw ld sd+n mov_const sd and_ri sd add_ri add_ri beq
-srlw_ri sllw_ri and_rr or_rr and_rr sllw_ri srlw_ri and_ri and_ri or_rr sllw_ri srlw_ri srlw_ri or_rr xor_rr+m or_rr sll_ri
-lbu mov_const sll_ri sll_rr add_rr
+mov_const mov_const mov_const mov_const addi+n4 mov_const addi+n5 mov_const addi+n6 mov_const addi+n7 mov_const addi addi+n2 sll_ri+n10 addi+n10 sll_ri+n10 addi+n10 sll_ri+n10 addi+n10 sll_ri+n10
+lw sub_rr sra_ri+n srl_ri add_rr+n2+m sll_ri+n and_ri+n6 or_rr+n2 beq+n2
+ld add_ri lbu+n2 beq+n
+sd addi ld lw ld sd+n+m4 mov_const sd+m6 and_ri+n5 sd+n7+m8 add_ri add_ri beq+n4
+lbu mov_const sll_ri sll_rr+n2+m3 add_rr+m2
 add_ri add_ri add_ri bne
-sd addi lw ld sd+n mov_const add_ri and_rr and_ri+n add_ri lw add_ri bne
+sd addi lw ld sd+n+m3 mov_const add_ri and_rr+n5 and_ri+n add_ri lw add_ri bne+n4
 sll_ri addi+n add_rr+n sll_ri srl_ri+n
 add_ri bge
-ld addw_ri sll_srl sw add_rr sb+m bne
-lw ld mov_const sll_srl add_rr+m sb+m addi srl_ri bltu
-lbu ld srl_rr+n and_ri+n sll_add ld and_ri+n addi+n bne+n
+ld addw_ri sll_srl sw+n2 add_rr+n2+m4 sb+m bne
+lw ld mov_const sll_srl add_rr+n3+m sb+m addi+n4 srl_ri bltu+n2+m8
+lbu ld srl_rr+n+m2 and_ri+n sll_add ld and_ri+n addi+n bne+n
 srl_ri and_ri+n bltu_ir+n
-lbu lhu beq
-lbu lbu lbu lbu sb sb sb sb addi addi andi_beqz
+lbu lhu beq+n2
+lbu lbu lbu lbu sb+n4 sb+n4 sb+n4 sb+n4 addi addi andi_beqz
 sb add_rr sb+m
-mov_const mov_const addi addi mov_const sll_ri addi sll_ri add_rr add_rr sll_ri and_ri mul_rr xor_ri
-mov_const lbu addi srl_ri sll_add sll_rr beq
-addw_ri sll_srl add_rr+n sll_ri+n mov_const and_ri add_rr sll_ri addi sw add_rr and_ri add_rr mov_const sd sll_ri srlw_ri addi and_ri add_rr addi sw add_ri add_rr sd+n srlw_ri add_rr addw_rr and_ri sll_ri sll_ri sw
-lbu lbu bne+m
-ld sll_ri mov_const ld add_rr+m
-add_rr add_rr+n add_rr xor_rr xor_rr srl_ri sll_ri add_rr srl_ri add_rr sll_add xor_rr srl_ri sll_ri xor_rr add_rr ld ld xor_rr+n mov_const xor_rr bne
-lw addi addw_ri sw+n lbu beq+n
+mov_const mov_const addi+n2 addi+n2 mov_const sll_ri+n3 addi+n2 sll_ri+n4 add_rr+n3+m6 add_rr+n2+m6 sll_ri+n4 and_ri mul_rr+m4 xor_ri+n4
+mov_const lbu addi srl_ri+n2 sll_add sll_rr beq
+addw_ri sll_srl add_rr+n sll_ri+n mov_const and_ri add_rr+n3 sll_ri+n5 addi+n4 sw+n4+m3 add_rr+n3 and_ri add_rr+n4 mov_const sd+n2+m4 sll_ri+n10 srlw_ri+n5 addi+n4 and_ri+n2 add_rr+n2 addi+n5 sw+n3+m15 add_ri+n2 add_rr+n4+m3 sd+n+m14 srlw_ri+n14 add_rr+n8+m4 addw_rr+n9+m5 and_ri+n3 sll_ri+n3 sll_ri+n3 sw+n3
+lbu lbu bne+n2+m
+ld sll_ri mov_const ld+n3 add_rr+n3+m
+add_rr add_rr+n add_rr xor_rr xor_rr+n2+m3 srl_ri+n2 sll_ri+n3 add_rr+n6+m4 srl_ri+n4 add_rr+n4+m3 sll_add xor_rr srl_ri sll_ri xor_rr+m3 add_rr+n2+m3 ld ld xor_rr+n+m2 mov_const xor_rr+n6+m5 bne+n3
+lw addi addw_ri+n2 sw+n lbu beq+n
 and_rr sll_ri+n srl_ri+n
 addi add_rr+n beq
+ld add_ri beq
 mov_const add_ri mov_const add_ri jal_link
-subw_rr mov_const and_rr addw_ri mulw_rr+m
-and_ri add_ri bne
+subw_rr mov_const and_rr+n2 addw_ri+n2 mulw_rr+n2+m
+and_ri add_ri bne+n2
 sll_ri srl_ri+n sll_add ld beq+n
-ld mov_const srl_ri ld sll_ri
-sll_ri srl_ri+n sll_add lw sll_srl blt+n
-add_ri add_ri add_ri jalr_cached
-addi add_ri sd jal_link
+ld mov_const srl_ri ld+n3 sll_ri+n2
+sll_ri srl_ri+n sll_add lw sll_srl blt+n+m2
 sb sb bgeu_ir
-srl_ri sll_add addi add_rr+n mov_const and_rr blt
-ld sra_ri slt_rr and_ri mov_const xor_ri bne
-lwu lwu addi sub_rr sub_rr+n addw_ri+n sw+n srl_ri and_ri+n bgeu
+srl_ri sll_add addi add_rr+n mov_const and_rr+m2 blt+n2
+add_ri add_ri add_ri jalr_cached
+ld sra_ri slt_rr and_ri+n2 mov_const xor_ri+n3 bne+n3+m2
+lwu lwu addi sub_rr+n3+m2 sub_rr+n addw_ri+n sw+n srl_ri+n3 and_ri+n bgeu+n7
 add_ri ld beq+n
-lbu lbu addi sb+m sb
-lw lw subw_rr+n bgeu_bk+m
+lbu lbu addi sb+n3+m sb+n3+m2
+lw lw subw_rr+n+m2 bgeu_bk+m
 lbu lbu sll_add sll_ri lw lbu
 and_rr and_rr+n beq_bk+n
-add_ri addw_ri+n sll_ri+n mov_const srl_ri addi add_rr+m srlw_ri sll_ri add_rr add_rr and_ri sll_ri sw add_rr addi sd+n sll_ri srlw_ri and_ri+n addi sw add_ri add_rr sd+n add_rr addw_rr srlw_ri sllw_ri and_ri sw+n sll_ri
-addw_rr add_ri beq
-add_rr lbu lbu addi beq_bk
+add_ri addw_ri+n sll_ri+n mov_const srl_ri+n2 addi+n2 add_rr+n2+m srlw_ri sll_ri add_rr+n3 add_rr+n2 and_ri+n4 sll_ri sw+n2+m3 add_rr+n2 addi+n6 sd+n+m2 sll_ri+n6 srlw_ri and_ri+n addi+n3 sw+n2+m11 add_ri+n2 add_rr+n3+m14 sd+n+m10 add_rr+n6+m3 addw_rr+n7+m4 srlw_ri sllw_ri+n2 and_ri+n2 sw+n sll_ri+n6
+addi add_ri sd jal_link
+addw_rr add_ri beq+n2
+add_rr lbu lbu+n2 addi beq_bk+n3+m2
 ld mov_const jal_link
 add_ri addw_rr sd jal_link
 ld ld+n beq+n
-ld ld xor_rr+n mov_const bne_bk
-lw lw and_rr sw+n add_ri bgeu
+ld ld xor_rr+n+m2 mov_const bne_bk+n2
+lw lw and_rr+n2 sw+n add_ri+n2 bgeu+n3+m4
 mov_const lw lw addi add_ri jal_link
-addw_rr sll_ri+n srl_ri+n add_rr+n add_ri add_ri mov_const sll_ri sll_ri srl_ri srl_ri add_rr
-sll_ri srl_ri+n add_rr+n lh lh addw_ri addi mulw_rr addw_rr+n bne_bk
-sll_srl sll_add lh sll_add mulw_rr addw_ri sw bne_bk
+addw_rr sll_ri+n srl_ri+n add_rr+n add_ri add_ri mov_const sll_ri+n2 sll_ri+n4 srl_ri+n2 srl_ri+n2 add_rr+n2
+sll_ri srl_ri+n add_rr+n lh lh+n2 addw_ri addi mulw_rr+n3+m4 addw_rr+n bne_bk+m4
+sll_srl sll_add lh sll_add mulw_rr addw_ri sw+n2 bne_bk+n2
 lbu lbu addi
-addi mov_const mov_const addi lw bltu+m
+addi mov_const mov_const addi+n2 lw bltu+n3+m
 ld addw_ri sll_srl lw
 mov_const and_rr+n ld+n
-addi sd+m add_ri sd jal_link
-ld subw_rr addw_rr+n srl_ri andi_beqz_bk+n
+addi sd+m add_ri sd+m3 jal_link
+ld subw_rr addw_rr+n srl_ri+n3 andi_beqz_bk+n
 addi addi beq
-addi sd+m addi sd sll_ri
-sllw_ri subw_rr+n addi addw_rr b
-mul_rr sll_srl addi add_rr b
-addw_ri sw+n mov_const sd ld ld xor_rr+n mov_const bne
-and_rr xor_rr+n addw_rr+n srlw_ri+n sllw_ri
-addi srlw_ri+n srlw_ri or_rr+n srlw_ri+n or_rr+m srlw_ri+n or_rr+m srlw_ri+n or_rr+m addw_ri+n xor_ri
-sd addi and_ri add_ri add_ri add_ri bne
-sllw_ri mov_const sh sb add_rr sb+m ld addi+n sub_rr+m srl_ri+n and_ri sh sub_rr sb subw_rr beq+n
-ld add_ri andi_bnez
-addw_rr add_rr sll_ri srlw_ri sd sllw_ri srl_ri and_ri sw+n add_rr addw_rr sd srlw_ri sll_ri srl_ri+n sllw_ri and_ri addw_rr+n sw sll_ri srl_ri+n add_rr sd+n add_rr and_ri sw+n sd addi sd+n bgeu_ir
-mov_const subw_rr+n sll_rr+m srl_rr addw_rr add_ri or_rr srl_rr mov_const bne_bk
+addi sd+m addi sd+m3 sll_ri+n2
+sllw_ri subw_rr+n addi addw_rr+m2 b
+mul_rr sll_srl addi add_rr+n2+m3 b
+addw_ri sw+n mov_const sd ld ld xor_rr+n+m2 mov_const bne+n2
+and_rr xor_rr+n addw_rr+n srlw_ri+n sllw_ri+n2
+addi srlw_ri+n srlw_ri+n2 or_rr+n+m2 srlw_ri+n or_rr+n2+m srlw_ri+n or_rr+n2+m srlw_ri+n or_rr+n2+m addw_ri+n xor_ri+n2
+sd addi and_ri add_ri add_ri add_ri bne+n4
+sllw_ri mov_const sh sb+n2 add_rr+m4 sb+m ld addi+n sub_rr+n4+m srl_ri+n and_ri sh+n2+m7 sub_rr+m8 sb+n3+m9 subw_rr+n2 beq+n
+ld add_ri andi_bnez+n2
+addw_rr add_rr sll_ri+n2 srlw_ri sd+n3 sllw_ri+n5 srl_ri+n4 and_ri+n4 sw+n add_rr+n3 addw_rr+n3+m5 sd+n2 srlw_ri sll_ri+n3 srl_ri+n sllw_ri+n5 and_ri+n4 addw_rr+n+m2 sw+n2 sll_ri+n2 srl_ri+n add_rr+n7 sd+n add_rr+m3 and_ri sw+n sd+n3 addi sd+n bgeu_ir
+mov_const subw_rr+n sll_rr+m srl_rr addw_rr add_ri or_rr+n4+m3 srl_rr mov_const bne_bk+n3
 srl_ri sub_rr+m sll_add addi jalr_cached
 addi sd ld add_ri
-ld mov_const ld and_rr jal_link
-lbu addi sb bne_bk
-lbu add_ri addi beq
-add_rr sra_ri+n xor_rr+n sub_rr+n blt+m
-lw lw bltu+m
-add_rr addi ld sll_srl addi addw_ri mov_const add_rr bltu
+ld mov_const ld and_rr+n3+m2 jal_link
+lbu addi sb+n2 bne_bk+n3
+lbu add_ri addi beq+n3
+add_rr sra_ri+n xor_rr+n+m2 sub_rr+n+m2 blt+m
+lw lw bltu+n2+m
+add_rr addi ld+n2 sll_srl addi+n2 addw_ri mov_const add_rr+n3+m4 bltu+n2+m3
 ld sll_ri+n bge+n
-ld ld xor_rr+n mov_const ld beq
-srlw_ri sll_add ld ld+n beq+m
+ld ld xor_rr+n+m2 mov_const ld beq+n3
+srlw_ri sll_add ld ld+n beq+n2+m
 and_ri bne_ri+n
 add_rr bgeu_bk+m
-addi addi lbu lbu bne+m
+addi addi lbu+n2 lbu+n2 bne+n2+m
 addi srl_ri+n bgeu_ir+n
-sll_srl sub_rr+n sltu_rr addi+n
+sll_srl sub_rr+n sltu_rr+n2 addi+n
 ld srl_ri+n andi_bnez+n
-lw ld mov_const mov_const sll_ri+n add_uw_rr+m and_ri srlw_ri bne
-addi addw_ri lw or_ri+n bne_bk+m
-and_ri srl_ri sll_ri or_rr+n and_rr+m and_rr srlw_ri+n sllw_ri or_rr+n and_rr+m and_rr srlw_ri+n sllw_ri or_rr+n and_rr+n and_rr srlw_ri+n sllw_ri or_rr+n jalr_cached
-lw lw sw sw sw lw subw_rr sub_rr sltu_rr+m sltu_rr subw_rr and_rr bltu
+lw ld mov_const mov_const sll_ri+n add_uw_rr+n3+m and_ri+n6 srlw_ri+n6 bne+n2
+addi addw_ri lw+n2 or_ri+n bne_bk+m
+srlw_ri sllw_ri and_rr or_rr+n2+m3 and_rr sllw_ri+n3 srlw_ri+n2 and_ri+n4 and_ri+n5 or_rr+n4+m3 sllw_ri+n3 srlw_ri+n3 srlw_ri+n3 or_rr+n3+m2 xor_rr+n2+m or_rr+n9+m10 sll_ri+n2
+and_ri srl_ri sll_ri+n2 or_rr+n+m2 and_rr+m and_rr+n2 srlw_ri+n sllw_ri+n3 or_rr+n+m2 and_rr+m and_rr+n2 srlw_ri+n sllw_ri+n3 or_rr+n+m2 and_rr+n and_rr+n2 srlw_ri+n sllw_ri+n3 or_rr+n+m2 jalr_cached
+lw lw sw sw sw lw subw_rr sub_rr+n7 sltu_rr+m sltu_rr+n3+m4 subw_rr+m10 and_rr+n3+m2 bltu+n2+m7
 sll_add ld beq+m
 add_ri bne_bk
 sd ld sd+n mov_const beq
-add_rr add_rr add_rr add_rr ld sd+n mov_const sd mov_const xor_rr xor_rr xor_rr xor_rr bge
-ld lwu add_ri sub_rr sra_ri+n bltu+n
-sra_ri subw_rr+n sllw_ri+n addw_rr+n sllw_ri+n subw_rr+m addw_ri+n sb+n add_ri bltu_bk
+add_rr add_rr add_rr add_rr ld sd+n mov_const sd mov_const xor_rr+n6 xor_rr+m9 xor_rr+m9 xor_rr+m12 bge+n5
+ld lwu add_ri sub_rr+m3 sra_ri+n bltu+n+m4
+sra_ri subw_rr+n sllw_ri+n addw_rr+n+m2 sllw_ri+n subw_rr+m addw_ri+n sb+n add_ri+n7 bltu_bk
 sd addw_ri sll_add lhu lhu sll_srl jal_link
-sll_ri addi+n addi addi add_rr+n add_rr lw lw beq+m
-add_ri lbu add_ri beq
-ld sll_srl addi+n add_ri add_rr lbu lbu addi addi bne_bk
-lw addw_ri add_ri+n bne
-sll_ri addi add_rr+n addi lw
-lw lw add_ri subw_rr bne+n
-lbu lbu lbu lbu lbu lbu lbu lbu lbu lbu sb sb lbu lbu sb sb lbu lbu sb sb lbu lbu sb sb sb sb sb sb sb sb sb sb
-lw addi addi sw andi_beqz
-sub_rr sltu_ri+n sltu_rr and_rr+n beq+n
-ld ld add_ri add_ri sd jal_link
+sll_ri addi+n addi addi add_rr+n+m3 add_rr+n4+m3 lw+n2 lw+n2 beq+n2+m
+add_ri lbu add_ri beq+n2
+ld sll_srl addi+n add_ri add_rr+n2+m4 lbu+n5 lbu+n3 addi+n7 addi+n5 bne_bk+n4+m3
+lw addw_ri add_ri+n bne+n3
+sll_ri addi add_rr+n+m2 addi lw+n2
+lw lw add_ri subw_rr+n2+m3 bne+n
+lw lw lw sllw_ri+n3 srlw_ri+n4 or_rr+m2 lw sw+n2 sllw_ri+n7 or_rr+n5+m srlw_ri+n9 sllw_ri+n9 or_rr+n2+m srlw_ri+n11 sllw_ri+n8 or_rr+n2+m sw+n7 sw+n5 sw+n3 addi addi srlw_ri+n15 bne_bk+n3
+lbu lbu lbu lbu lbu lbu lbu lbu lbu lbu sb+n10 sb+n10 lbu lbu sb+n12 sb+n12 lbu lbu sb+n14 sb+n14 lbu lbu sb sb sb sb sb+n14 sb+n14 sb+n12 sb+n12 sb+n10 sb+n10
+lw addi addi sw+n3+m2 andi_beqz
+sub_rr sltu_ri+n sltu_rr and_rr+n+m2 beq+n
+ld ld add_ri add_ri sd+n4 jal_link
 ld srl_rr+n andi_beqz_bk+n
-lbu sll_add sw ld addw_ri andi_bnez
-addi lw addw_ri+n sw+n lhu sd and_ri sll_add ld srl_ri jalr_cached
-ld addi bne_bk
+lbu sll_add sw ld addw_ri andi_bnez+n2
+addi lw addw_ri+n sw+n lhu sd+m5 and_ri+n2 sll_add ld srl_ri jalr_cached+n2
+ld addi bne_bk+n2
 ld sll_ri+n blt+n
-addi ld sd
-sll_srl mul_rr+n addi add_rr
-ld sll_ri ld add_rr+n mov_const
+addi ld sd+m2
+sll_srl mul_rr+n addi add_rr+n2
+ld sll_ri ld+n2 add_rr+n+m2 mov_const
 ld ld+n sll_ri+n blt+n
 sll_ri addw_ri+n addw_ri+n sll_add lhu bgeu+n
-mov_const sll_ri srl_ri srl_ri and_ri and_rr sll_ri add_rr add_rr+n
-subw_rr add_ri sltu_rr sltu_ri sltu_ri or_rr+m addw_ri
+mov_const sll_ri srl_ri srl_ri+n3 and_ri+n2 and_rr+n4+m2 sll_ri+n2 add_rr+n2 add_rr+n+m2
+subw_rr add_ri sltu_rr+n2 sltu_ri sltu_ri+n2 or_rr+n2+m addw_ri
 add_ri mov_const mov_const jal_link
 sub_rr addi+n srl_ri+n bgeu+n
-ld ld ld andi_bnez
-lbu lbu lbu lbu sll_ri or_rr+n sll_ri or_rr+n sll_ri or_rr+n mov_const and_rr+m or_rr sub_rr or_rr+n ld addi jalr_cached
+ld ld ld andi_bnez+n2
+lbu lbu lbu lbu sll_ri+n4 or_rr+n+m4 sll_ri+n4 or_rr+n+m2 sll_ri+n5 or_rr+n+m2 mov_const and_rr+n2+m or_rr+n4+m5 sub_rr+m2 or_rr+n+m2 ld addi jalr_cached+n2
 add_ri mov_const mov_const bne
 lbu addi addi addi
 subw_rr add_rr+n sb+m blt_ir
-add_rr sd+n ld ld sub_rr sd+n
-sltu_rr srl_ri sub_rr add_rr add_rr+n and_rr sub_rr add_rr and_rr add_rr+n sltu_rr and_rr add_rr+m sub_rr sub_rr sltu_rr+m sub_rr sltu_rr sub_rr sltu_ri sltu_rr add_rr add_rr sltu_rr and_rr sltu_rr sub_rr add_rr sub_rr sub_rr or_rr sub_rr+m
-srl_ri sll_ri add_rr srl_ri sll_ri add_rr xor_rr xor_rr add_rr xor_rr bgeu
+add_rr sd+n ld ld sub_rr+n2 sd+n
+sltu_rr srl_ri sub_rr add_rr+m3 add_rr+n and_rr+m3 sub_rr add_rr+n2+m3 and_rr+m2 add_rr+n+m2 sltu_rr+n6+m10 and_rr add_rr+n2+m sub_rr+m4 sub_rr sltu_rr+m sub_rr+n2 sltu_rr+n10+m13 sub_rr+n9 sltu_ri+n6 sltu_rr+n6+m4 add_rr add_rr+n5+m10 sltu_rr+n14+m15 and_rr+n9+m5 sltu_rr+m7 sub_rr+n8+m11 add_rr+n4+m5 sub_rr+m8 sub_rr+n3+m8 or_rr+n5+m6 sub_rr+n4+m
+srl_ri sll_ri add_rr srl_ri sll_ri add_rr+n4+m5 xor_rr+m4 xor_rr+m5 add_rr+n4+m5 xor_rr+n4 bgeu
 lw andi_bnez+n
-and_ri lhu sllw_ri addw_rr+n sllw_ri+n addw_rr+n xor_ri
-lw addw_ri and_ri+n mov_const addw_ri bgeu_bk
-lw sd sd or_ri sw+n jal_link
-lw lw lw sllw_ri or_rr+m lw sw srlw_ri sllw_ri or_rr+m srlw_ri sllw_ri or_rr+m srlw_ri sllw_ri or_rr+m sw sw sw addi addi srlw_ri bne_bk
+and_ri lhu sllw_ri+n2 addw_rr+n+m3 sllw_ri+n addw_rr+n+m5 xor_ri+n5
+lw addw_ri and_ri+n mov_const addw_ri+n4 bgeu_bk+n2+m3
+lw sd sd or_ri+n3 sw+n jal_link
+lw lw lw sllw_ri+n3 or_rr+m lw sw+n2 srlw_ri+n7 sllw_ri+n7 or_rr+n2+m srlw_ri+n9 sllw_ri+n9 or_rr+n2+m srlw_ri+n11 sllw_ri+n9 or_rr+n2+m sw+n7 sw+n5 sw+n3 addi addi srlw_ri bne_bk+n3
 addw_ri and_ri+n bgeu_ir_bk+n
-addi addi bgeu_bk
+addi addi bgeu_bk+m2
 and_ri addw_rr+n sb+n
-addi ld add_ri srl_ri andi_bnez+n
-sd mov_const mov_const mov_const mov_const mov_const beq
-sw lw sllw_rr sd subw_rr addw_ri+n
+addi ld add_ri srl_ri+n2 andi_bnez+n
+sd mov_const mov_const mov_const mov_const mov_const beq+m5
+lw lw lw sllw_ri+n3 srlw_ri+n4 or_rr+m2 lw sw+n2 sllw_ri+n7 or_rr+n5+m srlw_ri+n9 sllw_ri+n9 or_rr+n2+m srlw_ri+n11 sllw_ri+n8 or_rr+n2+m sw+n7 sw+n5 sw+n3 addi addi srlw_ri+n15 bne_bk+m3
+sw lw sllw_rr sd subw_rr+n2+m3 addw_ri+n
 sd lhu add_ri add_ri sd jal_link
 ld add_rr+n sd+n b
-addi sd+m add_ri sd add_ri add_ri add_ri sd jal_link
-ld mov_const srl_ri and_ri+n add_ri+n blt
-lbu lbu beq_bk+n
+addi sd+m add_ri sd+m3 add_ri add_ri add_ri+n4 sd+m7 jal_link
+ld mov_const srl_ri+n2 and_ri+n add_ri+n blt+n4+m2
+lbu lbu beq_bk+n+m2
 ld sd+n mov_const lw
-sll_add ld mov_const sllw_rr+n add_rr sd+n addw_ri
+sll_add ld mov_const sllw_rr+n add_rr+n3 sd+n addw_ri+n3
 sll_add lhu sll_ri+n addw_ri+n sub_rr+m addi+n srl_ri+n bgeu+n
-add_ri sd mul_rr sd addi sltu_ri+n or_rr+n sd+n mov_const sllw_rr+n sd+n ld and_ri sll_ri+n sllw_ri sll_ri addw_rr sd and_ri
-ld sub_rr sltu_ri+n sllw_ri+n or_rr+m addi sd
-and_rr and_rr or_rr+n and_rr+n bne+n
+add_ri sd mul_rr sd addi sltu_ri+n or_rr+n sd+n mov_const sllw_rr+n sd+n ld and_ri sll_ri+n sllw_ri sll_ri+n4 addw_rr+n2 sd+n4 and_ri
+ld sub_rr sltu_ri+n sllw_ri+n or_rr+n4+m addi sd+n2
+and_rr and_rr or_rr+n+m2 and_rr+n bne+n
 ld add_ri add_ri mov_const
 sd lhu or_ri+n sh+n beq_bk
 srl_ri sub_rr+m sll_add ld andi_bnez+n
 add_ri add_ri bne
-sll_add ld ld add_ri sub_rr add_ri+n jalr_cached
-lw lw addw_rr subw_rr+n ld ld xor_rr+n mov_const bne
-ld sll_ri addi+n and_ri ld+n sd add_ri
-sd addi lw ld add_ri and_ri addi beq
+sll_add ld ld add_ri sub_rr+m3 add_ri+n jalr_cached
+lw lw addw_rr+n2 subw_rr+n+m2 ld ld xor_rr+n+m2 mov_const bne+n2
+ld sll_ri addi+n and_ri+n3 ld+n sd add_ri
+sd addi lw ld add_ri and_ri+n3 addi beq+n2
 add_ri sd ld sd+n mov_const add_ri add_ri add_ri bne
 sd add_ri add_ri jal_link
-subw_rr addw_ri sw bltu
-sllw_ri srlw_ri xor_rr sll_ri+n and_ri srl_ri sll_ri or_rr+n and_rr+n and_rr srlw_ri+n sllw_ri or_rr+n and_rr+n and_rr srlw_ri+n sllw_ri or_rr+n and_rr+n and_rr srlw_ri+n sllw_ri or_rr+n and_ri+n sll_ri+n srl_ri or_rr+m and_rr+n and_rr srlw_ri+n sllw_ri or_rr+n
-and_ri and_ri and_rr srlw_ri and_rr sllw_ri or_rr+n srlw_ri sllw_ri or_rr+n and_ri and_ri srlw_ri+n sllw_ri and_rr or_rr and_rr sllw_ri srlw_ri and_ri and_ri or_rr sllw_ri srlw_ri srlw_ri or_rr xor_rr+m or_rr sll_add lhu sllw_ri srlw_ri
-xor_rr sll_ri+n and_ri srl_ri sll_ri or_rr+n and_rr+n and_rr srlw_ri+n sllw_ri or_rr+n and_rr+n and_rr srlw_ri+n sllw_ri or_rr+n and_rr+n and_rr srlw_ri+n sllw_ri or_rr+n and_ri+n sll_ri+n srl_ri or_rr+m and_rr+n and_rr srlw_ri+n sllw_ri or_rr+n and_ri and_ri
-srl_ri sll_ri or_rr+n and_rr+n and_rr srlw_ri+n sllw_ri or_rr+n and_rr+n and_rr srlw_ri+n sllw_ri or_rr+n and_rr+n and_rr srlw_ri+n sllw_ri or_rr+n and_ri+n sll_ri+n srl_ri or_rr+m and_rr+n and_rr srlw_ri and_ri+n srlw_ri sllw_ri sllw_ri or_rr srl_ri and_rr
-and_ri sll_add addw_ri sd add_ri add_ri bne_bk
-addi sd+m ld add_ri sd srl_ri srl_ri and_ri+n sd and_ri add_ri add_ri beq
+subw_rr addw_ri sw+n2 bltu+m2
+sllw_ri srlw_ri xor_rr+m2 sll_ri+n and_ri srl_ri+n2 sll_ri+n2 or_rr+n+m2 and_rr+n and_rr+n2 srlw_ri+n sllw_ri+n3 or_rr+n+m2 and_rr+n and_rr+n2 srlw_ri+n sllw_ri+n3 or_rr+n+m2 and_rr+n and_rr+n2 srlw_ri+n sllw_ri+n3 or_rr+n+m2 and_ri+n sll_ri+n srl_ri+n3 or_rr+n2+m and_rr+n and_rr+n2 srlw_ri+n sllw_ri+n3 or_rr+n+m2
+and_ri and_ri and_rr srlw_ri+n2 and_rr sllw_ri+n5 or_rr+n+m3 srlw_ri+n3 sllw_ri+n6 or_rr+n+m2 and_ri+n4 and_ri+n5 srlw_ri+n sllw_ri+n3 and_rr+n5 or_rr+n2+m3 and_rr+n7 sllw_ri+n3 srlw_ri+n2 and_ri+n4 and_ri+n5 or_rr+n4+m3 sllw_ri+n3 srlw_ri+n3 srlw_ri+n3 or_rr+n3+m2 xor_rr+n2+m or_rr+n10+m9 sll_add lhu sllw_ri srlw_ri
+xor_rr sll_ri+n and_ri srl_ri+n2 sll_ri+n2 or_rr+n+m2 and_rr+n and_rr+n2 srlw_ri+n sllw_ri+n3 or_rr+n+m2 and_rr+n and_rr+n2 srlw_ri+n sllw_ri+n3 or_rr+n+m2 and_rr+n and_rr+n2 srlw_ri+n sllw_ri+n3 or_rr+n+m2 and_ri+n sll_ri+n srl_ri+n3 or_rr+n2+m and_rr+n and_rr+n2 srlw_ri+n sllw_ri+n3 or_rr+n+m2 and_ri and_ri
+srl_ri sll_ri or_rr+n+m2 and_rr+n and_rr+n2 srlw_ri+n sllw_ri+n3 or_rr+n+m2 and_rr+n and_rr+n2 srlw_ri+n sllw_ri+n3 or_rr+n+m2 and_rr+n and_rr+n2 srlw_ri+n sllw_ri+n3 or_rr+n+m2 and_ri+n sll_ri+n srl_ri+n3 or_rr+n2+m and_rr+n and_rr+n2 srlw_ri and_ri+n srlw_ri+n3 sllw_ri+n5 sllw_ri+n3 or_rr+n2+m3 srl_ri+n6 and_rr+n2
+and_ri sll_add addw_ri sd add_ri+n2 add_ri bne_bk
+addi sd+m ld add_ri sd+m4 srl_ri+n3 srl_ri+n4 and_ri+n sd+m8 and_ri+n4 add_ri add_ri+n4 beq+n3
 mov_const add_ri add_ri jal_link
 mov_const add_ri jal_link
+and_ri mov_const sll_ri+n2 sll_ri srl_ri+n3 add_rr+n3 and_rr+n3+m2 add_rr+n2+m addi jalr_cached
 addi add_ri add_ri add_ri jal_link
-and_ri mov_const sll_ri sll_ri srl_ri add_rr and_rr add_rr+m addi jalr_cached
 ld sub_rr+m bltu+n
+ld add_ri beq+n2
 sh b
 add_ri lw bne+n
 ld sw sll_add lhu lhu jal_link
-addi sll_add lw lw subw_rr+n jal_link
-srlw_ri sllw_ri and_rr and_rr or_rr srlw_ri sllw_ri or_rr+n and_ri and_ri srlw_ri+n sllw_ri and_rr or_rr and_rr srlw_ri+n sllw_ri and_ri and_ri or_rr sllw_ri srlw_ri srlw_ri or_rr xor_rr+m sll_add lhu or_rr sllw_ri+n xor_rr+m sll_ri+n and_ri
-or_rr and_rr and_ri srlw_ri and_ri sllw_ri or_rr+n srlw_ri sllw_ri or_rr+n and_rr and_rr and_ri sllw_ri srlw_ri and_ri or_rr srlw_ri sllw_ri or_rr+n srlw_ri xor_rr+n sll_add lhu sllw_ri xor_rr+n sll_ri+n and_ri srl_ri sll_ri or_rr+n and_rr+m
-sd lbu addw_ri+n sltu_ri+n addi bne_bk
-lbu add_rr ld addw_rr sb+n ld addi addi addi
+addi sll_add lw lw subw_rr+n+m2 jal_link
+srlw_ri sllw_ri and_rr and_rr or_rr+n3+m4 srlw_ri+n2 sllw_ri+n4 or_rr+n+m2 and_ri+n4 and_ri+n5 srlw_ri+n sllw_ri+n3 and_rr+n5 or_rr+n2+m3 and_rr+n7 srlw_ri+n sllw_ri+n4 and_ri+n4 and_ri+n5 or_rr+n3+m4 sllw_ri+n3 srlw_ri+n3 srlw_ri+n3 or_rr+n3+m2 xor_rr+n2+m sll_add lhu or_rr sllw_ri+n xor_rr+n3+m sll_ri+n and_ri+n5
+or_rr and_rr and_ri+n2 srlw_ri+n2 and_ri+n4 sllw_ri or_rr+n+m3 srlw_ri+n3 sllw_ri+n6 or_rr+n+m2 and_rr+n4 and_rr+n5 and_ri+n3 sllw_ri+n3 srlw_ri+n3 and_ri+n6 or_rr+n3+m2 srlw_ri+n2 sllw_ri+n6 or_rr+n+m2 srlw_ri+n4 xor_rr+n+m2 sll_add lhu sllw_ri xor_rr+n+m2 sll_ri+n and_ri+n4 srl_ri+n2 sll_ri+n2 or_rr+n+m2 and_rr+m
+sd lbu addw_ri+n sltu_ri+n addi+n3 bne_bk+n2
+lbu add_rr ld addw_rr+n3 sb+n+m3 ld addi addi+n5 addi+n3
 lw ld sll_add ld and_ri
-lw subw_rr+m and_rr+n beq_bk+n
-sd lw addw_ri addi blt_bk
+lw subw_rr+m and_rr+n+m2 beq_bk+n
+sd lw addw_ri addi blt_bk+n2+m3
 addi sll_ri srl_ri+n b
+lwu addi addi sub_rr+n3 addw_ri+n sw+n bltu+n5
 add_ri add_ri sd jal_link
-lwu addi addi sub_rr addw_ri+n sw+n bltu
-mov_const add_ri bgeu
 mov_const and_rr+m bltu_ir+n
 srlw_ri and_ri+n addw_ri+n
-sll_ri and_ri bge
-addi addi sltu_ri sltu_ri or_rr+m addw_ri bne
-ld addi sd+m ld sd sub_rr add_rr+m jal_link
-lw ld lw addw_ri sll_srl sw add_rr sb+m lw bne_bk+n
-mov_const mov_const beq
-mov_const and_rr+m bne+n
+sll_ri and_ri bge+n2
+addi addi sltu_ri+n2 sltu_ri+n2 or_rr+n2+m addw_ri bne+n2
+ld addi sd+m ld+n3 sd+m3 sub_rr+m2 add_rr+m jal_link
+lw ld lw addw_ri+n3 sll_srl sw+n2 add_rr+n2+m5 sb+n5+m lw bne_bk+n
 addw_ri and_ri+n mov_const b
+mov_const mov_const beq+m2
 sd addi bltu_bk+n
-addi ld sd+n mov_const add_ri add_ri add_ri beq
-mov_const sll_ri add_ri add_ri sltu_rr mov_const mov_const mov_const mov_const mov_const srl_ri lbu addw_ri+n addw_ri bgeu
+addi ld sd+n+m2 mov_const add_ri add_ri add_ri beq+n3
+mov_const sll_ri add_ri add_ri sltu_rr+n4 mov_const mov_const mov_const mov_const mov_const srl_ri+n9 lbu+n8 addw_ri+n addw_ri+n2 bgeu+n8+m2
 ld sd+n mov_const and_ri sd+n srl_ri and_ri+n xor_ri+n srl_ri and_ri+n sll_add
-add_ri mov_const bne
-sllw_ri addw_ri mov_const sraw_ri bltu_bk
+sllw_ri addw_ri mov_const sraw_ri+n3 bltu_bk+n3
 ld ld+n sll_ri+n bge_bk+n
-ld lw mov_const and_rr sll_ri sll_ri srl_ri srl_ri sll_ri addi add_rr lw add_rr sll_ri+n lw ld addw_ri add_rr beq
+ld lw mov_const and_rr+m3 sll_ri+n3 sll_ri+n2 srl_ri+n2 srl_ri+n2 sll_ri+n2 addi+n7 add_rr+n2+m3 lw add_rr+n2+m3 sll_ri+n lw ld addw_ri+n13 add_rr+m4 beq+n7
 lbu sb+n jalr_cached
 add_ri mov_const jal_link
 add_ri sltu_ri bne+n
 sd addi mov_const add_ri add_ri
-add_ri subw_rr and_rr+n subw_rr+m sw+n beq_bk
+add_ri subw_rr and_rr+n subw_rr+m sw+n+m4 beq_bk+n3
 addi sd+m add_ri
-lbu lbu lbu sll_ri or_rr+n lbu sll_ri addw_ri sll_ri or_rr+n lbu mov_const sll_ri or_rr+n lbu sll_ri+n or_rr+n lbu sll_ri+n or_rr+n lbu sll_ri+n or_rr+n or_rr+m bne+n
-lw addi addw_ri+n srl_ri bltu_bk
+lbu lbu lbu sll_ri+n3 or_rr+n+m3 lbu sll_ri+n4 addw_ri sll_ri+n3 or_rr+n+m5 lbu mov_const sll_ri+n2 or_rr+n+m4 lbu sll_ri+n or_rr+n+m3 lbu sll_ri+n or_rr+n+m3 lbu sll_ri+n or_rr+n+m3 or_rr+m bne+n
+lw addi addw_ri+n srl_ri bltu_bk+n2+m4
 sllw_ri sb+n lw andi_bnez+n
 mov_const sub_rr+m sltu_ri+n jalr_cached
-addi ld add_ri beq_bk
+addi ld add_ri beq_bk+n2
+mov_const and_rr+m bne+n+m2
 lw or_ri+n bne_bk+m
 sd add_ri add_ri sd add_ri add_ri add_ri add_ri sub_rr add_ri b
-add_ri mov_const addi b
-ld mov_const srl_ri and_rr+n beq+n
-addw_rr sllw_ri+n addw_ri sraw_ri beq
-sllw_ri addw_ri mov_const sraw_ri bne_bk
+add_ri mov_const addi+n2 b
+ld mov_const srl_ri+n2 and_rr+n+m2 beq+n
+addw_rr sllw_ri+n addw_ri sraw_ri+n2 beq+n2
+sllw_ri addw_ri mov_const sraw_ri+n3 bne_bk+n3
 addi ld srl_ri+n andi_bnez+n
 add_rr sd+n b
 lbu srl_ri+n sll_add beq
 lw ld sll_ri sll_add ld add_rr
 addi add_ri+n mov_const mov_const
-ld sub_rr srl_ri+n addw_ri+n bne
+ld sub_rr srl_ri+n addw_ri+n bne+n4
 mov_const sll_add mul_rr mov_const mov_const sll_add sll_ri xor_ri
-ld lbu bne
-lbu sllw_ri addw_rr+n bne_bk
-lw mov_const sll_ri sll_ri addi+n srl_ri mul_rr+n mov_const srl_ri sllw_ri+n addw_rr+n sllw_ri+n subw_rr+m addw_ri+n sb+n
+lbu sllw_ri addw_rr+n bne_bk+n3
+lw mov_const sll_ri+n2 sll_ri+n2 addi+n srl_ri+n3 mul_rr+n+m2 mov_const srl_ri+n2 sllw_ri+n addw_rr+n+m2 sllw_ri+n subw_rr+n12+m addw_ri+n sb+n
 ld sd+n sd
+add_ri mov_const bne
 addi sltu_ri+n add_ri
 srlw_ri sraw_rr+m andi_beqz+n
-add_rr ld sll_ri ld
-ld sll_srl sll_ri+n beq
+add_rr ld sll_ri+n2 ld
+ld sll_srl sll_ri+n beq+n3
 and_ri sraw_rr+m andi_bnez_bk+n
+ld lbu bne+n2
 sd addi add_ri mov_const
-ld ld add_rr+n beq_ri
+ld ld add_rr+n+m2 beq_ri
 add_ri beq_bk
-and_ri sll_ri+n or_rr+m sll_ri+n or_rr+m sll_ri+n or_rr+m and_ri add_rr+m andi_beqz
+and_ri sll_ri+n or_rr+n2+m sll_ri+n or_rr+n2+m sll_ri+n or_rr+n2+m and_ri add_rr+m andi_beqz+n2
 addw_ri beq_bk+n
 addi andi_beqz
-ld srlw_ri ld ld and_ri or_ri+n add_ri jal_link
+ld srlw_ri ld ld+n3 and_ri+n3 or_ri+n add_ri+n3 jal_link
 sll_add ld and_ri+n ld+n andi_bnez+n
-ld mov_const lw addw_ri+n bne
-sltu_rr srl_ri and_rr+n bne+n
+ld mov_const lw+n2 addw_ri+n bne+m3
+sltu_rr srl_ri and_rr+n+m2 bne+n
 addw_ri add_ri+n bne
-ld mov_const add_rr+m andi_beqz
-addw_rr sllw_ri+n addw_ri sraw_ri bgeu
+ld mov_const add_rr+m andi_beqz+n3
+addw_rr sllw_ri+n addw_ri sraw_ri+n2 bgeu+n2
 addi bge+n
-addi lw mov_const add_ri bltu
-lbu lbu subw_rr+m jalr_cached
-lhu mov_const sra_ri and_ri+n beq+n
+addi lw mov_const add_ri bltu+n2+m3
+lbu lbu subw_rr+n2+m jalr_cached
+lhu mov_const sra_ri+n2 and_ri+n beq+n+m3
 sd add_ri beq
-ld addw_ri ld lh+n sll_ri+n srl_ri+n addw_rr+m b
-mul_rr sw srl_ri sw+n beq
-and_ri sw sw lw andi_beqz_bk+n
-ld add_ri addi jal_link
+ld addw_ri ld+n2 lh+n sll_ri+n srl_ri+n addw_rr+m b
+mul_rr sw srl_ri+n2 sw+n beq
+and_ri sw sw+n2 lw andi_beqz_bk+n
 add_rr sw+m addi bne_bk+n
-add_rr sra_ri+n mov_const sll_ri addi addi add_rr add_rr ld ld add_ri add_ri sd jalr_cached
-add_ri lwu add_ri xor_ri
-sd ld sd addi ld
+add_ri lwu add_ri xor_ri+n2
+sd ld sd addi ld+n3
 sd addi add_ri jal_link
 subw_rr sll_srl bgeu+m
-sll_ri add_rr srl_ri bgeu
-sllw_ri addw_rr+n addw_ri sllw_ri sltu_ri addw_rr beq
+sll_ri add_rr srl_ri+n2 bgeu+n2
+sllw_ri addw_rr+n addw_ri sllw_ri+n2 sltu_ri+n2 addw_rr+n2 beq+n2
 mov_const sd+n bne
 ld sd+n mov_const sd add_ri add_ri beq
-ld addi sd+m add_ri bne
-sd sw mov_const ld ld xor_rr+n mov_const bne
-ld mov_const addi
-addi mov_const bgeu
+ld addi sd+m add_ri bne+n4
+sd sw mov_const ld ld xor_rr+n+m2 mov_const bne+n2
+addi mov_const bgeu+m2
 addi sd+m add_ri add_ri mov_const
 ld ld+n srl_ri+n andi_bnez+n
-lw lw bne
-ld srl_ri srl_ri sub_rr+m sll_add ld andi_bnez+n
-addi lw add_ri add_ri bne
-mov_const add_ri beq
-ld sub_rr+m ld sra_ri addw_ri+n sd+n jal_link
+lw lw bne+n2
+ld add_ri addi jal_link
+ld srl_ri srl_ri+n2 sub_rr+n2+m sll_add ld andi_bnez+n
+addi lw add_ri add_ri bne+n3
+ld sub_rr+m ld sra_ri+n2 addw_ri+n sd+n jal_link
 sd add_ri add_ri add_ri sd jalr_cached
-ld lbu mov_const and_rr+m mov_const bne
-mov_const ld add_rr srl_ri+n bgeu_bk+m
+ld lbu mov_const and_rr+n3+m mov_const bne+n4+m2
+mov_const ld add_rr+m2 srl_ri+n bgeu_bk+n3+m
 ld mov_const b
 sd add_ri jal_link
-mul_rr add_ri addi bgeu+m
-ld sll_ri addi+n and_ri ld+n sd addi
-addw_ri sub_rr+m sd+n ld mov_const bltu+m
-ld addi sd+m ld sd ld beq
+mul_rr add_ri addi+n2 bgeu+m
+ld sll_ri addi+n and_ri+n3 ld+n sd addi
+addw_ri sub_rr+m sd+n ld mov_const bltu+n2+m
+ld addi sd+m ld+n3 sd+m3 ld beq+n3
 ld sll_srl ld sll_add b
 ld sll_add ld sll_ri addi+n add_rr+m
-ld sll_ri sw addi sd srlw_ri add_rr sw addi sd+n sll_ri srlw_ri sll_ri and_ri addi addw_ri sw add_rr addw_rr sd sll_ri srl_ri+n and_ri add_rr sw addi sd b
+ld sll_ri sw addi+n2 sd+n4 srlw_ri add_rr+m3 sw+n2 addi+n2 sd+n sll_ri+n5 srlw_ri sll_ri+n7 and_ri+n2 addi+n4 addw_ri+n3 sw+n3 add_rr+n3+m11 addw_rr+n5+m3 sd+n2 sll_ri+n2 srl_ri+n and_ri add_rr+n2 sw+n2 addi sd+n3 b
 lw bgeu_bk+m
-srl_ri mov_const addi addw_ri bgeu
-sll_srl sll_ri+n addi+n add_ri add_ri add_rr add_ri add_ri add_ri sd jal_link
-ld mov_const and_rr+m mov_const bne_bk+m
-ld lbu+n sd and_ri jal_link
+srl_ri mov_const addi addw_ri+n3 bgeu+n3+m4
+sll_srl sll_ri+n addi+n add_ri add_ri add_rr+n3 add_ri add_ri add_ri sd jal_link
+ld mov_const and_rr+n2+m mov_const bne_bk+n2+m
+ld lbu+n sd+m2 and_ri+n2 jal_link
 lw blt_ir+n
-add_rr sra_ri+n xor_rr+n sub_rr+n bge+n
-lw addw_ri+n sw+n lbu addi beq
-ld ld addi andi_bnez
+add_rr sra_ri+n xor_rr+n+m2 sub_rr+n+m2 bge+n
+lw addw_ri+n sw+n lbu addi beq+n2
+mov_const add_ri bgeu+n2
+mov_const add_ri beq+m2
+ld ld addi andi_bnez+n2
 mov_const add_ri+n jalr_cached
 sll_ri sll_srl sllw_ri sw+n
-sraw_ri xor_rr+m subw_rr+n b
-mov_const addw_ri sub_rr and_rr bge
-lhu and_ri+n sll_add ld srl_ri jalr_cached
-lw lw ld sw sd sll_ri bge+n
+sraw_ri xor_rr+m subw_rr+n+m2 b
+mov_const addw_ri sub_rr and_rr+m3 bge+n3+m2
+lhu and_ri+n sll_add ld srl_ri jalr_cached+n2
+lw lw ld sw+n2 sd+n2 sll_ri+n5 bge+n
 lhu addw_ri+n and_ri+n lbu bne_bk+n
-sll_add lhu sllw_ri+n mul_rr+m addi addi srl_ri mov_const add_rr add_rr+n bgeu
-lb addi sb addi bltu_bk
+sll_add lhu sllw_ri+n mul_rr+m addi addi+n3 srl_ri mov_const add_rr+n5+m4 add_rr+n+m4 bgeu+n3+m4
+lb addi sb+n2 addi bltu_bk+n3
 ld and_ri+n beq+m
 ld bltu+m
-ld ld add_ri ld ld mov_const jalr_cached
-addw_ri and_ri+n sb+n lbu mov_const ld sll_rr sll_rr and_rr add_rr+n sd+n bne_bk
+ld ld add_ri ld+n3 ld mov_const jalr_cached+n2
+addw_ri and_ri+n sb+n lbu mov_const ld sll_rr+n2+m3 sll_rr+n6+m4 and_rr+m2 add_rr+n+m2 sd+n bne_bk+n6
 srl_ri sll_add sll_ri sub_rr+m addw_ri+n sb+n add_ri bltu_bk+m
 addi add_ri jal_link
-sll_add ld addw_ri and_ri+n addi sd+n sb sll_ri bgeu
-ld srl_rr+n and_ri+n sll_add ld sd and_ri and_ri addi+n add_ri bne
+ld mov_const addi
+sll_add ld addw_ri and_ri+n addi+n3 sd+n sb+n3 sll_ri+n4 bgeu+n5
+ld srl_rr+n and_ri+n sll_add ld sd and_ri and_ri+n3 addi+n add_ri+n5 bne+n2
 lw jal_link
-ld ld ld add_ri jalr_cached
+ld ld ld add_ri jalr_cached+n2
 sll_ri srl_ri+n bne+n
-lbu addi sll_ri addi+n add_rr+n beq
+lbu addi sll_ri+n2 addi+n add_rr+n beq+n5
 add_ri and_ri b
 sll_add ld beq+n
-sll_ri addi+n add_rr+n ld ld sd sd addi sll_ri sd srl_ri addi bne
-mov_const sll_ri+n mov_const sra_ri and_rr+n and_rr sll_ri sll_ri beq
-add_ri addi ld add_ri sw and_ri add_ri add_ri add_ri add_ri and_ri bne
-mov_const subw_rr addi bltu_bk+n
+sll_ri addi+n add_rr+n ld ld+n2 sd sd+n3+m4 addi sll_ri+n4 sd+n2 srl_ri+n2 addi bne+n2
+mov_const sll_ri+n mov_const sra_ri and_rr+n and_rr+m4 sll_ri+n4 sll_ri+n3 beq+n3+m2
+add_ri addi ld+n2 add_ri sw and_ri add_ri+n4 add_ri add_ri add_ri and_ri+n7 bne+n6
+mov_const subw_rr addi+n2 bltu_bk+n+m2
 sb sd beq_bk
 addw_ri and_ri+n bgeu+m
-mov_const mov_const lbu beq+n
-ld xor_rr+m add_rr+n xor_ri
+mov_const mov_const lbu beq+n+m3
+ld add_ri ld addi jalr_cached+n4
+ld xor_rr+m add_rr+n xor_ri+n2
 addw_ri and_ri+n addi+n beq+n
-lw lw subw_rr+m bne+n
+lw lw subw_rr+n2+m bne+n
 sra_ri and_ri+n beq_ri+n
-ld mov_const addi ld sllw_rr+m addw_ri+n
-sll_ri sll_ri sll_ri sll_ri srl_ri srl_ri srl_ri srl_ri srl_ri add_rr srl_ri add_rr mul_rr mul_rr add_ri srl_ri mul_rr mul_rr add_rr add_rr+m add_ri bgeu
-add_rr sltu_ri add_rr sltu_rr sltu_rr sll_ri and_rr add_rr or_rr or_rr sub_rr sltu_rr srl_ri sll_ri sll_ri or_rr srl_ri or_rr sll_ri or_rr blt
+ld mov_const addi ld+n3 sllw_rr+n3+m addw_ri+n
+sll_ri sll_ri sll_ri sll_ri srl_ri+n4 srl_ri+n3 srl_ri+n3 srl_ri srl_ri add_rr+n5+m8 srl_ri add_rr+n3 mul_rr+n6+m7 mul_rr+n3+m7 add_ri+n2 srl_ri+n3 mul_rr+n9+m11 mul_rr+n7+m10 add_rr+n2+m5 add_rr+n4+m add_ri+n3 bgeu+n2+m8
+add_rr sltu_ri add_rr sltu_rr sltu_rr+n4 sll_ri and_rr+m5 add_rr+n3+m5 or_rr+n5+m2 or_rr+n4 sub_rr+n3+m2 sltu_rr+m2 srl_ri sll_ri+n3 sll_ri+n14 or_rr+n4+m3 srl_ri or_rr+n2+m3 sll_ri+n5 or_rr+n3+m6 blt+n2
 add_rr and_rr addw_ri+n
-subw_rr lw add_ri+n bgeu
+subw_rr lw add_ri+n bgeu+m2
 add_ri subw_rr+m subw_rr bgeu
-sltu_ri addi beq
-lbu lbu lbu lbu lbu lbu lbu sb sb sb sb sb sb sb lbu sb+n ld lw+n bge+n
-lw sw bgeu
-mov_const add_ri bltu
+sltu_ri addi beq+n2
+lbu lbu lbu lbu lbu lbu lbu sb+n7 sb+n6 sb+n6 sb+n6 sb+n6 sb+n6 sb+n12 lbu sb+n ld lw+n bge+n
+lw sw bgeu+m2
+mov_const add_ri bltu+n2
 ld add_ri add_ri add_ri jal_link
-addi add_rr add_rr sra_ri lb xor_rr sub_rr+n blt+m
-addi sd+m add_ri sll_srl sd jal_link
+addi add_rr add_rr+n2 sra_ri+n2 lb+n2 xor_rr+n2+m4 sub_rr+n+m3 blt+n3+m
+addi sd+m add_ri sll_srl sd+m4 jal_link
 mov_const subw_rr+n srlw_rr+m add_ri jal_link
-lw lw blt+n
-lw add_ri ld sll_ri srl_ri+n blt
+lw lw blt+n+m2
+lw add_ri ld sll_ri+n3 srl_ri+n blt+n5
 and_ri add_rr sd+n
 ld ld+n sll_ri+n bge+n
 ld andi_beqz+n
 ld sll_add add_ri add_ri add_rr ld jalr_cached
-add_ri add_ri add_ri add_ri add_ri add_ri add_ri add_ri srlw_ri sllw_ri addw_rr+n srlw_ri sllw_ri addw_rr+n xor_rr+m srlw_ri sllw_ri addw_rr+n xor_rr+n xor_ri
-lw srlw_ri sllw_ri srlw_ri addw_rr sllw_ri addw_rr+n xor_rr+m srlw_ri lw xor_rr lw srlw_ri addi addw_rr addw_rr+m srlw_ri sllw_ri addw_rr+n sllw_ri addw_rr+n xor_rr+m srlw_ri xor_rr+n addw_rr+n sw+n bne_bk
-addw_ri add_ri sw
-addw_ri sllw_ri+n addw_ri sllw_ri+n sll_ri sraw_ri sraw_ri srl_ri beq
-mov_const and_ri mov_const srl_ri add_ri add_ri and_ri addw_ri+n
-lw addi sd+n addw_ri lbu mov_const sw bge
-ld add_ri add_ri ld sll_ri+n bge+n
-addi add_ri lw ld sd+n mov_const
-addw_rr add_rr sw sd sd addi jalr_cached
+add_ri add_ri add_ri add_ri add_ri add_ri add_ri add_ri srlw_ri+n5 sllw_ri+n6 addw_rr+n+m2 srlw_ri+n8 sllw_ri+n9 addw_rr+n+m2 xor_rr+n4+m srlw_ri+n12 sllw_ri+n13 addw_rr+n+m2 xor_rr+n+m4 xor_ri
+lw srlw_ri sllw_ri srlw_ri addw_rr+n2+m3 sllw_ri addw_rr+n+m3 xor_rr+n3+m srlw_ri lw xor_rr+n2+m3 lw srlw_ri+n12 addi addw_rr+n3+m5 addw_rr+n5+m srlw_ri sllw_ri addw_rr+n+m2 sllw_ri addw_rr+n+m8 xor_rr+n3+m srlw_ri xor_rr+n+m2 addw_rr+n+m9 sw+n+m12 bne_bk+m13
+addw_ri add_ri sw+n2
+addw_ri sllw_ri+n addw_ri sllw_ri+n sll_ri+n4 sraw_ri+n4 sraw_ri+n3 srl_ri+n3 beq+m3
+mov_const and_ri mov_const srl_ri add_ri add_ri and_ri+n3 addw_ri+n
+lw addi sd+n addw_ri+n3 lbu mov_const sw+n3 bge+n2+m4
+ld add_ri add_ri ld+n3 sll_ri+n bge+n
+addi add_ri lw ld sd+n+m4 mov_const
+addw_rr add_rr sw+n2 sd+n2 sd+m3 addi jalr_cached
 sub_rr and_ri+n add_rr+n bne_bk
 sraw_ri addw_ri+n add_rr+n b
-lw lw mov_const sllw_rr sw+n lw sll_ri addi subw_rr add_rr addi srlw_rr addi bltu_bk
+lw lw mov_const sllw_rr+n3 sw+n lw sll_ri+n5 addi subw_rr+n6 add_rr+n3+m2 addi srlw_rr+n6+m3 addi bltu_bk+n3+m4
 lbu beq_bk+n
-srl_ri sll_ri sll_ri sll_ri srl_ri srl_ri srl_ri srl_ri sll_add mul_rr srl_ri mul_rr srl_ri mul_rr mul_rr add_rr add_rr+n add_ri bgeu
-add_ri add_ri sd+n add_ri b
+srl_ri sll_ri sll_ri sll_ri srl_ri+n3 srl_ri+n3 srl_ri srl_ri+n4 sll_add mul_rr srl_ri mul_rr srl_ri+n3 mul_rr mul_rr add_rr+n4+m2 add_rr+n+m4 add_ri+n3 bgeu+n2+m5
+add_ri add_ri sd+n+m2 add_ri b
 add_rr sb+m addw_ri addi addi bne_bk+m
 lw sll_ri+n blt+n
 add_ri ld addi b
 sd addi add_ri ld add_ri add_ri jal_link
-lbu addw_rr bne
-ld add_ri add_ri sub_rr add_rr+n jalr_cached
+lbu addw_rr bne+n2
+ld add_ri add_ri sub_rr+n3 add_rr+n jalr_cached
 addw_ri bgeu_bk
 sd sd blt
 mov_const sll_ri+n b
-mov_const sll_ri addi add_rr+n add_rr mov_const sll_ri sw add_rr sll_ri sd mov_const add_rr bltu
-and_rr mov_const mulw_rr+m
-ld srl_ri and_ri+n sw+n sd ld mov_const ld addi jalr_cached
-add_ri add_ri add_ri bge
+mov_const sll_ri addi+n2 add_rr+n add_rr+n3 mov_const sll_ri sw+n2+m3 add_rr+n2 sll_ri+n6 sd+m2 mov_const add_rr+m3 bltu+n2
+and_rr mov_const mulw_rr+n2+m
+ld srl_ri and_ri+n sw+n sd+n4 ld mov_const ld addi jalr_cached+n2
 srlw_ri mul_rr+n sll_add srl_ri mulw_rr+m subw_rr+m sw+n bltu
-mov_const mul_rr+m mov_const srl_ri sllw_ri+n addw_rr+n sllw_ri+n subw_rr+m addw_ri+n sb+n addi bgeu
-add_ri ld sd+n mov_const sd srl_ri mov_const add_ri srl_ri bne
-sd add_ri add_rr addi mov_const mov_const mov_const mov_const mov_const ld srlw_ri ld ld and_ri or_ri+n add_ri jal_link
-mul_rr mov_const addi srl_ri sllw_ri+n addw_rr+n sllw_ri+n subw_rr+m addw_ri+n sb+n bgeu
+mov_const mul_rr+m mov_const srl_ri+n2 sllw_ri+n addw_rr+n+m2 sllw_ri+n subw_rr+m addw_ri+n sb+n addi bgeu+n9
+add_ri ld sd+n mov_const sd srl_ri mov_const add_ri srl_ri bne+n4+m3
+sd add_ri add_rr addi mov_const mov_const mov_const mov_const mov_const ld+n8 srlw_ri ld+n10 ld+n3 and_ri+n3 or_ri+n add_ri+n3 jal_link
+mul_rr mov_const addi srl_ri+n3 sllw_ri+n addw_rr+n+m2 sllw_ri+n subw_rr+m addw_ri+n sb+n bgeu+n9
 mov_const addi jalr_cached
 sub_rr b
-sd mov_const subw_rr subw_rr sll_ri sll_ri sd add_rr mov_const add_ri add_ri addi add_rr add_ri xor_ri
+sd mov_const subw_rr subw_rr+n2 sll_ri+n2 sll_ri+n2 sd add_rr+n3 mov_const add_ri add_ri+n5 addi add_rr+m7 add_ri+n6 xor_ri
 or_rr bne+n
 ld addi sb+m
-sw lbu addi beq
+sw lbu addi beq+n2
 ld sd+n mov_const
 addi andi_beqz+n
 addw_ri sw+n b
 addi addi add_ri add_ri add_ri jal_link
-lw ld addw_ri
-ld mov_const srl_ri and_ri+n addw_ri+n bltu+m
-mov_const and_rr+m sub_rr+m sd+m bltu_ri
-sltu_ri ld add_ri beq
-ld addi addi sd addi sb mov_const mov_const sd mov_const add_ri jal_link
+lw ld addw_ri+n2
+ld mov_const srl_ri+n2 and_ri+n addw_ri+n bltu+n4+m
+mov_const and_rr+m sub_rr+m sd+m bltu_ri+n3
+sltu_ri ld add_ri beq+n3
+ld addi addi sd+n2 addi sb mov_const mov_const sd+n6 mov_const add_ri+n10 jal_link
 or_ri addw_ri+n and_ri+n bltu_ir+n
-addw_rr addi mov_const lw lw addw_rr+n addw_ri+n
-addi and_ri sltu_ri subw_rr+m addi sltu_ri+n subw_rr+m and_ri and_ri bltu_bk+n
-ld mov_const ld
-lhu sd addi and_ri sll_add ld srl_ri jalr_cached
+addw_rr addi mov_const lw+n2 lw+n3 addw_rr+n+m2 addw_ri+n
+addi and_ri sltu_ri+n2 subw_rr+m addi+n3 sltu_ri+n subw_rr+n5+m and_ri+n4 and_ri+n2 bltu_bk+n+m2
+lhu sd addi and_ri+n3 sll_add ld srl_ri jalr_cached+n2
 add_ri ld sd+n mov_const addi add_ri add_ri jal_link
-lw lw subw_rr+n bne+n
-addi lbu+n lbu addi beq
-add_rr sd+n ld ld xor_rr+n mov_const bne
-and_rr add_ri addw_ri bne
-addw_ri subw_rr sh+n bltu_bk
+lw lw subw_rr+n+m2 bne+n
+addi lbu+n lbu addi beq+n3
+add_rr sd+n ld ld xor_rr+n+m2 mov_const bne+n2
+and_rr add_ri addw_ri bne+n3
+addw_ri subw_rr sh+n bltu_bk+n3
 sw addw_ri beq+m
 sub_rr subw_rr+m bge+m
-addw_ri sw+n ld add_ri addi jalr_cached
-lbu lbu lbu sb lbu lbu lbu lbu sb lbu sb sb sb sb sb sb ld srl_ri sll_ri xor_rr add_rr srl_ri sll_ri add_rr add_rr add_rr xor_rr+m srl_ri sll_ri xor_rr add_rr+m srl_ri
-lbu ld and_ri and_ri add_ri add_ri bge
-ld mov_const mov_const ld ld
-mov_const mov_const add_rr xor_ri bltu+n
-sd ld lw mov_const sllw_rr+n addw_ri+n
-ld add_rr+n xor_ri
-lw ld addw_ri sw+n lw
-ld mov_const beq
+lbu lbu lbu sb+n3 lbu lbu lbu lbu sb+n7 lbu sb+n6 sb+n6 sb+n3 sb+n7 sb+n7 sb+n13 ld srl_ri sll_ri xor_rr+m3 add_rr srl_ri+n2 sll_ri+n3 add_rr+n5+m6 add_rr+n5 add_rr+n3+m4 xor_rr+n2+m srl_ri+n7 sll_ri+n8 xor_rr+n9+m6 add_rr+n6+m srl_ri+n5
+lbu ld and_ri+n2 and_ri+n2 add_ri+n2 add_ri+n2 bge+n3+m4
+ld mov_const mov_const ld+n3 ld
+sd ld lw mov_const sllw_rr+n+m3 addw_ri+n
+ld add_rr+n xor_ri+n2
+lw ld addw_ri+n2 sw+n lw
 sd add_ri add_ri
-lw mov_const bgeu+m
+lw mov_const bgeu+n2+m
 ld ld add_ri jalr_cached
 sd add_ri add_ri mov_const mov_const mov_const
-mov_const ld ld xor_rr+n mov_const bne
-sll_ri srl_ri+n add_rr+n addi subw_rr sw lw bgeu
-sllw_ri and_rr+n srlw_ri addw_rr+n addw_rr+n srlw_ri sll_ri and_ri srl_ri sllw_ri sw add_rr xor_rr sd xor_ri
-sll_srl sub_rr+m lbu lbu beq+n
-mov_const mov_const bne_bk
+mov_const ld ld xor_rr+n+m2 mov_const bne+n2
+addw_ri sw+n ld add_ri addi jalr_cached
+sll_ri srl_ri+n add_rr+n addi subw_rr sw+m3 lw+n3 bgeu+n3
+sllw_ri and_rr+n srlw_ri addw_rr+n+m2 addw_rr+n srlw_ri sll_ri+n2 and_ri+n2 srl_ri+n2 sllw_ri sw+n3 add_rr+n3 xor_rr+n12+m3 sd+n2 xor_ri+n2
+sll_srl sub_rr+m lbu lbu+n2 beq+n+m2
+mov_const mov_const bne_bk+m2
 lw lw addi add_ri jal_link
-ld addi+n sd+n ld sd+n jalr_cached
-add_rr sd+n ld ld sub_rr srl_ri xor_ri+n
-ld srl_ri and_ri+n mul_rr+n beq+n
-ld sb mov_const ld and_ri+n addi+n bne+n
+ld addi+n sd+n ld+n3 sd+n jalr_cached
+add_rr sd+n ld ld sub_rr+m2 srl_ri xor_ri+n
+ld srl_ri and_ri+n mul_rr+n+m3 beq+n
+ld sb mov_const ld+n3 and_ri+n addi+n bne+n
 addi sd+m add_ri add_ri
-mov_const srlw_ri xor_rr+m sllw_ri+n and_rr+n xor_rr+m sllw_ri+n mov_const and_rr+m xor_rr+m srlw_ri+n xor_rr+m jalr_cached
-mul_rr ld and_ri sub_rr+m srl_ri+n sllw_ri+n srl_ri+n sll_add ld add_rr srl_rr andi_bnez+n
+mov_const srlw_ri xor_rr+m sllw_ri+n and_rr+n+m4 xor_rr+n3+m sllw_ri+n mov_const and_rr+n2+m xor_rr+n4+m srlw_ri+n xor_rr+n2+m jalr_cached
+mul_rr ld and_ri sub_rr+m srl_ri+n sllw_ri+n srl_ri+n sll_add ld add_rr srl_rr+n2 andi_bnez+n
 ld srl_ri+n andi_beqz_bk+n
-sd addi ld sd add_ri ld add_ri add_ri and_ri bne
-add_rr or_rr or_rr+n andi_bnez+n
+sd addi ld sd+m2 add_ri ld+n3 add_ri add_ri and_ri bne+n4
+add_rr or_rr or_rr+n+m2 andi_bnez+n
 add_rr add_rr xor_ri
-sraw_ri xor_rr+m subw_rr+n blt
+sraw_ri xor_rr+m subw_rr+n+m2 blt
 add_ri add_ri jalr_cached
-mov_const sll_ri sd srl_ri bne+n
-and_ri addi beq
-sd addi addi addi addi bgeu
-addi ld+n add_rr+n xor_ri
-ld mov_const ld addw_ri addw_ri subw_rr+n sll_rr sll_ri+n sll_ri ld srl_ri srl_ri sllw_ri or_rr+m sll_ri sll_ri srl_ri or_rr+m mov_const addi jalr_cached
-ld mov_const ld sllw_rr+m addw_ri+n
-sd and_ri ld+n addi beq
-ld ld add_ri sub_rr add_ri add_ri bgeu
-sll_ri sw addi srlw_ri sd add_rr sw addi sd+n sll_ri srlw_ri sll_ri and_ri addi addw_ri add_rr sw addw_rr sd sll_ri srl_ri+n and_ri add_rr sw addi sd bne
-addw_ri addi blt_bk
-sll_ri xor_ri add_rr xor_rr+n add_rr add_rr xor_rr+n srl_ri srl_ri sll_ri sll_ri add_rr srl_ri add_rr sll_ri add_rr xor_rr+n add_rr add_rr xor_rr+n srl_ri srl_ri sll_ri sll_ri add_rr srl_ri add_rr sll_ri add_rr xor_rr+n add_rr add_rr
+mov_const sll_ri sd+n2 srl_ri+n2 bne+n
+sd addi addi addi addi bgeu+m4
+ld mov_const ld+n2
+addi ld+n add_rr+n xor_ri+n2
+ld mov_const ld addw_ri addw_ri+n3 subw_rr+n sll_rr+n6+m3 sll_ri+n sll_ri+n3 ld srl_ri+n3 srl_ri+n3 sllw_ri+n10 or_rr+n2+m sll_ri+n4 sll_ri+n2 srl_ri+n2 or_rr+n2+m mov_const addi jalr_cached+n11
+ld mov_const ld+n2 sllw_rr+n2+m addw_ri+n
+sd and_ri ld+n addi beq+n2
+ld ld add_ri sub_rr+n3 add_ri add_ri bgeu+n5+m3
+sll_ri sw addi+n2 srlw_ri sd add_rr+n3 sw+n3 addi+n2 sd+n sll_ri+n6 srlw_ri sll_ri+n8 and_ri+n2 addi+n4 addw_ri+n3 add_rr+n2+m10 sw+n4 addw_rr+n5+m3 sd+n3 sll_ri+n2 srl_ri+n and_ri add_rr+m2 sw+n2 addi sd+n3 bne
+sll_ri xor_ri add_rr xor_rr+n add_rr+m3 add_rr+n5 xor_rr+n+m2 srl_ri srl_ri+n5 sll_ri+n6 sll_ri add_rr+n7+m8 srl_ri+n6 add_rr+n3+m6 sll_ri+n8 add_rr+n6+m7 xor_rr+n+m5 add_rr+n11+m4 add_rr+n4+m6 xor_rr+n+m2 srl_ri+n9 srl_ri+n5 sll_ri+n6 sll_ri+n12 add_rr+n7+m8 srl_ri+n6 add_rr+n3+m6 sll_ri+n8 add_rr+n6+m7 xor_rr+n+m5 add_rr+n11+m4 add_rr+n4+m6
+addw_ri addi blt_bk+n2
 subw_rr addi
 add_ri sd add_ri jal_link
-sd ld sd+n sd ld sd+m
-and_rr sd+n ld srlw_ri sll_add ld srlw_ri and_ri+n srl_rr+m sll_rr and_ri xor_ri
+sd ld sd+n sd+m2 ld sd+m
+and_rr sd+n ld srlw_ri sll_add ld srlw_ri and_ri+n srl_rr+n3+m sll_rr+m2 and_ri+n2 xor_ri+n2
 add_ri add_ri add_ri add_ri add_ri add_ri addi addi addi add_ri ld sd+n mov_const ld add_ri add_ri jal_link
 and_ri sw+n addi jalr_cached
-lw lw srl_ri andi_bnez+n
-sll_add add_ri sub_rr sll_ri and_ri add_rr+n add_rr+n sll_add ld sllw_ri add_rr sd+n ld and_ri+n beq+m
-sd mov_const add_ri bltu
+lw lw srl_ri+n2 andi_bnez+n
+srlw_ri sllw_ri and_rr or_rr+n2+m3 and_rr sllw_ri+n3 srlw_ri+n2 and_ri+n4 and_ri+n5 or_rr+n4+m3 sllw_ri+n3 srlw_ri+n3 srlw_ri+n3 or_rr+n3+m2 xor_rr+n2+m or_rr+n10+m9 sll_ri+n2
+sll_add add_ri sub_rr sll_ri and_ri+n2 add_rr+n+m2 add_rr+n sll_add ld sllw_ri add_rr+n2 sd+n ld and_ri+n beq+m
+sd mov_const add_ri bltu+n2
 addw_ri bltu_bk
 and_ri addw_ri blt
 ld sd+m ld sd+n ld bne+m
 ld ld+n beq_bk+n
-mul_rr mul_rr add_rr add_rr mul_rr bltu
-srl_ri srl_ri and_ri and_ri addi add_ri beq
+mul_rr mul_rr add_rr+n2 add_rr+n2 mul_rr bltu+n3+m2
+srl_ri srl_ri and_ri+n2 and_ri+n2 addi add_ri+n3 beq+n3
+ld mov_const beq+n2
 ld sd+n mov_const lw add_ri add_ri add_ri mov_const beq
-add_ri add_ri add_ri beq
-ld add_ri+n addi
-ld ld bne+m
-and_ri sll_ri or_rr srl_ri sd bne
-addw_rr addw_rr addw_rr addw_rr addw_rr addw_rr addw_rr addw_rr sw sw sw sw sw sw sw sw ld ld xor_rr+n mov_const beq
-add_ri lbu addi mov_const addw_ri and_ri+n beq
-srlw_ri addw_ri+n sll_ri+n srl_ri+n mov_const and_rr+n addi sub_rr beq+m
+ld add_ri+n addi+n2
+ld ld bne+n2+m
+and_ri sll_ri or_rr+m2 srl_ri+n2 sd+n2 bne+n2
+addw_rr addw_rr addw_rr addw_rr addw_rr addw_rr addw_rr addw_rr sw+n6 sw+n9 sw+n7 sw+n7 sw+n7 sw+n12 sw+n8 sw+n8 ld ld xor_rr+n+m2 mov_const beq+n2
+add_ri lbu addi mov_const addw_ri+n3 and_ri+n beq+n5
+srlw_ri addw_ri+n sll_ri+n srl_ri+n mov_const and_rr+n+m2 addi sub_rr+m2 beq+m
 ld addi b
-lbu mov_const addw_ri and_ri+n bltu+m
+add_ri add_ri add_ri beq
+lbu mov_const addw_ri+n2 and_ri+n bltu+n3+m
 xor_rr xor_rr+n xor_rr+n xor_rr+n bltu_bk
-ld sd srl_ri and_rr+n srl_ri and_ri+n beq
-lbu addw_ri+n addw_ri bgeu
+add_rr sra_ri+n mov_const sll_ri+n2 addi+n2 addi add_rr+n3 add_rr+n3+m2 ld+n2 ld+n2 add_ri add_ri sd+n11 jalr_cached+n4
+ld sd srl_ri+n2 and_rr+n srl_ri+n4 and_ri+n beq+n3
+lbu addw_ri+n addw_ri+n2 bgeu+m2
 ld and_ri+n or_rr+n or_ri+n sd+n bne_bk
 add_rr sd+m bne_bk
 lhu and_ri+n or_rr+m addi ld+n andi_beqz+n
-ld add_ri add_ri srl_ri and_ri+n lw beq
-ld ld sll_ri srl_ri+n addi sd+n ld add_ri
-ld lw ld addi bne
+ld add_ri add_ri srl_ri+n3 and_ri+n lw beq+n2
+ld ld sll_ri srl_ri+n addi+n3 sd+n ld add_ri
+ld lw ld addi+n3 bne+n3
 mov_const mov_const sll_add sll_ri xor_ri
-sd srl_ri sd mov_const add_ri add_ri bltu
-xor_rr srl_ri sll_ri srl_ri add_rr sll_ri add_rr xor_rr+n add_rr add_rr xor_rr+n srl_ri srl_ri sll_ri sll_ri add_rr srl_ri add_rr sll_ri add_rr add_rr xor_rr add_rr sll_ri srl_ri xor_rr xor_rr add_rr sll_ri srl_ri srl_ri add_rr
-xor_rr srl_ri srl_ri sll_ri sll_ri add_rr srl_ri add_rr sll_ri add_rr xor_rr+n add_rr add_rr xor_rr+m srl_ri srl_ri sll_ri sll_ri add_rr srl_ri sll_ri add_rr add_rr add_rr+n add_rr xor_rr xor_rr srl_ri sll_ri add_rr srl_ri add_rr
+sd srl_ri sd mov_const add_ri add_ri+n4 bltu+n3+m5
+xor_rr srl_ri sll_ri srl_ri+n3 add_rr sll_ri+n5 add_rr+n4+m5 xor_rr+n+m3 add_rr+n8 add_rr+n4+m6 xor_rr+n+m2 srl_ri+n7 srl_ri+n5 sll_ri+n6 sll_ri+n10 add_rr+n7+m8 srl_ri+n6 add_rr+n3+m6 sll_ri+n8 add_rr+n6+m7 add_rr+n10+m3 xor_rr+n2+m6 add_rr+n4+m6 sll_ri+n8 srl_ri+n9 xor_rr+n3+m5 xor_rr+n6 add_rr+n4+m3 sll_ri+n7 srl_ri+n8 srl_ri+n5 add_rr+n10+m5
+xor_rr srl_ri srl_ri sll_ri sll_ri add_rr srl_ri+n6 add_rr+n3+m6 sll_ri+n8 add_rr+n6+m7 xor_rr+n+m5 add_rr+n3+m5 add_rr+n12+m5 xor_rr+n2+m srl_ri+n9 srl_ri+n5 sll_ri+n6 sll_ri+n12 add_rr+n6+m8 srl_ri+n6 sll_ri+n7 add_rr+n5+m6 add_rr+n5+m8 add_rr+n+m10 add_rr+n4+m5 xor_rr+n4+m7 xor_rr+n2+m3 srl_ri+n2 sll_ri+n3 add_rr+n6+m4 srl_ri+n4 add_rr+n4+m3
 addw_ri jal_link
 srl_ri sb+n mov_const b
-mov_const add_ri xor_ri
+mov_const add_ri xor_ri+n2
 sll_add ld mov_const beq
-lbu mov_const addw_ri bltu+m
+lbu mov_const addw_ri+n2 bltu+n2+m
 sd ld sd+n mov_const add_ri bne
-add_ri add_ri add_ri mov_const add_ri
 ld sd+n mov_const ld
-sd addi lw add_ri add_ri addw_ri addi mov_const beq
-add_ri mov_const mul_rr sraw_ri add_ri addi
-sd ld sd ld bgeu+n
-ld addi add_ri bne_bk
-sub_rr subw_rr bge+n
+sd addi lw add_ri add_ri addw_ri+n3 addi mov_const beq+n3
+add_ri mov_const mul_rr+n2 sraw_ri+n3 add_ri+n4 addi
+sd ld sd ld+n2 bgeu+n
+ld addi add_ri bne_bk+n3
+sub_rr subw_rr bge+n+m2
 ld sd+n mov_const sd andi_bnez
 lbu addw_ri+n bgeu+m
 sllw_ri or_ri+n mov_const
-sb sd add_rr sd sb
+sb sd add_rr sd sb+m2
 ld ld addi addi
-ld add_rr ld addi jalr_cached
-lbu sll_ri mov_const add_rr sll_rr lw add_rr sd+m blt
-ld ld+n and_ri+n and_ri bne
-ld xor_rr+n mov_const bne
+ld add_rr ld addi jalr_cached+n4
+lbu sll_ri mov_const add_rr+m2 sll_rr+n2+m4 lw add_rr+n3+m2 sd+m blt+n3
+ld ld+n and_ri+n and_ri+n2 bne+n2
+ld xor_rr+n mov_const bne+n2
 lw beq_ri+n
-sll_ri srl_ri+n srl_ri sub_rr+m sll_add addi sd+n
-lb addi bge_bk
-and_ri add_ri add_ri beq
-mov_const mov_const addw_ri
+sll_ri srl_ri+n srl_ri sub_rr+n2+m sll_add addi sd+n
+lb addi bge_bk+n2
+and_ri add_ri add_ri beq+n3
+mov_const mov_const addw_ri+n2
 addw_ri sll_add lhu bgeu+n
-lh ld mov_const sraw_ri sh+n addw_rr bge
-sd addi addi bne_bk+n
-sd lhu sll_ri addi+n and_ri add_rr sll_ri ld
-or_ri addi sd srl_ri addi jalr_cached
-sllw_ri addw_rr+n addw_rr+m sll_add ld sll_ri addi addi sd add_rr
-subw_rr sll_add lhu and_ri+n sll_add ld srl_ri jalr_cached
-sra_ri and_ri+n mov_const ld beq
-and_rr srlw_ri+n sllw_ri or_rr+n and_rr+m and_rr srlw_ri+n sllw_ri or_rr+n and_rr+n and_rr srlw_ri+n sllw_ri or_rr+n jalr_cached
-srl_ri and_ri+n sltu_ri+n sll_ri sllw_ri srl_ri add_rr+n mov_const add_ri add_ri jal_link
-lw mov_const bge+m
-or_rr srl_ri sllw_ri or_rr+n and_rr and_rr srlw_ri and_ri sllw_ri and_ri or_rr srlw_ri sllw_ri or_rr+n and_rr and_rr and_ri sllw_ri srlw_ri and_ri or_rr srlw_ri sllw_ri or_rr+n srlw_ri xor_rr+n sll_add lhu sllw_ri xor_rr+n sll_ri+n and_ri
-addi sub_rr+m beq
+lh ld mov_const sraw_ri+n3 sh+n addw_rr+n4 bge+n4
+sd addi addi bne_bk+n+m2
+sd lhu sll_ri addi+n and_ri+n3 add_rr+n2 sll_ri+n2 ld+n2
+or_ri addi sd+n2 srl_ri addi jalr_cached
+sllw_ri addw_rr+n addw_rr+m sll_add ld sll_ri addi addi+n2 sd+n2+m4 add_rr+n2
+subw_rr sll_add lhu and_ri+n sll_add ld srl_ri jalr_cached+n2
+sra_ri and_ri+n mov_const ld beq+n3+m2
+and_rr srlw_ri+n sllw_ri or_rr+n+m2 and_rr+m and_rr+n2 srlw_ri+n sllw_ri+n3 or_rr+n+m2 and_rr+n and_rr+n2 srlw_ri+n sllw_ri+n3 or_rr+n+m2 jalr_cached
+srl_ri and_ri+n sltu_ri+n sll_ri sllw_ri+n2 srl_ri+n2 add_rr+n+m2 mov_const add_ri add_ri jal_link
+lw mov_const bge+n2+m
+or_rr srl_ri sllw_ri or_rr+n+m2 and_rr+n4 and_rr+n5 srlw_ri+n2 and_ri+n4 sllw_ri+n3 and_ri+n6 or_rr+n2+m4 srlw_ri+n2 sllw_ri+n5 or_rr+n+m2 and_rr+n4 and_rr+n5 and_ri+n3 sllw_ri+n3 srlw_ri+n3 and_ri+n6 or_rr+n3+m2 srlw_ri+n2 sllw_ri+n6 or_rr+n+m2 srlw_ri+n4 xor_rr+n+m2 sll_add lhu sllw_ri xor_rr+n+m2 sll_ri+n and_ri+n4
+mov_const mov_const add_rr+m2 xor_ri+n2 bltu+n+m2
+addi sub_rr+m beq+n2
 sw mov_const b
-lw addw_ri and_ri+n addw_ri mov_const sw bgeu
-addw_ri addi bge
-lw ld and_ri sw+n and_ri bne
+lw addw_ri and_ri+n addw_ri+n3 mov_const sw+n2 bgeu+n2+m4
+addw_ri addi bge+n2
+lw ld and_ri+n2 sw+n and_ri+n4 bne+n4
 add_ri addi addi add_ri mov_const
-lbu lbu lbu sb lbu lbu lbu lbu lbu sb sb sb sb sb sb sb ld beq+n
-sll_ri sll_add ld ld srl_ri add_rr+m add_ri+n
+lbu lbu lbu sb+n3 lbu lbu lbu lbu lbu sb+n8 sb+n8 sb+n7 sb+n7 sb+n7 sb+n7 sb+n7 ld beq+n
+sll_ri sll_add ld ld srl_ri add_rr+n3+m add_ri+n
 add_ri mov_const
 sb addw_ri sw+n
-lbu addi addw_rr bne_bk
-lw lw lw addw_ri sw sw sw sw lw sw b
+lbu addi addw_rr+m2 bne_bk+n2
+lw lw lw addw_ri sw+n4 sw+n4 sw+n4 sw lw sw+n6 b
 addw_ri and_ri+n bltu_ir_bk+n
 add_ri addi jal_link
-ld mov_const add_ri add_ri jal_link
-ld sd sd sd ld mov_const mov_const sd ld sd mov_const bne
+ld sd sd+m2 sd ld mov_const mov_const sd+m3 ld sd mov_const bne+n3
 ld sd+n b
-sllw_ri sub_rr+m ld+n addi ld beq+m
-lbu lbu sb sb lbu lbu and_ri sb ld sb lw lw beq+n
-srl_ri add_ri add_ri bltu
-lw addw_ri+n bne
+sllw_ri sub_rr+m ld+n addi+n2 ld+n2 beq+n2+m
+lbu lbu sb+n2 sb+n2 lbu lbu and_ri sb+n3 ld+n2 sb+n4 lw lw+n3 beq+n+m2
+srl_ri add_ri add_ri bltu+n3
+lw addw_ri+n bne+n2
 add_ri mov_const sd jal_link
-and_ri mov_const bne
 ld sd+n mov_const add_ri sd jal_link
-add_rr add_ri sb ld add_ri
+add_rr add_ri sb+m2 ld add_ri+n3
 sll_srl sll_add sll_add b
-sll_ri sll_ri srl_ri addw_ri
+sll_ri sll_ri srl_ri+n2 addw_ri+n2
 ld bgeu+m
+ld mov_const add_ri add_ri jal_link
 mov_const mov_const jal_link
-lw mov_const bltu+m
+lw mov_const bltu+n2+m
 sd add_ri
-mov_const addw_rr+n sll_ri+n srl_ri+n add_rr+n add_ri add_ri mov_const sll_ri sll_ri srl_ri srl_ri add_rr add_rr lh lh addw_ri addw_rr mulw_rr addw_rr+n bne_bk
+mov_const addw_rr+n sll_ri+n srl_ri+n add_rr+n add_ri+n5 add_ri mov_const sll_ri+n2 sll_ri+n4 srl_ri+n2 srl_ri+n2 add_rr+n2 add_rr+n2 lh+n2 lh+n2 addw_ri+n10 addw_rr+m12 mulw_rr+n4+m3 addw_rr+n+m12 bne_bk+m4
 addw_ri bge_bk+n
 sll_add sll_add bne_bk
-add_rr add_ri add_ri sd mov_const b
+add_rr add_ri add_ri sd+m3 mov_const b
 ld sll_add ld
-ld mov_const lw and_rr+n bne+n
+ld mov_const lw+n2 and_rr+n bne+n+m3
 add_ri sd and_ri sltu_ri+n beq+n
-addi lbu ld add_ri and_ri add_ri add_ri bne
+addi lbu ld add_ri and_ri+n3 add_ri add_ri bne+n3
 lw ld beq+m
-add_rr sb sd bne_bk
+add_rr sb sd+m2 bne_bk
 addw_ri sll_ri b
 sw bgeu
-sd sb addi add_ri sd sw sw jal_link
-mov_const add_ri sll_ri lbu b
-addi add_ri add_ri add_ri add_ri add_ri ld sd+n mov_const add_ri add_ri add_ri jal_link
-add_ri srl_ri+n and_ri+n ld add_ri add_ri and_ri bgeu_bk
+sd sb addi add_ri sd+n2 sw sw jal_link
+mov_const add_ri sll_ri+n2 lbu+n2 b
+and_ri addi beq+n2
+addi add_ri add_ri add_ri add_ri add_ri ld sd+n+m7 mov_const add_ri add_ri add_ri jal_link
+add_ri srl_ri+n and_ri+n ld add_ri add_ri and_ri+n6 bgeu_bk+m5
 sll_ri bne+n
-ld sd bgeu
+ld sd bgeu+n2
 subw_rr ld add_rr jal_link
-sub_rr sltu_rr+m sltu_ri+n sltu_rr and_rr+n addi jalr_cached
-addi lbu addi sb bne_bk
+sub_rr sltu_rr+m sltu_ri+n sltu_rr and_rr+n+m2 addi jalr_cached
+addi lbu addi sb+n2+m3 bne_bk+n3
 sll_srl sll_add ld sw lw ld sll_add ld add_rr+m sb+m lw addw_ri+n
-addi add_ri mov_const sd jal_link
-lw sll_ri sll_ri mov_const add_rr add_rr addi mov_const mov_const
-addi mov_const mov_const mov_const mov_const mov_const lwu sub_rr+m
+addi add_ri mov_const sd+m3 jal_link
+lw sll_ri sll_ri mov_const add_rr+n3 add_rr+n3 addi mov_const mov_const
+addi mov_const mov_const mov_const mov_const mov_const lwu+n6 sub_rr+n3+m
 sd add_ri jalr_cached
-lw lw addi addw_ri addw_ri sw sw mov_const sd jalr_cached
+lw lw addi addw_ri+n3 addw_ri+n3 sw+n2 sw+n2 mov_const sd+n6 jalr_cached
 add_ri addi
-ld srl_ri srl_ri srl_ri and_ri and_ri and_ri xor_ri srl_ri xor_ri beq
-sll_srl sll_ri+n sub_rr add_rr sll_ri+n and_ri add_rr+n add_rr+n sll_add ld sub_rr+n sd+n ld and_ri+n beq+m
-add_ri srl_ri and_ri+n srl_ri sltu_ri and_ri sllw_ri add_ri bne
-ld ld lw sub_rr srl_ri sd mul_rr sd srl_ri sra_ri add_rr+n
+ld srl_ri srl_ri srl_ri and_ri+n3 and_ri+n3 and_ri+n3 xor_ri+n3 srl_ri+n8 xor_ri+n4 beq+n4
+sll_srl sll_ri+n sub_rr add_rr+n2+m3 sll_ri+n and_ri+n3 add_rr+n+m2 add_rr+n sll_add ld sub_rr+n sd+n ld and_ri+n beq+m
+add_ri srl_ri and_ri+n srl_ri sltu_ri+n2 and_ri+n2 sllw_ri+n2 add_ri bne+n3
+ld ld lw sub_rr srl_ri+n3 sd+n3 mul_rr+n2 sd srl_ri+n8 sra_ri+n6 add_rr+n+m2
 addi addi b
 lh sll_ri+n srl_ri+n beq+n
-addw_ri sll_srl addi+n srl_ri+n sll_ri+n mov_const and_rr+n sub_rr+m beq+m
-add_ri ld ld xor_rr+n mov_const bne
-addi sll_add lw ld subw_rr+n jal_link
+addw_ri sll_srl addi+n srl_ri+n sll_ri+n mov_const and_rr+n+m2 sub_rr+m beq+m
+add_ri ld ld xor_rr+n+m2 mov_const bne+n2
+addi sll_add lw ld subw_rr+n+m2 jal_link
 add_ri ld sd+n mov_const add_ri jal_link
-lw sd mov_const bltu+m
-or_rr sw sd ld add_ri addi jalr_cached
-mov_const mov_const addi sll_ri addi sd add_rr blt+n
+lw sd mov_const bltu+n3+m
+or_rr sw sd+n2 ld add_ri addi jalr_cached+n3
+mov_const mov_const addi sll_ri+n3 addi+n3 sd+m3 add_rr+n3+m2 blt+n
 and_ri bgeu+m
-mov_const mov_const mov_const addi bne
-mov_const ld blt
+mov_const mov_const mov_const addi+n3 bne
+mov_const ld blt+n2
+and_ri mov_const bne
 sll_add ld beq_bk+n
 add_ri sll_ri bge+n
-lw addw_ri sraw_ri addw_rr+m lw blt
-sd lw lw add_ri beq
-ld add_ri bne_bk
+lw addw_ri sraw_ri addw_rr+n2+m lw blt+n5+m2
+sd lw lw add_ri beq+n3
 addw_ri andi_beqz+n
-sll_ri srl_ri or_rr+n mov_const mov_const sll_ri+n addi sll_ri or_rr add_rr mov_const mov_const mov_const mov_const srl_ri addi
-sd addi lw mov_const sw+n or_ri sw+n mov_const add_ri bltu
+sll_ri srl_ri or_rr+n+m2 mov_const mov_const sll_ri+n addi+n3 sll_ri or_rr+n6+m3 add_rr+m3 mov_const mov_const mov_const mov_const srl_ri addi+n2
+sd addi lw mov_const sw+n or_ri+n3 sw+n mov_const add_ri bltu+n2
 add_ri add_ri add_ri add_ri add_ri add_ri jal_link
-lw addw_ri+n sll_srl sw add_rr mov_const add_rr+m lbu sb+n mov_const sh+n sll_ri bne+n
-ld ld addi jal_link
-ld add_ri srl_ri andi_beqz+n
+lw addw_ri+n sll_srl sw+n2 add_rr+n2 mov_const add_rr+n2+m lbu sb+n+m2 mov_const sh+n sll_ri bne+n
+ld add_ri srl_ri+n2 andi_beqz+n
 addi sd jal_link
 addi add_ri
-add_rr and_ri sll_ri+n or_ri add_rr sd ld addi addi srl_ri jalr_cached
+add_rr and_ri sll_ri+n or_ri+n3 add_rr+n2 sd+n2 ld+n2 addi addi srl_ri jalr_cached+n4
 mov_const subw_rr+n jalr_cached
 lw ld sll_add ld
 lw b
 addw_ri add_ri b
-lw addi sll_add sd lw sll_add sd ld ld beq+m
-ld sd+n mov_const ld sd sll_ri bge+n
+lw addi sll_add sd lw sll_add sd ld ld beq+n2+m
+ld sd+n mov_const ld sd sll_ri+n2 bge+n
 add_ri add_ri mov_const jal_link
 sh sw beq
+ld ld addi+n2 jal_link
 lw sll_add ld
 add_ri sll_add ld
 srlw_ri sw+n b
 and_ri or_rr+m and_ri+n sd+n add_ri beq
 lw ld lw add_ri
-ld sll_ri addi srl_ri sd
-lw lw lw subw_rr bgeu+n
+ld sll_ri addi srl_ri+n2 sd+m2
+lw lw lw subw_rr+n2+m3 bgeu+n+m2
 addw_ri sll_srl ld bne+n
-and_ri and_ri beq_bk
+and_ri and_ri beq_bk+n2
 mov_const and_rr+n lw+n sll_ri+n addw_ri+n sll_srl bltu+n
-ld sd add_ri ld sll_ri+n bge+n
-mov_const srl_ri beq
+ld sd add_ri ld+n3 sll_ri+n bge+n
+mov_const srl_ri beq+m2
 addi sll_add mov_const ld
-ld addi sd+m add_ri beq
-subw_rr mov_const and_rr mulw_rr+n
+ld addi sd+m add_ri beq+n4
+subw_rr mov_const and_rr+n2 mulw_rr+n+m2
 ld add_ri add_ri
-addi sll_ri+n addi srl_ri beq
+addi sll_ri+n addi srl_ri+n2 beq+n2
 and_ri sll_ri addi+n
-add_ri add_ri beq
 sll_srl sub_rr+n add_rr+n b
 sll_ri jal_link
-lhu ld and_ri sll_add ld addi srl_ri jalr_cached
-addi sd+m add_ri mov_const mul_rr+m sd add_ri
-add_ri add_rr sd+n ld sd mov_const mov_const addi
+lhu ld and_ri+n2 sll_add ld addi srl_ri jalr_cached+n3
+add_ri add_ri add_ri bge+m3
+addi sd+m add_ri mov_const mul_rr+n2+m sd+m5 add_ri
+add_ri add_rr sd+n ld+n3 sd mov_const mov_const addi+n2
 sllw_ri mul_rr+m ld addi+n
 addw_ri add_ri+n
 or_rr addw_ri+n add_ri addi add_ri jal_link
-lw lw add_ri and_rr srl_ri andi_bnez+n
+lw lw add_ri and_rr+n3 srl_ri+n3 andi_bnez+n
 addi ld sd+n mov_const add_ri sd add_ri jal_link
-addi mul_rr+n lw and_ri+n add_rr beq
-lw sd add_rr add_ri addw_ri bgeu
-addi srl_ri sd sub_rr blt+n
-sra_ri srl_ri sub_rr+n blt+n
-lw lw lw addw_ri addw_ri add_ri+n blt
+addi mul_rr+n lw and_ri+n add_rr+n3 beq+n2
+lw sd add_rr add_ri addw_ri+n4 bgeu+n5
+addi srl_ri sd+m2 sub_rr+n2 blt+n
+sra_ri srl_ri sub_rr+n+m2 blt+n
+lw lw lw addw_ri+n3 addw_ri+n3 add_ri+n blt+n4+m2
 ld bge+m
-ld add_ri+n and_ri add_ri+n bne
-lw add_ri+n bgeu
-ld sd add_ri srl_ri andi_bnez+n
+ld add_ri+n and_ri add_ri+n bne+n2
+lw add_ri+n bgeu+m2
+ld sd add_ri srl_ri+n3 andi_bnez+n
 add_rr addi addw_ri addi addi addi mov_const mov_const
-sll_add lw sll_add addw_ri mov_const add_rr bgeu
+sll_add lw sll_add addw_ri mov_const add_rr+n2 bgeu+n2
 add_ri mov_const mov_const add_ri mov_const jal_link
-xor_rr and_ri+n and_ri subw_rr+m lw lw bne
-sd addi ld add_ri add_ri ld lw add_ri add_ri
-ld sd add_ri bne_bk
-ld srlw_ri sw+n add_rr
-and_ri sll_add ld add_ri bne
-addi lw addw_ri+n or_rr
+xor_rr and_ri+n and_ri subw_rr+m lw lw bne+n5
+sd addi ld add_ri add_ri ld+n3 lw add_ri add_ri+n5
+ld sd add_ri bne_bk+n3
+ld srlw_ri sw+n add_rr+n3+m2
+and_ri sll_add ld add_ri bne+n2
+addi lw addw_ri+n or_rr+n2
 add_ri addw_ri
-ld addi sll_ri blt+n
+ld addi sll_ri+n2 blt+n
 sllw_ri bgeu_bk+n
-add_rr addi ld ld
-addi ld add_ri add_ri beq
-ld sd add_ri ld add_ri
-addi ld+n add_ri add_ri beq_bk
-mov_const add_ri add_ri or_rr add_ri sd
-sll_ri srl_ri+n add_rr+n add_ri lw addw_ri+n beq_bk+n
-lhu sll_add and_ri sll_add ld add_ri srl_ri jalr_cached
-lw ld beq
+add_rr addi ld+n2 ld
+add_ri add_ri beq
+ld sd add_ri ld+n3 add_ri
+addi ld+n add_ri add_ri beq_bk+n3
+mov_const add_ri add_ri or_rr+m3 add_ri sd
+ld add_ri bne_bk+n2
+sll_ri srl_ri+n add_rr+n add_ri lw+n2 addw_ri+n beq_bk+n+m3
+lhu sll_add and_ri sll_add ld add_ri srl_ri jalr_cached+n3
+lw ld beq+n2
 ld bltu+n
 addi sd add_ri
-sd ld ld ld xor_rr+n mov_const bne
+sd ld ld ld xor_rr+n+m2 mov_const bne+n2
 addi add_ri add_ri b
-mov_const add_ri add_ri bltu
-ld addw_ri and_ri beq+n
+mov_const add_ri add_ri bltu+n3
+ld addw_ri and_ri+n2 beq+n
 or_ri addw_ri+n and_ri+n sltu_ri+n bne+n
-ld add_ri sd beq_ri_bk
-ld addi sd lbu lbu addw_ri bne+n
-add_rr add_rr sd sll_ri srlw_ri sw+n add_rr mov_const sd
-lw addw_ri and_ri+n addw_ri sw+n bne
-add_rr sll_ri sll_ri add_rr add_rr+m add_rr+n sll_add ld addi add_ri sd
-ld ld beq
+ld add_ri sd+m2 beq_ri_bk
+ld addi sd+m2 lbu lbu addw_ri+n2 bne+n
+add_rr add_rr sd+n2 sll_ri+n2 srlw_ri sw+n add_rr+m3 mov_const sd+n2
+lw addw_ri and_ri+n addw_ri+n3 sw+n bne+n3
+add_rr sll_ri sll_ri+n2 add_rr+n2 add_rr+n2+m add_rr+n sll_add ld addi add_ri sd+n2+m3
 addi add_ri ld add_ri add_ri jal_link
-ld sd add_ri addi jalr_cached
-subw_rr lw addw_ri+n and_rr
-sd mul_rr srl_ri sltu_rr sltu_rr mul_rr add_rr+n mul_rr add_rr bltu+n
-ld addw_ri mov_const sll_rr subw_rr sll_ri ld sll_ri srl_ri srl_ri sll_srl sll_ri or_rr+n mov_const addi jalr_cached
-ld lbu ld lbu lbu ld addw_ri subw_rr addw_rr+m and_ri+n bne
-addi add_ri srl_ri ld sd+n mov_const and_ri sll_ri add_ri add_ri add_ri add_ri xor_ri blt
-lbu lbu sll_ri or_rr+n lbu sll_ri+n or_rr+n lbu sll_ri+n or_rr+n beq_bk+n
-lbu lbu sll_ri or_rr+n lbu sll_ri+n or_rr+n lbu sll_ri+n or_rr+n addw_ri+n beq+n
-ld sll_rr ld or_rr sll_ri sd add_rr sd+m b
+ld sd add_ri addi jalr_cached+n4
+subw_rr lw addw_ri+n and_rr+n2+m3
+sd mul_rr srl_ri sltu_rr sltu_rr mul_rr add_rr+n+m5 mul_rr add_rr+n6+m2 bltu+n+m8
+ld addw_ri mov_const sll_rr+n3+m2 subw_rr+n2 sll_ri+n2 ld sll_ri+n3 srl_ri+n3 srl_ri+n2 sll_srl sll_ri+n2 or_rr+n+m2 mov_const addi jalr_cached+n9
+ld lbu ld lbu+n3 lbu+n4 ld+n5 addw_ri+n3 subw_rr+n3+m6 addw_rr+n2+m and_ri+n bne+n8+m5
+addi add_ri srl_ri ld sd+n+m4 mov_const and_ri+n4 sll_ri+n6 add_ri add_ri add_ri add_ri xor_ri+n6 blt+n6
+lbu lbu sll_ri+n2 or_rr+n+m2 lbu sll_ri+n or_rr+n+m3 lbu sll_ri+n or_rr+n+m3 beq_bk+n
+lbu lbu sll_ri+n2 or_rr+n+m2 lbu sll_ri+n or_rr+n+m3 lbu sll_ri+n or_rr+n+m3 addw_ri+n beq+n
+ld sll_rr ld or_rr+n3+m2 sll_ri sd+n2 add_rr+n2 sd+n5+m b
 ld lbu+n beq+n
-lw ld mov_const srlw_ri sllw_ri and_rr+n sllw_ri and_ri or_rr ld lhu ld or_rr lw lw sll_srl sd sw sw sd
+lw ld mov_const srlw_ri+n3 sllw_ri+n4 and_rr+n+m3 sllw_ri+n3 and_ri+n7 or_rr+n2+m3 ld lhu ld+n10 or_rr+n4+m5 lw lw sll_srl sd+n7 sw+n7 sw+n4 sd+n4
 sd sd sd add_ri addi sd add_ri jalr_cached
-addi ld addi add_ri beq
+addi ld addi add_ri beq+n2+m3
 ld xor_rr+n xor_ri+n
 addi beq_bk
-lbu lbu bne_bk+m
+lbu lbu bne_bk+n2+m
 add_rr add_rr b
-sd ld addi addi sd+m bne_bk
-sw ld ld xor_rr+n mov_const bne
+sw ld ld xor_rr+n+m2 mov_const bne+n2
 and_rr and_rr+n bne+n
 sll_add sd b
-lw and_ri add_rr+n sll_srl ld sd add_rr srl_ri+n add_ri beq
-ld addi beq
-ld addi add_ri+n ld
-lbu lbu add_ri sll_ri or_rr+n lbu lbu add_ri sll_ri or_rr+n lbu sll_ri add_ri sll_ri or_rr+n lbu sll_ri+n or_rr+n lbu sll_ri+n or_rr+n lbu sll_ri+n or_rr+n or_rr+m jal_link
+lw and_ri add_rr+n sll_srl ld sd+n3 add_rr+n3 srl_ri+n add_ri beq
+ld addi add_ri+n ld+n3
+lbu lbu add_ri sll_ri+n3 or_rr+n+m3 lbu lbu add_ri sll_ri+n3 or_rr+n+m5 lbu sll_ri+n5 add_ri sll_ri+n3 or_rr+n+m5 lbu sll_ri+n or_rr+n+m3 lbu sll_ri+n or_rr+n+m3 lbu sll_ri+n or_rr+n+m3 or_rr+n13+m jal_link
 add_ri subw_rr bge+n
 mov_const sll_ri bge+n
 addw_ri sw+n bne
-ld sll_ri addw_ri srl_ri
+ld sll_ri addw_ri srl_ri+n2
 addw_ri sh+n mov_const
 addw_ri sh+n blt_ir
 subw_rr addw_ri jal_link
 add_ri bgeu
 sub_rr jalr_cached
-mov_const addw_ri beq+n
+mov_const addw_ri beq+n+m2
 addi ld+n beq_bk+n
-and_ri addw_ri+n mov_const and_ri addw_ri bltu
-sd addi addi ld addi bgeu
+and_ri addw_ri+n mov_const and_ri addw_ri+n4 bltu+n3+m4
+sd addi addi ld addi bgeu+n3+m4
 add_ri addw_ri+n blt+m
-sll_ri addi add_rr+n addi sub_rr sltu_rr sd xor_ri addi addi addi addi addi addi lw addi beq
-srl_ri and_rr+m lw beq
+sll_ri addi add_rr+n+m2 addi sub_rr+n2 sltu_rr+n3+m2 sd xor_ri+n2 addi+n4 addi addi addi addi addi lw addi beq+n2
+srl_ri and_rr+m lw beq+n2
 srlw_ri addi+n b
-add_rr ld sd+n mov_const sw+n sll_ri addw_rr sd addw_rr add_ri+n bge
+add_rr ld sd+n+m2 mov_const sw+n sll_ri+n2 addw_rr sd+n2 addw_rr add_ri+n bge+m4
 sll_add lbu
-sll_srl sub_rr+m lbu lbu bne_bk+n
+sll_srl sub_rr+m lbu lbu+n2 bne_bk+n+m2
 add_ri lw addw_ri+n sw+n
-mov_const and_ri mov_const srl_ri add_ri add_ri add_ri and_ri addw_ri+n
-lwu lwu mov_const sub_rr+n sub_rr mul_rr+n mov_const mul_rr add_rr+n addi+n bltu+m
+ld ld beq
+mov_const and_ri mov_const srl_ri add_ri add_ri add_ri and_ri+n4 addw_ri+n
+lwu lwu mov_const sub_rr+n sub_rr+n2 mul_rr+n+m5 mov_const mul_rr+n4+m6 add_rr+n+m3 addi+n bltu+n4+m
 ld ld add_ri add_ri jal_link
-ld add_ri add_ri andi_bnez
-ld mov_const mov_const add_ri jalr_cached
+ld add_ri add_ri andi_bnez+n3
+sd ld addi addi sd+n3+m bne_bk+n3
+ld mov_const mov_const add_ri jalr_cached+n4
 mov_const mov_const mov_const mov_const
 addi beq_bk+n
-add_rr srl_ri sll_ri sll_ri add_rr add_rr add_rr srl_ri sll_ri addi mov_const xor_rr add_rr xor_rr xor_rr bgeu
-ld add_ri lhu and_ri+n sh+n bne
-ld mov_const sll_ri+n srl_ri and_ri+n and_rr mov_const bne
+add_rr srl_ri sll_ri sll_ri add_rr+m4 add_rr+n3 add_rr+n3+m5 srl_ri sll_ri addi mov_const xor_rr+n7+m6 add_rr+n4+m5 xor_rr+m9 xor_rr+n8 bgeu+n5+m6
+ld add_ri lhu and_ri+n sh+n bne+n5
+ld mov_const sll_ri+n srl_ri+n3 and_ri+n and_rr+n5+m3 mov_const bne+n3
+ld addi beq+n2
 sd add_ri add_ri add_ri add_ri sd add_ri addi b
 ld andi_beqz_bk+n
-sd add_ri ld sd+n mov_const addi mov_const mov_const mov_const mov_const bne
-addw_ri sll_add ld srl_ri sll_ri sll_ri or_rr+n add_rr srl_ri sub_rr sll_ri srl_ri xor_ri or_rr+n sd add_ri mov_const addi add_ri add_ri add_ri sd jal_link
+sd add_ri ld sd+n mov_const addi mov_const mov_const mov_const mov_const bne+n9
+addw_ri sll_add ld srl_ri sll_ri sll_ri or_rr+n+m3 add_rr+n5 srl_ri+n4 sub_rr+m2 sll_ri+n7 srl_ri+n5 xor_ri+n4 or_rr+n+m3 sd+n3 add_ri mov_const addi add_ri add_ri add_ri sd+n8 jal_link
 mul_rr bgeu_bk+n
-ld ld xor_rr+n mov_const add_rr beq
-sd addi addi ld andi_beqz+n
-ld add_ri lh jal_link
-lw add_ri add_ri or_ri add_ri sw jal_link
+ld ld xor_rr+n+m2 mov_const add_rr beq+n3
+sd addi addi ld+n2 andi_beqz+n
+ld add_ri lh+n2 jal_link
+addi ld add_ri add_ri beq+n3
+lw add_ri add_ri or_ri+n3 add_ri sw+n2 jal_link
 ld lw+n beq+n
 addi ld+n add_ri
-sd addi lw add_ri beq
-addi addi add_ri add_ri jal_link
-sub_rr srl_ri sra_ri add_rr+n sll_add add_ri add_ri bltu
-lwu sub_rr+m
-addw_rr addw_rr addw_rr addw_rr xor_rr xor_rr xor_rr xor_rr srlw_ri srlw_ri srlw_ri srlw_ri sllw_ri sllw_ri sllw_ri sllw_ri addw_rr addw_rr addw_rr addw_rr addw_rr addw_rr addw_rr addw_rr xor_rr xor_rr xor_rr xor_rr srlw_ri srlw_ri srlw_ri srlw_ri
-sllw_ri sllw_ri sllw_ri sllw_ri addw_rr addw_rr addw_rr addw_rr addw_rr addw_rr addw_rr addw_rr xor_rr xor_rr xor_rr xor_rr srlw_ri srlw_ri srlw_ri srlw_ri sllw_ri sllw_ri sllw_ri sllw_ri addw_rr addw_rr addw_rr addw_rr addw_rr addw_rr addw_rr addw_rr
-xor_rr xor_rr xor_rr xor_rr srlw_ri srlw_ri srlw_ri srlw_ri sllw_ri sllw_ri sllw_ri sllw_ri addw_rr addw_rr addw_rr addw_rr addw_rr addw_rr addw_rr addw_rr xor_rr xor_rr xor_rr xor_rr srlw_ri srlw_ri srlw_ri srlw_ri sllw_ri sllw_ri sllw_ri sllw_ri
-addw_rr addw_rr addw_rr addw_rr addw_rr addw_rr addw_rr addw_rr xor_rr xor_rr xor_rr xor_rr srlw_ri srlw_ri srlw_ri srlw_ri sllw_ri sllw_ri sllw_ri sllw_ri addw_rr addw_rr addw_rr addw_rr addw_rr addw_rr addw_rr addw_rr xor_rr xor_rr xor_rr xor_rr
-srlw_ri srlw_ri srlw_ri srlw_ri sllw_ri sllw_ri sllw_ri sllw_ri addw_rr addw_rr addw_rr addw_rr addw_rr addw_rr addw_rr addw_rr xor_rr xor_rr xor_rr xor_rr srlw_ri sllw_ri srlw_ri srlw_ri srlw_ri sllw_ri sllw_ri sllw_ri addw_ri addw_rr addw_rr addw_rr
+sd addi lw add_ri beq+n2

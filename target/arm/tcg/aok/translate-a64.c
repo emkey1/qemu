@@ -223,7 +223,8 @@ static bool a64_pairs_on;
  */
 #include "stitch.h.inc"
 static AokStitchSet a64_stitch = {
-    a64_st, ARRAY_SIZE(a64_st), a64_st_g, a64_st_w, a64_st_f, a64_st_op
+    .st = a64_st, .n = ARRAY_SIZE(a64_st), .elem = a64_st_g, .words = a64_st_w,
+    .shape = a64_st_sh, .ops = a64_st_ops, .wr = a64_st_wr,
 };
 static bool a64_stitch_on;
 

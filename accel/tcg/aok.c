@@ -302,6 +302,12 @@ void aok_gen_pair(AokGen *g, uint64_t *from, const AokPairSet *set)
 
 static const AokStitchSet *aok_sort_set;
 
+/* Does element X take an operand from a body before it? */
+static bool aok_stitch_fwd(const AokStitchSet *s, unsigned x)
+{
+    return s->shape ? s->shape[x] != 0 : s->fw[x] != 0;
+}
+
 static int aok_stitch_cmp(const void *a, const void *b)
 {
     const AokStitchSet *s = aok_sort_set;
@@ -317,8 +323,8 @@ static int aok_stitch_cmp(const void *a, const void *b)
         return (int)y->n - (int)x->n;       /* longest first */
     }
     for (unsigned j = 0; j < x->n; j++) {
-        wx += s->fw[x->e + j] != 0;
-        wy += s->fw[y->e + j] != 0;
+        wx += aok_stitch_fwd(s, x->e + j);
+        wy += aok_stitch_fwd(s, y->e + j);
     }
     return (int)wy - (int)wx;               /* then the forwarding forms */
 }
@@ -332,8 +338,9 @@ static void aok_stitch_stats(void)
 
         if (s) {
             fprintf(stderr, "aok stitch: %" PRIu64 " stitches (%" PRIu64
-                    " gadgets), %" PRIu64 " pairs\n",
-                    s->count[0], s->count[1], s->count[2]);
+                    " gadgets), %" PRIu64 " pairs, %" PRIu64
+                    " stitches forwarding from further back\n",
+                    s->count[0], s->count[1], s->count[2], s->deep);
         }
     }
 }
@@ -353,7 +360,7 @@ void aok_stitch_set_init(AokStitchSet *s, const AokPairSet *pairs)
         bool fw = false;
 
         for (unsigned j = 0; j < s->st[i].n; j++) {
-            fw |= s->fw[s->st[i].e + j] != 0;
+            fw |= aok_stitch_fwd(s, s->st[i].e + j);
         }
         if (s->st[i].n <= maxlen && (!fw || pairs->forward)) {
             s->order[s->norder++] = i;
@@ -487,6 +494,70 @@ static int aok_whole_match(const AokWholeSet *w, uint64_t **st, unsigned i,
     return -1;
 }
 
+/* Does the step ST, of element X, write the CPU state's SLOT? */
+static bool aok_stitch_writes(const AokStitchSet *s, unsigned x,
+                              const uint64_t *st, uint64_t slot)
+{
+    switch (s->wr[x]) {
+    case AOK_STITCH_WR_NONE:
+        return false;
+    case AOK_STITCH_WR_P1:
+        return st[1] == slot;
+    case AOK_STITCH_WR_P2:
+        return st[2] == slot;
+    case AOK_STITCH_WR_P12:
+        return st[1] == slot || st[2] == slot;
+    case AOK_STITCH_WR_LDP_WB:
+        if (st[2] == slot) {
+            return true;
+        }
+        /* fall through */
+    case AOK_STITCH_WR_LDP:
+        return (st[1] & 0xffff) == slot || ((st[1] >> 16) & 0xffff) == slot;
+    }
+    return true;
+}
+
+/*
+ * Forwarding from further back: does each operand the element at J of entry
+ * E takes from a body before it name the slot that body wrote, with no body
+ * between writing it again? (That body leaves the result in a host register,
+ * which the entry holds until its last reader: genstitch.py.)
+ */
+static bool aok_stitch_shape_fits(const AokStitchSet *s, const AokStitch *e,
+                                  uint64_t **st, unsigned i, unsigned j,
+                                  uintptr_t reg_base)
+{
+    unsigned x = e->e + j;
+
+    for (int o = 0; o < 2; o++) {
+        unsigned d = o ? s->shape[x] >> 4 : s->shape[x] & 15;
+        uint64_t slot;
+
+        if (!d) {
+            continue;
+        }
+        if (d > j) {
+            return false;
+        }
+        slot = aok_op_slot(st[i + j][1 + s->ops[x][o].index],
+                           s->ops[x][o].kind, reg_base);
+        if (slot != st[i + j - d][1]) {
+            return false;
+        }
+        /* (an update form whose rA is its rD leaves the address there) */
+        if (s->wr[e->e + j - d] == AOK_STITCH_WR_P12 && st[i + j - d][2] == slot) {
+            return false;
+        }
+        for (unsigned k = j - d + 1; k < j; k++) {
+            if (aok_stitch_writes(s, e->e + k, st[i + k], slot)) {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
 /* Does the entry match the steps from I? */
 static bool aok_stitch_fits(const AokStitchSet *s, const AokStitch *e,
                             uint64_t **st, unsigned i, unsigned n,
@@ -496,7 +567,7 @@ static bool aok_stitch_fits(const AokStitchSet *s, const AokStitch *e,
         return false;
     }
     for (unsigned j = 1; j < e->n; j++) {
-        unsigned x = e->e + j, f = s->fw[x];
+        unsigned x = e->e + j;
 
         /* The step before is its gadget and its operands, nothing more. */
         if (!s->words[x - 1] || st[i + j - 1] + s->words[x - 1] != st[i + j] ||
@@ -507,8 +578,15 @@ static bool aok_stitch_fits(const AokStitchSet *s, const AokStitch *e,
         if (!s->words[x] && (j != e->n - 1 || i + j != n - 1)) {
             return false;
         }
+        if (s->shape) {
+            if (s->shape[x] &&
+                !aok_stitch_shape_fits(s, e, st, i, j, reg_base)) {
+                return false;
+            }
+            continue;
+        }
         /* A forwarding body: its operand names what the one before wrote. */
-        if (f && aok_op_slot(st[i + j][1 + s->op[x].index], s->op[x].kind,
+        if (s->fw[x] && aok_op_slot(st[i + j][1 + s->op[x].index], s->op[x].kind,
                              reg_base) != st[i + j - 1][1]) {
             return false;
         }
@@ -575,6 +653,14 @@ void aok_gen_stitch(AokGen *g, uint64_t **st, unsigned n, AokStitchSet *s,
                 len = e->n;
                 s->count[0]++;
                 s->count[1] += len;
+                for (unsigned j = 0; s->shape && j < len; j++) {
+                    uint8_t sh = s->shape[e->e + j];
+
+                    if ((sh & 15) >= 2 || (sh >> 4) >= 2) {
+                        s->deep++;
+                        break;
+                    }
+                }
                 break;
             }
         }

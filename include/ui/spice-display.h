@@ -109,8 +109,12 @@ struct SimpleSpiceDisplay {
 
     QXLRect dirty;
     int notify;
-    /* AOK: the last refresh found a change, and how many since that did not */
+    /*
+     * AOK: the last refresh found a change; refreshes in a row that did,
+     * and since the last that did
+     */
     bool refresh_busy;
+    int refresh_changes;
     int refresh_idle;
 
     /*

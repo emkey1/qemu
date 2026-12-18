@@ -767,12 +767,13 @@ static void display_switch(DisplayChangeListener *dcl,
  * AOK: how often a 2D display is refreshed while its picture changes. QEMU's
  * console timer runs every GUI_REFRESH_INTERVAL_DEFAULT (30 ms), and a 2D
  * surface reaches the spice client only at a refresh, so a guest's picture was
- * shown at 33 Hz at most on a 60 Hz screen. While the picture changes the
- * refresh runs every 16 ms; after 8 refreshes (128 ms) without a change it
- * goes back to 30 ms, so that an idle screen costs what it did.
- * QEMU_SPICE_REFRESH_MS in the environment sets the busy interval (30: as
- * before).
+ * shown at 33 Hz at most on a 60 Hz screen. Once two refreshes in a row find a
+ * change the refresh runs every 16 ms; after 8 refreshes (128 ms) without one
+ * it goes back to 30 ms. A lone change, such as a cursor's blink, leaves it at
+ * 30 ms, so that an idle screen costs what it did. QEMU_SPICE_REFRESH_MS in
+ * the environment sets the busy interval (30: as before).
  */
+#define SPICE_2D_BUSY_REFRESHES 2
 #define SPICE_2D_IDLE_REFRESHES 8
 
 static uint64_t spice_2d_busy_interval(void)
@@ -796,10 +797,16 @@ static void display_refresh(DisplayChangeListener *dcl)
     qemu_spice_display_refresh(ssd);
     if (ssd->refresh_busy) {
         ssd->refresh_idle = 0;
-        dcl->update_interval = spice_2d_busy_interval();
-    } else if (ssd->refresh_idle < SPICE_2D_IDLE_REFRESHES &&
-               ++ssd->refresh_idle == SPICE_2D_IDLE_REFRESHES) {
-        dcl->update_interval = GUI_REFRESH_INTERVAL_DEFAULT;
+        if (ssd->refresh_changes < SPICE_2D_BUSY_REFRESHES &&
+            ++ssd->refresh_changes == SPICE_2D_BUSY_REFRESHES) {
+            dcl->update_interval = spice_2d_busy_interval();
+        }
+    } else {
+        ssd->refresh_changes = 0;
+        if (ssd->refresh_idle < SPICE_2D_IDLE_REFRESHES &&
+            ++ssd->refresh_idle == SPICE_2D_IDLE_REFRESHES) {
+            dcl->update_interval = GUI_REFRESH_INTERVAL_DEFAULT;
+        }
     }
 }
 

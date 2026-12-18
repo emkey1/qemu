@@ -206,8 +206,43 @@ static void qemu_spice_create_one_update(SimpleSpiceDisplay *ssd,
     QTAILQ_INSERT_TAIL(&ssd->updates, update, next);
 }
 
+/*
+ * AOK: qemu_spice_create_update() finds changed columns 32 pixels wide, and
+ * each became an update of its own: a whole-screen change at 1280x800 was 40
+ * draws, each with its own bitmap, command and client draw, which the client
+ * could show across two of its frames. Neighbouring columns that changed over
+ * the same rows are one rectangle; this joins them as they come (they come in
+ * order of x within a row), so no pixel that did not change is sent.
+ */
+typedef struct SpiceUpdateRun {
+    QXLRect rect;
+    bool open;
+} SpiceUpdateRun;
+
+static void spice_update_run_flush(SimpleSpiceDisplay *ssd, SpiceUpdateRun *run)
+{
+    if (run->open) {
+        qemu_spice_create_one_update(ssd, &run->rect);
+        run->open = false;
+    }
+}
+
+static void spice_update_run_add(SimpleSpiceDisplay *ssd, SpiceUpdateRun *run,
+                                 QXLRect *rect)
+{
+    if (run->open && run->rect.top == rect->top &&
+        run->rect.bottom == rect->bottom && run->rect.right == rect->left) {
+        run->rect.right = rect->right;
+        return;
+    }
+    spice_update_run_flush(ssd, run);
+    run->rect = *rect;
+    run->open = true;
+}
+
 static void qemu_spice_create_update(SimpleSpiceDisplay *ssd)
 {
+    SpiceUpdateRun run = { .open = false };
     static const int blksize = 32;
     int blocks = DIV_ROUND_UP(surface_width(ssd->ds), blksize);
     g_autofree int *dirty_top = NULL;
@@ -243,7 +278,7 @@ static void qemu_spice_create_update(SimpleSpiceDisplay *ssd)
                         .left   = x,
                         .right  = x + bw,
                     };
-                    qemu_spice_create_one_update(ssd, &update);
+                    spice_update_run_add(ssd, &run, &update);
                     dirty_top[blk] = -1;
                 }
             } else {
@@ -264,11 +299,12 @@ static void qemu_spice_create_update(SimpleSpiceDisplay *ssd)
                 .left   = x,
                 .right  = x + bw,
             };
-            qemu_spice_create_one_update(ssd, &update);
+            spice_update_run_add(ssd, &run, &update);
             dirty_top[blk] = -1;
         }
     }
 
+    spice_update_run_flush(ssd, &run);
     memset(&ssd->dirty, 0, sizeof(ssd->dirty));
 }
 

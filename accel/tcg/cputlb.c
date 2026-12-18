@@ -54,6 +54,9 @@
 #endif
 #include "tcg/tcg-ldst.h"
 #include "backend-ldst.h"
+#ifdef CONFIG_AOK_GADGETS
+#include "accel/tcg/aok.h"
+#endif
 
 
 /* DEBUG defines, enable DEBUG_TLB_LOG to log to the CPU_LOG_MMU target */
@@ -2113,7 +2116,13 @@ static bool notdirty_write(CPUState *cpu, vaddr mem_vaddr, unsigned size,
                 redo = true;
             }
         }
+#ifdef CONFIG_AOK_GADGETS
+        aok_smc_pre = true;
+#endif
         tb_invalidate_phys_range_fast(cpu, ram_addr, size, retaddr);
+#ifdef CONFIG_AOK_GADGETS
+        aok_smc_pre = false;
+#endif
     }
 
     /*

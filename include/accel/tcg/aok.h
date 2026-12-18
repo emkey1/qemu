@@ -362,6 +362,17 @@ typedef struct AokStats {
 extern AokStats aok_stats;
 extern bool aok_stats_enabled;
 /*
+ * A store from a stream into code it may be running (tb-maint.c,
+ * tb_invalidate_phys_page_range__locked()). The front ends' helpers sync the
+ * guest's state at the insn and pass no return address (aok_no_retaddr()), so
+ * QEMU cannot find the TB the store came from. aok_in_stream: this thread is
+ * in a stream (cpu-exec.c). aok_smc_pre: the invalidation is the one made
+ * before the store (cputlb.c, notdirty_write()), not the second one after it.
+ * Then a store that invalidates code ends the stream as TCG's does when a TB
+ * writes its own code: the insn is made again, alone, with the new bytes.
+ */
+extern __thread bool aok_in_stream, aok_smc_pre;
+/*
  * Which engine runs the machine, as one line ("AOK gadgets (ARCH)"), or NULL
  * when it is not the gadgets (aok-system.c). A machine's device tree says it
  * (aok_fdt_announce(), aok-fdt.c: only in targets that have device trees).

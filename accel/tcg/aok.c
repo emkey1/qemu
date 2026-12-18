@@ -28,6 +28,7 @@ QEMU_BUILD_BUG_ON(offsetof(CPUTLBEntry, addend) != AOK_TLBE_ADDEND);
 
 bool aok_enabled = true;
 bool aok_stats_enabled;
+__thread bool aok_in_stream, aok_smc_pre;
 AokStats aok_stats;
 
 /*

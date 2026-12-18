@@ -1449,6 +1449,10 @@ tb_invalidate_phys_page_range__locked(CPUState *cpu,
     if (retaddr && cpu && cpu->cc->tcg_ops->precise_smc) {
         current_tb = tcg_tb_lookup(retaddr);
     }
+#ifdef CONFIG_AOK_GADGETS
+    /* A stream's store, before it is made: see aok_in_stream (aok.h). */
+    bool aok_store = !retaddr && cpu && aok_in_stream && aok_smc_pre;
+#endif
 
     /*
      * We remove all the TBs in the range [start, last].
@@ -1479,6 +1483,16 @@ tb_invalidate_phys_page_range__locked(CPUState *cpu,
                 current_tb_modified = true;
                 cpu_restore_state_from_tb(cpu, current_tb, retaddr);
             }
+#ifdef CONFIG_AOK_GADGETS
+            /*
+             * Which stream is running is not known: any TB the store
+             * removes may be it. The helper has synced the state at the
+             * insn, and nothing is stored yet.
+             */
+            if (aok_store) {
+                current_tb_modified = true;
+            }
+#endif
             do_tb_phys_invalidate(tb, true);
         }
     }

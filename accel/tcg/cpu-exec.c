@@ -497,7 +497,9 @@ cpu_tb_exec(CPUState *cpu, TranslationBlock *itb, int *tb_exit)
         if (unlikely(aok_stats_enabled)) {
             aok_stats.enter_aok++;
         }
+        aok_in_stream = true;
         ret = aok_tb_exec(env, tb_ptr, &aok);
+        aok_in_stream = false;
         aok_fold_fpsr(cpu);
         if (unlikely(aok_stats_enabled)) {
             /* With a TB to link from, or with none (and what asked). */
@@ -598,6 +600,10 @@ static void cpu_exec_longjmp_cleanup(CPUState *cpu)
 {
     /* Non-buggy compilers preserve this; assert the correct value. */
     g_assert(cpu == current_cpu);
+#ifdef CONFIG_AOK_GADGETS
+    aok_in_stream = false;
+    aok_smc_pre = false;
+#endif
 
 #ifdef CONFIG_USER_ONLY
     clear_helper_retaddr();

@@ -509,9 +509,12 @@ void qemu_spice_display_refresh(SimpleSpiceDisplay *ssd)
     qemu_console_hw_update(ssd->dcl.con);
 
     WITH_QEMU_LOCK_GUARD(&ssd->lock) {
+        ssd->refresh_busy = false;
         if (QTAILQ_EMPTY(&ssd->updates) && ssd->ds) {
             qemu_spice_create_update(ssd);
             ssd->notify++;
+            /* the picture changed since the last refresh */
+            ssd->refresh_busy = !QTAILQ_EMPTY(&ssd->updates);
         }
     }
 
@@ -760,10 +763,44 @@ static void display_switch(DisplayChangeListener *dcl,
     qemu_spice_display_switch(ssd, surface);
 }
 
+/*
+ * AOK: how often a 2D display is refreshed while its picture changes. QEMU's
+ * console timer runs every GUI_REFRESH_INTERVAL_DEFAULT (30 ms), and a 2D
+ * surface reaches the spice client only at a refresh, so a guest's picture was
+ * shown at 33 Hz at most on a 60 Hz screen. While the picture changes the
+ * refresh runs every 16 ms; after 8 refreshes (128 ms) without a change it
+ * goes back to 30 ms, so that an idle screen costs what it did.
+ * QEMU_SPICE_REFRESH_MS in the environment sets the busy interval (30: as
+ * before).
+ */
+#define SPICE_2D_IDLE_REFRESHES 8
+
+static uint64_t spice_2d_busy_interval(void)
+{
+    static uint64_t ms;
+
+    if (!ms) {
+        const char *e = getenv("QEMU_SPICE_REFRESH_MS");
+        int v = e ? atoi(e) : 16;
+
+        ms = v > 0 && v <= GUI_REFRESH_INTERVAL_DEFAULT ?
+            v : GUI_REFRESH_INTERVAL_DEFAULT;
+    }
+    return ms;
+}
+
 static void display_refresh(DisplayChangeListener *dcl)
 {
     SimpleSpiceDisplay *ssd = container_of(dcl, SimpleSpiceDisplay, dcl);
+
     qemu_spice_display_refresh(ssd);
+    if (ssd->refresh_busy) {
+        ssd->refresh_idle = 0;
+        dcl->update_interval = spice_2d_busy_interval();
+    } else if (ssd->refresh_idle < SPICE_2D_IDLE_REFRESHES &&
+               ++ssd->refresh_idle == SPICE_2D_IDLE_REFRESHES) {
+        dcl->update_interval = GUI_REFRESH_INTERVAL_DEFAULT;
+    }
 }
 
 static void display_mouse_set(DisplayChangeListener *dcl,

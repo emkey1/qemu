@@ -109,6 +109,9 @@ struct SimpleSpiceDisplay {
 
     QXLRect dirty;
     int notify;
+    /* AOK: the last refresh found a change, and how many since that did not */
+    bool refresh_busy;
+    int refresh_idle;
 
     /*
      * All struct members below this comment can be accessed from

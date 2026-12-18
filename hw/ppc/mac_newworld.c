@@ -195,7 +195,7 @@ static void ppc_core99_tb_enable(void *opaque, int n, int level)
  * package, and those are its, kept up to date there.
  */
 static const char ppc_core99_cpu1_nvramrc[] =
-    "nvramrc=: aok-cpu1 \" /cpus\" find-package 0= if exit then "
+    ": aok-cpu1 \" /cpus\" find-package 0= if exit then "
     "child ?dup 0= if exit then >r \" /cpus\" find-device new-device "
     "0 0 begin r@ next-property while "
     "2dup \" reg\" $= >r 2dup \" state\" $= r> or "
@@ -205,7 +205,23 @@ static const char ppc_core99_cpu1_nvramrc[] =
     "repeat r> drop "
     "1 encode-int \" reg\" property "
     "\" stopped\" encode-string \" state\" property "
-    "finish-device device-end ; aok-cpu1";
+    "finish-device device-end ; aok-cpu1 ";
+
+/*
+ * Mac OS X idles into a doze here (the PMU cannot sleep the machine), and a
+ * key or a move of the mouse should end it. But its USB driver keeps a
+ * controller through a doze or a sleep only when the controller is built in,
+ * which it tells by an "AAPL,clock-id" property (AppleUSBOHCI's
+ * CheckSleepCapability); QEMU's OHCI has none, so the controller is unloaded,
+ * the keyboard and mouse are left unaddressed, and nothing can wake the
+ * guest. So this script, run after OpenBIOS has built its tree, gives the
+ * USB controller the clock id of a real Power Mac G4's first one.
+ */
+static const char ppc_core99_usb_nvramrc[] =
+    ": aok-usb \" /pci@f2000000/usb\" find-package 0= if exit then drop "
+    "\" /pci@f2000000/usb\" find-device "
+    "\" usb0u048\" encode-string \" AAPL,clock-id\" property "
+    "device-end ; aok-usb ";
 
 /* PowerPC Mac99 hardware initialisation */
 static void ppc_core99_init(MachineState *machine)
@@ -234,21 +250,6 @@ static void ppc_core99_init(MachineState *machine)
     DeviceState *uninorth_internal_dev = NULL, *uninorth_agp_dev = NULL;
     hwaddr nvram_addr = 0xFFF04000;
     uint64_t tbfreq = kvm_enabled() ? kvmppc_get_tbfreq() : TBFREQ;
-
-    if (machine->smp.cpus > 1) {
-        bool has_rc = false;
-
-        for (i = 0; i < nb_prom_envs; i++) {
-            has_rc |= g_str_has_prefix(prom_envs[i], "nvramrc=");
-        }
-        if (has_rc || nb_prom_envs + 2 > MAX_PROM_ENVS) {
-            warn_report("mac99: an nvramrc of the user's own: the second "
-                        "CPU will not be described to the guest");
-        } else {
-            prom_envs[nb_prom_envs++] = "use-nvramrc?=true";
-            prom_envs[nb_prom_envs++] = ppc_core99_cpu1_nvramrc;
-        }
-    }
 
     /* init CPUs */
     for (i = 0; i < machine->smp.cpus; i++) {
@@ -571,6 +572,24 @@ static void ppc_core99_init(MachineState *machine)
     sysbus_realize_and_unref(SYS_BUS_DEVICE(dev), &error_fatal);
     sysbus_mmio_map(SYS_BUS_DEVICE(dev), 0, nvram_addr);
     nvr = MACIO_NVRAM(dev);
+    if (machine->smp.cpus > 1 || machine_arch == ARCH_MAC99) {
+        bool has_rc = false;
+
+        for (i = 0; i < nb_prom_envs; i++) {
+            has_rc |= g_str_has_prefix(prom_envs[i], "nvramrc=");
+        }
+        if (has_rc || nb_prom_envs + 2 > MAX_PROM_ENVS) {
+            warn_report("mac99: an nvramrc of the user's own: a second "
+                        "CPU will not be described to the guest, and "
+                        "Mac OS X may not wake from a doze");
+        } else {
+            prom_envs[nb_prom_envs++] = "use-nvramrc?=true";
+            prom_envs[nb_prom_envs++] = g_strconcat("nvramrc=",
+                machine->smp.cpus > 1 ? ppc_core99_cpu1_nvramrc : "",
+                machine_arch == ARCH_MAC99 ? ppc_core99_usb_nvramrc : "",
+                NULL);
+        }
+    }
     pmac_format_nvram_partition(nvr, MACIO_NVRAM_SIZE);
     /* No PCI init: the BIOS will do it */
 

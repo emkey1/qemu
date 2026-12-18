@@ -45,7 +45,7 @@ and ``stswx``.
 * Left to TCG, where its TB ends or an exception is due: traps that test
   something, the forms QEMU takes for illegal (an update load whose rA is 0
   or rD, an update store whose rA is 0, ``lwbrx.``), ``mcrfs``, ``bclrl`` on
-  a CR bit, a ``bcctr`` that counts, the BAT registers' ``mtspr``, and every
+  a CR bit, a ``bcctr`` that counts, and every
   FP insn while MSR[FP] is clear and every AltiVec one while MSR[VR] is.
 
 A TB is translated only for a big-endian guest (MSR[LE] clear) that is not
@@ -517,6 +517,23 @@ give it up, so under TCG its ``stwcx.`` succeeds; the test takes either
 there). A gadget that zeroed 16 bytes, or kept the reservation, fails it.
 Xbench under Tiger on an Apple M5, one machine at a time in turn: CPU,
 thread and memory tests 62.5 and 60.1 against 57.3 and 54.1.
+
+The BAT registers' moves (2026-12-18)
+=====================================
+
+Mac OS X turns DBAT0 on and off around its copy window for each copy in or
+out of a user's memory, and ``mtspr`` of a BAT began a TB of TCG's every
+time: 457 thousand of the 489 thousand entries into TCG's code over a boot
+of Tiger on two CPUs and the workload suite. ``mtspr`` of a BAT register is
+now a call to QEMU's helper (``helper_store_ibatu`` and the rest, with the
+number TCG's code passes), and ``mfspr`` a load of its word, for a
+supervisor whose SPR callbacks are the ones TCG uses for that number (so
+only on a model that has the register, the high BATs included). The stream
+goes on after it, as TCG's TB does. After: 34 thousand entries; the
+workload suite 1.3% faster on an M6 (three interleaved rounds). ``ctxtest``'s
+T11 remaps a data block through DBAT2 and a code block through IBAT2 and
+reads the four words back; a write that skipped the helper's flush, a read
+of the other half and a write to the wrong BAT each fail it.
 
 Two CPUs: a dual G4
 ===================

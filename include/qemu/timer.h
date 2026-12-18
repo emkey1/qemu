@@ -831,6 +831,34 @@ static inline int64_t get_clock(void)
     return muldiv64(ti.QuadPart, NANOSECONDS_PER_SECOND, clock_freq);
 }
 
+#elif defined(__APPLE__)
+
+#include <mach/mach_time.h>
+
+extern int use_rt_clock;
+extern mach_timebase_info_data_t clock_timebase;
+
+/*
+ * Darwin's CLOCK_MONOTONIC is the time of day less the boot time, about
+ * 15 ns a read on an M6; mach_continuous_time() is the same clock (it goes
+ * on in sleep too) at about 4 ns. A PowerPC guest reads it for each mftb.
+ */
+static inline int64_t get_clock(void)
+{
+    uint64_t t = mach_continuous_time();
+    uint32_t n, d;
+
+    if (unlikely(!clock_timebase.denom)) {
+        mach_timebase_info(&clock_timebase);   /* before the constructor */
+    }
+    n = clock_timebase.numer;
+    d = clock_timebase.denom;
+    if (n == d) {
+        return t;
+    }
+    return (t / d) * n + (t % d) * n / d;
+}
+
 #else
 
 extern int use_rt_clock;

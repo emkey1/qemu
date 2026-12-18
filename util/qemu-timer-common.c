@@ -46,6 +46,19 @@ static void __attribute__((constructor)) init_get_clock(void)
     clock_start = get_clock();
 }
 
+#elif defined(__APPLE__)
+
+int use_rt_clock = 1;
+mach_timebase_info_data_t clock_timebase;
+
+static void __attribute__((constructor)) init_get_clock(void)
+{
+    if (!clock_timebase.denom) {
+        mach_timebase_info(&clock_timebase);
+    }
+    clock_start = get_clock();
+}
+
 #else
 
 int use_rt_clock;

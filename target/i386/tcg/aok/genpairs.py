@@ -158,6 +158,8 @@ def branch(g, id):              # a second half only, with a slow path: call and
 # ---- Forwarding: a body takes one operand from the body before it, in the register that body left its result
 # in, instead of loading it from env. A token "g+k" is g with its operand word k so taken. The value goes through
 # x15 (no body here uses it), moved there first, so nothing the body does before its load can overwrite it.
+# "g+k.d" takes word k from the body d before it instead (genstitch.py holds that result in one of x1-x4), and a
+# token may take two words, "g+0+1.3".
 FETCH = {'': 0, '#8': 1, '#16': 2, '#24': 3, '#32': 4}
 def words_of(body):             # register -> the operand word it was fetched from
     out = {}
@@ -169,8 +171,13 @@ def words_of(body):             # register -> the operand word it was fetched fr
         m = re.match(r'\w+ [wx](\d+)', l)    # anything else that writes a register ends its fetch meaning
         if m and not l.startswith(('str', 'stp', 'cmp')): out.pop(m[1], None)
     return out
-def split(t):
-    g, _, k = t.partition('+'); return g, (int(k) if k else None)
+def fwd_of(t):                  # (gadget, [(word, distance)...]) of a token
+    parts = t.split('+'); out = []
+    for q in parts[1:]:
+        k, _, d = q.partition('.'); out.append((int(k), int(d) if d else 1))
+    return parts[0], out
+def split(t):                   # (gadget, its first forwarded word or None)
+    g, f = fwd_of(t); return g, (f[0][0] if f else None)
 def body_of(g):
     try: return simple(g)[0]
     except No: return memory(g, 'x', True)[0]
@@ -187,7 +194,7 @@ def out_info(g):                # (operand word, register) of the result a body 
                                  for x in b[i + 1:]): return None
         return W[a], r
     return None
-def fw_lines(body, k):          # the body with operand word k taken from x15, or No
+def fw_lines(body, k, src='15'):    # the body with operand word k taken from x(src), or No
     W = {}; out = []
     for i, l in enumerate(body):
         m = re.fullmatch(r'(ldsz (32|64), (\d+)|ldr ([wx])(\d+)|ldrsw x(\d+)), \[_cpu, x(\d+)\]', l)
@@ -195,7 +202,7 @@ def fw_lines(body, k):          # the body with operand word k taken from x15, o
             if m[2]: r, w = m[3], 'w' if m[2] == '32' else 'x'
             elif m[4]: r, w = m[5], m[4]
             else: r, w = m[6], 's'
-            rep = f'sxtw x{r}, w15' if w == 's' else f'mov {w}{r}, {w}15'
+            rep = f'sxtw x{r}, w{src}' if w == 's' else f'mov {w}{r}, {w}{src}'
             return body[:i] + [rep] + body[i + 1:]
     raise No(f'{k}')
 def fw_in(g):                   # the operand words g can take forwarded
@@ -215,6 +222,24 @@ def fw_simple(prev, t):         # (body, words) of token t after token prev: the
 def fw_choice(prev, t):         # the pass's check byte: (k + 1) | (the previous one's result word << 4)
     g, k = split(t)
     return 0 if k is None else (k + 1) | (out_info(split(prev)[0])[0] << 4)
+
+# What a body writes in env, for the stitch pass's check that the body a result comes from is the last to write
+# that register (x86_st_wr): bit k operand word k's register, WR_RSP rsp, WR_ANY anything (a body not known here).
+# The lazy flags are not registers a forwarded operand names.
+WR_RSP, WR_ANY = 0x40, 0x80
+def writes_of(g):
+    try: b = body_of(g)
+    except No: return WR_ANY
+    m = 0
+    for i, l in enumerate(b):
+        if not re.match(r'(str|stp|streg)', l) or '_cpu' not in l: continue
+        a = re.search(r'\[_cpu, (x\d+|#\w+)\]', l)
+        if not a: m |= WR_ANY; continue
+        if a[1] == '#AOK_X86_ENV_RSP': m |= WR_RSP; continue
+        if a[1].startswith('#AOK_X86_ENV_CC_'): continue
+        k = words_of(b[:i]).get(a[1][1:]) if a[1][0] == 'x' else None
+        m |= WR_ANY if k is None else 1 << k
+    return m
 
 def ok(g, first):
     for f in ([simple, lambda g: memory(g, 'x', first)] + ([] if first else [last, lambda g: branch(g, 'x')])):

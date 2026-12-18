@@ -434,14 +434,15 @@ typedef struct X86Cand {
     uintptr_t first, fused;
     const Gadget *g;
     const uint8_t *w;       /* words of each but the last; NULL: a pair */
-    const uint8_t *c;       /* each's forwarding check (x86_st_c), or NULL */
+    const uint32_t *c;      /* each's forwarding check (x86_st_c), or NULL */
+    const uint8_t *wr;      /* what each writes (x86_st_wr) */
     unsigned n, a_words, nfw;
 } X86Cand;
 static X86Cand *x86_cand;
 static unsigned x86_ncand;
 static int x86_stitch;
 static bool x86_nofw;           /* QEMU_AOK_X86_NOFW: no stitched forwarding bodies */
-static uint64_t x86_st_count[3];
+static uint64_t x86_st_count[4];
 
 static int x86_cand_cmp(const void *a, const void *b)
 {
@@ -492,13 +493,13 @@ static void x86_stitch_init(void)
             }
             x86_cand[n++] = (X86Cand){ (uintptr_t)x86_st_g[e->g], (uintptr_t)e->fused,
                                        &x86_st_g[e->g], &x86_st_w[e->w], &x86_st_c[e->g],
-                                       e->n, 0, nfw };
+                                       &x86_st_wr[e->g], e->n, 0, nfw };
         }
     }
     for (unsigned i = 0; x86_pairs_on && i < ARRAY_SIZE(x86_pair_list); i++) {
         const AokPair *p = &x86_pair_list[i];
 
-        x86_cand[n] = (X86Cand){ (uintptr_t)p->a, (uintptr_t)p->fused, NULL, NULL, NULL, 2,
+        x86_cand[n] = (X86Cand){ (uintptr_t)p->a, (uintptr_t)p->fused, NULL, NULL, NULL, NULL, 2,
                                  p->a_words, 0 };
         x86_cand[n].g = (const Gadget *)&x86_pair_list[i].a;  /* a, b are adjacent */
         n++;
@@ -512,8 +513,57 @@ static void x86_stitch_init(void)
 
 static void x86_stitch_stats(void)
 {
-    fprintf(stderr, "aok stitch: %" PRIu64 " stitches (%" PRIu64 " gadgets), %" PRIu64 " pairs\n",
-            x86_st_count[0], x86_st_count[1], x86_st_count[2]);
+    fprintf(stderr, "aok stitch: %" PRIu64 " stitches (%" PRIu64 " gadgets), %" PRIu64 " pairs, %" PRIu64
+            " stitches forwarding from further back\n",
+            x86_st_count[0], x86_st_count[1], x86_st_count[2], x86_st_count[3]);
+}
+
+/* Does the step ST, which writes what WR says (genpairs.py's writes_of), write the register at SLOT? */
+static bool x86_st_writes(uint8_t wr, const uint64_t *st, uint64_t slot)
+{
+    if (wr & 0x80) {
+        return true;
+    }
+    if ((wr & 0x40) && slot == offsetof(CPUX86State, regs[R_ESP])) {
+        return true;
+    }
+    for (unsigned k = 0; k < 5; k++) {
+        if ((wr >> k & 1) && st[1 + k] == slot) {
+            return true;
+        }
+    }
+    return false;
+}
+
+/*
+ * A forwarding body, element J of candidate E at step I: each operand word it
+ * takes from a body before it (x86_st_c: two fields of 12 bits, the word + 1,
+ * that body's result word << 4, how many bodies back << 8) names the register
+ * that body wrote, and no body between writes it again.
+ */
+static bool x86_st_fwd_ok(const X86Cand *e, uint64_t **st, unsigned i, unsigned j)
+{
+    for (unsigned o = 0; o < 2; o++) {
+        unsigned f = (e->c[j] >> (12 * o)) & 0xfff, d = f >> 8;
+        uint64_t slot;
+
+        if (!f) {
+            continue;
+        }
+        if (d > j) {
+            return false;
+        }
+        slot = st[i + j][f & 15];
+        if (slot != st[i + j - d][1 + ((f >> 4) & 15)]) {
+            return false;
+        }
+        for (unsigned m = j - d + 1; m < j; m++) {
+            if (x86_st_writes(e->wr[m], st[i + m], slot)) {
+                return false;
+            }
+        }
+    }
+    return true;
 }
 
 static void x86_stitch_pass(Ctx *c)
@@ -551,9 +601,8 @@ static void x86_stitch_pass(Ctx *c)
                     st[i + j][0] != (uintptr_t)e->g[j]) {
                     break;
                 }
-                /* A forwarding body: its operand word names the register the one before wrote. */
-                if (e->c && e->c[j] &&
-                    st[i + j][e->c[j] & 15] != st[i + j - 1][1 + (e->c[j] >> 4)]) {
+                /* A forwarding body: its operand words name the registers the bodies before wrote. */
+                if (e->c && e->c[j] && !x86_st_fwd_ok(e, st, i, j)) {
                     break;
                 }
             }
@@ -573,6 +622,14 @@ static void x86_stitch_pass(Ctx *c)
         if (x86_cand[best].w) {
             x86_st_count[0]++;
             x86_st_count[1] += x86_cand[best].n;
+            for (unsigned j = 0; j < x86_cand[best].n; j++) {
+                uint32_t c = x86_cand[best].c[j];
+
+                if ((c & 0xfff) >> 8 >= 2 || (c >> 12) >> 8 >= 2) {
+                    x86_st_count[3]++;
+                    break;
+                }
+            }
         } else {
             x86_st_count[2]++;
         }

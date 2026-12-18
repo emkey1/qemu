@@ -21,6 +21,7 @@
 #include "system/system.h"
 #include "system/runstate.h"
 #include "ui/qemu-spice.h"
+#include "qemu/cutils.h"
 #include "qemu/error-report.h"
 #include "qemu/main-loop.h"
 #include "qemu/module.h"
@@ -672,6 +673,46 @@ void qemu_spice_display_init_done(void)
         qemu_add_vm_change_state_handler(vm_change_state_handler, NULL);
 }
 
+#if defined(SPICE_ADDR_FLAG_UNIX_ONLY) && !defined(_WIN32)
+#include <sys/un.h>
+/*
+ * AOK: a unix=on listening socket of QEMU's own, with a large send buffer.
+ * spice-server sends a picture as one bitmap, and on Darwin a unix stream
+ * socket's sender buffer is what limits a write: at the default 8 KB a
+ * whole-screen 1280x800 picture took 500 writes and as many wakeups of the
+ * client's and the server's poll loops. A socket accepted from this one gets
+ * its buffer. It is bound and listening as spice-server would make it; given
+ * a socket, spice-server only watches it.
+ */
+static int spice_unix_listen_socket(const char *path)
+{
+    struct sockaddr_un un = { .sun_family = AF_UNIX };
+    int fd, size;
+
+    if (!path || strlen(path) >= sizeof(un.sun_path)) {
+        return -1;
+    }
+    fd = socket(AF_UNIX, SOCK_STREAM, 0);
+    if (fd < 0) {
+        return -1;
+    }
+    /* as large as the system allows, up to 8 MB */
+    for (size = 8 << 20; size >= 64 << 10; size >>= 1) {
+        if (setsockopt(fd, SOL_SOCKET, SO_SNDBUF, &size, sizeof(size)) == 0) {
+            break;
+        }
+    }
+    pstrcpy(un.sun_path, sizeof(un.sun_path), path);
+    unlink(un.sun_path);
+    if (bind(fd, (struct sockaddr *)&un, sizeof(un)) < 0 ||
+        listen(fd, SOMAXCONN) < 0) {
+        close(fd);
+        return -1;
+    }
+    return fd;
+}
+#endif
+
 static void qemu_spice_init(void)
 {
     QemuOpts *opts = QTAILQ_FIRST(&qemu_spice_opts.head);
@@ -685,6 +726,7 @@ static void qemu_spice_init(void)
         *x509_cert_file = NULL,
         *x509_cacert_file = NULL;
     int port, tls_port, addr_flags;
+    int listen_fd = -1;
     spice_image_compression_t compression;
     spice_wan_compression_t wan_compr;
     bool seamless_migration;
@@ -751,12 +793,23 @@ static void qemu_spice_init(void)
         addr_flags |= SPICE_ADDR_FLAG_IPV6_ONLY;
 #ifdef SPICE_ADDR_FLAG_UNIX_ONLY
     } else if (qemu_opt_get_bool(opts, "unix", 0)) {
-        addr_flags |= SPICE_ADDR_FLAG_UNIX_ONLY;
+#ifndef _WIN32
+        listen_fd = spice_unix_listen_socket(addr);
+#endif
+        if (listen_fd < 0) {
+            addr_flags |= SPICE_ADDR_FLAG_UNIX_ONLY;
+        }
 #endif
     }
 
     spice_server = spice_server_new();
-    spice_server_set_addr(spice_server, addr ? addr : "", addr_flags);
+    if (listen_fd >= 0) {
+        G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+        spice_server_set_listen_socket_fd(spice_server, listen_fd);
+        G_GNUC_END_IGNORE_DEPRECATIONS
+    } else {
+        spice_server_set_addr(spice_server, addr ? addr : "", addr_flags);
+    }
     if (port) {
         spice_server_set_port(spice_server, port);
     }

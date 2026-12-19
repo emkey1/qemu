@@ -17,6 +17,7 @@ struct QemuInputHandlerState {
     uint32_t          leds_mask;
     uint32_t          btn_down;   /* buttons this handler was told are down */
     QemuConsole       *btn_con;   /* the console they were pressed on */
+    bool              claimed;    /* a guest driver opened it (virtio-input) */
     QTAILQ_ENTRY(QemuInputHandlerState) node;
 };
 
@@ -131,6 +132,26 @@ void qemu_input_handler_activate(QemuInputHandlerState *s)
     QTAILQ_INSERT_HEAD(&handlers, s, node);
     qemu_input_release_orphaned_buttons();
     notify_input_changed(s->handler->mask);
+}
+
+/*
+ * A guest driver opened this device (it says so, as virtio-input does), as
+ * against a device that takes the input as soon as the guest reads it, which
+ * a USB HID tablet does on its first poll. A guest that sees two tablets and
+ * has a driver for only one of them may still poll the other: Mac OS 9 opens
+ * the virtio tablet and polls the USB tablet too, but follows only the first.
+ */
+void qemu_input_handler_set_claimed(QemuInputHandlerState *s, bool claimed)
+{
+    s->claimed = claimed;
+}
+
+/* Is the console's absolute pointer a device other than s that a driver claimed? */
+bool qemu_input_abs_claimed_elsewhere(QemuInputHandlerState *s)
+{
+    QemuInputHandlerState *cur = qemu_input_find_handler(INPUT_EVENT_MASK_ABS, s->con);
+
+    return cur && cur != s && cur->claimed;
 }
 
 void qemu_input_handler_deactivate(QemuInputHandlerState *s)
@@ -642,7 +663,7 @@ void qemu_remove_mouse_mode_change_notifier(Notifier *notify)
 
 MouseInfoList *qmp_query_mice(Error **errp)
 {
-    MouseInfoList *mice_list = NULL;
+    MouseInfoList *mice_list = NULL, **tail = &mice_list;
     MouseInfo *info;
     QemuInputHandlerState *s;
     bool current = true;
@@ -660,7 +681,13 @@ MouseInfoList *qmp_query_mice(Error **errp)
         info->current = current;
 
         current = false;
-        QAPI_LIST_PREPEND(mice_list, info);
+        /*
+         * In the handlers' order, the current one first: a client that takes
+         * the first absolute mouse listed (UTM's QEMUKit does) then gets the
+         * tablet the guest last took up, not the one it left (with a virtio
+         * tablet and a USB one, the guest follows only one of them).
+         */
+        QAPI_LIST_APPEND(tail, info);
     }
 
     return mice_list;

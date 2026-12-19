@@ -46,6 +46,7 @@ struct HIDState {
     QEMUTimer *idle_timer;
     HIDEventFunc event;
     QemuInputHandlerState *s;
+    uint32_t abs_inset; /* tablet: percent of each axis the guest trims off */
 };
 
 void hid_init(HIDState *hs, int kind, HIDEventFunc event);

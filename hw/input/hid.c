@@ -108,6 +108,25 @@ void hid_set_next_idle(HIDState *hs)
     }
 }
 
+/*
+ * A guest that trims part of each absolute axis off and stretches the rest
+ * over the screen puts the cursor too far out. Mac OS X's IOHIDEventDriver
+ * takes 15% off each axis of a tablet, half at each edge
+ * (absoluteAxisRemovalPercentage, IOHIDFamily-258), so with no correction the
+ * cursor lands 1/0.85 times as far from the centre as the pointer. abs-inset
+ * is that percentage: positions are fitted into the part the guest keeps.
+ */
+static int32_t hid_abs_inset(HIDState *hs, int32_t v)
+{
+    int32_t edge;
+
+    if (!hs->abs_inset) {
+        return v;
+    }
+    edge = (INPUT_EVENT_ABS_MAX * hs->abs_inset) / 200;
+    return edge + (int32_t)((int64_t)v * (INPUT_EVENT_ABS_MAX - 2 * edge) / INPUT_EVENT_ABS_MAX);
+}
+
 static void hid_pointer_event(DeviceState *dev, QemuConsole *src,
                               QemuInputEvent *evt)
 {
@@ -135,9 +154,9 @@ static void hid_pointer_event(DeviceState *dev, QemuConsole *src,
 
     case INPUT_EVENT_KIND_ABS:
         if (evt->abs.axis == INPUT_AXIS_X) {
-            e->xdx = evt->abs.value;
+            e->xdx = hid_abs_inset(hs, evt->abs.value);
         } else if (evt->abs.axis == INPUT_AXIS_Y) {
-            e->ydy = evt->abs.value;
+            e->ydy = hid_abs_inset(hs, evt->abs.value);
         }
         break;
 
@@ -343,6 +362,9 @@ static inline int int_clamp(int val, int vmin, int vmax)
 
 void hid_pointer_activate(HIDState *hs)
 {
+    if (hs->kind == HID_TABLET && qemu_input_abs_claimed_elsewhere(hs->s)) {
+        return; /* asked again at the next poll */
+    }
     if (!hs->ptr.mouse_grabbed) {
         qemu_input_handler_activate(hs->s);
         hs->ptr.mouse_grabbed = 1;

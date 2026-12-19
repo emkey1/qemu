@@ -182,6 +182,7 @@ static void virtio_input_hid_change_active(VirtIOInput *vinput)
 {
     VirtIOInputHID *vhid = VIRTIO_INPUT_HID(vinput);
 
+    qemu_input_handler_set_claimed(vhid->hs, vinput->active);
     if (vinput->active) {
         qemu_input_handler_activate(vhid->hs);
     } else {

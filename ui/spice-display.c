@@ -23,6 +23,7 @@
 #include "qemu/main-loop.h"
 #include "qemu/option.h"
 #include "qemu/queue.h"
+#include "qemu/bswap.h"
 #include "ui/console.h"
 #include "system/system.h"
 #include "trace.h"
@@ -958,7 +959,34 @@ static void spice_shm_copy(SimpleSpiceDisplay *ssd, QXLRect *changed)
     IOSurfaceLock(ssd->shm_surface, 0, NULL);
     dst = IOSurfaceGetBaseAddress(ssd->shm_surface);
     dstride = IOSurfaceGetBytesPerRow(ssd->shm_surface);
-    if (fmt != PIXMAN_x8r8g8b8 && fmt != PIXMAN_a8r8g8b8) {
+    if (fmt == PIXMAN_b8g8r8x8 || fmt == PIXMAN_b8g8r8a8) {
+        /*
+         * A big-endian guest's 32-bit screen (std VGA on a PowerPC Mac):
+         * swapped a block at a time, and only the blocks that changed are
+         * written.  pixman has no fast path for this conversion.
+         */
+        uint32_t block[SPICE_SHM_BLOCK];
+
+        src = (uint8_t *)pixman_image_get_data(ssd->surface);
+        sstride = pixman_image_get_stride(ssd->surface);
+        left -= left % SPICE_SHM_BLOCK;
+        for (y = top; y < bottom; y++) {
+            const uint32_t *s = (const uint32_t *)(src + y * sstride);
+            uint8_t *d = dst + y * dstride;
+
+            for (x = left; x < right; x += SPICE_SHM_BLOCK) {
+                int i, n = MIN(SPICE_SHM_BLOCK, right - x);
+
+                for (i = 0; i < n; i++) {
+                    block[i] = bswap32(s[x + i]);
+                }
+                if (memcmp(block, d + x * 4, n * 4)) {
+                    memcpy(d + x * 4, block, n * 4);
+                    spice_shm_rect_add(changed, x, y, x + n, y + 1);
+                }
+            }
+        }
+    } else if (fmt != PIXMAN_x8r8g8b8 && fmt != PIXMAN_a8r8g8b8) {
         /* another format: converted, all of the dirty rectangle */
         pixman_image_t *d = pixman_image_create_bits(PIXMAN_x8r8g8b8, w, h,
                                                      (uint32_t *)dst, dstride);

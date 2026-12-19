@@ -1412,6 +1412,20 @@ static void virtio_gpu_print_stats(void *opaque)
     timer_mod(gl->print_stats, qemu_clock_get_ms(QEMU_CLOCK_VIRTUAL) + 1000);
 }
 
+/*
+ * How long a fence the renderer has not reported may wait to be polled.
+ * virglrenderer's sync thread, which reports fences as the GPU retires them,
+ * starts only when it can make an eventfd; without one (Darwin: AOK VM on iOS)
+ * every fence the guest waits on (glFinish, a page flip) is retired by this
+ * poll alone, and at 10 ms a waiting guest ran at about 75 frames a second
+ * whatever it drew.
+ */
+#ifdef CONFIG_EVENTFD
+#define VIRTIO_GPU_FENCE_POLL_MS 10
+#else
+#define VIRTIO_GPU_FENCE_POLL_MS 1
+#endif
+
 static void virtio_gpu_fence_poll(void *opaque)
 {
     VirtIOGPU *g = opaque;
@@ -1424,7 +1438,8 @@ static void virtio_gpu_fence_poll(void *opaque)
     virgl_renderer_poll();
     virtio_gpu_process_cmdq(g);
     if (!QTAILQ_EMPTY(&g->cmdq) || !QTAILQ_EMPTY(&g->fenceq)) {
-        timer_mod(gl->fence_poll, qemu_clock_get_ms(QEMU_CLOCK_VIRTUAL) + 10);
+        timer_mod(gl->fence_poll,
+                  qemu_clock_get_ms(QEMU_CLOCK_VIRTUAL) + VIRTIO_GPU_FENCE_POLL_MS);
     }
 }
 

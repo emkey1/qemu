@@ -501,11 +501,28 @@ static void virtio_gpu_transfer_to_host_2d(VirtIOGPU *g,
     img_data = pixman_image_get_data(res->image);
 
     if (t2d.r.x || t2d.r.width != pixman_image_get_width(res->image)) {
+        /*
+         * Row by row.  The rows' offsets ascend, so the place in the backing's
+         * pieces carries from one row to the next: searching from the first
+         * piece for each row costs a walk of up to a thousand pieces a row
+         * when the guest's pages are scattered.
+         */
+        unsigned int i = 0;
+        size_t base = 0;        /* where res->iov[i] starts in the backing */
+
         for (h = 0; h < t2d.r.height; h++) {
             src_offset = t2d.offset + stride * h;
             dst_offset = (t2d.r.y + h) * stride + (t2d.r.x * bpp);
 
-            iov_to_buf(res->iov, res->iov_cnt, src_offset,
+            while (i < res->iov_cnt &&
+                   base + res->iov[i].iov_len <= src_offset) {
+                base += res->iov[i].iov_len;
+                i++;
+            }
+            if (i == res->iov_cnt) {
+                break;
+            }
+            iov_to_buf(res->iov + i, res->iov_cnt - i, src_offset - base,
                        (uint8_t *)img_data + dst_offset,
                        t2d.r.width * bpp);
         }

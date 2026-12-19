@@ -117,6 +117,22 @@ struct SimpleSpiceDisplay {
     int refresh_changes;
     int refresh_idle;
 
+#if defined(CONFIG_IOSURFACE)
+    /*
+     * AOK: a 2D display shared with the client in an IOSurface (see
+     * spice_shm_refresh): on, a scanout to send, a draw the client has not
+     * finished and when it was sent, the surface, the pipe's write end that
+     * holds its ID, and the bottom half that ends a draw
+     */
+    bool shm;
+    bool shm_scanout_pending;
+    bool shm_draw_busy;
+    int64_t shm_draw_sent;
+    IOSurfaceRef shm_surface;
+    int shm_send_fd;
+    QEMUBH *shm_done_bh;
+#endif
+
     /*
      * All struct members below this comment can be accessed from
      * both spice server and qemu (iothread) context and any access
@@ -199,6 +215,7 @@ struct SimpleSpiceCursor {
 extern DisplayGLMode spice_opengl;
 extern bool spice_remote_client;
 extern int spice_max_refresh_rate;
+extern bool spice_unix_socket;
 
 int qemu_spice_rect_is_empty(const QXLRect* r);
 void qemu_spice_rect_union(QXLRect *dest, const QXLRect *r);

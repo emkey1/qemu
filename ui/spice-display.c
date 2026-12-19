@@ -48,6 +48,7 @@ DisplayGLMode spice_opengl;
 QEMUGLContext spice_gl_ctx;
 bool spice_remote_client;
 int spice_max_refresh_rate;
+bool spice_unix_socket;
 
 static GPtrArray *spice_displays;
 
@@ -696,13 +697,23 @@ static void interface_async_complete(QXLInstance *sin, uint64_t cookie_token)
     QXLCookie *cookie = (QXLCookie *)(uintptr_t)cookie_token;
 
     switch (cookie->type) {
-#ifdef HAVE_SPICE_GL
+#if defined(CONFIG_IOSURFACE) || defined(HAVE_SPICE_GL)
     case QXL_COOKIE_TYPE_GL_DRAW_DONE:
     {
         SimpleSpiceDisplay *ssd = container_of(sin, SimpleSpiceDisplay, qxl);
+#if defined(CONFIG_IOSURFACE)
+        if (ssd->shm) {
+            qemu_bh_schedule(ssd->shm_done_bh);
+            break;
+        }
+#endif
+#ifdef HAVE_SPICE_GL
         qemu_bh_schedule(ssd->gl_unblock_bh);
+#endif
         break;
     }
+#endif
+#ifdef HAVE_SPICE_GL
     case QXL_COOKIE_TYPE_IO:
         if (cookie->io == QXL_IO_MONITORS_CONFIG_ASYNC) {
             g_free(cookie->u.data);
@@ -792,11 +803,248 @@ static void display_update(DisplayChangeListener *dcl,
     qemu_spice_display_update(ssd, x, y, w, h);
 }
 
+#if defined(CONFIG_IOSURFACE)
+/*
+ * AOK: a 2D display shared with the client in memory. The 2D path made each
+ * changed picture a QXL bitmap: two copies (surface to mirror, mirror to
+ * bitmap), then spice-server's write of it to the socket, the client's read,
+ * and its copy into its own canvas. The client (CocoaSpice) also takes GL
+ * scanouts: an IOSurface, named by its ID, and draws of a rectangle of it
+ * that the client copies on the GPU before it answers. So a 2D display on a
+ * unix socket (where spice-server offers scanouts) gets an IOSurface of its
+ * size as its scanout, with the picture written into it: rows the guest
+ * marked dirty are compared with the IOSurface 32 pixels at a time, as the
+ * mirror was, and only what changed is copied, once, then drawn. While a
+ * draw is out the IOSurface is the client's, and changes wait for the next
+ * refresh after it is done. The primary surface stays, unused but for the
+ * size and mouse mode it gives. AOK_SPICE_2D_SOCKET=1 keeps the bitmap path.
+ */
+#define SPICE_SHM_BLOCK 32
+#define SPICE_SHM_DRAW_TIMEOUT_MS 1000
+
+static void spice_shm_done_bh(void *opaque)
+{
+    SimpleSpiceDisplay *ssd = opaque;
+
+    ssd->shm_draw_busy = false;
+}
+
+static void spice_shm_init(SimpleSpiceDisplay *ssd)
+{
+    ssd->shm_send_fd = -1;
+    if (!spice_unix_socket || getenv("AOK_SPICE_2D_SOCKET")) {
+        return;
+    }
+    ssd->shm = true;
+    ssd->shm_done_bh = qemu_bh_new(spice_shm_done_bh, ssd);
+}
+
+static void spice_shm_destroy_surface(SimpleSpiceDisplay *ssd)
+{
+    if (ssd->shm_surface) {
+        /* the client holds its own reference while it uses it */
+        CFRelease(ssd->shm_surface);
+        ssd->shm_surface = NULL;
+    }
+}
+
+static void spice_shm_dict_add(CFMutableDictionaryRef dict, CFStringRef key,
+                               int value)
+{
+    CFNumberRef n = CFNumberCreate(NULL, kCFNumberIntType, &value);
+
+    CFDictionaryAddValue(dict, key, n);
+    CFRelease(n);
+}
+
+/* a new surface's IOSurface, if its size changed, and a scanout to send */
+static void spice_shm_switch(SimpleSpiceDisplay *ssd)
+{
+    CFMutableDictionaryRef dict;
+    int w, h;
+
+    if (!ssd->ds) {
+        spice_shm_destroy_surface(ssd);
+        return;
+    }
+    w = surface_width(ssd->ds);
+    h = surface_height(ssd->ds);
+    if (ssd->shm_surface && IOSurfaceGetWidth(ssd->shm_surface) == w &&
+        IOSurfaceGetHeight(ssd->shm_surface) == h) {
+        return;
+    }
+    spice_shm_destroy_surface(ssd);
+    dict = CFDictionaryCreateMutable(NULL, 0, &kCFTypeDictionaryKeyCallBacks,
+                                     &kCFTypeDictionaryValueCallBacks);
+    spice_shm_dict_add(dict, kIOSurfaceWidth, w);
+    spice_shm_dict_add(dict, kIOSurfaceHeight, h);
+    spice_shm_dict_add(dict, kIOSurfacePixelFormat, 'BGRA');
+    spice_shm_dict_add(dict, kIOSurfaceBytesPerElement, 4);
+    G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+    /* the client finds it by its ID, as it finds a GL scanout's */
+    CFDictionaryAddValue(dict, kIOSurfaceIsGlobal, kCFBooleanTrue);
+    G_GNUC_END_IGNORE_DEPRECATIONS
+    ssd->shm_surface = IOSurfaceCreate(dict);
+    CFRelease(dict);
+    if (!ssd->shm_surface) {
+        error_report("spice: no IOSurface for a %dx%d display, "
+                     "falling back to bitmaps", w, h);
+        ssd->shm = false;
+        return;
+    }
+    ssd->shm_scanout_pending = true;
+}
+
+static void spice_shm_send_scanout(SimpleSpiceDisplay *ssd)
+{
+    IOSurfaceID id = IOSurfaceGetID(ssd->shm_surface);
+    int fds[2];
+
+    if (pipe(fds) < 0) {
+        return;
+    }
+    /*
+     * as for a GL scanout: the read end goes to the client with the ID in it,
+     * and the write end stays open while the IOSurface is current, so that
+     * the client sees POLLHUP on a stale one
+     */
+    if (write(fds[1], &id, sizeof(id)) != sizeof(id)) {
+        close(fds[0]);
+        close(fds[1]);
+        return;
+    }
+    if (ssd->shm_send_fd >= 0) {
+        close(ssd->shm_send_fd);
+    }
+    ssd->shm_send_fd = fds[1];
+    /* spice-server closes fds[0] */
+    spice_qxl_gl_scanout(&ssd->qxl, fds[0],
+                         IOSurfaceGetWidth(ssd->shm_surface),
+                         IOSurfaceGetHeight(ssd->shm_surface),
+                         IOSurfaceGetBytesPerRow(ssd->shm_surface),
+                         'BGRA', false);
+    ssd->shm_scanout_pending = false;
+}
+
+static void spice_shm_rect_add(QXLRect *r, int left, int top, int right,
+                               int bottom)
+{
+    if (r->right <= r->left) {
+        *r = (QXLRect) { .left = left, .top = top,
+                         .right = right, .bottom = bottom };
+        return;
+    }
+    r->left = MIN(r->left, left);
+    r->top = MIN(r->top, top);
+    r->right = MAX(r->right, right);
+    r->bottom = MAX(r->bottom, bottom);
+}
+
+/* the dirty rectangle into the IOSurface: what changed, in *changed */
+static void spice_shm_copy(SimpleSpiceDisplay *ssd, QXLRect *changed)
+{
+    int w = surface_width(ssd->ds), h = surface_height(ssd->ds);
+    int left = MAX(ssd->dirty.left, 0), right = MIN(ssd->dirty.right, w);
+    int top = MAX(ssd->dirty.top, 0), bottom = MIN(ssd->dirty.bottom, h);
+    pixman_format_code_t fmt = pixman_image_get_format(ssd->surface);
+    uint8_t *dst, *src;
+    size_t dstride, sstride;
+    int x, y;
+
+    *changed = (QXLRect) { 0 };
+    if (left >= right || top >= bottom) {
+        return;
+    }
+    IOSurfaceLock(ssd->shm_surface, 0, NULL);
+    dst = IOSurfaceGetBaseAddress(ssd->shm_surface);
+    dstride = IOSurfaceGetBytesPerRow(ssd->shm_surface);
+    if (fmt != PIXMAN_x8r8g8b8 && fmt != PIXMAN_a8r8g8b8) {
+        /* another format: converted, all of the dirty rectangle */
+        pixman_image_t *d = pixman_image_create_bits(PIXMAN_x8r8g8b8, w, h,
+                                                     (uint32_t *)dst, dstride);
+        pixman_image_composite(PIXMAN_OP_SRC, ssd->surface, NULL, d,
+                               left, top, 0, 0, left, top,
+                               right - left, bottom - top);
+        pixman_image_unref(d);
+        spice_shm_rect_add(changed, left, top, right, bottom);
+    } else {
+        src = (uint8_t *)pixman_image_get_data(ssd->surface);
+        sstride = pixman_image_get_stride(ssd->surface);
+        left -= left % SPICE_SHM_BLOCK;
+        for (y = top; y < bottom; y++) {
+            uint8_t *s = src + y * sstride, *d = dst + y * dstride;
+
+            if (!memcmp(s + left * 4, d + left * 4, (right - left) * 4)) {
+                continue;
+            }
+            for (x = left; x < right; x += SPICE_SHM_BLOCK) {
+                int n = MIN(SPICE_SHM_BLOCK, right - x) * 4;
+
+                if (memcmp(s + x * 4, d + x * 4, n)) {
+                    memcpy(d + x * 4, s + x * 4, n);
+                    spice_shm_rect_add(changed, x, y, x + n / 4, y + 1);
+                }
+            }
+        }
+    }
+    IOSurfaceUnlock(ssd->shm_surface, 0, NULL);
+}
+
+static void spice_shm_refresh(SimpleSpiceDisplay *ssd)
+{
+    QXLRect changed;
+
+    qemu_console_hw_update(ssd->dcl.con);
+    ssd->refresh_busy = false;
+    if (ssd->shm_draw_busy &&
+        qemu_clock_get_ms(QEMU_CLOCK_REALTIME) - ssd->shm_draw_sent >
+        SPICE_SHM_DRAW_TIMEOUT_MS) {
+        /* a client that never answers: go on, at worst tearing a picture */
+        ssd->shm_draw_busy = false;
+    }
+    if (ssd->ds && ssd->shm_surface && !ssd->shm_draw_busy) {
+        if (ssd->shm_scanout_pending) {
+            spice_shm_send_scanout(ssd);
+            qemu_spice_display_update(ssd, 0, 0, surface_width(ssd->ds),
+                                      surface_height(ssd->ds));
+        }
+        spice_shm_copy(ssd, &changed);
+        memset(&ssd->dirty, 0, sizeof(ssd->dirty));
+        if (changed.right > changed.left && !ssd->shm_scanout_pending) {
+            ssd->shm_draw_busy = true;
+            ssd->shm_draw_sent = qemu_clock_get_ms(QEMU_CLOCK_REALTIME);
+            spice_qxl_gl_draw_async(&ssd->qxl, changed.left, changed.top,
+                                    changed.right - changed.left,
+                                    changed.bottom - changed.top,
+                                    (uintptr_t)qxl_cookie_new(
+                                        QXL_COOKIE_TYPE_GL_DRAW_DONE, 0));
+            /* the picture changed since the last refresh */
+            ssd->refresh_busy = true;
+        }
+    }
+    trace_qemu_spice_display_refresh(ssd->qxl.id, ssd->notify);
+    if (ssd->notify) {
+        ssd->notify = 0;
+        qemu_spice_wakeup(ssd);
+    }
+}
+#endif
+
 static void display_switch(DisplayChangeListener *dcl,
                            DisplaySurface *surface)
 {
     SimpleSpiceDisplay *ssd = container_of(dcl, SimpleSpiceDisplay, dcl);
     qemu_spice_display_switch(ssd, surface);
+#if defined(CONFIG_IOSURFACE)
+    if (ssd->shm) {
+        spice_shm_switch(ssd);
+        if (ssd->ds) {
+            /* a mode switch forgets what was dirty: all of it is new */
+            qemu_spice_display_update(ssd, 0, 0, surface_width(ssd->ds),
+                                      surface_height(ssd->ds));
+        }
+    }
+#endif
 }
 
 /*
@@ -830,7 +1078,14 @@ static void display_refresh(DisplayChangeListener *dcl)
 {
     SimpleSpiceDisplay *ssd = container_of(dcl, SimpleSpiceDisplay, dcl);
 
-    qemu_spice_display_refresh(ssd);
+#if defined(CONFIG_IOSURFACE)
+    if (ssd->shm) {
+        spice_shm_refresh(ssd);
+    } else
+#endif
+    {
+        qemu_spice_display_refresh(ssd);
+    }
     if (ssd->refresh_busy) {
         ssd->refresh_idle = 0;
         if (ssd->refresh_changes < SPICE_2D_BUSY_REFRESHES &&
@@ -2454,6 +2709,14 @@ static void qemu_spice_display_init_one(QemuConsole *con)
 #endif
         ssd->tex_id = -1;
 #endif
+    }
+#endif
+#if defined(CONFIG_IOSURFACE)
+#ifdef HAVE_SPICE_GL
+    if (!spice_opengl)
+#endif
+    {
+        spice_shm_init(ssd);
     }
 #endif
     ssd->qxl.base.sif = &dpy_interface.base;

@@ -799,6 +799,7 @@ static void qemu_spice_init(void)
         if (listen_fd < 0) {
             addr_flags |= SPICE_ADDR_FLAG_UNIX_ONLY;
         }
+        spice_unix_socket = true;
 #endif
     }
 

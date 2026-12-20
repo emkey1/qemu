@@ -43,7 +43,7 @@ struct MacIOGPIOState {
     uint8_t gpio_levels[8];
     uint8_t gpio_regs[36]; /* XXX Check count */
     /* KeyLargo's SRESET lines for CPU 0 and 1 (GPIOs 0x5B, 0x5C), high while asserted */
-    qemu_irq cpu_sreset[2];
+    qemu_irq cpu_sreset[4];
     /* the timebase enable (GPIO 0x73), high while the timebases run */
     qemu_irq tb_enable;
 };

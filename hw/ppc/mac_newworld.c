@@ -188,24 +188,35 @@ static void ppc_core99_tb_enable(void *opaque, int n, int level)
 
 /*
  * OpenBIOS describes one CPU. With more, an nvramrc script that it evaluates
- * after building its tree adds the second CPU's node under /cpus: a copy of
- * the first's properties with reg 1 and a state that is not "running", which
- * is how Mac OS X tells the boot CPU from the others (MacRISC2CPU::start).
- * Not "available" and "translations": the first CPU's node is OpenBIOS's MMU
- * package, and those are its, kept up to date there.
+ * after building its tree adds a node under /cpus for each of the others: a
+ * copy of the first's properties with its own reg, a state that is not
+ * "running", which is how Mac OS X tells the boot CPU from the others
+ * (MacRISC2CPU::start), and the KeyLargo GPIO that strobes its SRESET in
+ * "soft-reset" (MacRISC2CPU reads it, 0x5B/0x5C when it is missing; 0x67 and
+ * 0x68 for CPU 2 and 3). Not "available" and "translations": the first CPU's
+ * node is OpenBIOS's MMU package, and those are its, kept up to date there.
+ * aok-cpu ( soft-reset reg -- ). Its calls are compiled into one word,
+ * aok-cpus, before any of them runs: after the first's device-end OpenBIOS's
+ * search order no longer finds aok-cpu, and a second call from the
+ * interpreter stops the script ("aok-cpu:").
  */
-static const char ppc_core99_cpu1_nvramrc[] =
-    ": aok-cpu1 \" /cpus\" find-package 0= if exit then "
-    "child ?dup 0= if exit then >r \" /cpus\" find-device new-device "
+static const char ppc_core99_cpus_nvramrc[] =
+    ": aok-cpu \" /cpus\" find-package 0= if 2drop exit then "
+    "child ?dup 0= if 2drop exit then >r \" /cpus\" find-device new-device "
     "0 0 begin r@ next-property while "
     "2dup \" reg\" $= >r 2dup \" state\" $= r> or "
     ">r 2dup \" available\" $= r> or >r 2dup \" translations\" $= r> or "
     "0= if "
     "2dup r@ get-package-property 0= if 2over property then then "
     "repeat r> drop "
-    "1 encode-int \" reg\" property "
+    "encode-int \" reg\" property "
+    "encode-int \" soft-reset\" property "
     "\" stopped\" encode-string \" state\" property "
-    "finish-device device-end ; aok-cpu1 ";
+    "finish-device device-end ; ";
+/* aok-cpu's calls for CPU 1, 2 and 3 */
+static const char *const ppc_core99_cpu_nvramrc[] = {
+    "h# 5c 1 aok-cpu ", "h# 67 2 aok-cpu ", "h# 68 3 aok-cpu ",
+};
 
 /*
  * Mac OS X idles into a doze here (the PMU cannot sleep the machine), and a
@@ -455,7 +466,7 @@ static void ppc_core99_init(MachineState *machine)
         DeviceState *gpio = DEVICE(object_resolve_path_component(macio,
                                                                  "gpio"));
 
-        for (i = 0; i < 2; i++) {
+        for (i = 0; i < KEYLARGO_MAX_CPU; i++) {
             qdev_connect_gpio_out_named(gpio, "cpu-sreset", i,
                 qemu_allocate_irq(ppc_core99_cpu_sreset, NULL, i));
         }
@@ -579,15 +590,25 @@ static void ppc_core99_init(MachineState *machine)
             has_rc |= g_str_has_prefix(prom_envs[i], "nvramrc=");
         }
         if (has_rc || nb_prom_envs + 2 > MAX_PROM_ENVS) {
-            warn_report("mac99: an nvramrc of the user's own: a second "
-                        "CPU will not be described to the guest, and "
+            warn_report("mac99: an nvramrc of the user's own: CPUs past "
+                        "the first will not be described to the guest, and "
                         "Mac OS X may not wake from a doze");
         } else {
             prom_envs[nb_prom_envs++] = "use-nvramrc?=true";
-            prom_envs[nb_prom_envs++] = g_strconcat("nvramrc=",
-                machine->smp.cpus > 1 ? ppc_core99_cpu1_nvramrc : "",
-                machine_arch == ARCH_MAC99 ? ppc_core99_usb_nvramrc : "",
-                NULL);
+            GString *rc = g_string_new("nvramrc=");
+
+            if (machine->smp.cpus > 1) {
+                g_string_append(rc, ppc_core99_cpus_nvramrc);
+                g_string_append(rc, ": aok-cpus ");
+                for (i = 1; i < machine->smp.cpus; i++) {
+                    g_string_append(rc, ppc_core99_cpu_nvramrc[i - 1]);
+                }
+                g_string_append(rc, "; aok-cpus ");
+            }
+            if (machine_arch == ARCH_MAC99) {
+                g_string_append(rc, ppc_core99_usb_nvramrc);
+            }
+            prom_envs[nb_prom_envs++] = g_string_free(rc, false);
         }
     }
     pmac_format_nvram_partition(nvr, MACIO_NVRAM_SIZE);
@@ -704,8 +725,12 @@ static void core99_machine_class_init(ObjectClass *oc, const void *data)
     mc->desc = "Mac99 based PowerMac";
     mc->init = ppc_core99_init;
     mc->block_default_type = IF_IDE;
-    /* a dual G4 (PowerMac3,3 and later): two */
-    mc->max_cpus = 2;
+    /*
+     * Four: a dual G4 (PowerMac3,3 and later) has two, but KeyLargo has
+     * SRESET lines and MPIC outputs for four, and Mac OS X starts every CPU
+     * /cpus lists (MacRISC2CPU).
+     */
+    mc->max_cpus = KEYLARGO_MAX_CPU;
     mc->default_boot_order = "cd";
     mc->default_display = "std";
     mc->default_nic = "sungem";

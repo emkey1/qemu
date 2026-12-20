@@ -692,12 +692,18 @@ static void cpu_ppc_tb_stop (CPUPPCState *env)
         tb = cpu_ppc_get_tb(tb_env, vmclk, tb_env->tb_offset);
         /* Get the alternate time base */
         atb = cpu_ppc_get_tb(tb_env, vmclk, tb_env->atb_offset);
-        /* Store the time base value (ie compute the current offset) */
-        cpu_ppc_store_tb(tb_env, vmclk, &tb_env->tb_offset, tb);
-        /* Store the alternate time base value (compute the current offset) */
-        cpu_ppc_store_tb(tb_env, vmclk, &tb_env->atb_offset, atb);
-        /* Set the time base frequency to zero */
+        /*
+         * aok: zero the frequency first.  cpu_ppc_store_tb() subtracts
+         * ns_to_tb(tb_freq, vmclk), so storing at the old frequency froze
+         * the time base at tb - (uptime in ticks): each freeze wound it back
+         * by the whole uptime.  Mac OS X freezes it (KeyLargo GPIO 0x73)
+         * once for every CPU it starts; with three or more CPUs the time base
+         * went negative and the timer queues stalled.
+         */
         tb_env->tb_freq = 0;
+        /* Store the time base values: with the frequency zero, the offsets */
+        cpu_ppc_store_tb(tb_env, vmclk, &tb_env->tb_offset, tb);
+        cpu_ppc_store_tb(tb_env, vmclk, &tb_env->atb_offset, atb);
         /* Now, the time bases are frozen to tb_offset / atb_offset value */
     }
 }

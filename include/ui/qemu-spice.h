@@ -27,6 +27,7 @@
 #include "qemu/config-file.h"
 
 void qemu_spice_input_init(void);
+void qemu_spice_agent_standin_init(void); /* AOK: ui/spice-agent-standin.c */
 void qemu_spice_input_cleanup(void);
 void qemu_spice_display_early_init(void);
 void qemu_spice_display_init(void);

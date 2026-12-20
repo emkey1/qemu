@@ -501,6 +501,9 @@ static QemuOptsList qemu_spice_opts = {
             .name = "agent-mouse",
             .type = QEMU_OPT_BOOL,
         },{
+            .name = "agent-standin",   /* AOK: spice-agent-standin.c */
+            .type = QEMU_OPT_BOOL,
+        },{
             .name = "playback-compression",
             .type = QEMU_OPT_BOOL,
         },{
@@ -906,6 +909,9 @@ static void qemu_spice_init(void)
     qemu_spice.add_interface(&spice_migrate.base);
 
     qemu_spice_input_init();
+    if (qemu_opt_get_bool(opts, "agent-standin", 0)) {
+        qemu_spice_agent_standin_init();
+    }
 
     qemu_spice_display_stop();
 

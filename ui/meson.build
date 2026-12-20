@@ -178,6 +178,7 @@ endif
 if spice.found()
   spice_core_ss = ss.source_set()
   spice_core_ss.add(spice, pixman, files(
+    'spice-agent-standin.c',
     'spice-core.c',
     'spice-input.c',
     'spice-display.c'

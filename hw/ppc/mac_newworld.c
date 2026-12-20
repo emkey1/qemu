@@ -577,9 +577,16 @@ static void ppc_core99_init(MachineState *machine)
            move the NVRAM out of ROM again for KVM */
         nvram_addr = 0xFFE00000;
     }
+    /*
+     * aok: a Core99's NVRAM, as Mac OS X's AppleCore99NVRAM reads it: 16 KB
+     * of flat flash, two banks.  It was 8 KB at every other byte, which that
+     * driver read as garbage, so Mac OS X had no NVRAM (nvram -p failed) and
+     * no platform UUID.  OpenBIOS is told (FW_CFG_PPC_NVRAM_FLAT).
+     */
     dev = qdev_new(TYPE_MACIO_NVRAM);
-    qdev_prop_set_uint32(dev, "size", MACIO_NVRAM_SIZE);
-    qdev_prop_set_uint32(dev, "it_shift", 1);
+    qdev_prop_set_uint32(dev, "size", MACIO_NVRAM_CORE99_SIZE);
+    qdev_prop_set_uint32(dev, "it_shift", 0);
+    qdev_prop_set_bit(dev, "core99-flash", true);
     sysbus_realize_and_unref(SYS_BUS_DEVICE(dev), &error_fatal);
     sysbus_mmio_map(SYS_BUS_DEVICE(dev), 0, nvram_addr);
     nvr = MACIO_NVRAM(dev);
@@ -611,7 +618,7 @@ static void ppc_core99_init(MachineState *machine)
             prom_envs[nb_prom_envs++] = g_string_free(rc, false);
         }
     }
-    pmac_format_nvram_partition(nvr, MACIO_NVRAM_SIZE);
+    pmac_format_nvram_partition(nvr, MACIO_NVRAM_CORE99_SIZE);
     /* No PCI init: the BIOS will do it */
 
     dev = qdev_new(TYPE_FW_CFG_MEM);
@@ -661,6 +668,7 @@ static void ppc_core99_init(MachineState *machine)
     fw_cfg_add_i32(fw_cfg, FW_CFG_PPC_CLOCKFREQ, CLOCKFREQ);
     fw_cfg_add_i32(fw_cfg, FW_CFG_PPC_BUSFREQ, BUSFREQ);
     fw_cfg_add_i32(fw_cfg, FW_CFG_PPC_NVRAM_ADDR, nvram_addr);
+    fw_cfg_add_i32(fw_cfg, FW_CFG_PPC_NVRAM_FLAT, 1);
 
     /* MacOS NDRV VGA driver */
     filename = qemu_find_file(QEMU_FILE_TYPE_BIOS, NDRV_VGA_FILENAME);

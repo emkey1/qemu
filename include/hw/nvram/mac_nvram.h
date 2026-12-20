@@ -30,6 +30,8 @@
 #include "hw/core/sysbus.h"
 
 #define MACIO_NVRAM_SIZE 0x2000
+/* aok: a Core99 (mac99): two banks of MACIO_NVRAM_SIZE, flat */
+#define MACIO_NVRAM_CORE99_SIZE (2 * MACIO_NVRAM_SIZE)
 
 #define TYPE_MACIO_NVRAM "macio-nvram"
 OBJECT_DECLARE_SIMPLE_TYPE(MacIONVRAMState, MACIO_NVRAM)
@@ -41,6 +43,13 @@ struct MacIONVRAMState {
 
     uint32_t size;
     uint32_t it_shift;
+    /*
+     * aok: a Core99's NVRAM: flat flash, two 8 KB banks, the Intel/Sharp
+     * command set (erase, program, read status) that Mac OS X's
+     * AppleCore99NVRAM drives; the second bank laid out as Mac OS X's.
+     */
+    bool core99_flash;
+    uint8_t flash_mode;
 
     MemoryRegion mem;
     uint8_t *data;

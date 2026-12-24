@@ -3893,7 +3893,7 @@ static void snapshot_delete_job_bh(void *opaque)
  * is still on its way out. A client that gives up on that answer takes a long
  * save for a failed one, while the save goes on and stays in the image. So the
  * work goes behind the answer: the monitor's wake-up is waiting in the monitor's
- * context when this runs there, and the main context's turn comes after it.
+ * context, which gets its turn before a bottom half that is scheduled from here.
  */
 static void snapshot_job_after_answer_bh(void *opaque)
 {
@@ -3909,7 +3909,7 @@ static int coroutine_fn snapshot_save_job_run(Job *job, Error **errp)
     s->errp = errp;
     s->co = qemu_coroutine_self();
     s->work = snapshot_save_job_bh;
-    aio_bh_schedule_oneshot(iohandler_get_aio_context(),
+    aio_bh_schedule_oneshot(qemu_get_aio_context(),
                             snapshot_job_after_answer_bh, job);
     qemu_coroutine_yield();
     return s->ret ? 0 : -1;
@@ -3921,7 +3921,7 @@ static int coroutine_fn snapshot_load_job_run(Job *job, Error **errp)
     s->errp = errp;
     s->co = qemu_coroutine_self();
     s->work = snapshot_load_job_bh;
-    aio_bh_schedule_oneshot(iohandler_get_aio_context(),
+    aio_bh_schedule_oneshot(qemu_get_aio_context(),
                             snapshot_job_after_answer_bh, job);
     qemu_coroutine_yield();
     return s->ret ? 0 : -1;
@@ -3933,7 +3933,7 @@ static int coroutine_fn snapshot_delete_job_run(Job *job, Error **errp)
     s->errp = errp;
     s->co = qemu_coroutine_self();
     s->work = snapshot_delete_job_bh;
-    aio_bh_schedule_oneshot(iohandler_get_aio_context(),
+    aio_bh_schedule_oneshot(qemu_get_aio_context(),
                             snapshot_job_after_answer_bh, job);
     qemu_coroutine_yield();
     return s->ret ? 0 : -1;

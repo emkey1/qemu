@@ -80,9 +80,9 @@ rcg-insns rcg-jcc rcg-faults rcg-faults-jcc: LDFLAGS += \
 	-Wl,--defsym=rcg_mem=$(RCG_MEM)
 
 # rcg-insns prints a hash of each case's results, which must match TCG's,
-# held in rcg-insns.ref. It runs for about two minutes under TCTI on an M2
-# Max, so it gets longer than the default timeout.
-run-rcg-insns: TIMEOUT=600
+# held in rcg-insns.ref. Under TCTI it runs for over ten minutes on CI's
+# runners, so it gets much longer than the default timeout.
+run-rcg-insns: TIMEOUT=1200
 run-rcg-insns: rcg-insns
 	$(call run-test, $<, \
 	  $(QEMU) -monitor none -display none \

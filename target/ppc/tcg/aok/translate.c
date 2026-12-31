@@ -1660,6 +1660,9 @@ static int fp_op(Ctx *c, unsigned op)
         }
         case 22: case 24:
             /* fsqrts and fres: QEMU's helpers (aok_ppc_helper_fp) */
+            if (!has(c, xo5 == 22 ? PPC_FLOAT_FSQRT : PPC_FLOAT_FRES)) {
+                return UNKNOWN;
+            }
             call(c, aok_ppc_helper_fp);
             return rc1(c);
         default:
@@ -1677,15 +1680,24 @@ static int fp_op(Ctx *c, unsigned op)
         emit3(c, G(fmul), fpr(t), fpr(a), fpr(cc));
         aok_emit(&c->g, mem_word(c));
         return rc1(c);
-    case 22:
+    case 22:    /* (a G3, a 603 and a 604 have no fsqrt) */
+        if (!has(c, PPC_FLOAT_FSQRT)) {
+            return UNKNOWN;
+        }
         emit2(c, G(fsqrt), fpr(t), fpr(b));
         aok_emit(&c->g, mem_word(c));
         return rc1(c);
     case 23:
+        if (!has(c, PPC_FLOAT_FSEL)) {
+            return UNKNOWN;
+        }
         emit3(c, G(fsel), fpr(t), fpr(a), fpr(cc));
         aok_emit(&c->g, fpr(b));
         return rc1(c);
     case 26:
+        if (!has(c, PPC_FLOAT_FRSQRTE)) {
+            return UNKNOWN;
+        }
         call(c, aok_ppc_helper_fp);     /* frsqrte */
         return rc1(c);
     case 28: case 29: case 30: case 31: {
@@ -1908,6 +1920,15 @@ static bool spr_generic(Ctx *c, unsigned sprn, bool write)
     return (c->pr ? cb->uea_read : cb->hea_read) == spr_read_generic;
 }
 
+/* Whether SPR 268 or 269 is the time base's, to be read as aok_ppc_mftb does */
+static bool tb_spr(Ctx *c, unsigned sprn)
+{
+    ppc_spr_t *cb = &c->env->spr_cb[sprn];
+
+    return (c->pr ? cb->uea_read : cb->hea_read) ==
+           (sprn == 268 ? spr_read_tbl : spr_read_tbu);
+}
+
 /*
  * A BAT register in supervisor mode whose callback is the one TCG's code
  * uses for its number (the CPU has it, and it is a BAT on this model): for
@@ -2100,7 +2121,7 @@ static int op31(Ctx *c)
         }
         switch (spr(insn)) {
         case 268: case 269:
-            return call(c, aok_ppc_mftb);
+            return tb_spr(c, spr(insn)) ? call(c, aok_ppc_mftb) : UNKNOWN;
         case 1:
             emitg(c, G(mfxer));
             aok_emit(&c->g, gpr(d));
@@ -2175,21 +2196,24 @@ static int op31(Ctx *c)
 
     /* sync and eieio: barriers; a supervisor's sync is also where a flush that is due is done */
     case 598:
+        if (!has(c, PPC_MEM_SYNC)) {
+            return UNKNOWN;
+        }
         if (c->pr) {
             emitg(c, G(sync));
             return NEXT;
         }
-        if (!has(c, PPC_MEM_SYNC)) {
-            return UNKNOWN;
-        }
         emitg(c, G(sync));
         return call_as(c, G(call_sync), aok_ppc_sync_sv, NEXT);
     case 854:
+        if (!has(c, PPC_MEM_EIEIO)) {
+            return UNKNOWN;
+        }
         emitg(c, G(sync));
         return NEXT;
     /* dcbt, dcbtst: nothing (Rc is illegal) */
     case 278: case 246:
-        return insn & 1 ? UNKNOWN : NEXT;
+        return (insn & 1) || !has(c, PPC_CACHE) ? UNKNOWN : NEXT;
     /* AltiVec's hints, dst and dstst (illegal with rA 0) and dss; dcba: nothing either */
     case 342: case 374:
         return (insn & 0x01800001) || a == 0 || !has(c, PPC_ALTIVEC)
@@ -2249,7 +2273,8 @@ static int op31(Ctx *c)
     case 231: case 487:
         return vldst(c, G(stvx), d, a, b);
     case 371:   /* mftb, of TBL or TBU (any other number reads that SPR) */
-        if ((insn & 1) || (spr(insn) != 268 && spr(insn) != 269)) {
+        if ((insn & 1) || !has(c, PPC_MFTB) ||
+            (spr(insn) != 268 && spr(insn) != 269) || !tb_spr(c, spr(insn))) {
             return UNKNOWN;
         }
         return call(c, aok_ppc_mftb);
@@ -2259,7 +2284,7 @@ static int op31(Ctx *c)
         }
         return trap(c, d);
     case 1014:  /* dcbz (bit 21, dcbzl's, is ignored on a G4) */
-        if (insn & 0x03c00001) {
+        if ((insn & 0x03c00001) || !has(c, PPC_CACHE_DCBZ)) {
             return UNKNOWN;
         }
         /* a gadget for a CPU whose line is 32 bytes (the G3 and G4) */
@@ -2279,7 +2304,9 @@ static int op31(Ctx *c)
     case 695: return fldst(c, G(stfsu_x), true, d, a, gpr(b));
     case 727: return fldst(c, G(stfd_x), false, d, a, gpr(b));
     case 759: return fldst(c, G(stfdu_x), true, d, a, gpr(b));
-    case 983: return fldst(c, G(stfiwx), false, d, a, gpr(b));
+    case 983:
+        return has(c, PPC_FLOAT_STFIWX)
+               ? fldst(c, G(stfiwx), false, d, a, gpr(b)) : UNKNOWN;
     }
     return UNKNOWN;
 }
@@ -2437,10 +2464,11 @@ int ppc_aok_translate_code(CPUState *cs, TranslationBlock *tb,
     c.pc = pc;
     c.page_off = pc & ~TARGET_PAGE_MASK;
     c.pr = flags & (1 << HFLAGS_PR);
-    c.fp = flags & (1 << HFLAGS_FP);
+    c.env = cpu_env(cs);
+    /* (an e500 lets MSR[FP] be set, and has no FPU) */
+    c.fp = (flags & (1 << HFLAGS_FP)) && has(&c, PPC_FLOAT);
     c.vr = flags & (1 << HFLAGS_VR);
     c.hv = flags & (1 << HFLAGS_HV);
-    c.env = cpu_env(cs);
     c.no_goto_ptr = cflags & CF_NO_GOTO_PTR;
     c.steps = steps;
     c.maxsteps = ARRAY_SIZE(steps);

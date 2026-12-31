@@ -2228,6 +2228,24 @@ const char *ATA_IOPORT_RR_lookup[ATA_IOPORT_RR_NUM_REGISTERS] = {
     [ATA_IOPORT_RR_STATUS] = "Status"
 };
 
+static uint8_t ide_get_status(IDEBus *bus, IDEState *s)
+{
+    if (!bus->ifs[0].blk && !bus->ifs[1].blk) {
+        return 0;
+    }
+    if (s != bus->ifs && !s->blk) {
+        /*
+         * Device 0 answers for an absent device 1, with a clear status. But
+         * a software reset is for the whole bus and is done in a bottom half
+         * (ide_ctrl_write): until it is, the bus is busy whichever device is
+         * selected. A guest told otherwise goes on, and the reset then aborts
+         * the command it has given to device 0 by that time.
+         */
+        return s->status & BUSY_STAT;
+    }
+    return s->status;
+}
+
 uint32_t ide_ioport_read(void *opaque, uint32_t addr)
 {
     IDEBus *bus = opaque;
@@ -2300,12 +2318,7 @@ uint32_t ide_ioport_read(void *opaque, uint32_t addr)
         break;
     default:
     case ATA_IOPORT_RR_STATUS:
-        if ((!bus->ifs[0].blk && !bus->ifs[1].blk) ||
-            (s != bus->ifs && !s->blk)) {
-            ret = 0;
-        } else {
-            ret = s->status;
-        }
+        ret = ide_get_status(bus, s);
         qemu_irq_lower(bus->irq);
         break;
     }
@@ -2320,12 +2333,7 @@ uint32_t ide_status_read(void *opaque, uint32_t addr)
     IDEState *s = ide_bus_active_if(bus);
     int ret;
 
-    if ((!bus->ifs[0].blk && !bus->ifs[1].blk) ||
-        (s != bus->ifs && !s->blk)) {
-        ret = 0;
-    } else {
-        ret = s->status;
-    }
+    ret = ide_get_status(bus, s);
 
     trace_ide_status_read(addr, ret, bus, s);
     return ret;

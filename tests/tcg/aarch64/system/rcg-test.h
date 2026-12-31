@@ -154,17 +154,33 @@ static inline void rcg_set_insn(const uint32_t *insn)
 }
 
 /*
+ * What a case that loads or stores accesses: size bytes, 0 for a case that
+ * does not, which in Device memory must be aligned to align, at the
+ * register base, of which 31 is SP, plus disp, plus the register index,
+ * if it is not -1, extended and shifted left by shift.
+ */
+enum rcg_index { RCG_INDEX_X, RCG_INDEX_UW, RCG_INDEX_SW };
+struct rcg_mem {
+    uint8_t size, align, store;
+    int8_t base, index;
+    uint8_t extend, shift;
+    int32_t disp;
+};
+
+/*
  * A case: what to call it, its instructions, and the registers that take
  * the values tested, of which 31 is SP; -1 for none. adr is the register
  * that ADR or ADRP writes, or -1 for any other instruction, and page says
  * that it is ADRP. flags says that it reads NZCV: it then starts from
- * each value of NZCV, with fewer values in its registers.
+ * each value of NZCV, with fewer values in its registers. mem is what it
+ * accesses, for a case that takes its address from a register.
  */
 struct rcg_case {
     const char *name;
     uint32_t insn[RCG_SLOT];
     int8_t a, b, adr;
     uint8_t page, flags;
+    struct rcg_mem mem;
 };
 
 /*
@@ -222,6 +238,101 @@ static inline void rcg_setup(const struct rcg_case *c, uint64_t x, uint64_t y,
         rcg_in.sp = y;
     } else if (c->b >= 0) {
         rcg_in.x[c->b] = y;
+    }
+}
+
+/*
+ * The memory that the cases which load or store use: 2 MiB that boot.S
+ * leaves unmapped, at an address that does not depend on how the test was
+ * linked, as it shows in the registers. rcg_init_mem() maps it with 4K
+ * pages. The accesses are around RCG_BOUNDARY, between two pages, in the
+ * window that each run fills first.
+ */
+#define RCG_PAGE 4096ul
+#define RCG_REGION 0x40600000ul
+#define RCG_BOUNDARY (RCG_REGION + 2 * RCG_PAGE)
+#define RCG_WINDOW 128
+#define RCG_WINDOW_START (RCG_BOUNDARY - 96)
+
+/*
+ * A page's entry: valid, with its access flag set and not executable, in
+ * the memory type of boot.S's MAIR_EL1 that is Normal, or in the one that
+ * is Device; and read-only.
+ */
+#define RCG_PTE_NORMAL (3ul << 53 | 1 << 10 | 3)
+#define RCG_PTE_DEVICE (RCG_PTE_NORMAL | 1 << 2)
+#define RCG_PTE_READ_ONLY (1 << 7)
+
+static uint64_t rcg_region_pt[512] __attribute__((aligned(4096)));
+
+/* Makes what was written to a page table hold for what comes after. */
+static inline void rcg_flush_tlb(void)
+{
+    asm volatile("dsb ishst\n"
+                 "tlbi vmalle1\n"
+                 "dsb ish\n"
+                 "isb\n" : : : "memory");
+}
+
+/*
+ * Maps RCG_REGION, through boot.S's tables, whose first level maps 1 GiB,
+ * and lets a case have an SP that is not aligned: clears SCTLR_EL1.SA.
+ */
+static inline void rcg_init_mem(void)
+{
+    uint64_t sctlr, ttbr, *l1, *l2;
+
+    asm volatile("mrs %0, sctlr_el1" : "=r" (sctlr));
+    asm volatile("msr sctlr_el1, %0\n\tisb" : : "r" (sctlr & ~(1ul << 3)));
+
+    asm volatile("mrs %0, ttbr0_el1" : "=r" (ttbr));
+    l1 = (uint64_t *)(ttbr & 0xfffffffff000ul);
+    l2 = (uint64_t *)(l1[RCG_REGION >> 30] & 0xfffffffff000ul);
+    for (int i = 0; i < 512; i++) {
+        rcg_region_pt[i] = (RCG_REGION + i * RCG_PAGE) | RCG_PTE_NORMAL;
+    }
+    l2[(RCG_REGION >> 21) & 511] = (uint64_t)rcg_region_pt | 3;
+    rcg_flush_tlb();
+}
+
+/* Eight bytes at any address. */
+struct rcg_unaligned {
+    uint64_t v;
+} __attribute__((packed));
+
+/*
+ * rcg_in and the window for a case that loads or stores at addr. A store
+ * finds x in its register a; a load finds x at addr, and its complement
+ * after it. The index register, if it has one, takes the value y. Then the
+ * base register takes what makes the address addr.
+ */
+static inline void rcg_setup_mem(const struct rcg_case *c, uint64_t addr,
+                                 uint64_t x, uint64_t y,
+                                 const struct rcg_start *start)
+{
+    const struct rcg_mem *m = &c->mem;
+    uint64_t *window = (uint64_t *)RCG_WINDOW_START;
+    uint64_t base = addr - m->disp;
+
+    rcg_setup(c, x, 0, start);
+    if (m->index >= 0) {
+        uint64_t index = m->extend == RCG_INDEX_UW ? (uint32_t)y :
+                         m->extend == RCG_INDEX_SW ? (int32_t)y : y;
+
+        rcg_in.x[m->index] = y;
+        base -= index << m->shift;
+    }
+    if (m->base == 31) {
+        rcg_in.sp = base;
+    } else {
+        rcg_in.x[m->base] = base;
+    }
+    for (int i = 0; i < RCG_WINDOW / 8; i++) {
+        window[i] = 0x3c5a96c3a5690ff1ul * (i + 1);
+    }
+    if (!m->store) {
+        ((struct rcg_unaligned *)addr)[0].v = x;
+        ((struct rcg_unaligned *)addr)[1].v = ~x;
     }
 }
 

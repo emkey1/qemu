@@ -18,6 +18,8 @@
 #if defined(TCG_HAVE_RCG) && !defined(CONFIG_USER_ONLY)
 
 #include "trace/trace-accel_tcg.h"
+#include "host/cpuinfo.h"
+#include "tcti-gadget-defs.h"
 #include "tcg/a64-rcg-table.c.inc"
 #include "tcg/rcg-common.c.inc"
 #include "tcg/decode-a64-rcg.c.inc"
@@ -26,30 +28,43 @@
  * What RCG assumes of the translation state. Every field of DisasContext
  * is here with what it means to the instructions RCG takes, which so far
  * are the integer data processing instructions between registers, the
- * conditional selects and compares, and the conditional branches: they
- * read and write X registers, SP and NZCV, ADR, ADRP and the branches
- * also use the PC, and that is all. A field that changes what such an
+ * conditional selects and compares, the conditional branches, and the
+ * loads and stores of X and W registers: they read and write X registers,
+ * SP, NZCV and memory, ADR, ADRP, the branches and the literal loads also
+ * use the PC, and that is all. A field that changes what such an
  * instruction does, or what must happen around it, has to be tested in
  * rcg_translate() or by the trans_rcg_<name>() it concerns.
  *
  * Tested by rcg_translate():
  *   base.plugin_enabled, ss_active.
+ * Tested by rcg_emit_mem(), for the loads and stores:
+ *   be_data, mmu_idx, mte_active, align_mem.
+ * Put by finalize_memop() and finalize_memop_pair() in the MemOp that a
+ * load or store passes on, as TCG's do:
+ *   lse2.
+ * Set by the loads and stores through disas_set_insn_syndrome(), as
+ * do_gpr_ld() and do_gpr_st() do:
+ *   insn_start_updated.
  * Handled by aarch64_tr_translate_insn() around every instruction, whoever
  * translates it:
  *   base (but plugin_enabled), insn, pstate_ss, pstate_il, bt,
  *   sme_trap_nonstreaming, is_nonstreaming, fp_access_checked,
- *   sve_access_checked, insn_start_updated.
- * Used by rcg_pcrel() as gen_pc_plus_diff() uses them, and by the
- * branches through gen_goto_tb() and the labels, as trans_B_cond() does:
+ *   sve_access_checked.
+ * Used by rcg_pcrel() and the literal loads as gen_pc_plus_diff() uses
+ * them, and by the branches through gen_goto_tb() and the labels, as
+ * trans_B_cond() does:
  *   pc_curr, pc_save.
  * Reset by the branches with reset_btype(), as trans_B_cond() does:
  *   btype.
  * Program-counter relative code that no instruction taken needs:
  *   page_start.
- * Memory accesses, of which none is made:
- *   be_data, user, mmu_idx, tbii, tbid, tcma, mtx, lse2, is_ldex, unpriv,
- *   ata, mte_active, mte_store_only, align_mem, dcz_blocksize,
- *   gm_blocksize, nv2_mem_e20, nv2_mem_be, nv2_redirect_offset.
+ * MTE, whose checks are TCG's, and tagged addresses, which outside user
+ * mode reach the TLB as they are:
+ *   tbii, tbid, tcma, mtx, ata, mte_store_only, gm_blocksize.
+ * Kinds of memory access that are TCG's: unprivileged, exclusive, of
+ * system registers and of whole cache lines:
+ *   user, unpriv, is_ldex, dcz_blocksize, nv2_mem_e20, nv2_mem_be,
+ *   nv2_redirect_offset.
  * Floating point and vectors, which are TCG's:
  *   fp_excp_el, sve_excp_el, sme_excp_el, zt0_excp_el, vl, svl, max_svl,
  *   max_any_vl, pstate_sm, pstate_za, fpcr_ah, fpcr_nep, fpmr_el.
@@ -71,12 +86,17 @@ QEMU_BUILD_BUG_ON(sizeof(DisasContext) != 344);
 /*
  * What a gadget's words are made from: the xregs[] slots of the
  * destination and the sources, of which 31 is SP, an immediate, a mask
- * and two shift amounts. A gadget takes those its words name.
+ * and two shift amounts. Then, for the loads and stores, the slots of a
+ * pair's second destination and of the registers stored, the displacement
+ * and the MemOpIdx. A gadget takes those its words name.
  */
 typedef struct RCGArgs {
     int rd, rn, rm, ra;
     uint64_t imm, mask;
     unsigned sa, sa2;
+    int rd2, rt, rt2;
+    int64_t disp;
+    MemOpIdx oi;
 } RCGArgs;
 
 /* What a gadget touches besides the registers of its words. */
@@ -86,6 +106,7 @@ enum {
     RCG_READS_PC = 4,
     RCG_READS_RD = 8,       /* the "d" register, which it also writes */
     RCG_READS_NZCV = 16,
+    RCG_WRITES_RN = 32,     /* the "n" register, which it also reads */
 };
 
 /* A gadget's operand words, and the globals it writes and reads. */
@@ -97,8 +118,8 @@ typedef struct RCGOp {
 
 /*
  * Fills in op for g with its words from a. The gadget writes the register
- * of its "d" word whole, and reads those of its "n", "m" and "a" words.
- * touches says what else, RCG_*.
+ * of its "d" and "d2" words whole, and reads those of its "n", "m", "a",
+ * "t" and "t2" words. touches says what else, RCG_*.
  */
 static void rcg_op(RCGOp *op, const RCGGadget *g, const RCGArgs *a,
                    unsigned touches)
@@ -119,6 +140,9 @@ static void rcg_op(RCGOp *op, const RCGGadget *g, const RCGArgs *a,
         case RCG_W_N:
             words[n] = offsetof(CPUARMState, xregs[a->rn]);
             rcg_note_temp(ins, &nb_ins, tcgv_i64_temp(cpu_X[a->rn]));
+            if (touches & RCG_WRITES_RN) {
+                rcg_note_temp(outs, &nb_outs, tcgv_i64_temp(cpu_X[a->rn]));
+            }
             break;
         case RCG_W_M:
             words[n] = offsetof(CPUARMState, xregs[a->rm]);
@@ -139,6 +163,27 @@ static void rcg_op(RCGOp *op, const RCGGadget *g, const RCGArgs *a,
             break;
         case RCG_W_SA2:
             words[n] = a->sa2;
+            break;
+        case RCG_W_D2:
+            words[n] = offsetof(CPUARMState, xregs[a->rd2]);
+            rcg_note_temp(outs, &nb_outs, tcgv_i64_temp(cpu_X[a->rd2]));
+            break;
+        case RCG_W_T:
+            words[n] = offsetof(CPUARMState, xregs[a->rt]);
+            rcg_note_temp(ins, &nb_ins, tcgv_i64_temp(cpu_X[a->rt]));
+            break;
+        case RCG_W_T2:
+            words[n] = offsetof(CPUARMState, xregs[a->rt2]);
+            rcg_note_temp(ins, &nb_ins, tcgv_i64_temp(cpu_X[a->rt2]));
+            break;
+        case RCG_W_DISP:
+            words[n] = a->disp;
+            break;
+        case RCG_W_TLB:
+            words[n] = TCTI_TLB_FAST_OFS(get_mmuidx(a->oi));
+            break;
+        case RCG_W_OI:
+            words[n] = a->oi;
             break;
         default:
             g_assert_not_reached();
@@ -182,6 +227,57 @@ static bool rcg_emit(DisasContext *s, const RCGGadget *g, const RCGArgs *a,
     rcg_op(&op, g, a, touches);
     tcg_gen_rich(g->gadget, op.words, op.nb_words, 0, op.outs, op.nb_outs,
                  op.ins, op.nb_ins);
+    trace_rcg_insn(s->pc_curr, g->gadget);
+    return true;
+}
+
+/*
+ * As rcg_emit(), for g a load or store of memop, which is as
+ * finalize_memop() or finalize_memop_pair() gives it: g's gadget makes the
+ * access TCG would make of that MemOp and get_mem_index(). It returns
+ * false before it has emitted anything, for the caller to do the same.
+ *
+ * Left to TCG are the states its gadgets are not made for: MTE's checks;
+ * big-endian data; SCTLR_ELx.A, whose alignment checks they do not make;
+ * and the translation regimes and page sizes that have no fast path.
+ * Without SCTLR_ELx.A, only Device memory requires alignment, which
+ * MO_ALIGN_TLB_ONLY in the MemOpIdx has the slow path check: such a page
+ * never matches in the TLB.
+ */
+static bool rcg_emit_mem(DisasContext *s, const RCGGadget *g, RCGArgs *a,
+                         unsigned touches, MemOp memop, bool is_store)
+{
+    int memidx = get_mem_index(s);
+    RCGOp op;
+
+    if (!g->gadget || s->mte_active[0] || s->align_mem ||
+        s->be_data != MO_LE || memidx >= TCTI_TLB_FAST_MMU_INDICES ||
+        TARGET_PAGE_BITS != TCTI_TLB_PAGE_BITS) {
+        return false;
+    }
+    /*
+     * Arm's memory model asks for no order between plain accesses, so this
+     * emits no barrier and wants no ordered twin, of which there is none.
+     */
+    if (tcg_gen_rich_mo(is_store ? TCG_MO_LD_ST | TCG_MO_ST_ST
+                                 : TCG_MO_LD_LD | TCG_MO_ST_LD)) {
+        return false;
+    }
+
+    /*
+     * As TCG changes a MemOp: a load's sign is not the access's business,
+     * and in a serial context nothing need be atomic.
+     */
+    memop &= ~MO_SIGN;
+    if (!(tb_cflags(s->base.tb) & CF_PARALLEL)) {
+        memop = (memop & ~MO_ATOM_MASK) | MO_ATOM_NONE;
+    }
+    a->oi = make_memop_idx(memop, memidx);
+
+    rcg_op(&op, g, a, touches);
+    op.nb_words = rcg_pack_words(g, op.words, op.nb_words);
+    tcg_gen_rich(g->gadget, op.words, op.nb_words, TCG_RICH_MAY_FAULT,
+                 op.outs, op.nb_outs, op.ins, op.nb_ins);
     trace_rcg_insn(s->pc_curr, g->gadget);
     return true;
 }
@@ -690,6 +786,178 @@ static bool trans_rcg_TBZ(DisasContext *s, arg_tbz *a)
     return a->rt != 31 && rcg_branch(s, rcg_tbz[a->nz], &args, a->imm);
 }
 
+/*
+ * The syndrome of a load or store of rt, which do_gpr_ld() and do_gpr_st()
+ * record for a stage 2 fault.
+ */
+static void rcg_ldst_syndrome(DisasContext *s, int sz, bool sign, bool ext,
+                              int rt)
+{
+    disas_set_insn_syndrome(s, syn_data_abort_with_iss(
+        0, sz, sign, rt, ldst_iss_sf(sz, sign, ext), false,
+        0, 0, 0, 0, 0, false));
+}
+
+/*
+ * The index in rcg_ldst of a load of rt, by its size and what it extends.
+ * With ext, a load that extends the sign does it to 32 bits.
+ */
+static unsigned rcg_load_op(int sz, bool sign, bool ext)
+{
+    static const uint8_t ops[4] = {
+        RCG_LDST_LDRB, RCG_LDST_LDRH, RCG_LDST_LDRW, RCG_LDST_LDRX,
+    };
+    static const uint8_t signed_ops[2][3] = {
+        { RCG_LDST_LDRSB_X, RCG_LDST_LDRSH_X, RCG_LDST_LDRSW },
+        { RCG_LDST_LDRSB_W, RCG_LDST_LDRSH_W },
+    };
+
+    return sign ? signed_ops[ext][sz] : ops[sz];
+}
+
+/* The index in rcg_ldst of a store of rt, whose 31 is XZR. */
+static unsigned rcg_store_op(int sz, int rt)
+{
+    static const uint8_t ops[2][4] = {
+        { RCG_LDST_STRB, RCG_LDST_STRH, RCG_LDST_STRW, RCG_LDST_STRX },
+        { RCG_LDST_STRZB, RCG_LDST_STRZH, RCG_LDST_STRZW, RCG_LDST_STRZX },
+    };
+
+    return ops[rt == 31][sz];
+}
+
+/*
+ * How a load or store with writeback (w) or without it forms its address;
+ * p says that the base is written back after the access is made from it.
+ */
+static unsigned rcg_addr_mode(bool w, bool p)
+{
+    return !w ? RCG_ADDR_IMM : p ? RCG_ADDR_POST : RCG_ADDR_PRE;
+}
+
+/*
+ * The loads and stores of one register with an immediate offset, whatever
+ * the encoding, as trans_LDR_i() and trans_STR_i() do them. As there, one
+ * that writes its base back has no syndrome. The unprivileged ones, and a
+ * load to XZR, are left to TCG.
+ */
+static bool rcg_ldst_imm(DisasContext *s, arg_ldst_imm *a, bool is_store)
+{
+    RCGArgs args = { .rd = a->rt, .rt = a->rt, .rn = a->rn, .disp = a->imm };
+    unsigned op;
+
+    if (a->unpriv || (!is_store && a->rt == 31)) {
+        return false;
+    }
+    op = is_store ? rcg_store_op(a->sz, a->rt)
+                  : rcg_load_op(a->sz, a->sign, a->ext);
+    if (!rcg_emit_mem(s, &rcg_ldst[op][rcg_addr_mode(a->w, a->p)], &args,
+                      a->w ? RCG_WRITES_RN : 0, finalize_memop(s, a->sz),
+                      is_store)) {
+        return false;
+    }
+    if (!a->w) {
+        rcg_ldst_syndrome(s, a->sz, a->sign, a->ext, a->rt);
+    }
+    return true;
+}
+
+/*
+ * The loads and stores of one register with a register offset, as
+ * trans_LDR() and trans_STR() do them. A load to XZR, and XZR as the
+ * offset, are left to TCG.
+ */
+static bool rcg_ldst_reg(DisasContext *s, arg_ldst *a, bool is_store)
+{
+    /* Indexed by the extension's sign, whether it is from 64 bits, shift. */
+    static const uint8_t addrs[2][2][2] = {
+        { { RCG_ADDR_UW, RCG_ADDR_UWS }, { RCG_ADDR_X, RCG_ADDR_XS } },
+        { { RCG_ADDR_SW, RCG_ADDR_SWS }, { RCG_ADDR_X, RCG_ADDR_XS } },
+    };
+    RCGArgs args = { .rd = a->rt, .rt = a->rt, .rn = a->rn, .rm = a->rm };
+    unsigned op, addr;
+
+    /* Unallocated, as trans_LDR() has it. */
+    if (extract32(a->opt, 1, 1) == 0) {
+        return false;
+    }
+    if (a->rm == 31 || (!is_store && a->rt == 31)) {
+        return false;
+    }
+    op = is_store ? rcg_store_op(a->sz, a->rt)
+                  : rcg_load_op(a->sz, a->sign, a->ext);
+    addr = addrs[a->opt >> 2][a->opt & 1][a->s && a->sz];
+    if (!rcg_emit_mem(s, &rcg_ldst[op][addr], &args, 0,
+                      finalize_memop(s, a->sz), is_store)) {
+        return false;
+    }
+    rcg_ldst_syndrome(s, a->sz, a->sign, a->ext, a->rt);
+    return true;
+}
+
+/*
+ * The literal loads, as trans_LD_lit() does them, from env's pc as
+ * rcg_pcrel() has it. The address is a displacement from that only under
+ * CF_PCREL, which every system-mode CPU has.
+ */
+static bool trans_rcg_LD_lit(DisasContext *s, arg_ldlit *a)
+{
+    RCGArgs args = {
+        .rd = a->rt, .disp = (s->pc_curr - s->pc_save) + a->imm,
+    };
+
+    if (a->rt == 31 || s->pc_save == -1 ||
+        !(tb_cflags(s->base.tb) & CF_PCREL)) {
+        return false;
+    }
+    if (!rcg_emit_mem(s, &rcg_ldst[rcg_load_op(a->sz, a->sign, false)]
+                                  [RCG_ADDR_LIT], &args, RCG_READS_PC,
+                      finalize_memop(s, a->sz), false)) {
+        return false;
+    }
+    rcg_ldst_syndrome(s, a->sz, a->sign, false, a->rt);
+    return true;
+}
+
+/*
+ * The loads and stores of two registers, as trans_LDP() and trans_STP() do
+ * them, with one access of twice the size, and no syndrome. Of X registers
+ * that is 16 bytes, which TCG gives TCTI as one access only where the host
+ * has LSE2, whose LDP and STP are single-copy atomic within 16 bytes:
+ * without it the pair is left to TCG. A load to XZR, and a store of XZR
+ * and another register, are left to it too.
+ */
+static bool rcg_ldst_pair(DisasContext *s, arg_ldstpair *a, bool is_store)
+{
+    RCGArgs args = {
+        .rd = a->rt, .rd2 = a->rt2, .rt = a->rt, .rt2 = a->rt2, .rn = a->rn,
+        .disp = (int64_t)a->imm * (1 << a->sz),
+    };
+    bool wide = a->sz == MO_64;
+    bool z = a->rt == 31, z2 = a->rt2 == 31;
+    unsigned op;
+    MemOp mop;
+
+    if (wide && !(cpuinfo & CPUINFO_LSE2)) {
+        return false;
+    }
+    if (is_store ? z != z2 : z || z2) {
+        return false;
+    }
+    if (is_store) {
+        op = z ? (wide ? RCG_LDSTP_STPZX : RCG_LDSTP_STPZW)
+               : (wide ? RCG_LDSTP_STPX : RCG_LDSTP_STPW);
+    } else {
+        op = wide ? RCG_LDSTP_LDPX :
+             a->sign ? RCG_LDSTP_LDPSW : RCG_LDSTP_LDPW;
+    }
+    /* rcg_emit_mem() leaves to TCG what has no MO_ALIGN_TLB_ONLY. */
+    mop = (a->sz + 1) | (wide ? MO_ALIGN_8 : MO_ALIGN_4) | MO_ALIGN_TLB_ONLY;
+    return rcg_emit_mem(s, &rcg_ldstp[op][rcg_addr_mode(a->w, a->p)], &args,
+                        a->w ? RCG_WRITES_RN : 0,
+                        finalize_memop_pair(s, mop), is_store);
+}
+
 TRANS(rcg_ADD_i, rcg_addsub_imm, a, false, false)
 TRANS(rcg_SUB_i, rcg_addsub_imm, a, true, false)
 TRANS(rcg_ADDS_i, rcg_addsub_imm, a, false, true)
@@ -750,6 +1018,12 @@ TRANS(rcg_CLZ, rcg_one_source, a->rd, a->rn,
       &rcg_unary[RCG_UNARY_CLZ][a->sf])
 TRANS(rcg_CLS, rcg_one_source, a->rd, a->rn,
       &rcg_unary[RCG_UNARY_CLS][a->sf])
+TRANS(rcg_LDR_i, rcg_ldst_imm, a, false)
+TRANS(rcg_STR_i, rcg_ldst_imm, a, true)
+TRANS(rcg_LDR, rcg_ldst_reg, a, false)
+TRANS(rcg_STR, rcg_ldst_reg, a, true)
+TRANS(rcg_LDP, rcg_ldst_pair, a, false)
+TRANS(rcg_STP, rcg_ldst_pair, a, true)
 
 /*
  * Emits one gadget for insn if RCG has one, and returns whether it did.

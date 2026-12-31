@@ -27,6 +27,7 @@ every gadget (see rcg_core.check_coverage()):
 
     rcg-gen.py --insn-tests FILE
     rcg-gen.py --branch-tests FILE
+    rcg-gen.py --fault-tests FILE
     rcg-gen.py --check
     rcg-gen.py --gadgets DIR
     rcg-gen.py --coverage ordered|plain NM TRACE...
@@ -35,8 +36,9 @@ There are gadgets for the integer data processing instructions between
 registers: the adds and subtracts, the logical operations, the moves of
 constants, the bitfield moves and EXTR, the shifts, the multiplies and
 divides, and the bit and byte reversals and counts; for the conditional
-selects and compares; and for the conditional branches, B.cond, CBZ and
-TBZ. Everything else is left to TCG.
+selects and compares; for the conditional branches, B.cond, CBZ and TBZ;
+and for the loads and stores of X and W registers, single and in pairs.
+Everything else is left to TCG.
 """
 
 import argparse
@@ -69,12 +71,17 @@ WIDTHS = (32, 64)
 
 # The operand words, in the translator's order: the destination register,
 # the first, second and third source registers, an immediate, a mask, and
-# two shift amounts.
-WORD_NAMES = ("d", "n", "m", "a", "imm", "mask", "sa", "sa2")
+# two shift amounts. Then those of loads and stores, whose base is "n" and
+# index "m": a pair's second destination, the registers stored, the
+# displacement, the env offset of the MMU index's CPUTLBDescFast, and the
+# MemOpIdx.
+WORD_NAMES = ("d", "n", "m", "a", "imm", "mask", "sa", "sa2",
+              "d2", "t", "t2", "disp", "tlb", "oi")
 
-# The operand words that always fit in 32 bits, signed: env offsets and
-# shift amounts. imm and mask may not.
-NARROW_WORDS = ("d", "n", "m", "a", "sa", "sa2")
+# The operand words that always fit in 32 bits, signed. imm and mask may
+# not.
+NARROW_WORDS = ("d", "n", "m", "a", "sa", "sa2",
+                "d2", "t", "t2", "disp", "tlb", "oi")
 
 # What an instruction does with NZCV and its result: neither S nor a
 # compare ("none"), an S form ("set"), or an S form with XZR as its
@@ -120,6 +127,35 @@ SELECTS = ("sel", "inc", "inv", "neg")
 def select_name(op):
     return "csel" if op == "sel" else "cs" + op
 
+
+# The single loads and stores, by name: the width of the access, and for a
+# load whether it extends the sign and the width it extends to. "strz" is
+# a store of XZR.
+LDSTS = {
+    "ldrb": (8, False, 64), "ldrh": (16, False, 64),
+    "ldrw": (32, False, 64), "ldrx": (64, False, 64),
+    "ldrsb_w": (8, True, 32), "ldrsh_w": (16, True, 32),
+    "ldrsb_x": (8, True, 64), "ldrsh_x": (16, True, 64),
+    "ldrsw": (32, True, 64),
+    "strb": (8,), "strh": (16,), "strw": (32,), "strx": (64,),
+    "strzb": (8,), "strzh": (16,), "strzw": (32,), "strzx": (64,),
+}
+
+# How a single load or store forms its address: the base plus the
+# displacement, the base left as it is ("imm") or written back before
+# ("pre"); the base, which then has the displacement added ("post"); the PC
+# plus the displacement ("lit"); or the base plus the index, whole ("x") or
+# its low half extended without ("uw") or with sign ("sw"), and each of
+# those shifted left by the log2 of the access's size ("s").
+ADDRS = ("imm", "pre", "post", "lit", "x", "xs", "uw", "uws", "sw", "sws")
+
+# The loads that have a literal form.
+LITERALS = ("ldrw", "ldrx", "ldrsw")
+
+# The loads and stores of pairs, whose addresses are the first three of
+# ADDRS. "stpz" stores XZR twice.
+LDSTPS = ("ldpw", "ldpsw", "ldpx", "stpw", "stpx", "stpzw", "stpzx")
+
 # The gadgets a B.cond right after them can join (see fused_specs()), by
 # name without the width: CMP and CMN of an immediate, CMP of a register,
 # TST of an immediate and of a register, and SUBS of an immediate.
@@ -140,7 +176,8 @@ PATTERNS = ("ADD_i", "ADDS_i", "SUB_i", "SUBS_i",
             "MADD_w", "MSUB_w", "MADD_x", "MSUB_x",
             "SMADDL", "SMSUBL", "UMADDL", "UMSUBL", "SMULH", "UMULH",
             "RBIT", "REV16", "REV32", "REV64", "CLZ", "CLS",
-            "CSEL", "CCMP", "B_cond", "CBZ", "TBZ")
+            "CSEL", "CCMP", "B_cond", "CBZ", "TBZ",
+            "LDR_i", "STR_i", "LDR", "STR", "LD_lit", "LDP", "STP")
 
 # The translator's tables of gadgets, by kind: each index's name and the
 # values it takes, a number of them or the tuple that names them. A kind
@@ -173,12 +210,15 @@ TABLES = {
     "tbz": (("nz", 2), ("jumps", 2)),
     "fused": (("setter", len(FUSED_SETTERS) * 2), ("cond", 16),
               ("jumps", 2)),
+    "ldst": (("op", tuple(LDSTS)), ("addr", ADDRS)),
+    "ldstp": (("op", LDSTPS), ("addr", ADDRS[:3])),
 }
 
 # The tuples that become enums in the table, with their prefixes.
 ENUMS = (("FLAGS", FLAGS), ("SHIFT", SHIFTS), ("ZERO", ZEROS),
          ("EXTEND", EXTENDS), ("LOGIC", LOGICS), ("BITFIELD", BITFIELDS),
-         ("MUL", MULS), ("UNARY", UNARIES), ("SELECT", SELECTS))
+         ("MUL", MULS), ("UNARY", UNARIES), ("SELECT", SELECTS),
+         ("LDST", tuple(LDSTS)), ("ADDR", ADDRS), ("LDSTP", LDSTPS))
 
 # The gadget source files, by kind, split so they compile in parallel.
 # Must match target/arm/tcg/meson.build.
@@ -191,15 +231,19 @@ KIND_FILES = {
     "div": "mul", "muladd": "mul", "mulh": "mul",
     "csel": "cond", "ccmp": "cond",
     "bcond": "branch", "cbz": "branch", "tbz": "branch", "fused": "fused",
+    "ldst": "ldst", "ldstp": "ldst",
 }
-GADGET_FILES = ("addsub", "logic", "move", "mul", "cond", "branch", "fused")
+GADGET_FILES = ("addsub", "logic", "move", "mul", "cond", "branch", "fused",
+                "ldst")
 
 
 class Spec:
     """ One gadget: its kind, which picks its body and its table, its
     name, its operand words in the translator's order, its place in the
     kind's table, a value for each index of TABLES, and whatever else its
-    body needs to know, as attributes. """
+    body needs to know, as attributes. Arm's memory order asks for nothing
+    between plain accesses, so no gadget has the ordered twin that x86's
+    have: rcg_core takes accesses_memory for that. """
 
     ordered = False
     accesses_memory = False
@@ -437,6 +481,34 @@ def fused_specs():
                            cond=cond, jumps=jumps)
 
 
+def ldst_specs():
+    """ The loads and stores: each of LDSTS with each of ADDRS, the literal
+    form for LITERALS alone and the shifted ones for accesses wider than a
+    byte, as a shift by 0 is none; and each of LDSTPS with the addresses
+    that pairs have. """
+    for op, (width, *_) in LDSTS.items():
+        for addr in ADDRS:
+            if (addr == "lit" and op not in LITERALS) or \
+               (addr in ("xs", "uws", "sws") and width == 8):
+                continue
+            words = [] if op.startswith("strz") else \
+                ["t" if op.startswith("str") else "d"]
+            words += {"lit": ["disp"], "imm": ["n", "disp"],
+                      "pre": ["n", "disp"], "post": ["n", "disp"]}.get(
+                          addr, ["n", "m"])
+            yield Spec("ldst", f"{op}_{addr}", words + ["tlb", "oi"],
+                       (list(LDSTS).index(op), ADDRS.index(addr)),
+                       op=op, addr=addr)
+    for op in LDSTPS:
+        for addr in ADDRS[:3]:
+            words = [] if op.startswith("stpz") else \
+                ["t", "t2"] if op.startswith("stp") else ["d", "d2"]
+            yield Spec("ldstp", f"{op}_{addr}",
+                       words + ["n", "disp", "tlb", "oi"],
+                       (LDSTPS.index(op), ADDRS.index(addr)),
+                       op=op, addr=addr)
+
+
 def specs():
     """ Every gadget. """
     yield from addsub_specs()
@@ -446,6 +518,7 @@ def specs():
     yield from cond_specs()
     yield from branch_specs()
     yield from fused_specs()
+    yield from ldst_specs()
 
 
 #
@@ -819,6 +892,96 @@ def fused_body(g, spec):
     branch_end(g, spec, CONDS[spec.cond])
 
 
+def address(g, spec):
+    """ ADDR = the address of a load or store: see ADDRS. What pre and post
+    write back needs ADDR after the access, so a slow path keeps it. """
+    if spec.addr == "lit":
+        # As gen_pc_plus_diff() has it under CF_PCREL.
+        g.emit(f"ldr {ADDR}, [{g.env}, %[pc]]",
+               f"add {ADDR}, {ADDR}, {g.word('disp')}")
+    elif spec.addr == "post":
+        g.read_reg(ADDR, "n")
+    elif spec.addr in ("imm", "pre"):
+        g.read_reg(A, "n")
+        g.emit(f"add {ADDR}, {A}, {g.word('disp')}")
+        if spec.addr == "pre":
+            g.define(ADDR)
+    else:
+        size = LDSTS[spec.op][0] // 8
+        shift = size.bit_length() - 1 if spec.addr.endswith("s") else 0
+        index = B if spec.addr.startswith("x") else w(B)
+        extend = {"x": "lsl", "u": "uxtw", "s": "sxtw"}[spec.addr[0]]
+        g.read_reg(A, "n")
+        g.read_reg(B, "m")
+        g.emit(f"add {ADDR}, {A}, {index}, {extend} #{shift}")
+
+
+def write_back(g, spec):
+    """ The base after a pre- or post-indexed access, which is written last,
+    as TCG writes it: a load whose destination is its base leaves the base
+    there. """
+    if spec.addr == "post":
+        g.emit(f"add {ADDR}, {ADDR}, {g.word('disp')}")
+    if spec.addr in ("pre", "post"):
+        g.write_reg(ADDR, "n")
+
+
+def ldst_body(g, spec):
+    """ The loads and stores of one register. A load extends its value as
+    the instruction does, and at 32 bits leaves the upper half zero. """
+    width, *extend = LDSTS[spec.op]
+    address(g, spec)
+    if spec.op.startswith("ldr"):
+        signed, to = extend
+        g.load(R, ADDR, width)
+        if signed:
+            g.emit(f"sxt{ {8: 'b', 16: 'h', 32: 'w'}[width] } "
+                   f"{reg(R, to)}, {w(R)}")
+        g.write_reg(R, "d")
+    elif spec.op.startswith("strz"):
+        g.store("xzr", ADDR, width)
+    else:
+        g.read_reg(R, "t")
+        g.store(R, ADDR, width)
+    write_back(g, spec)
+
+
+def ldstp_body(g, spec):
+    """ The loads and stores of two registers, each one access of twice the
+    register's width, as TCG makes it: of W registers a 64-bit one, and of X
+    registers TCTI's LDP or STP, for which the translator requires LSE2.
+    Neither is checked for alignment here, as the translator leaves to TCG
+    what must be. """
+    wide = spec.op.endswith("x")
+    address(g, spec)
+    if spec.op.startswith("ldp"):
+        if wide:
+            g.load128(R, T, ADDR, aligned=False)
+            g.write_reg(R, "d")
+            g.write_reg(T, "d2")
+        else:
+            signed = spec.op == "ldpsw"
+            g.load(R, ADDR, 64)
+            g.emit(f"sxtw {T}, {w(R)}" if signed else f"mov {w(T)}, {w(R)}",
+                   f"{'asr' if signed else 'lsr'} {R}, {R}, #32")
+            g.write_reg(T, "d")
+            g.write_reg(R, "d2")
+    elif spec.op.startswith("stpz"):
+        if wide:
+            g.store128("xzr", "xzr", ADDR, aligned=False)
+        else:
+            g.store("xzr", ADDR, 64)
+    else:
+        g.read_reg(R, "t")
+        g.read_reg(T, "t2")
+        if wide:
+            g.store128(R, T, ADDR, aligned=False)
+        else:
+            g.emit(f"bfi {R}, {T}, #32, #32")
+            g.store(R, ADDR, 64)
+    write_back(g, spec)
+
+
 BODIES = {
     "addsub_i": addsub_body,
     "addsub_r": addsub_body,
@@ -843,11 +1006,12 @@ BODIES = {
     "cbz": cbz_body,
     "tbz": tbz_body,
     "fused": fused_body,
+    "ldst": ldst_body,
+    "ldstp": ldstp_body,
 }
 
 # The "i" asm operands the bodies use, which the C compiler works out from
-# QEMU's definitions: rcg_core's, though no body here reaches guest memory
-# yet, then those the bodies use directly.
+# QEMU's definitions: rcg_core's, then those the bodies use directly.
 BODY_OPERANDS = {
     **rcg_core.MEMORY_OPERANDS,
     **rcg_core.HARNESS_OPERANDS,
@@ -1064,10 +1228,11 @@ class Case:
     test takes the instruction's address, or for ADRP (page) its page's, so
     that the result does not depend on where the test was linked. flags
     says that it reads NZCV, so that the test starts it from each value of
-    NZCV; and branch that it branches. """
+    NZCV; branch that it branches; and mem, a Mem, that it loads or
+    stores. """
 
     def __init__(self, name, word, a=-1, b=-1, adr=-1, page=False, more=(),
-                 flags=False, branch=False):
+                 flags=False, branch=False, mem=None):
         self.name = name
         self.words = (word, *more, *(NOP,) * (SLOT - 1 - len(more)))
         assert len(self.words) == SLOT
@@ -1077,6 +1242,25 @@ class Case:
         self.page = page
         self.flags = flags
         self.branch = branch
+        self.mem = mem
+
+
+class Mem:
+    """ What a load or store accesses: size bytes, which in Device memory
+    must be aligned to align, at the register base, of which 31 is SP, plus
+    disp or plus the register index as extend says ("x", "uw" or "sw"),
+    shifted left by shift. store says that it is a store. """
+
+    def __init__(self, base, size, align, store, disp=0, index=-1,
+                 extend="x", shift=0):
+        self.base = base
+        self.size = size
+        self.align = align
+        self.store = store
+        self.disp = disp
+        self.index = index
+        self.extend = extend
+        self.shift = shift
 
 
 def reg_name(n, width, sp=False):
@@ -1585,6 +1769,152 @@ def branch_cases():
                    branch=True)
 
 
+# The loads and stores of one register: the mnemonic, the log2 of the size,
+# opc, and the width of the register.
+SINGLES = (("strb", 0, 0b00, 32), ("ldrb", 0, 0b01, 32),
+           ("ldrsb", 0, 0b10, 64), ("ldrsb", 0, 0b11, 32),
+           ("strh", 1, 0b00, 32), ("ldrh", 1, 0b01, 32),
+           ("ldrsh", 1, 0b10, 64), ("ldrsh", 1, 0b11, 32),
+           ("str", 2, 0b00, 32), ("ldr", 2, 0b01, 32),
+           ("ldrsw", 2, 0b10, 64),
+           ("str", 3, 0b00, 64), ("ldr", 3, 0b01, 64))
+
+# The register loaded or stored and the base, with XZR and SP among them.
+# With writeback the two must differ, as anything else is unpredictable.
+LDST_REGS = ((0, 1), (2, 2), (0, 31), (31, 1), (30, 29))
+
+# The register loaded or stored, the base and the index.
+LDST_REGS3 = ((0, 1, 2), (2, 2, 3), (3, 1, 3), (0, 31, 30), (31, 1, 2))
+
+# The value of option that extends the index, by what Mem calls it. The
+# last is SXTX, which extends nothing.
+OPTIONS = ((0b010, "uw", "uxtw"), (0b011, "x", "lsl"),
+           (0b110, "sw", "sxtw"), (0b111, "x", "sxtx"))
+
+
+def writeback_name(rn, imm, mode):
+    """ An address of register rn and an immediate, as the assembler has it
+    for mode, "offset", "pre" or "post". """
+    base = reg_name(rn, 64, sp=True)
+    if mode == "post":
+        return f"[{base}], #{imm}"
+    return f"[{base}, #{imm}]" + ("!" if mode == "pre" else "")
+
+
+def ldst_imm_cases():
+    """ The loads and stores of one register with an immediate offset:
+    every one of SINGLES, scaled, unscaled, pre-indexed and post-indexed,
+    over LDST_REGS and the edges of the offset. Loads to XZR are TCG's. """
+    for mnemonic, scale, opc, width in SINGLES:
+        size = 1 << scale
+        head = scale << 30 | 0b111 << 27 | opc << 22
+        forms = [(mnemonic, "offset", 1 << 24 | imm << 10, imm * size)
+                 for imm in (0, 1, 0xfff)]
+        unscaled = mnemonic.replace("str", "stur").replace("ldr", "ldur")
+        for name, mode, bits, imms in (
+                (unscaled, "offset", 0b00, (-256, -1, 255)),
+                (mnemonic, "post", 0b01, (-256, 1, 255)),
+                (mnemonic, "pre", 0b11, (-256, 1, 255))):
+            forms += [(name, mode, (imm & 0x1ff) << 12 | bits << 10, imm)
+                      for imm in imms]
+        for name, mode, bits, imm in forms:
+            for rt, rn in LDST_REGS:
+                if mode != "offset" and rt == rn:
+                    continue
+                store = opc == 0
+                yield Case(f"{name} {reg_name(rt, width)}, "
+                           f"{writeback_name(rn, imm, mode)}",
+                           head | bits | rn << 5 | rt,
+                           a=rt if store and rt != 31 else -1,
+                           mem=Mem(rn, size, size, store,
+                                   disp=0 if mode == "post" else imm))
+
+
+def ldst_reg_cases():
+    """ The loads and stores of one register with a register offset: every
+    one of SINGLES, each allocated value of option, shifted and not, over
+    LDST_REGS3. Loads to XZR are TCG's. """
+    for mnemonic, scale, opc, width in SINGLES:
+        for option, extend, extend_name in OPTIONS:
+            for shifted in (0, 1):
+                shift = scale if shifted else 0
+                for rt, rn, rm in LDST_REGS3:
+                    index = reg_name(rm, 64 if option & 1 else 32)
+                    store = opc == 0
+                    name = (f"{mnemonic} {reg_name(rt, width)}, "
+                            f"[{reg_name(rn, 64, sp=True)}, {index}, "
+                            f"{extend_name}" +
+                            (f" #{shift}]" if shifted else "]"))
+                    word = (scale << 30 | 0b111 << 27 | opc << 22 | 1 << 21 |
+                            rm << 16 | option << 13 | shifted << 12 |
+                            0b10 << 10 | rn << 5 | rt)
+                    yield Case(name, word,
+                               a=rt if store and rt != 31 else -1,
+                               mem=Mem(rn, 1 << scale, 1 << scale, store,
+                                       index=rm, extend=extend, shift=shift))
+
+
+def ldst_pair_cases():
+    """ The loads and stores of two registers: STP and LDP of W and X
+    registers and LDPSW, with an offset, with STNP's and LDNP's encoding of
+    one, pre-indexed and post-indexed, over registers with SP and XZR among
+    them, and the edges of the offset. Loads to XZR are TCG's, as is a
+    store of XZR and another register. A load of one register twice is
+    unpredictable. """
+    for opc, load, mnemonic, width in ((0, 0, "stp", 32), (0, 1, "ldp", 32),
+                                       (1, 1, "ldpsw", 64),
+                                       (2, 0, "stp", 64), (2, 1, "ldp", 64)):
+        size = 8 if opc == 2 else 4
+        for bits, mode in ((0b00, "no-allocate"), (0b01, "post"),
+                           (0b10, "offset"), (0b11, "pre")):
+            if mode == "no-allocate":
+                if mnemonic == "ldpsw":
+                    continue
+                shown, how = mnemonic.replace("p", "np"), "offset"
+            else:
+                shown, how = mnemonic, mode
+            for imm7 in (-64, 1, 63):
+                imm = imm7 * size
+                for rt, rt2, rn in ((0, 1, 2), (3, 2, 2), (2, 3, 2),
+                                    (0, 1, 31), (31, 31, 1), (31, 2, 1),
+                                    (0, 0, 1), (30, 29, 28)):
+                    if (load and rt == rt2 != 31) or \
+                       (how != "offset" and rn in (rt, rt2) and rn != 31):
+                        continue
+                    name = (f"{shown} {reg_name(rt, width)}, "
+                            f"{reg_name(rt2, width)}, "
+                            f"{writeback_name(rn, imm, how)}")
+                    word = (opc << 30 | 0b101 << 27 | bits << 23 |
+                            load << 22 | (imm7 & 0x7f) << 15 | rt2 << 10 |
+                            rn << 5 | rt)
+                    yield Case(name, word,
+                               a=rt if not load and rt != 31 else -1,
+                               mem=Mem(rn, 2 * size, size, not load,
+                                       disp=0 if how == "post" else imm))
+
+
+def literal_cases():
+    """ The literal loads, of the words around them: their own encoding,
+    those rcg-test.h's slot has after them, and the end of the code before
+    it, which is always the same. A load to XZR is TCG's. """
+    for opc, mnemonic, width in ((0, "ldr", 32), (1, "ldr", 64),
+                                 (2, "ldrsw", 64)):
+        for imm19 in (-2, -1, 0, 1):
+            for rt in (0, 30, 31):
+                yield Case(f"{mnemonic} {reg_name(rt, width)}, "
+                           f"pc{4 * imm19:+d}",
+                           opc << 30 | 0b011 << 27 | (imm19 & 0x7ffff) << 5 |
+                           rt)
+
+
+def memory_cases():
+    """ The cases that load or store at a register's address, which are
+    rcg-faults' too. """
+    yield from ldst_imm_cases()
+    yield from ldst_reg_cases()
+    yield from ldst_pair_cases()
+
+
 def insn_cases():
     """ The cases of rcg-insns. """
     yield from addsub_imm_cases()
@@ -1603,6 +1933,8 @@ def insn_cases():
     yield from select_cases()
     yield from compare_cases()
     yield from branch_cases()
+    yield from memory_cases()
+    yield from literal_cases()
 
 
 def write_cases(cases, out, prefix):
@@ -1614,8 +1946,14 @@ def write_cases(cases, out, prefix):
 
     def row(name, c):
         words = ", ".join(f"{word:#010x}" for word in c.words)
-        return (f'"{c.name}", {{ {words} }}, {c.a}, {c.b}, {c.adr}, '
-                f'{int(c.page)}, {int(c.flags)}')
+        fields = (f'"{c.name}", {{ {words} }}, {c.a}, {c.b}, {c.adr}, '
+                  f'{int(c.page)}, {int(c.flags)}')
+        m = c.mem
+        if m:
+            fields += (f", {{ {m.size}, {m.align}, {int(m.store)}, {m.base}, "
+                       f"{m.index}, RCG_INDEX_{m.extend.upper()}, "
+                       f"{m.shift}, {m.disp} }}")
+        return fields
 
     rcg_core.write_cases(cases, out, prefix, define, row)
 
@@ -1624,8 +1962,7 @@ def check_coverage(order, nm, traces):
     """ Checks that the tests' traces, from runs of QEMU's aarch64 system
     emulator, took every gadget, and that a B.cond right after a setter it
     can join took a fused gadget: see rcg_core.check_coverage(). No gadget
-    reaches guest memory yet, so every one is wanted under either order.
-    """
+    has an ordered twin, so every one is wanted under either order. """
     # What a setter's B.cond would be called.
     setters = {spec.name: "b_" for spec in fused_setters()}
     return rcg_core.check_coverage(order, nm, traces, list(specs()), setters)
@@ -1637,6 +1974,8 @@ def main():
                         help="write rcg-insns.c's cases to FILE")
     parser.add_argument("--branch-tests", metavar="FILE",
                         help="write rcg-branch.c's cases to FILE")
+    parser.add_argument("--fault-tests", metavar="FILE",
+                        help="write rcg-faults.c's cases to FILE")
     parser.add_argument("--check", action="store_true",
                         help="render every gadget's body and check it")
     parser.add_argument("--gadgets", metavar="DIR",
@@ -1647,8 +1986,8 @@ def main():
                              "took every gadget for ORDER (ordered or "
                              "plain)")
     args = parser.parse_args()
-    if not (args.insn_tests or args.branch_tests or args.check or
-            args.gadgets or args.coverage):
+    if not (args.insn_tests or args.branch_tests or args.fault_tests or
+            args.check or args.gadgets or args.coverage):
         parser.error("nothing to do")
     if args.coverage and (len(args.coverage) < 3 or
                           args.coverage[0] not in ("ordered", "plain")):
@@ -1665,6 +2004,9 @@ def main():
         with open(args.branch_tests, "w") as out:
             write_cases((c for c in insn_cases() if c.branch), out,
                         "rcg_insn_")
+    if args.fault_tests:
+        with open(args.fault_tests, "w") as out:
+            write_cases(memory_cases(), out, "rcg_fault_")
     if args.coverage:
         order, nm, *traces = args.coverage
         if not check_coverage(order, nm, traces):

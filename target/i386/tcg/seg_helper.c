@@ -1436,6 +1436,12 @@ void helper_ltr(CPUX86State *env, int selector)
     env->tr.selector = selector;
 }
 
+/* an access through a null DS or ES */
+G_NORETURN void helper_null_seg(CPUX86State *env)
+{
+    raise_exception_err_ra(env, EXCP0D_GPF, 0, GETPC());
+}
+
 /* only works if protected mode and not VM86. seg_reg must be != R_CS */
 void helper_load_seg(CPUX86State *env, int seg_reg, int selector)
 {

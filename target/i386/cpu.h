@@ -2624,6 +2624,18 @@ void cpu_sync_bndcs_hflags(CPUX86State *env);
 
 /* this function must always be used to load data in the segment
    cache: it synchronizes the hflags with the segment cache values */
+/*
+ * Whether DS, ES and SS can be used without a look at their caches in flat
+ * 32-bit protected mode code: all at base zero, and DS and ES not null (SS
+ * cannot be).  Without HF_ADDSEG_MASK the translator does not look.
+ */
+static inline bool x86_data_segs_flat(const CPUX86State *env)
+{
+    return !(env->segs[R_DS].base | env->segs[R_ES].base |
+             env->segs[R_SS].base) &&
+           (env->segs[R_DS].flags & env->segs[R_ES].flags & DESC_P_MASK);
+}
+
 static inline void cpu_x86_load_seg_cache(CPUX86State *env,
                                           X86Seg seg_reg, unsigned int selector,
                                           target_ulong base,
@@ -2687,10 +2699,7 @@ static inline void cpu_x86_load_seg_cache(CPUX86State *env,
                translate-i386.c. */
             new_hflags |= HF_ADDSEG_MASK;
         } else {
-            new_hflags |= ((env->segs[R_DS].base |
-                            env->segs[R_ES].base |
-                            env->segs[R_SS].base) != 0) <<
-                HF_ADDSEG_SHIFT;
+            new_hflags |= !x86_data_segs_flat(env) << HF_ADDSEG_SHIFT;
         }
         env->hflags = (env->hflags &
                        ~(HF_SS32_MASK | HF_ADDSEG_MASK)) | new_hflags;

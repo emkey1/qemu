@@ -10738,8 +10738,7 @@ void x86_update_hflags(CPUX86State *env)
             !(hflags & HF_CS32_MASK)) {
             hflags |= HF_ADDSEG_MASK;
         } else {
-            hflags |= ((env->segs[R_DS].base | env->segs[R_ES].base |
-                        env->segs[R_SS].base) != 0) << HF_ADDSEG_SHIFT;
+            hflags |= !x86_data_segs_flat(env) << HF_ADDSEG_SHIFT;
         }
     }
     env->hflags = hflags;

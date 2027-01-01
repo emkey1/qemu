@@ -100,6 +100,7 @@ typedef struct DisasContext {
 
     int8_t override; /* -1 if no override, else R_CS, R_DS, etc */
     uint8_t prefix;
+    uint8_t segs_not_null; /* DS, ES: the TB has seen that they are not null */
 
     bool has_modrm;
     uint8_t modrm;
@@ -619,6 +620,32 @@ static TCGv eip_cur_tl(DisasContext *s)
     }
 }
 
+/*
+ * An access through a null DS or ES is #GP(0) in protected mode.  In 32-bit
+ * code HF_ADDSEG_MASK is set if one of them is null, so flat code does not
+ * get here; 64-bit code has no null segments to fault on.  Each is looked at
+ * once until it may be loaded again; not for an insn with a rep prefix, which
+ * may make no access and would then say nothing about the insns after it.
+ */
+static void gen_check_null_seg(DisasContext *s, int seg)
+{
+    TCGLabel *ok;
+    TCGv_i32 flags;
+
+    if (!PE(s) || VM86(s) || (s->segs_not_null & (1 << seg))) {
+        return;
+    }
+    if (!(s->prefix & (PREFIX_REPZ | PREFIX_REPNZ))) {
+        s->segs_not_null |= 1 << seg;
+    }
+    ok = gen_new_label();
+    flags = tcg_temp_new_i32();
+    tcg_gen_ld_i32(flags, tcg_env, offsetof(CPUX86State, segs[seg].flags));
+    tcg_gen_brcondi_i32(TCG_COND_TSTNE, flags, DESC_P_MASK, ok);
+    gen_helper_null_seg(tcg_env);
+    gen_set_label(ok);
+}
+
 /* Compute SEG:REG into DEST.  SEG is selected from the override segment
    (OVR_SEG) and the default segment (DEF_SEG).  OVR_SEG may be -1 to
    indicate no override.  */
@@ -635,6 +662,11 @@ static void gen_lea_v_seg_dest(DisasContext *s, MemOp aflag, TCGv dest, TCGv a0,
     switch (ovr_seg) {
     case R_DS:
     case R_ES:
+        has_base = ADDSEG(s);
+        if (has_base) {
+            gen_check_null_seg(s, ovr_seg);
+        }
+        break;
     case R_SS:
         has_base = ADDSEG(s);
         break;
@@ -1824,6 +1856,7 @@ static void gen_movl_seg(DisasContext *s, X86Seg seg_reg, TCGv src, bool inhibit
 
         tcg_gen_trunc_tl_i32(sel, src);
         gen_helper_load_seg(tcg_env, tcg_constant_i32(seg_reg), sel);
+        s->segs_not_null &= ~(1 << seg_reg);
 
         /*
          * For moves to SS, the SS32 flag may change. For CODE32 only, changes
@@ -3603,6 +3636,7 @@ static void i386_tr_init_disas_context(DisasContextBase *dcbase, CPUState *cpu)
     dc->cs_base = dc->base.tb->cs_base;
     dc->pc_save = dc->base.pc_next;
     dc->flags = flags;
+    dc->segs_not_null = 0;
 #ifndef CONFIG_USER_ONLY
     dc->cpl = cpl;
     dc->iopl = iopl;
